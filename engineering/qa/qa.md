@@ -1,0 +1,35 @@
+# QA
+
+How we check that rusty-pi works. There are no automated unit tests yet.
+
+## Sanity tests
+
+**Automatic:** every [deployment](../deploy/deploy.md) waits for the container to become healthy, then checks that `/health` returns the version it just deployed. A release that never becomes healthy is rolled back.
+
+**On demand**, against Rusty:
+
+```bash
+curl -fsS http://rusty:8000/health
+```
+
+Against this machine, which also builds and starts the current code:
+
+```bash
+engineering/deploy/deploy.sh --local
+```
+
+Expect `"status":"ok"` and the version you deployed.
+
+## Deploy pipeline test results
+
+Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development machine, with an image built for that machine.
+
+| Case | Where | Result |
+| --- | --- | --- |
+| First deployment, then a second one | Stand-in | Pass |
+| Broken release rolls back to the previous one | Stand-in | Pass |
+| Broken first release is removed | Stand-in | Pass |
+| 32-bit OS is refused | Stand-in | Pass |
+| `--local` | Development machine | Pass |
+| File system errors stop the deployment | Rusty | Pass |
+| Successful deployment | Rusty | **Not done**, waiting for the SD card |

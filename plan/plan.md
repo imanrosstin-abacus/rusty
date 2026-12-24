@@ -1,0 +1,124 @@
+# Plan
+
+**Status: 2026-12-24.** The order of the phases is agreed. Each phase has a [design doc](../design/README.md) with specs, calculations and options. Phases can be reordered, changed or dropped as the budget and priorities change.
+
+Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the achievable goals: self-driving, conversation, awareness of its surroundings, and voice commands such as "come closer". Phase 6 holds the remaining use cases.
+
+| Phase | Rusty can... | Must buy? |
+| --- | --- | --- |
+| 0. Healthy Pi | run our software reliably | Yes: power supply, SD card |
+| 1. Sense | tell the chat agent about its environment | Small parts only |
+| 2. Talk | hold a conversation | Yes: small microphone, speaker |
+| 3. Drive | be driven from your phone or by voice | Yes: servos, battery, wheels, filament |
+| 4. Self-drive | move around a room without hitting things | Yes: lidar, drop sensors, motion sensor |
+| 5. Be aware | tell what is around it, and come closer when asked | Yes: camera |
+| 6. Remember people | recognize people it has met | No |
+
+Talking comes before driving. It needs only cheap parts and no chassis, so Rusty can do something fun soon. Movement commands start to work in phase 3.
+
+## What the inventory means for the plan
+
+Based on the [inventory](../logistics/inventory.md):
+
+- **Our MG995 servos turn only 180°.** We buy two 360° servos of the same size to drive Rusty. The MG995s can be converted as a backup.
+- **There is no battery, wheels or chassis yet.**
+- **There is no usable voice microphone or speaker.** The KY-037 detects sound level; it is not meant for recording speech.
+- **There is no camera**, which finding and recognizing a person will need.
+- **The Pi 3B is small** (1 GB of memory). Heavy work, such as speech recognition and mapping, runs on an external API or the development machine.
+- **The Pi has no analog inputs.** The ESP32 does, so it should read the sensors.
+
+The contents of the two ESP32 starter kits are not itemized in the inventory. Check them before buying anything.
+
+## Proposed split of work
+
+- **ESP32:** reads the sensors and controls the motors. It stops the motors by itself if it loses contact with the Pi.
+- **Pi:** runs [rusty-pi](../engineering/dev/rusti-pi/README.md), stores readings, makes decisions, and handles audio and camera input.
+- **External APIs (Groq):** speech recognition and language model.
+- **Development machine:** making the map.
+
+## Phases
+
+### Phase 0: Healthy Pi
+[Design](../design/phase-0-healthy-pi.md)
+- Replace the power supply and the SD card.
+- Deploy rusty-pi with the [deploy script](../engineering/deploy/deploy.md).
+
+**Done when:** `/health` answers from Rusty, and a day of running logs no undervoltage or file system errors.
+
+### Phase 1: Sense
+[Design](../design/phase-1-sense.md)
+- Connect one ESP32 to the Pi over USB.
+- Read temperature, humidity, air pressure, light, movement, touch and tilt.
+- Store the readings in SQLite, and give the chat agent a short summary with every message.
+
+**Done when:** `/surroundings` gives a correct summary, and it reacts when someone picks Rusty up.
+
+### Phase 2: Talk
+[Design](../design/phase-2-talk.md)
+- Prototype on the Mac with a simulated Rusty, right after phase 0.
+- Listen for a wake word on the Pi. Nothing is sent to a paid API before it is heard.
+- Then: speech to text and language model through external APIs, and speech with Piper on the Pi.
+- Voice commands from a fixed list. rusty-pi checks each one before Rusty moves.
+- Limit the length and cost of each conversation.
+
+**Buy:** USB microphone, USB speaker. A microphone array only if the tests show we need one.
+
+**Done when:** Rusty answers when called, holds a conversation of several turns, and uses no tokens while idle.
+
+### Phase 3: Drive
+[Design](../design/phase-3-drive.md)
+- Connect two 360° MG996R servos directly to LEGO wheels, with a caster as the third point.
+- Print a chassis of about 18 × 18 cm.
+- Drive from a web page on your phone or the Mac: hold to drive, release to stop.
+- Let the voice commands from phase 2 move Rusty.
+- Add a physical switch that cuts the servos.
+
+**Buy:** two 360° servos, battery module and cells, LEGO wheels, caster, servo regulator, filament.
+
+**Done when:** Rusty drives a room by remote control on battery, and stops when the connection drops.
+
+### Phase 4: Self-drive
+[Design](../design/phase-4-self-drive.md)
+- Avoid obstacles with the lidar all around and the HC-SR04 in front.
+- Detect drops such as stairs with two laser distance sensors pointing down.
+- Drive at 0.2 m/s, so that Rusty can stop within 3 cm.
+
+**Buy:** lidar, 2 laser distance sensors, a motion sensor.
+
+**Done when:** Rusty wanders a room for 10 minutes without help, a collision or a fall.
+
+### Phase 5: Be aware
+[Design](../design/phase-5-be-aware.md)
+- Combine lidar, distance sensors, camera and room sensors into one picture of the surroundings.
+- "Come closer": look around for a person, and stop 0.8 m from them.
+- Then map the floor, so that Rusty knows which room it is in.
+
+**Buy:** wide camera.
+
+**Done when:** "come closer" works from anywhere within 3 m, and Rusty can say what is around it.
+
+### Phase 6: Remember people
+[Design](../design/phase-6-remember-people.md)
+- Recognize people and start conversations, with a profile and conversation log for each person.
+- Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still.
+
+Before storing faces or conversations, decide who has to agree to it, where the data is kept and how to delete it.
+
+## Decisions
+
+**Made**
+- 2026-12-24: talk first, then drive. This replaces the earlier choice of the same day.
+- 2026-12-24: start with a cheap USB microphone and speaker. No microphone array unless tests show the need.
+- 2026-12-24: no fixed budget. Pick what suits each phase and show the cost.
+- 2026-12-24: buy only from Canadian sellers.
+- 2026-12-24: 3D-printed chassis.
+- 2026-12-24: voice audio may go to external APIs, after the wake word. We design for Groq.
+- 2026-12-24: no "follow me", no patrol and no leak detection. The sensors are there to make the chat agent aware of its environment.
+- 2026-12-24: small and light, about 1.1 kg, with servos driving LEGO wheels directly.
+- 2026-12-24: Rusty should be aware of its surroundings and obey commands such as "come closer", so the lidar stays.
+- 2026-12-24: build a voice command prototype on the Mac once the new SD card and power supply have arrived.
+
+**Open, for the user**
+1. **3D printer:** do you have one? The chassis now fits a common 22 cm bed in one piece.
+2. **Door thresholds:** how high is the highest one? Above 5 mm, Rusty needs four driven wheels or small ramps.
+3. **Faces and conversations:** the rules proposed for phase 6, before anything is stored.

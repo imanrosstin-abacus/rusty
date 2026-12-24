@@ -1,0 +1,21 @@
+# The image is built on the development machine and shipped by
+# engineering/deploy/deploy.sh, which also writes RUSTY_TAG to .env.
+name: rusty-pi
+services:
+  rusty-pi:
+    image: rusty-pi:${RUSTY_TAG:?run engineering/deploy/deploy.sh}
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 10s
+      timeout: 8s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

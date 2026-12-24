@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Build rusty-pi here, ship it to Rusty, start it and check it. See deploy.md.
+set -euo pipefail
+
+HOST="${RUSTY_HOST:-iman@rusty}"
+BUILD_CONTEXT="${BUILD_CONTEXT:-desktop-linux}"
+REMOTE_DIR="rusty-pi" # relative to the home directory on the Pi
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../dev/rusti-pi" && pwd)"
+TAG="$(date +%Y%m%d-%H%M%S)"
+IMAGE="rusty-pi:$TAG"
+
+say() { printf '\n==> %s\n' "$*"; }
+die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
+on_pi() { ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 "$HOST" "$@"; }
+# Always name the context: the active one may be the Pi itself.
+local_docker() { docker --context "$BUILD_CONTEXT" "$@"; }
+
+check_health() { # url: wait for the endpoint to report this version
+  local body="" i
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    body="$(curl -fsS --max-time 5 "$1" 2>/dev/null)" || body=""
+    case "$body" in *"\"version\":\"$TAG\""*) echo "$body"; return 0 ;; esac
+    sleep 2
+  done
+  echo "last response: ${body:-none}" >&2
+  return 1
+}
+
+build() { # platform
+  say "Building $IMAGE for $1"
+  local_docker buildx build --builder "$BUILD_CONTEXT" --platform "$1" \
+    --build-arg "APP_VERSION=$TAG" --tag "$IMAGE" --load "$APP_DIR"
+}
+
+deploy_local() {
+  build "$(local_docker version --format '{{.Server.Os}}/{{.Server.Arch}}')"
+  say "Starting on this machine"
+  RUSTY_TAG="$TAG" local_docker compose -f "$APP_DIR/compose.yaml" up -d --wait --wait-timeout 120
+  check_health "http://127.0.0.1:8000/health" || die "health check failed"
+  say "Running locally: http://localhost:8000/health"
+}
+
+deploy_pi() {
+  say "Checking $HOST"
+  on_pi true || die "cannot reach $HOST over ssh. Is Rusty on and on this network?"
+  on_pi 'docker compose version' || die "Docker with the compose plugin is not usable on $HOST"
+  if on_pi 'dmesg 2>/dev/null | grep -q "EXT4-fs error"'; then
+    die "the kernel on $HOST reports file system errors (see: dmesg | grep EXT4). Repair or replace the SD card first, more writes can make it worse"
+  fi
+  if on_pi 'dmesg 2>/dev/null | grep -qi "undervoltage detected"'; then
+    echo "WARNING: $HOST reported undervoltage since it started, check its power supply" >&2
+  fi
+  local platform
+  case "$(on_pi 'uname -m; getconf LONG_BIT' | tr '\n' ' ')" in
+    "aarch64 64 ") platform=linux/arm64 ;;
+    *) die "$HOST does not run a 64-bit OS. rusty-pi needs 64-bit Raspberry Pi OS (uvloop and httptools have no 32-bit ARM wheels)" ;;
+  esac
+
+  build "$platform"
+
+  say "Shipping the image to $HOST"
+  local_docker save "$IMAGE" | gzip | on_pi 'gunzip | docker load'
+  on_pi "mkdir -p $REMOTE_DIR && cat > $REMOTE_DIR/compose.yaml.new" < "$APP_DIR/compose.yaml"
+
+  say "Starting $TAG (rolls back if it does not become healthy)"
+  on_pi "bash -s -- $REMOTE_DIR $TAG" < "$(dirname "${BASH_SOURCE[0]}")/remote-up.sh" \
+    || die "deployment failed, see the output above"
+
+  say "Checking health from this machine"
+  local address
+  address="$(ssh -G "$HOST" | awk '$1 == "hostname" { print $2; exit }')"
+  check_health "http://$address:8000/health" \
+    || die "$TAG is healthy on the Pi, but port 8000 did not answer correctly from here"
+  say "Deployed $TAG: http://$address:8000/health"
+}
+
+case "${1:-}" in
+  "") deploy_pi ;;
+  --local) deploy_local ;;
+  *) echo "usage: $0 [--local]" >&2; exit 2 ;;
+esac

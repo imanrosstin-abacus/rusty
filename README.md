@@ -1,0 +1,14 @@
+# Rusty
+
+Rusty is a small AI robot on wheels. It senses its environment, holds conversations and obeys voice commands such as "come closer".
+
+**Status:** planning and design. The software so far is a small server with a health check, and a deploy script for the Raspberry Pi.
+
+| Folder | What it holds |
+| --- | --- |
+| [plan](plan/plan.md) | The phases, from a healthy Pi to remembering people |
+| [design](design/README.md) | A design doc per phase, and the calculations |
+| [engineering](engineering/dev/rusti-pi/README.md) | The server for the Pi, [deployment](engineering/deploy/deploy.md) and [QA](engineering/qa/qa.md) |
+| [logistics](logistics/wishlist.md) | Parts to buy, on order and [owned](logistics/inventory.md) |
+
+Project instructions for the AI agent are in [Claude.md](Claude.md).
