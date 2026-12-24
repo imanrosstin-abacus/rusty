@@ -8,12 +8,26 @@ engineering/deploy/deploy.sh
 
 It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. All the code to deploy lives in [../dev](../dev).
 
-> **On hold since 2026-12-24.** The Pi's SD card reports file system errors and the Pi has logged undervoltage, so there has been no successful deployment to Rusty yet. Check the power supply and repair or replace the card first.
+> **Status, 2026-12-24:** rusty-pi runs on Rusty. The Pi still logs undervoltage and slows down until its new power supply arrives.
 
 ## Requirements
 
 - **Development machine:** Docker Desktop running, and key-based SSH access to `iman@rusty`.
 - **Rusty:** 64-bit Raspberry Pi OS, and Docker with the compose plugin, usable by `iman` without `sudo`.
+
+### Setting up a fresh OS
+
+Do this once after installing the OS on a new card. The second command asks for the password of `iman` on Rusty.
+
+```bash
+scp engineering/deploy/install-docker.sh iman@rusty:
+```
+
+```bash
+ssh -t iman@rusty 'sudo bash install-docker.sh'
+```
+
+A new OS also has new SSH keys, so SSH warns that the host identification has changed. If you just reinstalled the OS, remove the old key with `ssh-keygen -R rusty` and connect again.
 
 ## What it does
 
@@ -39,7 +53,7 @@ The command exits with 0 only if every step worked.
 | Message | What to do |
 | --- | --- |
 | `cannot reach iman@rusty over ssh` | Check that Rusty is on and on the same network. |
-| `Docker with the compose plugin is not usable` | Install Docker on Rusty, or give `iman` access to it. |
+| `Docker with the compose plugin is not usable` | Run `install-docker.sh`, see [Setting up a fresh OS](#setting-up-a-fresh-os). |
 | `reports file system errors` | Do not deploy. Repair or replace the SD card. |
 | `does not run a 64-bit OS` | Install 64-bit Raspberry Pi OS. |
 | `did not become healthy` | Read the logs printed below it. The previous release was put back, if there was one. |
@@ -53,5 +67,6 @@ ssh iman@rusty 'cd rusty-pi && docker compose ps && docker compose logs --tail 5
 
 ## Files
 
+- `install-docker.sh`: runs on Rusty, once per fresh OS
 - `deploy.sh`: runs on the development machine
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.

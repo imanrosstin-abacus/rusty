@@ -32,4 +32,6 @@ Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development 
 | 32-bit OS is refused | Stand-in | Pass |
 | `--local` | Development machine | Pass |
 | File system errors stop the deployment | Rusty | Pass |
-| Successful deployment | Rusty | **Not done**, waiting for the SD card |
+| Successful deployment, on the new SD card | Rusty | Pass |
+| Unreachable host stops the deployment | Development machine | Pass |
+| Unknown option is refused | Development machine | Pass |

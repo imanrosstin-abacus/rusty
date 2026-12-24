@@ -2,7 +2,7 @@
 
 **Goal:** the Pi runs for a day without undervoltage or file system errors, and rusty-pi is deployed.
 
-## What we measured (2026-12-24)
+## What we measured (2026-12-24, before the new card)
 
 | Item | Value |
 | --- | --- |

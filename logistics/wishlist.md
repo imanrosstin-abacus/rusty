@@ -15,7 +15,6 @@ Prices were checked on 2026-12-24, before tax and shipping. **est** marks our ow
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | Micro USB power supply, 5.1 V 2.5 A | 1 | $9.95 | [PiShop.ca](https://www.pishop.ca/product/micro-usb-power-supply-5-1v-2-5a-ul-listed-new-design/) |
-| microSD card, 32 GB, A1, Lexar 633x | 1 | $16.99 | [Canada Computers](https://www.canadacomputers.com/en/microsd-cards/260169/lexar-high-performance-633x-32gb-microsdhc-uhs-i-u1-a1-v10-lsdmi32gbbnl633a.html) |
 
 ### Phase 1: Sense
 
@@ -64,13 +63,13 @@ Prices were checked on 2026-12-24, before tax and shipping. **est** marks our ow
 
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
-| Phase 0: Healthy Pi | 26.94 | – |
+| Phase 0: Healthy Pi | 9.95 | – |
 | Phase 1: Sense | 3.95 | – |
 | Phase 2: Talk | 27.90 | – |
 | Phase 3: Drive | 82.07 | 69.00 |
 | Phase 4: Self-drive | 125.52 | – |
 | Phase 5: Be aware | 55.99 | – |
-| **All phases** | **322.37** | **69.00** |
+| **All phases** | **305.38** | **69.00** |
 
 ## Buy only if needed
 

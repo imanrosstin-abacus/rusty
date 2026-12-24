@@ -6,7 +6,7 @@ Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the ach
 
 | Phase | Rusty can... | Must buy? |
 | --- | --- | --- |
-| 0. Healthy Pi | run our software reliably | Yes: power supply, SD card |
+| 0. Healthy Pi | run our software reliably | Yes: power supply |
 | 1. Sense | tell the chat agent about its environment | Small parts only |
 | 2. Talk | hold a conversation | Yes: small microphone, speaker |
 | 3. Drive | be driven from your phone or by voice | Yes: servos, battery, wheels, filament |
@@ -40,8 +40,9 @@ The contents of the two ESP32 starter kits are not itemized in the inventory. Ch
 
 ### Phase 0: Healthy Pi
 [Design](../design/phase-0-healthy-pi.md)
-- Replace the power supply and the SD card.
-- Deploy rusty-pi with the [deploy script](../engineering/deploy/deploy.md).
+- Replace the SD card. **Done 2026-12-24.**
+- Deploy rusty-pi with the [deploy script](../engineering/deploy/deploy.md). **Done 2026-12-24.**
+- Replace the power supply. **Waiting for the part.**
 
 **Done when:** `/health` answers from Rusty, and a day of running logs no undervoltage or file system errors.
 

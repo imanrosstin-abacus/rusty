@@ -33,3 +33,4 @@ Parts that project Rusty owns and can use.
    20. Angle tilt switch sensor
    21. KY-022 infrared sensor (IR remote receiver)
    22. KY-003 Hall magnetic sensor
+6. 32 GB microSD card (in the Pi)
