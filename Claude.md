@@ -18,6 +18,7 @@ Rusty is a small AI robot on wheels with a wide range of sensors. It communicate
 | --- | --- |
 | `./plan` | The plan, broken into phases |
 | `./design` | A design doc per phase, the calculations, and folders for the chassis 3D model and wiring (both still empty) |
+| `./missions` | Missions: the work, broken into tasks that run one after another |
 | `./engineering` | Software: development, deployment and QA |
 | `./logistics` | Parts: what we own, what is on order, what to buy |
 
@@ -26,6 +27,9 @@ The plan is split into phases so that we can pivot fast. It can change with the 
 
 ### Design
 Design follows the plan, and changes as needed to accommodate it. See the [design overview](design/README.md).
+
+### Missions
+A mission turns a phase, or any other goal, into a queue of tasks, each with its own description and test. Before planning a mission or working on a task, read the rules in [missions](missions/README.md). Planning a mission does not start its work.
 
 ### Engineering
 Engineering means software engineering: developing, deploying to Rusty (the Pi), verifying the deployment, and running sanity tests on demand or automatically. How to do that is left to engineering.

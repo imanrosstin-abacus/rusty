@@ -1,0 +1,56 @@
+# Phase 1: Sense
+
+**Goal:** Rusty knows the conditions around it, and can sum them up for a chat agent.
+
+**Based on:** [plan](../../plan/plan.md#phase-1-sense), [design](../../design/phase-1-sense.md)
+
+## Description
+
+An ESP32 reads six sensors and sends the readings over USB. rusty-pi stores them, works out what they mean, and offers a short summary at `/surroundings`.
+
+Tasks 01 to 09 need only the Mac, the ESP32 and the sensors, so they can start before the Pi has its new power supply. The Pi comes in at task 10.
+
+**Not included**
+- The chat agent, its `get_history` tool, and speaking when something happens: these come with [phase 2](../../design/phase-2-talk.md). This mission delivers what they build on: `/surroundings`, `/readings` and the event sentences.
+- The other pins in the design's wiring table, such as servos and distance sensors: phases 3 and 4.
+
+## Needed before we start
+
+- The two ESP32 kits and the 22-piece sensor kit: [owned](../../logistics/inventory.md). Task 01 checks what is in them.
+- Jumper wires: on the [wishlist](../../logistics/wishlist.md). Buy them only if task 01 finds too few.
+- Before task 10: the new power supply, still on the wishlist, and phase 0 done.
+- Before task 11: a room thermometer.
+
+## Task queue
+
+Tasks run one at a time, from top to bottom. This table is the only place that holds a task's status. See the [rules](../README.md#running-the-queue).
+
+| Task | Who | Status |
+| --- | --- | --- |
+| [01 Check the parts](tasks/01-check-parts.md) | user | todo |
+| [02 Set up the ESP32 firmware project](tasks/02-firmware-project.md) | agent | todo |
+| [03 Write the wiring guide](tasks/03-wiring-guide.md) | agent | todo |
+| [04 Wire the sensors](tasks/04-wire-sensors.md) | user | todo |
+| [05 Read the sensors on the ESP32](tasks/05-read-sensors.md) | agent | todo |
+| [06 Receive the readings in rusty-pi](tasks/06-receive-readings.md) | agent | todo |
+| [07 Store the readings](tasks/07-store-readings.md) | agent | todo |
+| [08 Summarize the surroundings](tasks/08-surroundings.md) | agent | todo |
+| [09 Detect events](tasks/09-events.md) | agent | todo |
+| [10 Connect the ESP32 to Rusty](tasks/10-connect-to-pi.md) | agent | todo |
+| [11 Calibrate temperature and light](tasks/11-calibrate.md) | user | todo |
+
+## Mission test
+
+Run this on Rusty when every task is done.
+
+**Done when:** `/surroundings` gives a correct summary, and it reacts when someone picks Rusty up.
+
+1. Unplug the ESP32: within 60 seconds the summary says `unknown`, and it recovers when plugged in.
+2. Turn the lights off and on: `/surroundings` says `dark`, then `bright`. The design asks the chat agent "is it dark?"; repeat it that way in phase 2.
+3. Pick Rusty up: within a second `being_held` is `true`, and the log shows a sentence. Until the chassis exists, pick up the breadboard.
+4. Leave it running for a day: `/readings` has no gaps longer than 2 minutes, and `/health` still answers.
+
+## Open questions
+
+1. **Picking up:** a tilt switch notices tipping, but maybe not a level lift. Task 09 measures this, and we decide then whether to add the vibration sensor.
+2. **Resistors:** the wishlist has 1 kΩ resistors under phase 1, but only the HC-SR04 needs them, in phase 4. Move them there?
