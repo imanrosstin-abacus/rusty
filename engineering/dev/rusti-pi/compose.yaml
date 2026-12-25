@@ -11,6 +11,7 @@ services:
     volumes:
       - data:/data # stays when a new release is deployed
     environment:
+      TZ: America/Toronto # for the time in /surroundings
       DATABASE: /data/rusty.db
       # 1 invents readings, for developing without the board. Never use it on Rusty.
       ESP32_SIMULATED: ${ESP32_SIMULATED:-0}

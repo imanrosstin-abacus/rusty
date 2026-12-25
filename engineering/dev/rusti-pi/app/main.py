@@ -16,9 +16,10 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import AwareDatetime
 
-from .sensors import SENSORS, SensorReader, open_serial
+from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
 from .store import Store
+from .surroundings import Settings, Surroundings
 
 VERSION = os.getenv("APP_VERSION", "dev")
 STARTED = time.monotonic()
@@ -46,16 +47,28 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         database = database.with_name(f"simulated-{database.name}")
 
     store = Store(database)
+    surroundings = Surroundings(store, Settings(
+        dark_above=float(os.getenv("DARK_ABOVE") or Settings.dark_above),
+        temperature_correction=float(
+            os.getenv("TEMPERATURE_CORRECTION") or Settings.temperature_correction),
+    ))
+
+    def on_reading(reading: Reading) -> None:
+        surroundings.add(reading)
+        store.add(reading)
+
     reader = None
     if simulated == "1":
-        reader = SensorReader(SimulatedPort, store.add)
+        reader = SensorReader(SimulatedPort, on_reading)
     elif port:
-        reader = SensorReader(lambda: open_serial(port), store.add)
+        reader = SensorReader(lambda: open_serial(port), on_reading)
     else:
         log.warning("no ESP32: ESP32_PORT is not set")
 
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
+    app.state.surroundings = surroundings
     store.start()
+    surroundings.load()
     if reader:
         reader.start()
     yield
@@ -85,6 +98,12 @@ async def health() -> dict:
         "esp32": esp32_state(),
         "storage": "ok" if app.state.store.working else "failing",
     }
+
+
+@app.get("/surroundings")
+def surroundings() -> dict:  # not async: SQLite would block the server
+    """The summary that the chat agent gets. What is not known is "unknown"."""
+    return app.state.surroundings.summary()
 
 
 @app.get("/readings")

@@ -28,4 +28,8 @@ Add `GET /surroundings`, the short summary that the chat agent will get with eve
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- The older temperature is an average of 5 minutes, because the DHT11 jumps by a degree.
+- `dark` starts at 2500 for now. An open sensor gave 0 to 1350 in the room, and a covered one 4095. Task 11 sets the final value.
+- The time zone is America/Toronto, where the user is.
+- Test 1: pass, 72 tests.

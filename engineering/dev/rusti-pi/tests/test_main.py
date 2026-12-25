@@ -106,3 +106,9 @@ def test_invented_readings_go_to_their_own_database(settings, tmp_path):
     settings.setenv("ESP32_SIMULATED", "1")
     assert health()["storage"] == "ok"
     assert [f.name for f in tmp_path.iterdir()] == ["simulated-rusty.db"]
+
+
+def test_surroundings_without_the_esp32(client):
+    summary = client.get("/surroundings").json()
+    assert summary.pop("time")
+    assert set(summary.values()) == {"unknown"}

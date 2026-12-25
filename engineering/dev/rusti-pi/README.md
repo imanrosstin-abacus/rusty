@@ -16,6 +16,7 @@ Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to tex
 | Receive the sensor readings from the ESP32 | Done |
 | Store the readings in SQLite | Done |
 | Serve the stored readings | Done: `GET /readings` |
+| Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
 | Voice conversation | Planned |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
@@ -31,6 +32,18 @@ Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to tex
 ```
 
 `version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
+
+`GET /surroundings` returns the summary that the chat agent will get with every message:
+
+```json
+{"time": "Thu 21:40", "temperature_c": 18, "temperature_change_30min_c": -3,
+ "humidity_pct": 41, "light": "dark", "last_motion_s": 12, "being_held": false}
+```
+
+- A value that is missing or older than 60 seconds is `unknown`.
+- `temperature_change_30min_c` compares with the average from 30 to 35 minutes ago. It is `unknown` without readings from that time.
+- `last_motion_s` is `none` if no movement was ever stored, and `unknown` while the sensor warms up.
+- `being_held` is `true` while the tilt switch is tipped.
 
 `GET /readings?sensor=temperature&since=2026-12-25T00:00:00Z` returns the stored readings, oldest first:
 
@@ -79,12 +92,16 @@ Environment variables:
 | `ESP32_PORT` | The ESP32's serial port. Without it, there are no readings |
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
+| `DARK_ABOVE` | The light value above which it is `dark`. 2500 until it is [calibrated](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
+| `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
+| `TZ` | The time zone of `time` in `/surroundings`. `compose.yaml` sets America/Toronto |
 | `LOG_LEVEL` | `INFO` logs only what is new, to spare the SD card. `DEBUG` logs every reading |
 
 ## Files
 
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
+- `app/surroundings.py`: gives the readings a meaning, and sums them up
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32
 - `tests`, `requirements-dev.txt`: the automatic tests, and what they need

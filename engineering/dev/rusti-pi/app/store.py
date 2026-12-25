@@ -76,9 +76,27 @@ class Store:
 
     def read(self, sensor: str, since: float, limit: int) -> list[tuple]:
         """Returns (time, value, error), oldest first. Raises sqlite3.Error."""
+        return self._query(
+            "SELECT time, value, error FROM readings"
+            " WHERE sensor = ? AND time >= ? ORDER BY time LIMIT ?",
+            sensor, since, limit,
+        )
+
+    def average(self, sensor: str, start: float, end: float) -> float | None:
+        """Leaves out failed readings. None if there is nothing. Raises sqlite3.Error."""
+        return self._query(
+            "SELECT avg(value) FROM readings WHERE sensor = ? AND time BETWEEN ? AND ?",
+            sensor, start, end,
+        )[0][0]
+
+    def last_time(self, sensor: str, value: float) -> float | None:
+        """When the sensor last had this value. Raises sqlite3.Error."""
+        rows = self._query(
+            "SELECT time FROM readings WHERE sensor = ? AND value = ? ORDER BY time DESC LIMIT 1",
+            sensor, value,
+        )
+        return rows[0][0] if rows else None
+
+    def _query(self, sql: str, *values) -> list[tuple]:
         with closing(sqlite3.connect(f"{self.path.absolute().as_uri()}?mode=ro", uri=True)) as db:
-            return db.execute(
-                "SELECT time, value, error FROM readings"
-                " WHERE sensor = ? AND time >= ? ORDER BY time LIMIT ?",
-                (sensor, since, limit),
-            ).fetchall()
+            return db.execute(sql, values).fetchall()
