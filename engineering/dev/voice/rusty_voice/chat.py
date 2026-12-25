@@ -8,6 +8,7 @@ from .brain import Brain
 from .groq import Groq, GroqError, read_key
 from .senses import Senses
 from .speech import Speaker, piper
+from .usage import Usage
 
 
 def main() -> None:
@@ -19,7 +20,7 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="%(name)s: %(message)s")
     logging.getLogger("rusty").setLevel(logging.INFO)
     try:
-        brain = Brain(Groq(read_key()), Senses())
+        brain = Brain(Groq(read_key(), usage=Usage()), Senses())
     except GroqError as e:
         parser.exit(1, f"ERROR: {e}\n")
     speaker = Speaker(piper()) if args.speak else None

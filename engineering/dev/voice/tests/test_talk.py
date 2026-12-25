@@ -1,0 +1,65 @@
+import pytest
+
+from rusty_voice import talk
+from rusty_voice.groq import GroqError
+from rusty_voice.talk import Conversation, without_wake_word
+
+
+class FakeBrain:
+    def __init__(self):
+        self.asked, self.forgotten = [], 0
+
+    def answer(self, text):
+        self.asked.append(text)
+        if text == "fail":
+            raise GroqError("x", "I have no internet.")
+        return f"re {text}"
+
+    def forget(self):
+        self.forgotten += 1
+
+
+@pytest.fixture
+def run():
+    def run(sentences, turn_s=1):
+        """Each sentence is what the microphone gives. None is a silence."""
+        sentences, said, brain, now = iter(sentences), [], FakeBrain(), [0.0]
+
+        def listen():
+            now[0] += turn_s
+            return next(sentences)
+
+        why = Conversation(listen, lambda s: s, brain, said.append, lambda: now[0]).hold()
+        assert brain.forgotten == 1
+        return why, brain.asked, said
+    return run
+
+
+def test_several_turns_until_silence(run):
+    assert run(["one", "two", None]) == ("silence", ["one", "two"], ["re one", "re two"])
+
+
+def test_noise_and_the_wake_word_are_not_questions(run):
+    why, asked, said = run(["", "Hey Jarvis.", "Hey, Jarvis, is it dark?", None])
+    assert (why, asked) == ("silence", ["is it dark?"])
+
+
+def test_turn_limit(run):
+    why, asked, said = run(["x"] * 100)
+    assert why == "limit" and len(asked) == talk.MAX_TURNS and "break" in said[-1]
+
+
+def test_time_limit(run):
+    why, asked, said = run(["x"] * 100, turn_s=60)
+    assert why == "limit" and len(asked) == 5 and "break" in said[-1]
+
+
+def test_error_is_spoken_and_ends_it(run):
+    assert run(["fail", "more"]) == ("error", ["fail"], ["I have no internet."])
+
+
+@pytest.mark.parametrize("text, rest", [
+    ("Jarvis, hello", "hello"), ("hey jarvis", ""), ("Hey, how are you?", "Hey, how are you?"),
+    ("Who is Jarvis?", "Who is Jarvis?")])
+def test_without_wake_word(text, rest):
+    assert without_wake_word(text) == rest

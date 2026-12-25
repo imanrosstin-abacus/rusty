@@ -38,6 +38,16 @@ def loudspeaker(samples: np.ndarray, rate: int) -> None:
     sounddevice.play(samples, rate, blocking=True)
 
 
+def chime(low: bool = False, wait: bool = True) -> None:
+    """A short, soft tone: high when Rusty starts listening, low when it stops."""
+    import sounddevice
+
+    rate = 22_050
+    t = np.arange(int(rate * 0.15)) / rate
+    tone = 0.2 * np.sin(2 * np.pi * (440 if low else 880) * t) * np.sin(np.pi * t / 0.15)
+    sounddevice.play(tone.astype(np.float32), rate, blocking=wait)
+
+
 class Speaker:
     def __init__(self, synthesize: Synthesize, play: Play = loudspeaker):
         self._synthesize = synthesize

@@ -12,6 +12,8 @@ from pathlib import Path
 import httpx
 import numpy as np
 
+from .usage import Usage
+
 log = logging.getLogger("rusty.groq")
 
 URL = "https://api.groq.com/openai/v1"
@@ -51,7 +53,9 @@ def as_wav(samples: np.ndarray, rate: int) -> bytes:
 
 
 class Groq:
-    def __init__(self, key: str, transport: httpx.BaseTransport | None = None):
+    def __init__(self, key: str, transport: httpx.BaseTransport | None = None,
+                 usage: Usage | None = None):
+        self._usage = usage
         self._http = httpx.Client(
             base_url=URL, headers={"Authorization": f"Bearer {key}"},
             timeout=httpx.Timeout(15, connect=5), transport=transport)
@@ -63,11 +67,23 @@ class Groq:
             files={"file": ("speech.wav", as_wav(samples, rate), "audio/wav")},
             data={"model": SPEECH_MODEL, "language": "en", "temperature": "0",
                   "response_format": "verbose_json"})
+        if self._usage:
+            self._usage.add_speech(len(samples) / rate)
         return "".join(
             s["text"] for s in answer.get("segments", []) if s.get("no_speech_prob", 0) < NO_SPEECH
         ).strip()
 
+    def chat(self, **request) -> dict:
+        answer = self.post("/chat/completions", json=request)
+        if self._usage:
+            tokens = answer.get("usage") or {}
+            self._usage.add_tokens(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0))
+        return answer
+
     def post(self, path: str, **request) -> dict:
+        if self._usage and self._usage.used_up():
+            raise GroqError("the daily budget is used up",
+                            "I have used up my budget for today. Let's talk again tomorrow.")
         started = time.monotonic()
         try:
             response = self._http.post(path, **request)

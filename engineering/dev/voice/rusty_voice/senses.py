@@ -45,8 +45,11 @@ class Senses:
         parts: dict[int, list] = {}
         for t, value in readings:
             parts.setdefault(min(int((t - start) / length), PARTS - 1), []).append(value)
+        stored_s = end - readings[0][0]
+        short = stored_s < end - start - max(length, 120)  # less than what was asked for
         return {
             "sensor": sensor, "unit": unit,
+            **({"note": f"Only the last {_duration(stored_s)} are stored."} if short else {}),
             "first_reading": _clock(readings[0][0]),
             **_summary([v for _, v in readings]),
             "parts": [{"from": _clock(start + i * length), **_summary(values)}
@@ -70,6 +73,11 @@ class Senses:
 
 def _clock(t: float) -> str:
     return time.strftime("%a %H:%M", time.localtime(t))
+
+
+def _duration(seconds: float) -> str:
+    minutes = max(1, round(seconds / 60))
+    return f"{minutes} minutes" if minutes < 120 else f"{round(minutes / 60)} hours"
 
 
 def _summary(values: list) -> dict:

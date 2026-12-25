@@ -24,4 +24,6 @@ Rusty listens all the time, but nothing leaves the Mac before it hears "Hey Jarv
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- The code is written. Test 1: pass, except the sample with a generated voice, which needs the voice on the Mac.
+- Scores from 0.2 are logged as "almost". The threshold is 0.5.

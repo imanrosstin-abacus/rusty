@@ -1,0 +1,112 @@
+"""Talk with Rusty: python -m rusty_voice.talk
+
+Idle, wake word, listening, thinking, speaking, and listening again. Rusty does not listen while it
+speaks, because it would hear itself.
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import re
+import time
+from collections.abc import Callable
+
+from .brain import Brain
+from .groq import Groq, GroqError, read_key
+from .microphone import RATE, Microphone, MicrophoneError, record_sentence, speech_detector
+from .senses import Senses
+from .speech import Speaker, chime, piper
+from .usage import Usage
+from .wake import wake_word
+
+log = logging.getLogger("rusty.talk")
+
+MAX_TURNS = 20
+MAX_S = 5 * 60
+ECHO_S = 0.2  # the room is not silent at once after Rusty spoke
+WAKE_WORD = re.compile(r"^\W*(hey|hi|hay)?\W*jarvis\b\W*", re.IGNORECASE)
+
+
+def without_wake_word(text: str) -> str:
+    """The recording can begin with the end of "Hey Jarvis"."""
+    return WAKE_WORD.sub("", text)
+
+
+class Conversation:
+    """`listen` returns the samples of one sentence, or None after a silence."""
+
+    def __init__(self, listen: Callable, transcribe: Callable, brain, say: Callable,
+                 clock: Callable[[], float] = time.monotonic):
+        self._listen = listen
+        self._transcribe = transcribe
+        self._brain = brain
+        self._say = say
+        self._clock = clock
+
+    def hold(self) -> str:
+        """Returns why it ended. Afterwards nothing of it is remembered."""
+        started = self._clock()
+        try:
+            for _ in range(MAX_TURNS):
+                if self._clock() - started >= MAX_S:
+                    break
+                samples = self._listen()
+                if samples is None:
+                    return "silence"
+                heard = self._clock()
+                text = without_wake_word(self._transcribe(samples))
+                if not text:
+                    continue
+                print(f"You:   {text}", flush=True)
+                understood = self._clock()
+                reply = self._brain.answer(text)
+                thought = self._clock()
+                print(f"Rusty: {reply}", flush=True)
+                sound = self._say(reply) or 0.0
+                log.info("delay: text %.2f s, answer %.2f s, voice %.2f s",
+                         understood - heard, thought - understood, sound)
+            self._say("We have talked for a while, so I'll take a break. Call me if you need me.")
+            return "limit"
+        except GroqError as e:
+            log.warning("%s", e)
+            print(f"Rusty: {e.spoken}", flush=True)
+            self._say(e.spoken)
+            return "error"
+        finally:
+            self._brain.forget()
+
+
+def main() -> None:
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s: %(message)s")
+    logging.getLogger("rusty").setLevel(logging.INFO)
+    try:
+        groq = Groq(read_key(), usage=Usage())
+        word, score, speaker = wake_word(), speech_detector(), Speaker(piper())
+        with Microphone() as microphone:
+            def say(text: str) -> float | None:
+                delay = speaker.say(text)
+                time.sleep(ECHO_S)
+                microphone.clear()
+                return delay
+
+            conversation = Conversation(
+                lambda: record_sentence(microphone.frames(), score),
+                lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()), say)
+            print('\nSay "Hey Jarvis". Stop with Ctrl+C.', flush=True)
+            while word.wait(microphone.frames()):
+                chime(wait=False)  # a question in the same breath is still heard
+                print("(listening)", flush=True)
+                log.info("conversation ended: %s", conversation.hold())
+                chime(low=True)
+                microphone.clear()
+                print("(idle)", flush=True)
+    except (MicrophoneError, GroqError) as e:
+        raise SystemExit(f"ERROR: {e}") from e
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

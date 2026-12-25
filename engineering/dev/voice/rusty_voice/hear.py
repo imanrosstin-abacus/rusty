@@ -6,6 +6,7 @@ import time
 
 from .groq import Groq, GroqError, read_key
 from .microphone import RATE, Microphone, MicrophoneError, record_sentence, speech_detector
+from .usage import Usage
 
 
 def main() -> None:
@@ -15,7 +16,7 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="%(name)s: %(message)s")
     logging.getLogger("rusty").setLevel(logging.INFO)
     try:
-        groq = Groq(read_key())
+        groq = Groq(read_key(), usage=Usage())
         score = speech_detector()
         with Microphone() as microphone:
             for i in range(args.times):

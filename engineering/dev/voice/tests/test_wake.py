@@ -1,0 +1,51 @@
+import logging
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from rusty_voice.microphone import FRAME, RATE
+from rusty_voice.speech import DEFAULT_VOICE, VOICES
+from rusty_voice.wake import WakeWord, wake_word
+
+
+def test_heard_and_reset_each_time(caplog):
+    caplog.set_level(logging.INFO)
+    resets = []
+    word = WakeWord(lambda score: score, lambda: resets.append(1))
+    frames = iter([0.0, 0.3, 0.4, 0.1, 0.9, 0.0, 0.8, 0.1])
+    assert word.wait(frames) and word.wait(frames)
+    assert not word.wait(frames)
+    assert len(resets) == 3
+    assert "almost a wake word, score 0.40" in caplog.text and "score 0.90" in caplog.text
+
+
+def frames_of(sound):
+    return iter([sound[i:i + FRAME] for i in range(0, len(sound) - FRAME, FRAME)])
+
+
+def test_real_model_ignores_noise():
+    openwakeword = pytest.importorskip("openwakeword")
+    if not (Path(openwakeword.__file__).parent / "resources/models/hey_jarvis_v0.1.onnx").exists():
+        pytest.skip("run setup.sh first")
+    noise = np.random.default_rng(1).normal(0, 500, RATE * 20).astype(np.int16)
+    assert not wake_word().wait(frames_of(noise))
+
+
+@pytest.mark.skipif(not (VOICES / f"{DEFAULT_VOICE}.onnx").exists(), reason="run setup.sh first")
+def test_real_model_with_rustys_voice():
+    from rusty_voice.speech import piper
+
+    def spoken(text):
+        parts, rate = [], RATE
+        for samples, rate in piper()(text):
+            parts.append(samples)
+        sound = np.concatenate(parts)
+        t = np.arange(0, len(sound) / rate, 1 / RATE)
+        sound = np.interp(t, np.arange(len(sound)) / rate, sound) * 20_000
+        return np.pad(sound, (RATE, RATE)).astype(np.int16)
+
+    word = wake_word()
+    assert word.wait(frames_of(spoken("Hey Jarvis!")))
+    assert not word.wait(frames_of(np.zeros(RATE * 5, np.int16)))  # not the same one again
+    assert not word.wait(frames_of(spoken("It is quite dark in here today, but I like the weather.")))

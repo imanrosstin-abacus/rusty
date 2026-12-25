@@ -30,3 +30,6 @@ A Groq language model gets the text and the summary of the surroundings, and ans
 - A command gets a fixed sentence from the program, not from the model.
 - A history is summed up in 12 parts with the lowest, highest and average value.
 - Test 1: pass, with a pretend Groq.
+- Test 2, 10 typed questions on the Mac with the real ESP32 (light was bright, sensor not covered yet): 9 right, each within half a second. Wrong: "lowest temperature in the last hour" was answered with 23 degrees, although only 4 minutes were stored. Now the history says how much is stored, and Rusty mentions it.
+- "Come closer" gave the fixed sentence, and "open the door" was refused.
+- Without rusty-pi, "is it dark?" gave "I don't know." Still to do: with the ESP32 unplugged, and with the light sensor covered.

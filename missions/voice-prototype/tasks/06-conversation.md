@@ -26,4 +26,7 @@ Join the parts: idle, wake word, listening, thinking, speaking, and listening ag
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- The code is written. Test 1: pass, including every limit.
+- A question in the same breath as "Hey Jarvis" works too. The wake word is cut from the text.
+- Any error ends the conversation with a sentence.

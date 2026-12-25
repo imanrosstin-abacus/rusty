@@ -37,6 +37,9 @@ def test_history_over_two_pages():
     history = senses(answer).history("temperature", 2)
     assert (history["lowest"], history["highest"], history["average"]) == (20, 24, 22)
     assert [p["average"] for p in history["parts"]] == [20, 24, 22]
+    assert "note" not in history
+    assert history["parts"][0]["average"] == 20
+    assert "117 minutes" in senses(answer).history("temperature", 12)["note"]
 
 
 def test_no_history():

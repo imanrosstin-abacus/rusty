@@ -2,7 +2,7 @@
 
 Lets you talk to Rusty. For now it runs on the Mac, with the Mac's microphone and speakers. See the [mission](../../../missions/voice-prototype/mission.md) and the [design](../../../design/phase-2-talk.md).
 
-**Status:** it can speak, and turn what you say into text. It answers typed questions, but you can't talk with it yet.
+**Status:** it can speak, and turn what you say into text. You can talk with it after "Hey Jarvis". It is a prototype and still being tested.
 
 ## Set up
 
@@ -20,6 +20,8 @@ From this folder:
 
 | What | Command |
 | --- | --- |
+| **Talk with Rusty**: say "Hey Jarvis", then ask | `.venv/bin/python -m rusty_voice.talk` |
+| Only test the wake word, without internet | `.venv/bin/python -m rusty_voice.wake` |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
 | With another voice | `.venv/bin/python -m rusty_voice.say --voice en_US-lessac-medium "Hello, I am Rusty."` |
 | See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |
@@ -34,8 +36,19 @@ The first time, macOS asks whether the app, such as Terminal, may use the microp
 
 Recordings stay in memory. They are sent to Groq to be turned into text, and never saved.
 
+## How a conversation goes
+
+- A high tone means that Rusty listens, a low tone that it stopped. Before "Hey Jarvis", nothing leaves this computer.
+- After an answer you can go on without "Hey Jarvis". After 8 seconds of silence it stops listening.
+- It doesn't listen while it speaks.
+- It forgets the conversation when it ends. The words are shown in the terminal, and not saved.
+- A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. The count is in `usage.json`.
+
 ## Files
 
+- `rusty_voice/talk.py`: the conversation, which joins all other parts
+- `rusty_voice/wake.py`: waits for "Hey Jarvis", on this computer
+- `rusty_voice/usage.py`: counts the cost of today
 - `rusty_voice/speech.py`: turns text into sound with Piper, sentence by sentence
 - `rusty_voice/say.py`: says one sentence
 - `rusty_voice/microphone.py`: records one sentence. It decides on this computer whether someone speaks, and sends nothing when it is silent
