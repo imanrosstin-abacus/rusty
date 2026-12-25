@@ -8,7 +8,7 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 
 ## Steps
 
-1. The user runs [hey_rusty.ipynb](../../../engineering/dev/voice/training/hey_rusty.ipynb) on Google Colab. The free version has the graphics card it needs.
+1. The user runs [wake_word.ipynb](../../../engineering/dev/voice/training/wake_word.ipynb) on Google Colab. The free version has the graphics card it needs.
 2. The agent puts the model into the voice folder, and compares its scores on the Mac with those on Colab.
 3. The agent chooses the threshold from the tests below.
 

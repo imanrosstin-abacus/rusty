@@ -1,7 +1,7 @@
 """Talk with Rusty: python -m rusty_voice.talk
 
-Idle, wake word, listening, thinking, speaking, and listening again. Rusty does not listen while it
-speaks, because it would hear itself.
+Idle, wake word, listening, thinking, speaking, and listening again. While Rusty speaks, it listens
+only for the wake word and "wait wait wait", because it would hear itself.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import logging
 import re
+import threading
 import time
 from collections.abc import Callable
 
@@ -18,14 +19,15 @@ from .microphone import RATE, Microphone, MicrophoneError, record_sentence, spee
 from .senses import Senses
 from .speech import Speaker, chime, piper
 from .usage import Usage
-from .wake import wake_word
+from .wake import WakeWord, interruption, wake_name, wake_word
 
 log = logging.getLogger("rusty.talk")
 
 MAX_TURNS = 20
 MAX_S = 5 * 60
 ECHO_S = 0.2  # the room is not silent at once after Rusty spoke
-WAKE_WORD = re.compile(r"^\W*(hey|hi|hay)?\W*jarvis\b\W*", re.IGNORECASE)
+WAKE_WORD = re.compile(
+    r"^\W*((hey|hi|hay)\W+)?(jarvis|rusty)\b\W*|^\W*(wait\b\W*){2,}|^\W*wait\W*$", re.IGNORECASE)
 
 # Only as the whole sentence, so that "stop listening to the radio" is a normal sentence
 GOODBYE = re.compile(
@@ -42,7 +44,7 @@ def is_goodbye(text: str) -> bool:
 
 
 def without_wake_word(text: str) -> str:
-    """The recording can begin with the end of "Hey Jarvis"."""
+    """The recording can begin with the end of the wake word, or of "wait wait wait"."""
     return WAKE_WORD.sub("", text)
 
 
@@ -94,24 +96,50 @@ class Conversation:
             self._brain.forget()
 
 
+def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWord) -> float | None:
+    """Speaks, and stops when the word is heard. Afterwards the microphone starts fresh."""
+    finished = threading.Event()
+    interrupted = threading.Event()
+
+    def listen() -> None:
+        while not finished.is_set():
+            frame = microphone.next(timeout=0.1)
+            if interrupted.is_set() or (frame is not None and word.heard(frame)):
+                interrupted.set()
+                speaker.interrupt()  # again and again, in case the next sentence was just starting
+
+    word.reset()
+    microphone.clear()
+    listener = threading.Thread(target=listen, name="interruption", daemon=True)
+    listener.start()
+    try:
+        delay = speaker.say(text)
+    finally:
+        finished.set()
+        listener.join()
+    if interrupted.is_set():
+        print("(interrupted)", flush=True)
+        chime(wait=False)
+    else:
+        time.sleep(ECHO_S)
+    microphone.clear()
+    return delay
+
+
 def main() -> None:
     argparse.ArgumentParser(description=__doc__).parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s: %(message)s")
     logging.getLogger("rusty").setLevel(logging.INFO)
     try:
         groq = Groq(read_key(), usage=Usage())
-        word, score, speaker = wake_word(), speech_detector(), Speaker(piper())
+        word, stop_word = wake_word(), interruption()
+        score, speaker = speech_detector(), Speaker(piper())
         with Microphone() as microphone:
-            def say(text: str) -> float | None:
-                delay = speaker.say(text)
-                time.sleep(ECHO_S)
-                microphone.clear()
-                return delay
-
             conversation = Conversation(
                 lambda: record_sentence(microphone.frames(), score),
-                lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()), say)
-            print('\nSay "Hey Jarvis". Stop with Ctrl+C.', flush=True)
+                lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
+                lambda text: say_unless_interrupted(text, speaker, microphone, stop_word))
+            print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
             while word.wait(microphone.frames()):
                 chime(wait=False)  # a question in the same breath is still heard
                 print("(listening)", flush=True)

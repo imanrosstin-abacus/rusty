@@ -41,15 +41,16 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 
 - A high tone means that Rusty listens, a low tone that it stopped. Before "Hey Jarvis", nothing leaves this computer.
 - After an answer you can go on without "Hey Jarvis". After 8 seconds of silence it stops listening.
-- Say "goodbye", "stop listening" or "that was all" to end it at once. Rusty answers "Okay, bye!". It has to be the whole sentence, and it doesn't work while Rusty speaks.
-- It doesn't listen while it speaks.
+- Say "goodbye", "stop listening" or "that was all" to end it at once. Rusty answers "Okay, bye!". It has to be the whole sentence.
+- While Rusty speaks, it hears only the wake word and "wait wait wait". Both make it stop and listen to you. It ignores everything else then, because it would hear itself.
+- "Hey Rusty" replaces "Hey Jarvis" as soon as `wake-words/hey_rusty.onnx` is there. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
 - It forgets the conversation when it ends. The words are shown in the terminal, and not saved.
 - A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. The count is in `usage.json`.
 
 ## Files
 
 - `rusty_voice/talk.py`: the conversation, which joins all other parts
-- `rusty_voice/wake.py`: waits for "Hey Jarvis", on this computer
+- `rusty_voice/wake.py`: waits for the wake word, on this computer
 - `rusty_voice/usage.py`: counts the cost of today
 - `rusty_voice/speech.py`: turns text into sound with Piper, sentence by sentence
 - `rusty_voice/say.py`: says one sentence
@@ -59,5 +60,6 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/senses.py`: asks rusty-pi what Rusty senses
 - `rusty_voice/chat.py`: answers typed questions
 - `rusty_voice/hear.py`: shows what you say as text
-- `training/hey_rusty.ipynb`: trains the wake word "Hey Rusty" on Google Colab, in about 2 hours
+- `training/wake_word.ipynb`: trains "Hey Rusty" and "Wait wait wait" on Google Colab, in 1 to 2 hours each
+- `wake-words`: the trained models
 - `setup.sh`, `requirements.txt`: what it needs. This Mac has an Intel chip, so `onnxruntime` stays at 1.23.2

@@ -1,8 +1,13 @@
+import threading
+import time
+
 import pytest
 
 from rusty_voice import talk
 from rusty_voice.groq import GroqError
+from rusty_voice.speech import Speaker
 from rusty_voice.talk import BYE, Conversation, is_goodbye, without_wake_word
+from rusty_voice.wake import WakeWord
 
 
 class FakeBrain:
@@ -74,7 +79,39 @@ def test_error_is_spoken_and_ends_it(run):
 
 
 @pytest.mark.parametrize("text, rest", [
-    ("Jarvis, hello", "hello"), ("hey jarvis", ""), ("Hey, how are you?", "Hey, how are you?"),
+    ("Jarvis, hello", "hello"), ("Hey Rusty, is it dark?", "is it dark?"),
+    ("Wait, wait, wait. That was all.", "That was all."), ("Wait.", ""),
+    ("Wait for me here.", "Wait for me here."), ("hey jarvis", ""), ("Hey, how are you?", "Hey, how are you?"),
     ("Who is Jarvis?", "Who is Jarvis?")])
 def test_without_wake_word(text, rest):
     assert without_wake_word(text) == rest
+
+
+class FakeMicrophone:
+    def __init__(self, frames):
+        self.waiting, self.cleared = list(frames), 0
+
+    def next(self, timeout):
+        time.sleep(0.005)
+        return self.waiting.pop(0) if self.waiting else None
+
+    def clear(self):
+        self.cleared += 1
+
+
+@pytest.mark.parametrize("scores, sentences", [([0.1] * 5, 3), ([0.1, 0.1, 0.9], 1)])
+def test_interruption(monkeypatch, scores, sentences):
+    monkeypatch.setattr(talk, "chime", lambda **k: None)
+    started, silent = [], threading.Event()
+
+    def play(samples, rate):
+        started.append(samples)
+        silent.wait(0.1)
+
+    speaker = Speaker(lambda text: [(s, 1) for s in text.split()], play, silent.set)
+    microphone = FakeMicrophone(scores)
+    delay = talk.say_unless_interrupted("a b c", speaker, microphone, WakeWord(lambda score: score))
+    assert len(started) == sentences and delay is not None and microphone.cleared == 2
+    silent.clear()
+    speaker.say("d")
+    assert started[-1] == "d"  # it can speak again

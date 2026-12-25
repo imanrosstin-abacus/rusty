@@ -1,16 +1,23 @@
-"""Waits for "Hey Jarvis", on this computer. Try it: python -m rusty_voice.wake"""
+"""Waits for a wake word, on this computer. Try it: python -m rusty_voice.wake
+
+Our own words are in `wake-words`. Until "Hey Rusty" is there, it listens for "Hey Jarvis".
+"""
 
 from __future__ import annotations
 
 import logging
 import time
 from collections.abc import Callable, Iterator
+from pathlib import Path
 
 import numpy as np
 
 log = logging.getLogger("rusty.wake")
 
-MODEL = "hey_jarvis"  # its license allows only non-commercial use
+OWN = Path(__file__).parent.parent / "wake-words"
+RUSTY = OWN / "hey_rusty.onnx"
+WAIT = OWN / "wait_wait_wait.onnx"  # only stops Rusty while it speaks
+JARVIS = "hey_jarvis"  # ready-made. All three allow only non-commercial use
 THRESHOLD = 0.4
 ALMOST = 0.1  # logged, to choose the threshold
 
@@ -20,9 +27,19 @@ class WakeWord:
         self._score = score
         self._reset = reset
 
+    def reset(self) -> None:
+        """Forgets the sound before, otherwise it hears the previous word again."""
+        self._reset()
+
+    def heard(self, frame: np.ndarray) -> bool:
+        score = self._score(frame)
+        if score >= THRESHOLD:
+            log.info("wake word, score %.2f", score)
+        return score >= THRESHOLD
+
     def wait(self, frames: Iterator[np.ndarray]) -> bool:
         """Returns True when it is heard, and False if the sound ends."""
-        self._reset()  # otherwise it hears the previous wake word again
+        self.reset()
         peak = 0.0
         for frame in frames:
             score = self._score(frame)
@@ -37,10 +54,23 @@ class WakeWord:
         return False
 
 
+def wake_name() -> str:
+    return "Hey Rusty" if RUSTY.exists() else "Hey Jarvis"
+
+
 def wake_word() -> WakeWord:
+    return load(str(RUSTY) if RUSTY.exists() else JARVIS)
+
+
+def interruption() -> WakeWord:
+    """What stops Rusty while it speaks: the wake word, and "wait wait wait"."""
+    return load(str(RUSTY) if RUSTY.exists() else JARVIS, *([str(WAIT)] if WAIT.exists() else []))
+
+
+def load(*models: str) -> WakeWord:
     from openwakeword.model import Model
 
-    model = Model(wakeword_models=[MODEL], inference_framework="onnx")
+    model = Model(wakeword_models=list(models), inference_framework="onnx")
     return WakeWord(lambda frame: float(max(model.predict(frame).values())), model.reset)
 
 
@@ -53,7 +83,7 @@ def main() -> None:
     heard = 0
     try:
         with Microphone() as microphone:
-            print('Say "Hey Jarvis". Nothing is sent. Stop with Ctrl+C.', flush=True)
+            print(f'Say "{wake_name()}". Nothing is sent. Stop with Ctrl+C.', flush=True)
             while word.wait(microphone.frames()):
                 heard += 1
                 print(f"{time.strftime('%H:%M:%S')} heard, {heard} in total", flush=True)

@@ -38,6 +38,13 @@ def loudspeaker(samples: np.ndarray, rate: int) -> None:
     sounddevice.play(samples, rate, blocking=True)
 
 
+def silence() -> None:
+    """Ends what is playing, from another thread."""
+    import sounddevice
+
+    sounddevice.stop()
+
+
 def chime(low: bool = False, wait: bool = True) -> None:
     """A short, soft tone: high when Rusty starts listening, low when it stops."""
     import sounddevice
@@ -49,15 +56,24 @@ def chime(low: bool = False, wait: bool = True) -> None:
 
 
 class Speaker:
-    def __init__(self, synthesize: Synthesize, play: Play = loudspeaker):
+    def __init__(self, synthesize: Synthesize, play: Play = loudspeaker,
+                 silence: Callable[[], None] = silence):
         self._synthesize = synthesize
         self._play = play
+        self._silence = silence
+        self._interrupted = False
+
+    def interrupt(self) -> None:
+        """Stops speaking, from another thread. Harmless to call again."""
+        self._interrupted = True
+        self._silence()
 
     def say(self, text: str) -> float | None:
         """Speaks, and returns the seconds until the first sound. None if there was nothing to say.
 
         The next sentence is prepared while one is playing, so a long answer starts early.
         """
+        self._interrupted = False
         started = time.monotonic()
         ready: queue.Queue = queue.Queue(maxsize=2)
         stop = threading.Event()
@@ -84,7 +100,7 @@ class Speaker:
         worker.start()
         delay = None
         try:
-            while (item := ready.get()) is not None:
+            while (item := ready.get()) is not None and not self._interrupted:
                 if isinstance(item, Exception):
                     raise item
                 if delay is None:

@@ -58,6 +58,12 @@ class Microphone:
         while not self._frames.empty():
             self._frames.get_nowait()
 
+    def next(self, timeout: float) -> np.ndarray | None:
+        try:
+            return self._frames.get(timeout=timeout)
+        except queue.Empty:
+            return None
+
     def frames(self) -> Iterator[np.ndarray]:
         dead = 0
         while True:

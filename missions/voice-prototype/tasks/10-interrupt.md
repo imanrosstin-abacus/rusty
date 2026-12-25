@@ -1,0 +1,30 @@
+# 10 Interrupt Rusty
+
+**Mission:** [Voice prototype on the Mac](../mission.md)
+
+## Description
+
+"Wait wait wait" or the wake word stops Rusty while it speaks. It then listens, and the conversation goes on.
+
+## Steps
+
+1. While Rusty speaks, listen on the Mac only for these two. Nothing is sent, and everything else is ignored, because the microphone also hears Rusty.
+2. When one is heard, stop the sound, play the high tone, and listen.
+3. Train "wait wait wait" with [wake_word.ipynb](../../../engineering/dev/voice/training/wake_word.ipynb), after "Hey Rusty".
+
+## Done when
+
+- [ ] "Wait wait wait" stops a long answer, and the next sentence is understood
+
+## Test
+
+1. Run the tests: all pass.
+2. Rusty says a long text at normal volume, 5 times without anyone speaking: it never interrupts itself.
+3. The user interrupts it 10 times: at least 8 work.
+
+## Diary
+
+**2026-12-25**
+- Asked for by the user, after a "That was all" got lost while Rusty spoke.
+- Chosen: a model of its own. Sending the sound to Groq while Rusty speaks would cost requests for Rusty's own voice.
+- The code is written, and works with the wake word already. Test 1: pass. How well a word is heard over Rusty's own voice is not known yet.
