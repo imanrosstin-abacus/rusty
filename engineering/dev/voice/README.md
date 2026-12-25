@@ -2,7 +2,7 @@
 
 Lets you talk to Rusty. For now it runs on the Mac, with the Mac's microphone and speakers. See the [mission](../../../missions/voice-prototype/mission.md) and the [design](../../../design/phase-2-talk.md).
 
-**Status:** speaking only.
+**Status:** it can speak, and turn what you say into text. It does not answer yet.
 
 ## Set up
 
@@ -22,12 +22,20 @@ From this folder:
 | --- | --- |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
 | With another voice | `.venv/bin/python -m rusty_voice.say --voice en_GB-alan-medium "Hello, I am Rusty."` |
+| See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |
 | Run the tests | `.venv/bin/python -m pytest -q tests` |
 
 The voices are `en_US-lessac-medium`, `en_US-ryan-medium` and `en_GB-alan-medium`.
+
+The first time, macOS asks whether the app, such as Terminal, may use the microphone. Without permission it sends only silence, and the program says so.
+
+Recordings stay in memory. They are sent to Groq to be turned into text, and never saved.
 
 ## Files
 
 - `rusty_voice/speech.py`: turns text into sound with Piper, sentence by sentence
 - `rusty_voice/say.py`: says one sentence
+- `rusty_voice/microphone.py`: records one sentence. It decides on this computer whether someone speaks, and sends nothing when it is silent
+- `rusty_voice/groq.py`: sends requests to Groq. Every failure has a sentence that Rusty can say
+- `rusty_voice/hear.py`: shows what you say as text
 - `setup.sh`, `requirements.txt`: what it needs. This Mac has an Intel chip, so `onnxruntime` stays at 1.23.2

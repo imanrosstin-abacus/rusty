@@ -17,4 +17,6 @@ fi
 # About 60 MB for each voice. Voices that are already here are kept.
 # shellcheck disable=SC2086
 .venv/bin/python -m piper_tts.download_voices --download-dir voices $VOICES
+# The models that tell speech from noise and hear the wake word, about 10 MB.
+.venv/bin/python -c 'import openwakeword.utils as u; u.download_models(["hey_jarvis"])'
 echo "Ready. Try: .venv/bin/python -m rusty_voice.say \"Hello, I am Rusty.\""
