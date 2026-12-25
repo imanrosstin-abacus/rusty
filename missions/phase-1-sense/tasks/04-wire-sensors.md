@@ -26,4 +26,9 @@ Build the circuit on the breadboard by following `design/wiring/phase-1-sense.md
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- The user wired all four sensors. Photos before power-on showed the LM393 light sensor in place of the KY-018. It was wired correctly, so it was no danger, but it only says light or dark. The user swapped it.
+- All 19 wires end where they should. Some rows differ from the guide: movement is in row 22, 5 V in row 25, and the DHT11 in row 28. The wire colors differ too.
+- Multimeter: the `+` and `-` rails are not connected, and neither are the SR501's `VCC` and `OUT` to a rail. `OUT` gave one short beep against `+`, which is normal for a capacitor.
+- Test 1: pass. After a reset, one start line, then six heartbeats in a minute, and no restarts.
+- Test 2: open. The user has to touch the parts after 5 minutes.

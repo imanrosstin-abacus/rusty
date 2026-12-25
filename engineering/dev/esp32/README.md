@@ -2,7 +2,7 @@
 
 The program for Rusty's ESP32. It reads the sensors and sends the readings over USB to [rusty-pi](../rusti-pi/README.md), which works out what they mean. See the [phase 1 design](../../../design/phase-1-sense.md).
 
-**Status:** it builds, and sends a start line and a heartbeat. Tested on one of our boards on 2026-12-24. It does not read any sensors yet.
+**Status:** firmware 0.2.0 reads the four sensors of phase 1.
 
 ## Deploy
 
@@ -42,8 +42,19 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 | --- | --- | --- |
 | `start` | Once, after power-on or reset | `{"type":"start","firmware":"0.1.0"}` |
 | `heartbeat` | Every 10 seconds | `{"type":"heartbeat","uptime_ms":10000}` |
-| `reading` | From task 05 on | `{"type":"reading","sensor":"temperature","value":21,"unit":"C"}` |
+| `reading` | See below | `{"type":"reading","sensor":"temperature","value":21,"unit":"C"}` |
 
+| Sensor | Unit | Value | Sent |
+| --- | --- | --- | --- |
+| `temperature` | `C` | Whole degrees, from the DHT11 | Every 10 seconds |
+| `humidity` | `%` | Whole percent, from the DHT11 | Every 10 seconds |
+| `light` | `raw` | 0 to 4095, the voltage on the KY-018's signal pin | Every 10 seconds |
+| `tilt` | `bool` | 0 or 1, the level of the tilt switch's `DO` pin | At once when it changes, and every 10 seconds |
+| `motion` | `bool` | 1 while the SR501 sees movement | At once when it changes, and every 10 seconds |
+
+- **Movement is `null` for the first minute**, with `"error":"warming up"`, because the SR501 sends false signals then.
+- The DHT11 gets three tries, 2 seconds apart, before it is reported as failed.
+- **A loose wire is noticed only for the DHT11.** The others then send a value that means nothing.
 - **A failed reading** has `null` as its value, and says why: `{"type":"reading","sensor":"temperature","value":null,"unit":"C","error":"no answer"}`.
 - **Skip lines that are not JSON.** After a reset the ESP32's boot loader prints a few lines of plain text before the start line.
 - `uptime_ms` starts again at 0 after about 50 days.
@@ -51,5 +62,5 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 ## Files
 
 - `src/main.cpp`: the firmware. It is C++, the language of the Arduino framework. Raise `FIRMWARE` with every change, because the deploy script checks it
-- `platformio.ini`: board, and the fixed platform version
+- `platformio.ini`: board, and the fixed platform and library versions
 - `requirements.txt`: the fixed PlatformIO version
