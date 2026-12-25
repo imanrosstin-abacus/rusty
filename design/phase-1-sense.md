@@ -12,7 +12,7 @@ All sensors are in the [inventory](../logistics/inventory.md).
 | --- | --- | --- |
 | Temperature, and its trend | DHT11 | 10 s |
 | Humidity | DHT11 | 10 s |
-| Bright or dark | KY-018 light sensor | 10 s |
+| Bright or dark | KY-018 light sensor | 10 s, and at once when it changes a lot |
 | Picked up or tipped over | Tilt switch | At once |
 | Someone moved nearby | SR501, only while Rusty stands still | At once |
 

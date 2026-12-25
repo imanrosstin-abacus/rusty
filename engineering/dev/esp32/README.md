@@ -2,7 +2,7 @@
 
 The program for Rusty's ESP32. It reads the sensors and sends the readings over USB to [rusty-pi](../rusti-pi/README.md), which works out what they mean. See the [phase 1 design](../../../design/phase-1-sense.md).
 
-**Status:** firmware 0.2.0 reads the four sensors of phase 1. Tested on our board on 2026-12-25.
+**Status:** firmware 0.3.0 reads the four sensors of phase 1, and reports a change of light within half a second.
 
 ## Deploy
 
@@ -48,7 +48,7 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 | --- | --- | --- | --- |
 | `temperature` | `C` | Whole degrees, from the DHT11 | Every 10 seconds |
 | `humidity` | `%` | Whole percent, from the DHT11 | Every 10 seconds |
-| `light` | `raw` | 0 to 4095, the voltage on the KY-018's signal pin. **Dark is high, bright is low** | Every 10 seconds |
+| `light` | `raw` | 0 to 4095, the voltage on the KY-018's signal pin. **Dark is high, bright is low** | Within half a second when it changes by 400 or more, and every 10 seconds |
 | `tilt` | `bool` | 1 at rest, 0 when tipped | At once when it changes, and every 10 seconds |
 | `motion` | `bool` | 1 while the SR501 sees movement | At once when it changes, and every 10 seconds |
 

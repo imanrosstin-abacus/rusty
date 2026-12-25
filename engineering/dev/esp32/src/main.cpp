@@ -4,7 +4,7 @@
 #include <DHT.h>
 #include <math.h>
 
-static const char FIRMWARE[] = "0.2.0";
+static const char FIRMWARE[] = "0.3.0";
 
 static const uint8_t DHT_PIN = 4;
 static const uint8_t LIGHT_PIN = 34;
@@ -12,6 +12,8 @@ static const uint8_t TILT_PIN = 14;
 static const uint8_t MOTION_PIN = 35;
 
 static const uint32_t REPORT_MS = 10000;        // heartbeat and every reading
+static const uint32_t LIGHT_MS = 500;           // how often the light is checked for a change
+static const int LIGHT_CHANGE = 400;            // of 4095. Smaller changes wait for the next report
 static const uint32_t FIRST_REPORT_MS = 2000;   // the DHT11 needs a moment after power-on
 static const uint32_t DHT_RETRY_MS = 2000;      // the DHT11 can't be read more often
 static const uint8_t DHT_TRIES = 3;
@@ -52,6 +54,8 @@ static bool motionReady = false;
 
 static uint32_t lastHeartbeat = 0;
 static uint32_t lastReport = 0;
+static uint32_t lastLightCheck = 0;
+static int lastLight = 0;  // the last one that was sent
 static uint8_t dhtTriesLeft = 0;
 static uint32_t lastDhtTry = 0;
 
@@ -71,10 +75,15 @@ static void sendMotion() {
   }
 }
 
-static void sendLight() {
-  uint32_t sum = 0;
+static int readLight() {
+  int sum = 0;
   for (int i = 0; i < 16; i++) sum += analogRead(LIGHT_PIN);
-  sendReading("light", sum / 16, "raw");
+  return sum / 16;
+}
+
+static void sendLight(int light) {
+  lastLight = light;
+  sendReading("light", light, "raw");
 }
 
 // One try. A failed one is repeated by loop(), so the other sensors never wait for it.
@@ -123,9 +132,15 @@ void loop() {
     sendMotion();
   }
 
+  if (now - lastLightCheck >= LIGHT_MS) {
+    lastLightCheck = now;
+    const int light = readLight();
+    if (abs(light - lastLight) >= LIGHT_CHANGE) sendLight(light);
+  }
+
   if (now - lastReport >= REPORT_MS) {
     lastReport += REPORT_MS;
-    sendLight();
+    sendLight(readLight());
     sendReading("tilt", tilt.state, "bool");
     sendMotion();
     dhtTriesLeft = DHT_TRIES;

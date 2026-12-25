@@ -19,6 +19,7 @@ log = logging.getLogger("rusty.groq")
 URL = "https://api.groq.com/openai/v1"
 KEY_FILE = Path.home() / ".config" / "rusty" / "env"
 SPEECH_MODEL = "whisper-large-v3-turbo"
+NAMES = "A conversation with Rusty."  # so that Whisper spells the name right
 NO_SPEECH = 0.6  # Whisper invents text for noise. Above this, there was probably no speech
 
 
@@ -65,7 +66,7 @@ class Groq:
         answer = self.post(
             "/audio/transcriptions",
             files={"file": ("speech.wav", as_wav(samples, rate), "audio/wav")},
-            data={"model": SPEECH_MODEL, "language": "en", "temperature": "0",
+            data={"model": SPEECH_MODEL, "language": "en", "prompt": NAMES, "temperature": "0",
                   "response_format": "verbose_json"})
         if self._usage:
             self._usage.add_speech(len(samples) / rate)

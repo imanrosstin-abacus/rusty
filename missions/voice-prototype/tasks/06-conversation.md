@@ -30,3 +30,7 @@ Join the parts: idle, wake word, listening, thinking, speaking, and listening ag
 - The code is written. Test 1: pass, including every limit.
 - A question in the same breath as "Hey Jarvis" works too. The wake word is cut from the text.
 - Any error ends the conversation with a sentence.
+- First conversation of the user, 5 turns with the real sensors: test 2 passes. "Sounds snappy!" From the end of the recording to the first sound: 0.5 to 0.9 seconds, after the 0.6 seconds of silence that end a sentence.
+- Silence ended it, and nothing was sent afterwards: test 3 passes.
+- "How about now? Is it dark in here?" got "It's still bright", because the light was measured only every 10 seconds. Firmware 0.3.0 reports a big change within half a second.
+- A greeting got a list of sensor values, and "Rusty" was written as "Rosty". Both are changed, and not tried yet.
