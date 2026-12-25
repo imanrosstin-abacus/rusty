@@ -38,7 +38,8 @@ The stop rules on the ESP32 always win over this.
 - **Searching replaces voice direction.** A plain microphone can't tell where you are. The wide camera sees 102°, so four looks cover the whole circle. Each extra look costs about 2 s, so 6 s at worst.
 - **The microphone and the lidar limit the distance.** A leg gets about 9 lidar points at 1 m, 3 at 3 m and 2 at 5 m. That is why the spec stops at 3 m.
 - **Speed is the price of the small servos.** Driving from 3 m to 0.8 m takes 11 s, after the search. Rusty says "Coming!" so that the wait is clear.
-- **The Pi 3B is now fast enough for vision.** At about 1.25 images a second Rusty moves 16 cm between images. The person stands still and the lidar covers the time in between.
+- **The Pi 3B should be fast enough for vision,** but we have not measured it. At an estimated 1.25 images a second Rusty moves 16 cm between images. The person stands still and the lidar covers the time in between.
+- **One image may take up to 1.3 s.** With the longest search, "come closer" then still takes under 20 s from 3 m.
 - While turning, the lidar picture smears: 16 cm at 3 m when turning 30° a second, 47 cm at 90°. Rusty stops turning before it looks for legs, and turns slowly while mapping.
 
 ## Options
@@ -54,6 +55,22 @@ The stop rules on the ESP32 always win over this.
 | Vision runs on | **Pi 3B (chosen)** | Works without the development machine | Must be tested: 1 GB of memory is tight |
 | | Development machine | Fast | Must be on |
 | Mapping | **Development machine makes the map, the Pi uses it (chosen)** | Better tools, more memory | Must be on while mapping |
+
+## What the vision test decides
+
+[Task 12 of phase 1](../missions/phase-1-sense/tasks/12-vision-test.md) runs small models on the Pi 3B with saved photos, before we buy the camera. "Passes" means at most 1.3 s per image, a person found in 18 of 20 photos, at least 100 MB of memory left, and no undervoltage or overheating.
+
+| Result on the Pi 3B | Design | Plan and shopping |
+| --- | --- | --- |
+| **Passes** | Stays as it is. The measured speed replaces 1.25 images a second | Buy the camera when phase 5 starts |
+| **Passes, at 3 images a second or more** | Also look while driving, at most 7 cm between images, so that Rusty notices if the person moves. Following stays out | The same |
+| **Too slow or too little memory with the voice loaded, but passes alone** | Pause the wake word and the voice while Rusty searches. It says "Coming!" first, and can't be called or stopped by voice until it arrives. The button and the ESP32 stop rules still work | The same |
+| **Too slow or too little memory even alone** | Vision moves to the development machine: the Pi sends single images over Wi-Fi, which stay at home. If that machine is off, Rusty says that it can't look for anyone | The camera stays. The user chooses between this and a Pi 5 |
+| **The same, and Rusty should work without the Mac** | A Pi 5 replaces the Pi 3B. Check the battery module (up to 5 A), the running time, the cooling, the camera cable and the mounting holes again | Pi 5, $156.85, a power supply for the desk and probably a different camera cable. Phases 0, 3 and 5 change |
+| **Fast enough, but misses people** | First 640 pixels or a bigger model, if it stays under 1.3 s. If not: come closer from 2 m instead of 3, or one of the two rows above | Depends on that choice |
+| **Undervoltage or overheating** | No choice about vision yet. Fix the power or add a heat sink, then test again | Phase 0 is open again |
+
+The test does not show how the real camera sees: its pictures are wider and may be darker than those of a phone. Test 1 below repeats it with the camera.
 
 ## Order of work
 

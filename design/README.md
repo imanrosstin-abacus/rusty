@@ -48,5 +48,5 @@ All grounds are connected.
 | Two driven wheels and a caster | Grip on door thresholds: 5 mm, not more. |
 | No wheel encoders | Rusty can't measure distance by its wheels. The lidar and motion sensor do that. |
 | A $9 microphone instead of a $90 array | Rusty hears you only from nearby, not while it speaks, and can't tell where you are. |
-| Keep the Pi 3B | Vision is slow, about 1 image a second, and mapping needs the development machine. |
+| Keep the Pi 3B | Vision is slow, about 1 image a second by estimate ([to be tested](phase-5-be-aware.md#what-the-vision-test-decides)), and mapping needs the development machine. |
 | No "follow me", patrol or leak detection | Rusty won't accompany anyone or make rounds. |

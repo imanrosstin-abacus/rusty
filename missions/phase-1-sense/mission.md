@@ -10,6 +10,8 @@ An ESP32 reads four sensors and sends the readings over USB. rusty-pi stores the
 
 Tasks 01 to 09 need only the Mac, the ESP32 and the sensors, so they can start before the Pi has its new power supply. The Pi comes in at task 10.
 
+Task 12 is an extra that sensing does not need. It uses the healthy Pi to find out early whether it is fast enough for phase 5, before anything is bought for that.
+
 **Not included**
 - The chat agent, its `get_history` tool, and speaking when something happens: these come with [phase 2](../../design/phase-2-talk.md). This mission delivers what they build on: `/surroundings`, `/readings` and the event sentences.
 - Air pressure: the BMP280 needs soldering, so the user left it out.
@@ -22,6 +24,7 @@ Tasks 01 to 09 need only the Mac, the ESP32 and the sensors, so they can start b
 - A USB hub or adapter to connect the ESP32 to the Mac: the user has one.
 - 20 jumper wires: owned. The wiring needs 19.
 - Before task 10: the new power supply, still on the wishlist, and phase 0 done.
+- Before task 12: 30 photos, taken with a phone near the floor.
 - Before task 11: a room thermometer. The user has a Google Nest.
 
 ## Task queue
@@ -40,6 +43,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [08 Summarize the surroundings](tasks/08-surroundings.md) | agent | done |
 | [09 Detect events](tasks/09-events.md) | agent | done |
 | [10 Connect the ESP32 to Rusty](tasks/10-connect-to-pi.md) | agent | blocked |
+| [12 Test vision on the Pi](tasks/12-vision-test.md) | agent, photos by the user | todo |
 | [11 Calibrate temperature and light](tasks/11-calibrate.md) | user | todo |
 
 ## Mission test

@@ -53,7 +53,7 @@ Everything is [ordered](./ordered.md).
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| Raspberry Pi Camera Module 3 Wide | 1 | $53.82 | [Newark Canada](https://canada.newark.com/raspberry-pi/sc0874/raspberry-pi-camera-module-3-wide/dp/62AK8684), ships from the UK in 4 to 6 business days |
+| Raspberry Pi Camera Module 3 Wide, after the [vision test](../missions/phase-1-sense/tasks/12-vision-test.md) | 1 | $53.82 | [Newark Canada](https://canada.newark.com/raspberry-pi/sc0874/raspberry-pi-camera-module-3-wide/dp/62AK8684), ships from the UK in 4 to 6 business days |
 
 ### Total
 
@@ -88,7 +88,7 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 | --- | --- | --- |
 | 2x [EF90D 360° micro servo with wheel](https://www.pishop.ca/product/elecfreaks-360-digital-servo-with-wheel-and-tire-ef90d/), local pickup | $17.90 | You want to start at once. Plastic gears, and no published speed |
 | 2x [70 mm servo wheel](https://www.canadarobotix.com/products/2523) | $5.98 | You don't want to print LEGO adapters. It is made for 25-tooth servos of MG995 size |
-| [Raspberry Pi 5, 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/), and check the battery module can supply it | $156.85 | Vision or the map is too much for the Pi 3B in the phase 5 tests |
+| [Raspberry Pi 5, 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/), and check the battery module can supply it | $156.85 | The [vision test](../design/phase-5-be-aware.md#what-the-vision-test-decides) or the map is too much for the Pi 3B, and the development machine is not an option |
 | [ReSpeaker XVF3800 4-microphone array](https://ca.robotshop.com/products/respeaker-xmos-xvf3800-w-case-ai-powered-4-mic-array-for-clear-voice-in-noise). Check stock: last seen as "re-stocking soon" | ~$90 est | The phase 2 tests show that Rusty can't hear you from 3 m |
 
 ## Before you buy

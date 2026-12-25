@@ -134,6 +134,8 @@ look = quarter + 0.5 + 0.8  # turn, settle (ASSUMED), one image
 drive = (3 - 0.8) / V
 print(f"  one more look: {look:.1f} s, three more: {3 * look:.1f} s")
 print(f"  from 3 m to 0.8 m at {V} m/s: {drive:.0f} s, with the longest search {drive + 3 * look:.0f} s")
+slowest = (20 - drive - 3 * (look - 0.8)) / 4  # four looks, one image each
+print(f"  under 20 s with the longest search: at most {slowest:.1f} s per image")
 print(f"  Pi 3B at 1.25 images/s: Rusty moves {V / 1.25 * 100:.0f} cm between images")
 
 # ---------------------------------------------------------------- voice

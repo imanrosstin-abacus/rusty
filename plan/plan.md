@@ -93,8 +93,9 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 - Combine lidar, distance sensors, camera and room sensors into one picture of the surroundings.
 - "Come closer": look around for a person, and stop 0.8 m from them.
 - Then map the floor, so that Rusty knows which room it is in.
+- Before buying: [test on the Pi](../missions/phase-1-sense/tasks/12-vision-test.md) with saved photos whether it is fast enough to find a person. The design says [what each result changes](../design/phase-5-be-aware.md#what-the-vision-test-decides).
 
-**Buy:** wide camera.
+**Buy:** wide camera, after the test.
 
 **Done when:** "come closer" works from anywhere within 3 m, and Rusty can say what is around it.
 
