@@ -29,10 +29,10 @@ WAKE_WORD = re.compile(r"^\W*(hey|hi|hay)?\W*jarvis\b\W*", re.IGNORECASE)
 
 # Only as the whole sentence, so that "stop listening to the radio" is a normal sentence
 GOODBYE = re.compile(
-    r"((ok|okay|alright|all right|thanks|thank you|well|no) )*"
-    r"(stop listening|(that was|that's|that is|that will be|that'll be) (all|it)|(good ?)?bye( bye)?"
-    r"|see you( later| soon)?|(i'm|i am|we're|we are) done)"
-    r"( (rusty|jarvis|thanks|thank you|for now|now))*")
+    r"((ok|okay|alright|all right|thanks|thank you|well|no|please|you can) )*"
+    r"(stop listening|(that was|that's|that is|that will be|that'll be) (all|it)|(good ?)?bye( bye)?|good night"
+    r"|see you( later| soon| tomorrow)?|(i'm|i am|we're|we are) done)"
+    r"( (rusty|jarvis|thanks|thank you|for now|now|for today|please))*")
 BYE = "Okay, bye!"
 
 

@@ -56,7 +56,8 @@ def test_time_limit(run):
 
 @pytest.mark.parametrize("text", [
     "Stop listening.", "That was all.", "Goodbye!", "Good bye, Rusty.", "Okay, that\u2019s all, thank you.",
-    "Thanks, bye.", "Bye-bye.", "See you later!", "Stop listening, Rusty."])
+    "Thanks, bye.", "Bye-bye.", "See you later!", "Stop listening, Rusty.",
+    "You can stop listening now.", "Thank you, that was all for today.", "See you tomorrow.", "Good night."])
 def test_goodbye_ends_it_and_is_not_sent_on(run, text):
     assert run(["hi", text, "more"]) == ("goodbye", ["hi"], ["re hi", BYE])
 
