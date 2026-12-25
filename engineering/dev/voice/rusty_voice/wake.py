@@ -11,8 +11,8 @@ import numpy as np
 log = logging.getLogger("rusty.wake")
 
 MODEL = "hey_jarvis"  # its license allows only non-commercial use
-THRESHOLD = 0.5
-ALMOST = 0.2  # logged, to choose the threshold
+THRESHOLD = 0.4
+ALMOST = 0.1  # logged, to choose the threshold
 
 
 class WakeWord:
