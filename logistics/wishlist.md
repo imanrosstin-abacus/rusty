@@ -19,6 +19,7 @@ Everything is [ordered](./ordered.md).
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | Female to female jumper wires, 20 cm, pack of 10 | 2 | $1.00 | Local maker store, in person |
+| Short micro USB to USB-A cable, 15 cm, USB 2.0 data. Connects the ESP32 to the Pi, because the white one is too long | 1 | $2.45 | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/) |
 
 ### Phase 2: Talk
 
@@ -59,12 +60,12 @@ Everything is [ordered](./ordered.md).
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
 | Phase 0: Healthy Pi | – | – |
-| Phase 1: Sense | 2.00 | – |
+| Phase 1: Sense | 4.45 | – |
 | Phase 2: Talk | – | – |
 | Phase 3: Drive | 107.25 | 11.00 |
 | Phase 4: Self-drive | 125.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **288.59** | **11.00** |
+| **All phases** | **291.04** | **11.00** |
 
 ## Online instead of the local maker store
 
