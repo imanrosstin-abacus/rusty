@@ -3,35 +3,54 @@
 Parts that project Rusty owns and can use.
 
 - When the user says an item has arrived, add it here and remove it from [ordered.md](./ordered.md), or from [wishlist.md](./wishlist.md) if it was never moved.
+- **Qty needed** is what the agreed [plan](../plan/plan.md) and [design](../design/README.md) use, up to the last phase. Spares and optional parts don't count. Update it when the design changes.
+- Parts we need but don't have are in [ordered.md](./ordered.md) and [wishlist.md](./wishlist.md), not here.
 
 ## Items
 
-1. Raspberry Pi 3B V1.2
-2. 4pcs MG995 55g High-Speed 180-Degree Micro Servo Motor with Metal Gear
-3. 2pcs ESP32-DevKitC board, model ESP-32U. Only the boards, no accessories. The Wi-Fi antenna is external, and we have none<br>![ESP32 board with its USB cable](./raw/photos/esp32.jpg)
-4. D-FLIFE 1pc 2.4-inch SPI Full-Color Display Module, 240×320, 3.3V RGB 65K, Compatible with 8051/AVR/PIC/ARM/STM32
-5. Small sensor kit, 21 of its 22 pieces: the TTP223B touch sensor is lost. The [seller's picture](./raw/sensors.avif) shows the full kit
-   1. DHT11 temperature and humidity sensor<br>![DHT11 temperature and humidity sensor](./raw/sensors/dht11.jpg)
-   2. SR501 infrared sensor (PIR motion). Its pins have no labels, not in use<br>![SR501 infrared sensor (PIR motion)](./raw/sensors/sr501.jpg)
-   3. GY-BMP280 pressure sensor (pins need soldering, not in use)<br>![GY-BMP280 pressure sensor](./raw/sensors/bmp280.jpg)
-   4. LM393 photosensitive sensor<br>![LM393 photosensitive sensor](./raw/sensors/lm393-light.jpg)
-   5. Soil moisture sensor<br>![Soil moisture sensor](./raw/sensors/soil-moisture.jpg)
-   6. KY-008 red laser sensor (laser emitter). Looks broken: the laser head is missing<br>![KY-008 red laser sensor (laser emitter)](./raw/sensors/ky-008-laser.jpg)
-   7. Water level sensor<br>![Water level sensor](./raw/sensors/water-level.jpg)
-   8. Voltage sensor<br>![Voltage sensor](./raw/sensors/voltage.jpg)
-   9. Speed sensor<br>![Speed sensor](./raw/sensors/speed.jpg)
-   10. KY-024 linear magnetic Hall sensor<br>![KY-024 linear magnetic Hall sensor](./raw/sensors/ky-024-hall.jpg)
-   11. 20pcs DuPont cable (male to female)<br>![DuPont cable (male to female)](./raw/sensors/dupont-cable.jpg)
-   12. HC-SR04 ultrasonic sensor<br>![HC-SR04 ultrasonic sensor](./raw/sensors/hc-sr04.jpg)
-   13. SW-420 vibration switch sensor<br>![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg)
-   14. TCRT5000 tracking module (IR line tracking)<br>![TCRT5000 tracking module (IR line tracking)](./raw/sensors/tcrt5000-tracking.jpg)
-   15. KY-037 microphone sensor<br>![KY-037 microphone sensor](./raw/sensors/ky-037-microphone.jpg)
-   16. KY-018 photosensitive sensor<br>![KY-018 photosensitive sensor](./raw/sensors/ky-018-light.jpg)
-   17. Obstacle avoidance sensor<br>![Obstacle avoidance sensor](./raw/sensors/obstacle-avoidance.jpg)
-   18. Raindrop sensor<br>![Raindrop sensor](./raw/sensors/raindrop.jpg)
-   19. Angle tilt switch sensor<br>![Angle tilt switch sensor](./raw/sensors/tilt-switch.jpg)
-   20. KY-022 infrared sensor (IR remote receiver)<br>![KY-022 infrared sensor (IR remote receiver)](./raw/sensors/ky-022-infrared.jpg)
-   21. KY-003 Hall magnetic sensor<br>![KY-003 Hall magnetic sensor](./raw/sensors/ky-003-hall.jpg)
-6. 32 GB microSD card (in the Pi)
-7. 3pcs breadboard, 30 rows<br>![Three breadboards](./raw/sensors/breadboards.jpg)
-8. Micro USB to USB-A cable, carries data
+| Name | Description | In stock qty | Qty needed | Image |
+| --- | --- | --- | --- | --- |
+| Raspberry Pi 3B V1.2 | Rusty's main computer. | 1 | 1 | – |
+| 32 GB microSD card | In the Pi. | 1 | 1 | – |
+| ESP32-DevKitC board, model ESP-32U | Reads the sensors and controls the motors. One goes into Rusty, the other is a spare. Both are tested. They came without accessories. The Wi-Fi antenna is external, and we have none. | 2 | 1 | ![ESP32 board with the black USB cable](./raw/photos/esp32.jpg) |
+| Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac, and later to the Pi. | 1 | 1 | – |
+| Micro USB to USB-A cable, black | Not proven to carry data. Probably the cable of the failed first try. Don't use it for the ESP32 until it is tested. | 1 | 0 | ![Black USB cable, plugged into an ESP32](./raw/photos/esp32.jpg) |
+| Breadboard, 30 rows | Phase 1 uses one. | 3 | 1 | ![Three breadboards](./raw/sensors/breadboards.jpg) |
+| DuPont cable (male to female) | Jumper wires. The phase 1 wiring uses 14. From the sensor kit. | 20 | 14 | ![DuPont cable (male to female)](./raw/sensors/dupont-cable.jpg) |
+| 2.4-inch SPI display, D-FLIFE | Full color, 240×320, 3.3 V, RGB 65K. Works with 8051, AVR, PIC, ARM and STM32. Shows when Rusty is listening (phase 2). | 1 | 1 | – |
+| MG995 servo, 180° | 55 g, high speed, metal gears. Backup only: we buy two 360° servos to drive Rusty. | 4 | 0 | – |
+| DHT11 temperature and humidity sensor | Phase 1. From the sensor kit. | 1 | 1 | ![DHT11 temperature and humidity sensor](./raw/sensors/dht11.jpg) |
+| KY-018 photosensitive sensor | Light sensor for phase 1. From the sensor kit. | 1 | 1 | ![KY-018 photosensitive sensor](./raw/sensors/ky-018-light.jpg) |
+| Angle tilt switch sensor | Notices when Rusty is picked up or tipped over (phase 1). From the sensor kit. | 1 | 1 | ![Angle tilt switch sensor](./raw/sensors/tilt-switch.jpg) |
+| HC-SR04 ultrasonic sensor | Sees obstacles in front (phase 4). From the sensor kit. | 1 | 1 | ![HC-SR04 ultrasonic sensor](./raw/sensors/hc-sr04.jpg) |
+| SW-420 vibration switch sensor | Might be added in phase 1, if the tilt switch misses a level lift. From the sensor kit. | 1 | 0 | ![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg) |
+| SR501 infrared sensor (PIR motion) | Its pins have no labels, not in use. Optional in phase 6, to detect animals. From the sensor kit. | 1 | 0 | ![SR501 infrared sensor (PIR motion)](./raw/sensors/sr501.jpg) |
+| GY-BMP280 pressure sensor | Its pins need soldering, not in use. From the sensor kit. | 1 | 0 | ![GY-BMP280 pressure sensor](./raw/sensors/bmp280.jpg) |
+| LM393 photosensitive sensor | Only says light or dark, so we use the KY-018. From the sensor kit. | 1 | 0 | ![LM393 photosensitive sensor](./raw/sensors/lm393-light.jpg) |
+| KY-037 microphone sensor | Detects sound level, can't record speech. From the sensor kit. | 1 | 0 | ![KY-037 microphone sensor](./raw/sensors/ky-037-microphone.jpg) |
+| TCRT5000 tracking module (IR line tracking) | Not in the plan. From the sensor kit. | 1 | 0 | ![TCRT5000 tracking module (IR line tracking)](./raw/sensors/tcrt5000-tracking.jpg) |
+| KY-022 infrared sensor (IR remote receiver) | Not in the plan. From the sensor kit. | 1 | 0 | ![KY-022 infrared sensor (IR remote receiver)](./raw/sensors/ky-022-infrared.jpg) |
+| Obstacle avoidance sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Obstacle avoidance sensor](./raw/sensors/obstacle-avoidance.jpg) |
+| Speed sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Speed sensor](./raw/sensors/speed.jpg) |
+| Voltage sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Voltage sensor](./raw/sensors/voltage.jpg) |
+| KY-003 Hall magnetic sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![KY-003 Hall magnetic sensor](./raw/sensors/ky-003-hall.jpg) |
+| KY-024 linear magnetic Hall sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![KY-024 linear magnetic Hall sensor](./raw/sensors/ky-024-hall.jpg) |
+| Soil moisture sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Soil moisture sensor](./raw/sensors/soil-moisture.jpg) |
+| Water level sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Water level sensor](./raw/sensors/water-level.jpg) |
+| Raindrop sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Raindrop sensor](./raw/sensors/raindrop.jpg) |
+| KY-008 red laser sensor (laser emitter) | Looks broken: the laser head is missing. From the sensor kit. | 1 | 0 | ![KY-008 red laser sensor (laser emitter)](./raw/sensors/ky-008-laser.jpg) |
+
+The sensor kit has 21 of its 22 pieces: the TTP223B touch sensor is lost. The [seller's picture](./raw/sensors.avif) shows the full kit.
+
+## Micro USB cables
+
+**We need one, and have it.** It connects the ESP32 to the Mac, and later to the Pi. Nothing else needs one from us:
+
+| Part | How it connects |
+| --- | --- |
+| Pi, at the desk | The ordered power supply has its own fixed cable |
+| Pi, on battery | Wires from the battery module to the pin header |
+| USB microphone and speaker | Plug straight into the Pi |
+| Lidar | Comes with its own USB cable. Sellers disagree on whether it is micro USB or USB-C, so check the listing before ordering |
+
+A second cable that carries data is only a convenience: it lets the spare ESP32 stay on the Mac while the other one is in Rusty.

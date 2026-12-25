@@ -34,3 +34,9 @@ Create the program for the ESP32, and prove that we can build it, flash it and h
   - Test 1: pass. One start line, then six heartbeats in a minute, 10 seconds apart, all valid JSON. Only the boot loader's own text before the start line is not JSON, as documented.
   - Test 2: pass. The start line appears again after a reset. The reset came from the Mac over USB, which uses the same reset pin as the button.
 - Added later, as the user asked: `engineering/deploy/deploy-esp32.sh` builds, flashes and checks in one command.
+- **Spare ESP32 tested: pass.** The user asked for this, because both the board and the cable were replaced after the first try, so we didn't know which one had failed.
+  - Setup: the spare, with the user's white USB cable, through the USB hub, and nothing on its pins.
+  - It still had its factory firmware, which shows that it is not the board we flashed before.
+  - `deploy-esp32.sh`: pass, firmware 0.1.0. Then one start line and six heartbeats in a minute, 10 seconds apart.
+  - So the board was not at fault. The likely cause of the first failure is the first cable, or a loose plug. The first cable was not tested again.
+  - Not tested: the sensor pins of the spare.
