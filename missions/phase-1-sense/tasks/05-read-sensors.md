@@ -27,4 +27,11 @@ Add the four sensors to the firmware, at the rates in the [design](../../../desi
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- Firmware 0.2.0 reads all four sensors. It builds without warnings, and it is on the ESP32.
+- Temperature and humidity: 24 °C and 34 to 36 %, 31 readings in 5 minutes, none failed.
+- Tilt: works. 1 at rest, 0 when tipped. All three tips showed up.
+- Movement: works. Nothing for 143 seconds while the user was away, then signals again. They are pulses of about 1.2 seconds, so the SR501's jumper may be on `L` instead of `H`.
+- **Light: does not work yet.** It reads 0 all the time, also when covered. The user is checking the wires of the KY-018.
+- Opening the serial port on the Mac can reset the ESP32. Movement is then `null` for a minute.
+- Test 3, with the DHT11 disconnected, is not done yet.
