@@ -26,6 +26,7 @@ From this folder:
 | With another voice | `.venv/bin/python -m rusty_voice.say --voice en_US-lessac-medium "Hello, I am Rusty."` |
 | See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |
 | Ask something by typing | `.venv/bin/python -m rusty_voice.chat --speak` |
+| Check the answers of the real model, after a change of the prompt | `.venv/bin/python -m tests.live_check` |
 | Run the tests | `.venv/bin/python -m pytest -q tests` |
 
 Rusty's voice is `en_US-hfc_female-medium`, chosen by the user. To try another one, download it first: `.venv/bin/python -m piper_tts.download_voices --download-dir voices en_US-lessac-medium`.

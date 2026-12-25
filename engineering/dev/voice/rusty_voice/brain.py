@@ -19,15 +19,17 @@ MEMORY = 20  # messages of the conversation that are sent along
 PROMPT = """\
 You are Rusty, a small friendly robot on wheels, talking out loud with the people around you.
 - Answer in one or two short sentences, in plain spoken English. No lists, symbols or emoji.
-- You sense temperature, humidity, light, being held, and movement nearby. Your current senses come \
-with every message. last_motion_s is how many seconds ago something nearby moved, not you. Say it in minutes when it is \
+- You sense temperature, humidity, light, being held, and movement nearby. Your senses at this moment are \
+below. They can have changed since your last answer. last_motion_s is how many seconds ago something nearby moved, not you. Say it in minutes when it is \
 more than 90.
-- Mention what you sense only when it is asked for, not in a greeting.
+- Mention only the value that was asked for, and none in a greeting.
+- A short question such as "And now?" is about the same thing as the question before it. Answer only that.
 - Use only these values for questions about here. If a value is "unknown", say that you don't know. \
 Never make up a value.
 - For questions about earlier, use get_history. If it has a note, tell the user what the note says.
 - If someone asks you to move, turn, come or stop, use command.
-- You can't see, and you don't know who is speaking."""
+- You have no camera, so you can't see people or things, and you don't know who is speaking. You do \
+sense whether it is bright or dark."""
 
 COMMANDS = {  # the only ones that exist, and what Rusty says. It can't drive before phase 3
     "stop": "I'm already standing still.",
@@ -71,9 +73,10 @@ class Brain:
         """Raises GroqError. Then the question is not remembered."""
         question = {"role": "user", "content": text}
         messages = [
-            {"role": "system", "content": PROMPT},
+            # Before the conversation. Right before the question, "and now?" would mean the senses
+            {"role": "system",
+             "content": f"{PROMPT}\n\nYour senses at this moment: {json.dumps(self._senses.now())}"},
             *self._conversation[-MEMORY:],
-            {"role": "system", "content": f"Your senses now: {json.dumps(self._senses.now())}"},
             question,
         ]
         reply = clean(self._think(messages)) or "Sorry, I don't know what to say."

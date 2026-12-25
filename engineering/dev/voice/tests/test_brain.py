@@ -46,7 +46,7 @@ def test_question_with_senses(make):
     brain, requests, _ = make(text("Yes, it is dark."))
     assert brain.answer("Is it dark?") == "Yes, it is dark."
     messages = requests[0]["messages"]
-    assert '"light": "dark"' in messages[-2]["content"] and messages[-1]["content"] == "Is it dark?"
+    assert '"light": "dark"' in messages[0]["content"] and messages[-1]["content"] == "Is it dark?"
 
 
 def test_remembers_until_told_to_forget(make):
@@ -55,7 +55,7 @@ def test_remembers_until_told_to_forget(make):
     brain.answer("two")
     assert [m["content"] for m in requests[1]["messages"] if m["role"] != "system"] == \
         ["one", "Hello.", "two"]
-    assert sum("senses now" in m["content"] for m in requests[1]["messages"]) == 1  # only the newest
+    assert sum("Your senses at this" in m["content"] for m in requests[1]["messages"]) == 1  # only the newest
     brain.forget()
     brain.answer("three")
     assert [m["content"] for m in requests[2]["messages"] if m["role"] == "user"] == ["three"]

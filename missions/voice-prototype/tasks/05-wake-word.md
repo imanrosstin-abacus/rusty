@@ -28,3 +28,4 @@ Rusty listens all the time, but nothing leaves the Mac before it hears "Hey Jarv
 - The code is written. Test 1: pass on the Mac, including Rusty's own voice saying "Hey Jarvis" to the real model.
 - Scores from 0.2 are logged as "almost". The threshold is 0.5.
 - First "Hey Jarvis" of the user: heard, score 0.89.
+- Second "Hey Jarvis": heard, score 0.60, closer to the threshold of 0.5.

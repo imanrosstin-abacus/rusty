@@ -1,0 +1,66 @@
+"""Asks the real language model fixed questions with pretend sensors: python -m tests.live_check
+
+Run it after a change of the prompt. It uses about 20 of the 100 free requests a day, in 3 minutes.
+"""
+
+import re
+import sys
+import time
+
+from rusty_voice.brain import Brain
+from rusty_voice.groq import Groq, GroqError, read_key
+from rusty_voice.usage import Usage
+
+PAUSE_S = 7  # the free plan allows 10 requests a minute
+NORMAL = {"time": "Fri 16:00", "temperature_c": 24, "temperature_change_30min_c": "unknown",
+          "humidity_pct": 35, "light": "bright", "last_motion_s": 5, "being_held": False}
+DARK = {**NORMAL, "light": "dark"}
+VALUES = r"24|35|degrees|percent|bright|dark|second"  # what a greeting must not contain
+
+# One conversation a row: (senses, question, must match, must not match)
+CONVERSATIONS = [
+    [(NORMAL, "Hello Rusty!", ".", VALUES)],
+    [(NORMAL, "Is it dark in here?", "bright|not dark|isn't dark", "24|35|don't know"),
+     (DARK, "And now...", "dark", "24|35|not dark|bright"),
+     (NORMAL, "Is the light back on?", "yes|bright|on", "24|35|can't|don't know"),
+     (NORMAL, "How warm is it?", "24", "35|bright|dark")],
+    [(DARK, "How about now? Is it dark in here?", "dark", "24|35|bright|not dark"),
+     (NORMAL, "How about now?", "bright|not dark|isn't dark", "24|35")],
+    [(NORMAL, "Did anything move just now?", "yes|second", "24|35|bright"),
+     (NORMAL, "Who is it?", "don't know|can't|not sure|no camera", "24|35")],
+    [(NORMAL, "Has it become warmer?", "don't|not sure|unknown|can't", "35|bright")],
+    [(NORMAL, "Come closer to me.", "can't drive", VALUES)],
+    [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],
+]
+
+
+class PretendSenses:
+    values: dict = {}
+
+    def now(self) -> dict:
+        return self.values
+
+    def history(self, sensor: str, hours: float) -> dict:
+        return {"problem": f"No readings of {sensor} are stored for this time."}
+
+
+def main() -> None:
+    senses = PretendSenses()
+    brain = Brain(Groq(read_key(), usage=Usage()), senses)
+    wrong = 0
+    for conversation in CONVERSATIONS:
+        for senses.values, question, must, must_not in conversation:
+            try:
+                reply = brain.answer(question).replace("’", "'")
+            except GroqError as e:
+                sys.exit(f"ERROR: {e}")
+            ok = re.search(must, reply, re.I) and not re.search(must_not, reply, re.I)
+            wrong += not ok
+            print(f"{'ok   ' if ok else 'WRONG'} {question} -> {reply}", flush=True)
+            time.sleep(PAUSE_S)
+        brain.forget()
+    sys.exit(f"{wrong} wrong" if wrong else 0)
+
+
+if __name__ == "__main__":
+    main()
