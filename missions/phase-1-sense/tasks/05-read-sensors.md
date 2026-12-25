@@ -15,8 +15,8 @@ Add the four sensors to the firmware, at the rates in the [design](../../../desi
 
 ## Done when
 
-- [ ] All five facts from the design arrive as documented JSON lines
-- [ ] One failed sensor does not stop the others
+- [x] All five facts from the design arrive as documented JSON lines
+- [x] One failed sensor does not stop the others
 
 ## Test
 
@@ -37,6 +37,7 @@ Add the four sensors to the firmware, at the rates in the [design](../../../desi
 - The user found the KY-018's ground wire and signal wire loose and fixed both. Light still read 0, uncovered and covered.
 - With the wire of pin 34 moved to the `+` rail, light read 4095. So pin 34, its wire and the firmware work, and the fault is in the KY-018 or its three wires.
 - Measured on the KY-018: 3.27 V on the middle pin, 0 V on `S` and on `-`. The user then swapped the wires of `S` and `-`.
-- **Light: works now.** 0 uncovered, 4095 while covered, 0 again. So the labels `S` and `-` are swapped on our KY-018, and dark gives a high number. Whether dim light gives values in between is open.
+- **Light: works now.** 0 uncovered, 4095 while covered, 0 again. So the labels `S` and `-` are swapped on our KY-018, and dark gives a high number. Dim light gives steady values in between: about 675 slightly dimmed, about 1350 darker.
 - Opening the serial port on the Mac can reset the ESP32. Movement is then `null` for a minute.
-- Test 3, with the DHT11 disconnected, is not done yet.
+- Test 1 and 2: pass, see above.
+- Test 3: pass. Without its signal wire, the DHT11 was reported as `no answer`, and light, tilt and movement kept arriving. With the wire back it read 25 °C and 37 % at once.

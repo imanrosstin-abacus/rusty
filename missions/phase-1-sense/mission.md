@@ -34,7 +34,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [02 Set up the ESP32 firmware project](tasks/02-firmware-project.md) | agent | done |
 | [03 Write the wiring guide](tasks/03-wiring-guide.md) | agent | done |
 | [04 Wire the sensors](tasks/04-wire-sensors.md) | user | done |
-| [05 Read the sensors on the ESP32](tasks/05-read-sensors.md) | agent | in progress |
+| [05 Read the sensors on the ESP32](tasks/05-read-sensors.md) | agent | done |
 | [06 Receive the readings in rusty-pi](tasks/06-receive-readings.md) | agent | todo |
 | [07 Store the readings](tasks/07-store-readings.md) | agent | todo |
 | [08 Summarize the surroundings](tasks/08-surroundings.md) | agent | todo |

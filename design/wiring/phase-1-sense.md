@@ -81,5 +81,5 @@ The SR501 is the exception. It needs at least 4.5 V, but has its own regulator a
 1. **Check for shorts by eye.** Follow each wire from end to end and tick it off in the table. No wire from a `VCC`, `+` or `3V3` pin may end in the `-` rail, and none from a `GND` or `-` pin in the `+` rail. Row 22 holds only wires 15 and 16, and neither touches a rail or row 20. No bare metal may touch other metal.
 2. **With a multimeter, if you have one:** still unplugged, measure between the `+` and `-` rails, then between row 22 and each rail. A beep in continuity mode means a short: do not power on.
    To check the SR501's signal as well, leave wire 19 off at first. Power on, wave at the sensor and measure between row 20 and the `-` rail. It must stay at or below 3.3 V. Unplug, then add wire 19.
-3. Plug the ESP32 into the Mac. A light on the tilt switch should come on. **Unplug at once** if something gets hot or smells, or if the light on the ESP32 stays off.
+3. Plug the ESP32 into the Mac. A light on the tilt switch should come on. The KY-018 has no light. **Unplug at once** if something gets hot or smells, or if the light on the ESP32 stays off.
 4. Send the agent a photo of the result.

@@ -2,7 +2,7 @@
 
 The program for Rusty's ESP32. It reads the sensors and sends the readings over USB to [rusty-pi](../rusti-pi/README.md), which works out what they mean. See the [phase 1 design](../../../design/phase-1-sense.md).
 
-**Status:** firmware 0.2.0 reads the four sensors of phase 1.
+**Status:** firmware 0.2.0 reads the four sensors of phase 1. Tested on our board on 2026-12-25.
 
 ## Deploy
 
