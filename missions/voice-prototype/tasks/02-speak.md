@@ -15,8 +15,8 @@ Set up the voice project on the Mac, and turn a sentence into sound with Piper. 
 
 ## Done when
 
-- [ ] One command makes the Mac speak a given sentence
-- [ ] The voice is chosen
+- [x] One command makes the Mac speak a given sentence
+- [x] The voice is chosen
 
 ## Test
 
@@ -32,3 +32,4 @@ Set up the voice project on the Mac, and turn a sentence into sound with Piper. 
 - Set up on the Mac: all in the voice folder, about 570 MB with the voices. The tests pass, and three voices played without errors. `python3` and Homebrew did not change.
 - The user asked for a female voice, so Amy, HFC and Jenny are compared with Lessac.
 - **The user chose HFC, `en_US-hfc_female-medium`.**
+- Test 2: pass. The first sound of an 11-word sentence came after 0.18 seconds on the Mac, after loading. The Pi is much slower, so this says little about the 0.8 seconds in the design.
