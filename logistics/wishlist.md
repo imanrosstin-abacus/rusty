@@ -36,7 +36,7 @@ Everything is [ordered](./ordered.md).
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
 | Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
 | M3 screws, nuts and threaded inserts | 1 | ~$5 est | Local maker store, in person, from $0.10 each |
-| 3 A blade fuses (ATO), pack of 5 | 1 | $6.29 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/littelfuse-ato-blade-fuse-5-pk-0201571p.0201574.html) |
+| 2 A blade fuses, pack of 5. Size ATO, because mini fuses don't fit the holder below | 1 | ~$6 est | Canadian Tire or an auto parts shop. Ask in the store: we found ATO online only in [3 A](https://www.canadiantire.ca/en/pdp/littelfuse-ato-blade-fuse-5-pk-0201571p.0201574.html), which is too big |
 | In-line holder for ATO fuses, with 16-gauge leads | 1 | $6.29 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/littelfuse-ato-in-line-fuseholder-0200003p.0200003.html) |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
@@ -61,10 +61,10 @@ Everything is [ordered](./ordered.md).
 | Phase 0: Healthy Pi | – | – |
 | Phase 1: Sense | 2.00 | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 113.54 | 5.00 |
+| Phase 3: Drive | 107.25 | 11.00 |
 | Phase 4: Self-drive | 125.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **294.88** | **5.00** |
+| **All phases** | **288.59** | **11.00** |
 
 ## Online instead of the local maker store
 
