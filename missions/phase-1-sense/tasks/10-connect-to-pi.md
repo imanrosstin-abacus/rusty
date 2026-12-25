@@ -28,4 +28,5 @@ Move the ESP32 from the Mac to the Pi and deploy. The container has no access to
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- Blocked: the new power supply was ordered on 2026-12-24 and has not arrived yet.

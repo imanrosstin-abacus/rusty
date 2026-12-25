@@ -117,7 +117,7 @@ Before storing faces or conversations, decide who has to agree to it, where the 
 - 2026-12-24: no "follow me", no patrol and no leak detection. The sensors are there to make the chat agent aware of its environment.
 - 2026-12-24: small and light, about 1.1 kg, with servos driving LEGO wheels directly.
 - 2026-12-24: Rusty should be aware of its surroundings and obey commands such as "come closer", so the lidar stays.
-- 2026-12-24: build a voice command prototype on the Mac once the new SD card and power supply have arrived.
+- 2026-12-24: build a voice command prototype on the Mac once the new SD card and power supply have arrived. Changed on 2026-12-25: start now, because it does not need the Pi.
 
 **Open, for the user**
 1. **3D printer:** do you have one? The chassis now fits a common 22 cm bed in one piece.

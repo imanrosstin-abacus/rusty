@@ -1,0 +1,29 @@
+# 04 Answer with the sensors
+
+**Mission:** [Voice prototype on the Mac](../mission.md)
+
+## Description
+
+A Groq language model gets the text and the summary of the surroundings, and answers in one or two short sentences.
+
+## Steps
+
+1. Send the question, `/surroundings` and a short description of Rusty to `openai/gpt-oss-20b`, with low reasoning effort. Keep answers under 80 tokens.
+2. Add the tool `get_history`, which reads `/readings`, for questions such as "was it colder last night?"
+3. Add a fixed list of commands. The program checks each one, and answers movement with "I can't drive yet".
+4. If a value is `unknown`, Rusty says so. It never makes one up.
+
+## Done when
+
+- [ ] Typed questions get right answers from the real sensors
+- [ ] A command that is not on the list is refused
+
+## Test
+
+1. Run the tests: all pass, with a pretend Groq.
+2. Ask 10 typed questions with the real ESP32, such as "is it dark?" with the sensor covered and uncovered: all are right.
+3. Ask with the ESP32 unplugged: Rusty says that it does not know.
+
+## Diary
+
+Nothing yet.
