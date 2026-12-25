@@ -56,5 +56,5 @@ Run this on Rusty when every task is done.
 
 ## Open questions
 
-1. **Picking up:** a tilt switch notices tipping, but maybe not a level lift. Task 09 measures this, and we decide then whether to add the vibration sensor.
+1. **Picking up:** the tilt switch notices tipping, but not most level lifts (measured in task 09). For now we wait for the motion sensor of phase 4. This was the agent's choice; the user can still ask for the SW-420 vibration sensor, which needs 3 jumper wires while only 1 is free.
 2. **Resistors:** the wishlist has 1 kΩ resistors under phase 1, but only the HC-SR04 needs them, in phase 4. Move them there?

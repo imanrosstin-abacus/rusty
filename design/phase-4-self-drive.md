@@ -45,7 +45,7 @@ Driving slowly helps a lot: Rusty needs only 3 cm to stop at an edge. Drop senso
 - Both VL53L0X have the same address, so each gets its own I2C bus on the ESP32. No multiplexer needed.
 - **Stop rule on the ESP32:** stop when the floor is 5 cm further away than expected, when the HC-SR04 sees something within 15 cm, or **when a sensor does not answer**.
 - **Path rule on the Pi:** use the lidar to choose the free direction, and keep 10 cm from everything.
-- The motion sensor (LSM6DSOX) keeps Rusty straight, because the two servos never run equally fast.
+- The motion sensor (LSM6DSOX) keeps Rusty straight, because the two servos never run equally fast. Use it to notice level lifts too, which the tilt switch of phase 1 misses.
 
 ## Compromises
 

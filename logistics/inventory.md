@@ -23,7 +23,7 @@ Parts that project Rusty owns and can use.
 | KY-018 photosensitive sensor | Light sensor for phase 1. The labels `S` and `-` on ours are swapped. From the sensor kit. | 1 | 1 | ![KY-018 photosensitive sensor](./raw/sensors/ky-018-light.jpg) |
 | Angle tilt switch sensor | Notices when Rusty is picked up or tipped over (phase 1). From the sensor kit. | 1 | 1 | ![Angle tilt switch sensor](./raw/sensors/tilt-switch.jpg) |
 | HC-SR04 ultrasonic sensor | Sees obstacles in front (phase 4). From the sensor kit. | 1 | 1 | ![HC-SR04 ultrasonic sensor](./raw/sensors/hc-sr04.jpg) |
-| SW-420 vibration switch sensor | Might be added in phase 1, if the tilt switch misses a level lift. From the sensor kit. | 1 | 0 | ![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg) |
+| SW-420 vibration switch sensor | Not used: the motion sensor of phase 4 should notice level lifts better. From the sensor kit. | 1 | 0 | ![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg) |
 | SR501 infrared sensor (PIR motion) | Notices when someone moves nearby (phase 1), and optionally animals (phase 6). Pins `VCC`, `OUT`, `GND`: the labels are under the dome. Needs 5 V, sends 3.3 V. Board marked MH. The picture shows it without the dome, here is [the back](./raw/sensors/sr501.jpg). From the sensor kit. | 1 | 1 | ![SR501 without its dome, with the pin labels](./raw/photos/sr501.jpg) |
 | GY-BMP280 pressure sensor | Its pins need soldering, not in use. From the sensor kit. | 1 | 0 | ![GY-BMP280 pressure sensor](./raw/sensors/bmp280.jpg) |
 | LM393 photosensitive sensor | Only says light or dark, so we use the KY-018. From the sensor kit. | 1 | 0 | ![LM393 photosensitive sensor](./raw/sensors/lm393-light.jpg) |

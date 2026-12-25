@@ -35,4 +35,4 @@ Notice when Rusty is picked up, or when the temperature drops fast, and choose a
 - Test 1: pass, 83 tests.
 - Test 2, with the real ESP32: pass. "Whoa, I'm flying!" was logged within 0.1 seconds of the tilt change, and `being_held` became `true`. The user moved the tilt switch itself, because it hangs on loose wires.
 - Test 3: pass. 13 more signals in the next 10 minutes gave no second sentence, and `being_held` still changed. Wobbles of 0.1 to 0.2 seconds while putting it down count as signals too.
-- **Test 4: level lifts mostly go unnoticed.** Of 5 lifts, at most 1 gave a signal, and probably none. The user is asked whether to add the SW-420.
+- **Test 4: level lifts mostly go unnoticed.** Of 5 lifts, at most 1 gave a signal, and probably none. The agent chose to wait for the motion sensor of phase 4 instead of adding the SW-420, and the user was told.
