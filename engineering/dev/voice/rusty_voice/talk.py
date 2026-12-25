@@ -27,6 +27,19 @@ MAX_S = 5 * 60
 ECHO_S = 0.2  # the room is not silent at once after Rusty spoke
 WAKE_WORD = re.compile(r"^\W*(hey|hi|hay)?\W*jarvis\b\W*", re.IGNORECASE)
 
+# Only as the whole sentence, so that "stop listening to the radio" is a normal sentence
+GOODBYE = re.compile(
+    r"((ok|okay|alright|all right|thanks|thank you|well|no) )*"
+    r"(stop listening|(that was|that's|that is|that will be|that'll be) (all|it)|(good ?)?bye( bye)?"
+    r"|see you( later| soon)?|(i'm|i am|we're|we are) done)"
+    r"( (rusty|jarvis|thanks|thank you|for now|now))*")
+BYE = "Okay, bye!"
+
+
+def is_goodbye(text: str) -> bool:
+    words = re.sub(r"[^a-z' ]", " ", text.lower().replace("\u2019", "'"))
+    return bool(GOODBYE.fullmatch(" ".join(words.split())))
+
 
 def without_wake_word(text: str) -> str:
     """The recording can begin with the end of "Hey Jarvis"."""
@@ -59,6 +72,10 @@ class Conversation:
                 if not text:
                     continue
                 print(f"You:   {text}", flush=True)
+                if is_goodbye(text):
+                    print(f"Rusty: {BYE}", flush=True)
+                    self._say(BYE)
+                    return "goodbye"
                 understood = self._clock()
                 reply = self._brain.answer(text)
                 thought = self._clock()

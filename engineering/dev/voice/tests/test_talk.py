@@ -2,7 +2,7 @@ import pytest
 
 from rusty_voice import talk
 from rusty_voice.groq import GroqError
-from rusty_voice.talk import Conversation, without_wake_word
+from rusty_voice.talk import BYE, Conversation, is_goodbye, without_wake_word
 
 
 class FakeBrain:
@@ -52,6 +52,20 @@ def test_turn_limit(run):
 def test_time_limit(run):
     why, asked, said = run(["x"] * 100, turn_s=60)
     assert why == "limit" and len(asked) == 5 and "break" in said[-1]
+
+
+@pytest.mark.parametrize("text", [
+    "Stop listening.", "That was all.", "Goodbye!", "Good bye, Rusty.", "Okay, that\u2019s all, thank you.",
+    "Thanks, bye.", "Bye-bye.", "See you later!", "Stop listening, Rusty."])
+def test_goodbye_ends_it_and_is_not_sent_on(run, text):
+    assert run(["hi", text, "more"]) == ("goodbye", ["hi"], ["re hi", BYE])
+
+
+@pytest.mark.parametrize("text", [
+    "Stop listening to the radio.", "Stop.", "Is that all?", "Was that all the rain today?",
+    "How do you say goodbye in French?", "Thank you.", "That was all wrong."])
+def test_not_a_goodbye(text):
+    assert not is_goodbye(text)
 
 
 def test_error_is_spoken_and_ends_it(run):

@@ -13,7 +13,6 @@ The voice program runs next to [rusty-pi](../../engineering/dev/rusti-pi/README.
 **Not included**
 - Running on the Pi. How fast Piper speaks there stays the least certain step of phase 2, and it can only be measured on the Pi.
 - Moving. Rusty answers "I can't drive yet".
-- The wake word "Hey Rusty", which must be trained. The prototype listens for "Hey Jarvis", which exists already. See the open questions.
 - The display, and speaking when something happens.
 
 ## Needed before we start
@@ -35,7 +34,9 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [04 Answer with the sensors](tasks/04-answer.md) | agent | done |
 | [05 Listen for the wake word](tasks/05-wake-word.md) | agent | done |
 | [06 Hold a conversation](tasks/06-conversation.md) | agent | done |
-| [07 Measure it](tasks/07-measure.md) | user | in progress |
+| [07 Measure it](tasks/07-measure.md) | user | todo |
+| [08 End a talk by voice](tasks/08-goodbye.md) | agent | in progress |
+| [09 Train "Hey Rusty"](tasks/09-hey-rusty.md) | user | todo |
 
 ## Mission test
 
@@ -51,4 +52,4 @@ Run this when every task is done.
 
 ## Open questions
 
-1. **"Hey Rusty":** training it needs a graphics card or a rented computer such as Google Colab, because this Mac has neither a suitable one nor an Apple chip. Do it after the prototype works?
+None. "Hey Rusty" is now task 09.

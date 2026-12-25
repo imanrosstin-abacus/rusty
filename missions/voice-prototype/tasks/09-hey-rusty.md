@@ -1,0 +1,31 @@
+# 09 Train "Hey Rusty"
+
+**Mission:** [Voice prototype on the Mac](../mission.md)
+
+## Description
+
+Replace the borrowed "Hey Jarvis" with Rusty's own name.
+
+## Steps
+
+1. The user runs [hey_rusty.ipynb](../../../engineering/dev/voice/training/hey_rusty.ipynb) on Google Colab. The free version has the graphics card it needs.
+2. The agent puts the model into the voice folder, and compares its scores on the Mac with those on Colab.
+3. The agent chooses the threshold from the tests below.
+
+## Done when
+
+- [ ] "Hey Rusty" starts a conversation, about as reliably as "Hey Jarvis" did
+
+## Test
+
+1. The voices in `hey_rusty.zip` get about the same scores on the Mac as on Colab.
+2. The user says it 10 times from 1 metre: at least 9 are heard.
+3. Ten minutes of normal talking, with words such as "rusty" and "trust me": no detection.
+
+## Diary
+
+**2026-12-25**
+- Asked for by the user.
+- Chosen: the training script of openWakeWord, because our program and the Pi can run its models. The original notebook no longer runs on today's Colab. A public domain version from August 2026 does, and ours is based on it. Its author reports 1.5 to 2 hours on the free graphics card, and that free sessions can be cut off.
+- Not chosen: LiveKit's trainer. Its own comparison says that it hears better, but it needs another account and another program to run the model. It is the next thing to try if ours is too weak.
+- The notebook ran here from start to end in a tiny version, without a graphics card and with made-up background data. It has not run on Colab yet.
