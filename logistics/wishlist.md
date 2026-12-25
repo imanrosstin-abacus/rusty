@@ -8,7 +8,7 @@ Parts needed for the agreed [plan](../plan/plan.md) and [design](../design/READM
 
 ## Items
 
-Prices were checked on 2026-12-24, before tax and shipping. **est** marks our own estimate, not a shop's price.
+Prices and stock were checked on 2026-12-24, before tax and shipping. **est** marks our own estimate, not a shop's price.
 
 ### Phase 0: Healthy Pi
 
@@ -29,13 +29,16 @@ Everything is [ordered](./ordered.md).
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | MG996R servo, 360° continuous version | 2 | $11.99 | [Canada Robotix](https://www.canadarobotix.com/products/3055) |
-| 18650 cell, 2600 mAh or more, known brand, flat top, under 67 mm long | 3 | ~$12 est | Battery shop |
-| LEGO wheels with tyres, 81.6 mm, pair | 1 | ~$12 est | Canadian LEGO parts seller, or your own LEGO |
-| Swivel caster, 40 mm wheel | 1 | ~$6 est | Hardware store |
+| Samsung 30Q 18650 cells, 3000 mAh, flat top, 65 mm, pack of 2. We need 3 cells, so one is spare | 2 | $15.99 | [Rotor Village](https://rotorvillage.ca/samsung-30q-18650-3000mah-15a-li-ion-2pc/), Manitoba. Ships from January 4 |
+| LEGO [rim 44772](https://www.brickowl.com/catalog/lego-wheel-rim-56-x-34-with-3-holes-44772), 56 x 34 mm | 2 | $5.96 | Will's on Brick Owl, new. Or your own LEGO |
+| LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
+| Swivel caster, 1-1/2 in (38 mm) rubber wheel | 1 | $4.79 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/shepherd-hardware-light-duty-rubber-single-swivel-caster-40-lb-capacity-black-1-1-2-in-0460676p.html) |
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
 | Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
 | M3 screws, nuts and threaded inserts | 1 | ~$5 est | Local maker store, in person, from $0.10 each |
-| 3 A fuse with holder, switch for the servo power | 1 | ~$10 est | Hardware or electronic parts shop |
+| 3 A blade fuses (ATO), pack of 5 | 1 | $6.29 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/littelfuse-ato-blade-fuse-5-pk-0201571p.0201574.html) |
+| In-line holder for ATO fuses, with 16-gauge leads | 1 | $6.29 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/littelfuse-ato-in-line-fuseholder-0200003p.0200003.html) |
+| Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 ### Phase 4: Self-drive
 
@@ -49,7 +52,7 @@ Everything is [ordered](./ordered.md).
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| Raspberry Pi Camera Module 3 Wide | 1 | $55.99 | [Canada Robotix](https://www.canadarobotix.com/products/3064) |
+| Raspberry Pi Camera Module 3 Wide | 1 | $53.82 | [Newark Canada](https://canada.newark.com/raspberry-pi/sc0874/raspberry-pi-camera-module-3-wide/dp/62AK8684), ships from the UK in 4 to 6 business days |
 
 ### Total
 
@@ -58,10 +61,25 @@ Everything is [ordered](./ordered.md).
 | Phase 0: Healthy Pi | – | – |
 | Phase 1: Sense | 2.00 | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 36.18 | 69.00 |
+| Phase 3: Drive | 113.54 | 5.00 |
 | Phase 4: Self-drive | 125.52 | – |
-| Phase 5: Be aware | 55.99 | – |
-| **All phases** | **219.69** | **69.00** |
+| Phase 5: Be aware | 53.82 | – |
+| **All phases** | **294.88** | **5.00** |
+
+## Online instead of the local maker store
+
+The local store is cheaper for these, unless you are ordering from the shop anyway.
+
+| Item | Price | Where |
+| --- | --- | --- |
+| Female to female jumper wires, 20 cm, 40 wires | $2.95 | [PiShop.ca](https://www.pishop.ca/product/40-x-jumper-cable-for-arduino-20cm/) |
+| PETG filament, 1 kg spool | $12.99 | [3D Printing Canada](https://3dprintingcanada.com/products/black-budget-petg-filament-1-75mm-1kg), Hamilton |
+| Red and black wire pair, 18 AWG, 25 ft | $16.95 | [Sayal](https://secure.sayal.com/STORE4/prodetails.php?SKU=249532), stores around Toronto |
+| M3 x 10 mm screws, pack of 10 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/831), which also sells the servos |
+| VL53L0X on an Adafruit board | $22.50 | [DigiKey Canada](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/3317/6569762) |
+
+- M3 nuts were sold out at Canada Robotix and 3D Printing Canada, and M3 inserts at 3D Printing Canada. Buy those at the local store.
+- Universal Solder sells a VL53L0X for [$6.99](https://www.universal-solder.ca/product/vl53l0x-time-of-flight-sensor-i2c/), but its signals are 5 V and the ESP32 takes 3.3 V. Don't connect it directly.
 
 ## Buy only if needed
 
@@ -76,5 +94,6 @@ Everything is [ordered](./ordered.md).
 
 - The ESP32 kits contained no resistors or jumper wires. The sensor kit came with some jumper wires.
 - Buy phase by phase. Later choices depend on what the earlier tests show.
-- PiShop.ca also sells 18650 cells ($12.95) and the camera ($50.95), but both were out of stock when checked.
+- The camera is cheaper at PiShop.ca ($50.95) but was out of stock. Canada Robotix ($55.99) has it on backorder, 2 to 4 weeks.
+- Brick Wizard Supply on Brick Owl has the LEGO rims and tyres, all used, for $17.10 a set. Ask for its shipping price first.
 - Buy 18650 cells only from a shop you trust. Fakes are common, and bad cells can catch fire.
