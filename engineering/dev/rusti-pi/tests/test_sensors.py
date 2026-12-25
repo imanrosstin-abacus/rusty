@@ -57,7 +57,7 @@ def run(monkeypatch):
                 raise attempt
             return attempt
 
-        readers.append(SensorReader(open_port))
+        readers.append(SensorReader(open_port, lambda reading: None))
         readers[-1].start()
         return readers[-1]
 

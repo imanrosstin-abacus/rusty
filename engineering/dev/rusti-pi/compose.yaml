@@ -8,7 +8,10 @@ services:
     restart: unless-stopped
     ports:
       - "8000:8000"
+    volumes:
+      - data:/data # stays when a new release is deployed
     environment:
+      DATABASE: /data/rusty.db
       # 1 invents readings, for developing without the board. Never use it on Rusty.
       ESP32_SIMULATED: ${ESP32_SIMULATED:-0}
     healthcheck:
@@ -22,3 +25,5 @@ services:
       options:
         max-size: "5m"
         max-file: "2"
+volumes:
+  data:

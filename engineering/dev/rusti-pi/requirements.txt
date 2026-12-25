@@ -1,3 +1,2 @@
 fastapi[standard]==0.115.6
-aiosqlite==0.20.0
 pyserial==3.5

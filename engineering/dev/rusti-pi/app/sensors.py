@@ -89,10 +89,11 @@ def parse(line: bytes, now: float) -> Reading | dict:
 class SensorReader:
     """Runs in the background, and opens the port again whenever it is lost."""
 
-    def __init__(self, open_port: Callable[[], Port]):
+    def __init__(self, open_port: Callable[[], Port], on_reading: Callable[[Reading], None]):
         self.latest: dict[str, Reading] = {}
         self.connected = False
         self._open_port = open_port
+        self._on_reading = on_reading
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, name="sensors", daemon=True)
 
@@ -169,6 +170,7 @@ class SensorReader:
     def _keep(self, reading: Reading, new: bool) -> None:
         before = self.latest.get(reading.sensor)
         self.latest[reading.sensor] = reading
+        self._on_reading(reading)
         # Only what is new goes to the normal log, to spare the SD card.
         changed = new or before is None or before.error != reading.error
         log.log(

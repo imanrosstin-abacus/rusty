@@ -26,4 +26,9 @@ Keep the readings in SQLite, so that trends and questions about last night work.
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- Python's own `sqlite3` is enough, so the unused `aiosqlite` is gone.
+- If the database can't be written, the readings wait in memory, up to about a day of them, and `/health` says `"storage": "failing"`. The server keeps running.
+- Invented readings go to a separate file, so that they never mix with real ones.
+- Test 1: pass, 58 tests.
+- Tests 2 and 3 in a Linux container: pass. The readings survived a new release, and an unknown sensor gets a 422 error that lists the sensors. Next: the same on the Mac.

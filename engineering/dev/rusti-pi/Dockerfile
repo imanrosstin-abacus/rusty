@@ -2,6 +2,7 @@
 # Running pip for ARM under emulation takes about 10 minutes instead.
 FROM --platform=$BUILDPLATFORM python:3.12-slim AS deps
 ARG TARGETARCH
+RUN mkdir /data
 COPY requirements.txt .
 RUN case "$TARGETARCH" in \
       arm64) arch=aarch64 ;; \
@@ -20,6 +21,8 @@ ENV PYTHONUNBUFFERED=1 PYTHONPATH=/deps
 WORKDIR /srv
 COPY --from=deps /deps /deps
 COPY app ./app
+# A new volume takes over the owner of this folder, so that nobody can write to it.
+COPY --from=deps --chown=nobody:nogroup /data /data
 ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION
 USER nobody

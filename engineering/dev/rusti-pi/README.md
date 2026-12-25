@@ -13,9 +13,9 @@ Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to tex
 | Feature | State |
 | --- | --- |
 | Health telemetry | Done: `GET /health` |
-| Receive the sensor readings from the ESP32 | Done, kept in memory |
-| Store the readings in SQLite | Planned |
-| Serve the sensor readings from SQLite | Planned |
+| Receive the sensor readings from the ESP32 | Done |
+| Store the readings in SQLite | Done |
+| Serve the stored readings | Done: `GET /readings` |
 | Voice conversation | Planned |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
@@ -27,10 +27,24 @@ Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to tex
 `GET /health` returns:
 
 ```json
-{"status": "ok", "service": "rusty-pi", "version": "20261224-001707", "uptime_seconds": 5.1, "esp32": "connected"}
+{"status": "ok", "service": "rusty-pi", "version": "20261224-001707", "uptime_seconds": 5.1, "esp32": "connected", "storage": "ok"}
 ```
 
-`version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. The status stays `ok` without an ESP32. There is no authentication, so anyone on the same network can call the API.
+`version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
+
+`GET /readings?sensor=temperature&since=2026-12-25T00:00:00Z` returns the stored readings, oldest first:
+
+```json
+{"sensor": "temperature", "unit": "C", "simulated": false,
+ "readings": [{"time": "2026-12-25T19:13:45.120+00:00", "value": 25}], "more": false}
+```
+
+- `sensor` is needed: `temperature`, `humidity`, `light`, `tilt` or `motion`. Their units are in the [ESP32 README](../esp32/README.md#line-format).
+- `since` needs a time zone. Without `since`, you get the last hour.
+- `limit` is 1000 by default, and at most 10000. If `more` is `true`, ask again from the time of the last reading.
+- A failed reading has `null` as its value, and an `error`.
+- The newest readings can be missing for up to a minute, because they are written once a minute.
+- A wrong question gets a 422 error that says what is wrong.
 
 ## Run it
 
@@ -64,12 +78,14 @@ Environment variables:
 | --- | --- |
 | `ESP32_PORT` | The ESP32's serial port. Without it, there are no readings |
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
+| `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
 | `LOG_LEVEL` | `INFO` logs only what is new, to spare the SD card. `DEBUG` logs every reading |
 
 ## Files
 
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
+- `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32
 - `tests`, `requirements-dev.txt`: the automatic tests, and what they need
 - `requirements.txt`: Python dependencies. They need prebuilt wheels for 64-bit ARM, because the image build does not compile anything.
