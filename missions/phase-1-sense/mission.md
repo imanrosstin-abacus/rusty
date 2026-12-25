@@ -56,5 +56,5 @@ Run this on Rusty when every task is done.
 
 ## Open questions
 
-1. **Picking up:** the tilt switch notices tipping, but not most level lifts (measured in task 09). For now we wait for the motion sensor of phase 4. This was the agent's choice; the user can still ask for the SW-420 vibration sensor, which needs 3 jumper wires while only 1 is free.
+1. **Picking up:** the tilt switch notices tipping, but level lifts not reliably: at most 1 of 5 in the first test of task 09, and at least 4 of 5 in the second. It hung on loose wires both times, so repeat this once it is fixed to the chassis. For now we wait for the motion sensor of phase 4. This was the agent's choice; the user can still ask for the SW-420 vibration sensor, which needs 3 jumper wires while only 1 is free.
 2. **Resistors:** the wishlist has 1 kΩ resistors under phase 1, but only the HC-SR04 needs them, in phase 4. Move them there?
