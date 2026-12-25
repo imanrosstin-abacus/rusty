@@ -14,7 +14,7 @@ import numpy as np
 log = logging.getLogger("rusty.speech")
 
 VOICES = Path(__file__).parent.parent / "voices"
-DEFAULT_VOICE = "en_US-lessac-medium"
+DEFAULT_VOICE = "en_US-hfc_female-medium"  # chosen by the user
 
 # Text in, one (samples, samples per second) for every sentence out
 Synthesize = Callable[[str], Iterable[tuple[np.ndarray, int]]]

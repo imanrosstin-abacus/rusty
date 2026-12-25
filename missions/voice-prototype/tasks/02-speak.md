@@ -31,3 +31,4 @@ Set up the voice project on the Mac, and turn a sentence into sound with Piper. 
 - Homebrew has no ready-made Python 3.12 for Intel Macs, and would also upgrade OpenSSL. Not installed. `setup.sh` now gets a ready-made Python with `uv` instead, inside the voice folder. Tested on Linux.
 - Set up on the Mac: all in the voice folder, about 570 MB with the voices. The tests pass, and three voices played without errors. `python3` and Homebrew did not change.
 - The user asked for a female voice, so Amy, HFC and Jenny are compared with Lessac.
+- **The user chose HFC, `en_US-hfc_female-medium`.**

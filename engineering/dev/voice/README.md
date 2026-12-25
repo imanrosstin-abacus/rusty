@@ -6,7 +6,7 @@ Lets you talk to Rusty. For now it runs on the Mac, with the Mac's microphone an
 
 ## Set up
 
-Run this once. It needs any Python 3. Everything stays in this folder: Python 3.12, the packages, and three voices of about 60 MB each. To remove it all, delete `.tools`, `.venv` and `voices`.
+Run this once. It needs any Python 3. Everything stays in this folder: Python 3.12, the packages, and a voice of about 60 MB. To remove it all, delete `.tools`, `.venv` and `voices`.
 
 ```bash
 engineering/dev/voice/setup.sh
@@ -21,11 +21,11 @@ From this folder:
 | What | Command |
 | --- | --- |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
-| With another voice | `.venv/bin/python -m rusty_voice.say --voice en_GB-alan-medium "Hello, I am Rusty."` |
+| With another voice | `.venv/bin/python -m rusty_voice.say --voice en_US-lessac-medium "Hello, I am Rusty."` |
 | See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |
 | Run the tests | `.venv/bin/python -m pytest -q tests` |
 
-The voices are `en_US-lessac-medium`, `en_US-ryan-medium` and `en_GB-alan-medium`.
+Rusty's voice is `en_US-hfc_female-medium`, chosen by the user. To try another one, download it first: `.venv/bin/python -m piper_tts.download_voices --download-dir voices en_US-lessac-medium`.
 
 The first time, macOS asks whether the app, such as Terminal, may use the microphone. Without permission it sends only silence, and the program says so.
 
