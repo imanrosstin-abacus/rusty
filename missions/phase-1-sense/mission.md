@@ -38,7 +38,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [06 Receive the readings in rusty-pi](tasks/06-receive-readings.md) | agent | done |
 | [07 Store the readings](tasks/07-store-readings.md) | agent | done |
 | [08 Summarize the surroundings](tasks/08-surroundings.md) | agent | done |
-| [09 Detect events](tasks/09-events.md) | agent | in progress |
+| [09 Detect events](tasks/09-events.md) | agent | done |
 | [10 Connect the ESP32 to Rusty](tasks/10-connect-to-pi.md) | agent | todo |
 | [11 Calibrate temperature and light](tasks/11-calibrate.md) | user | todo |
 

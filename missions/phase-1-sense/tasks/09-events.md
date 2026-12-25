@@ -16,8 +16,8 @@ Notice when Rusty is picked up, or when the temperature drops fast, and choose a
 
 ## Done when
 
-- [ ] Both events are detected and have a sentence
-- [ ] The 10-minute limit works
+- [x] Both events are detected and have a sentence
+- [x] The 10-minute limit works
 
 ## Test
 
@@ -33,3 +33,6 @@ Notice when Rusty is picked up, or when the temperature drops fast, and choose a
 - A fast drop means 3 °C or more below the average of 30 to 35 minutes ago, in 3 readings in a row. The DHT11 jumps by 1 °C on its own.
 - A drop is said once, and counts again only after the temperature has recovered. An event during the 10 quiet minutes is dropped, not saved for later.
 - Test 1: pass, 83 tests.
+- Test 2, with the real ESP32: pass. "Whoa, I'm flying!" was logged within 0.1 seconds of the tilt change, and `being_held` became `true`. The user moved the tilt switch itself, because it hangs on loose wires.
+- Test 3: pass. 13 more signals in the next 10 minutes gave no second sentence, and `being_held` still changed. Wobbles of 0.1 to 0.2 seconds while putting it down count as signals too.
+- **Test 4: level lifts mostly go unnoticed.** Of 5 lifts, at most 1 gave a signal, and probably none. The user is asked whether to add the SW-420.
