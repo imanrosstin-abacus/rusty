@@ -32,7 +32,7 @@ missions/
 | `planning` | Its tasks are being written, or wait for the user's approval | – |
 | `todo` | Approved, not started | Not started |
 | `in progress` | Its tasks are being worked on | Being worked on |
-| `blocked` | Its current task is blocked | Can't continue; the reason is in the task's log |
+| `blocked` | Its current task is blocked | Can't continue; the reason is in the task's diary |
 | `done` | Its mission test passed | Its test passed |
 | `dropped` | We decided not to do it | We decided not to do it |
 
@@ -50,14 +50,23 @@ missions/
 ## Running the queue
 
 1. Take the first task in the queue that is not `done` or `dropped`. Only one task is `in progress` at a time.
-2. Set it to `in progress`, along with the mission, and do what the task file says.
-3. Run its test. Write the result in the task's log, including failures.
+2. Set it to `in progress`, along with the mission, and do what the task file says. Keep its [diary](#the-diary) from the start.
+3. Run its test. Write the result in the task's diary, including failures.
 4. If it passed, set the task to `done`, then commit and push it (see below), and take the next one. If it can't continue, set it to `blocked`, write why, and tell the user. Do not skip ahead unless the user says so.
 5. When no task is left, run the mission test. If it passes, set the mission to `done` and update the plan.
 
+### The diary
+
+Every task file ends with a `Diary`. A new task starts with a blank one, which says `Nothing yet.`
+
+- Write in it while you work, not only at the end, under the date.
+- Note what was tried, what failed or surprised us, what was decided and why, and the test results.
+- When the user does the task, the agent writes down what they report.
+- Keep it short, and do not rewrite old entries: add a new one that corrects them.
+
 ### Push after every task
 
-When a task is `done`, commit its changes, including the task log and the statuses, and push them to `main` on GitHub. Use one commit per task, with the mission and task number in the message, such as `Phase 1, task 03: write the wiring guide`. The user approved this on 2026-12-24, so do not ask again.
+When a task is `done`, commit its changes, including the task diary and the statuses, and push them to `main` on GitHub. Use one commit per task, with the mission and task number in the message, such as `Phase 1, task 03: write the wiring guide`. The user approved this on 2026-12-24, so do not ask again.
 
 - Check first that nothing private goes along: no secrets, and no photos that contain a location.
 - If the push fails, tell the user. Never force it.

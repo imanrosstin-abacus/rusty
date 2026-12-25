@@ -26,6 +26,6 @@ Notice when Rusty is picked up, or when the temperature drops fast, and choose a
 3. Do it again at once: `being_held` changes, but there is no second sentence.
 4. Lift the breadboard while keeping it level, 5 times. Write down how often it is noticed: a tilt switch may miss this. If it does, ask the user whether to add the SW-420 vibration sensor we own.
 
-## Log
+## Diary
 
 Nothing yet.

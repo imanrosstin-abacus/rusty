@@ -18,6 +18,6 @@
 
 1. <exact command or action>: <expected result>
 
-## Log
+## Diary
 
-<Dated notes while working: test results, decisions, why it is blocked or dropped.>
+Nothing yet.

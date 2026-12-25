@@ -24,6 +24,6 @@ Build the circuit on the breadboard by following `design/wiring/phase-1-sense.md
 1. Watch the serial output as in task 02: the heartbeat still arrives every 10 seconds.
 2. Touch the parts after 5 minutes: nothing is hot.
 
-## Log
+## Diary
 
 Nothing yet.

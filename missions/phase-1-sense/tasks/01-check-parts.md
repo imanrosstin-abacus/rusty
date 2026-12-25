@@ -42,14 +42,14 @@ Cropped from the user's [photos](../../../logistics/raw/photos/overview.jpg) of 
 ## Done when
 
 - [x] The contents of the kits are in the inventory
-- [x] The pin labels are in the log below, except the SR501, which has none
+- [x] The pin labels are in the diary below, except the SR501, which has none
 - [x] Missing parts are on the wishlist, or there are none
 
 ## Test
 
 1. Compare the parts on the table with the updated inventory: every sensor, a breadboard, enough wires and a USB data cable are there.
 
-## Log
+## Diary
 
 **2026-12-24: the user sent photos** ([overview](../../../logistics/raw/photos/overview.jpg), [sensors 1](../../../logistics/raw/photos/sensors-1.jpg), [2](../../../logistics/raw/photos/sensors-2.jpg), [3](../../../logistics/raw/photos/sensors-3.jpg), [ESP32](../../../logistics/raw/photos/esp32.jpg), [LM393](../../../logistics/raw/photos/lm393-light.jpg)). Pins are listed in the order printed on the board.
 

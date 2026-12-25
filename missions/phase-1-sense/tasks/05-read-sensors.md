@@ -23,6 +23,6 @@ Add the three sensors to the firmware, at the rates in the [design](../../../des
 2. Cover the light sensor and tip the tilt switch: both show up, and tilt within a second.
 3. With the power off, disconnect the DHT11, then start again: temperature and humidity are reported as failed, and the rest keeps arriving.
 
-## Log
+## Diary
 
 Nothing yet.

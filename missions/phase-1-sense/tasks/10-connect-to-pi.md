@@ -26,6 +26,6 @@ Move the ESP32 from the Mac to the Pi and deploy. The container has no access to
 3. Restart the Pi with the ESP32 unplugged: `/health` answers. Plug it in: values arrive.
 4. `vcgencmd get_throttled` an hour later: still `0x0`.
 
-## Log
+## Diary
 
 Nothing yet.
