@@ -24,4 +24,6 @@ Make the values match the room. The DHT11 is only accurate to ±2 °C and also p
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- First comparison, before this task has started: the user reports that the DHT11 matches a Google Nest thermometer exactly. The two were about 8 metres apart in the same closed room. The DHT11 showed 23 to 25 °C that afternoon. So no correction is needed for now.
+- Still to do: compare with the Pi running next to the DHT11, because its heat can raise the reading, and at another time of day. Then set the light threshold.

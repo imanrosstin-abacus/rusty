@@ -22,7 +22,7 @@ Tasks 01 to 09 need only the Mac, the ESP32 and the sensors, so they can start b
 - A USB hub or adapter to connect the ESP32 to the Mac: the user has one.
 - 20 jumper wires: owned. The wiring needs 19.
 - Before task 10: the new power supply, still on the wishlist, and phase 0 done.
-- Before task 11: a room thermometer.
+- Before task 11: a room thermometer. The user has a Google Nest.
 
 ## Task queue
 
