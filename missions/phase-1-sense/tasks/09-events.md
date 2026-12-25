@@ -28,4 +28,8 @@ Notice when Rusty is picked up, or when the temperature drops fast, and choose a
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- Picked up means that the tilt switch goes from 1 to 0. It is handled as soon as the line arrives.
+- A fast drop means 3 °C or more below the average of 30 to 35 minutes ago, in 3 readings in a row. The DHT11 jumps by 1 °C on its own.
+- A drop is said once, and counts again only after the temperature has recovered. An event during the 10 quiet minutes is dropped, not saved for later.
+- Test 1: pass, 83 tests.

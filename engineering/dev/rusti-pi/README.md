@@ -17,6 +17,7 @@ Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to tex
 | Store the readings in SQLite | Done |
 | Serve the stored readings | Done: `GET /readings` |
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
+| Notice being picked up, and a fast temperature drop | Done. The sentence goes to the log until there is a speaker |
 | Voice conversation | Planned |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
@@ -102,6 +103,7 @@ Environment variables:
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
+- `app/events.py`: notices events, and chooses a sentence. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32
 - `tests`, `requirements-dev.txt`: the automatic tests, and what they need

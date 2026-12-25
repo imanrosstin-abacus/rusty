@@ -16,6 +16,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import AwareDatetime
 
+from .events import Events
 from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
 from .store import Store
@@ -53,9 +54,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             os.getenv("TEMPERATURE_CORRECTION") or Settings.temperature_correction),
     ))
 
+    events = Events(store)
+
     def on_reading(reading: Reading) -> None:
         surroundings.add(reading)
         store.add(reading)
+        events.add(reading)
 
     reader = None
     if simulated == "1":
