@@ -24,4 +24,7 @@ Replace the estimates in the [design](../../../design/phase-2-talk.md) with meas
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- Delay, from the log of 16 questions in three conversations: 1.3 seconds on average, at most 1.6, including the 0.6 seconds of silence. Well under 3 seconds.
+- Cost, from our own count: 7 questions and answers cost US$0.0019. The comparison with Groq's usage page is still to do.
+- Still to do with the user: distance, and a day of household noise.

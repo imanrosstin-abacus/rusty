@@ -33,9 +33,9 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [02 Let Rusty speak](tasks/02-speak.md) | agent | done |
 | [03 Understand speech](tasks/03-understand.md) | agent | done |
 | [04 Answer with the sensors](tasks/04-answer.md) | agent | done |
-| [05 Listen for the wake word](tasks/05-wake-word.md) | agent | in progress |
+| [05 Listen for the wake word](tasks/05-wake-word.md) | agent | done |
 | [06 Hold a conversation](tasks/06-conversation.md) | agent | done |
-| [07 Measure it](tasks/07-measure.md) | user | todo |
+| [07 Measure it](tasks/07-measure.md) | user | in progress |
 
 ## Mission test
 

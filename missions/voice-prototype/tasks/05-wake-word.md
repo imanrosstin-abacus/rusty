@@ -14,7 +14,7 @@ Rusty listens all the time, but nothing leaves the Mac before it hears "Hey Jarv
 
 ## Done when
 
-- [ ] The wake word is heard, and nothing else reaches Groq
+- [x] The wake word is heard, and nothing else reaches Groq
 
 ## Test
 
@@ -31,3 +31,6 @@ Rusty listens all the time, but nothing leaves the Mac before it hears "Hey Jarv
 - Second "Hey Jarvis": heard, score 0.60, closer to the threshold of 0.5.
 - Third: heard, score 0.61. Almost heard 54 seconds before, with 0.47. If that was the user, 0.5 is too strict. Tests 2 and 3 decide it.
 - The user confirms that the 0.47 was a missed "Hey Jarvis". The threshold is now 0.4, and scores from 0.1 are logged. Tests 2 and 3 must show whether that is right.
+- Test 2, asked for 10 tries, nobody counted them: 12 heard, with scores of 0.41 to 1.00, and at most 2 missed (0.23 and 0.25). Four of the 12 were under 0.5. The user: "LGTM honestly". So 12 of 12 to 12 of 14, which can be just under the 9 in 10 of the test. Task 07 repeats it with a count.
+- Test 3, 11 minutes of carrying on as normal: no false wake-up, highest score 0.24. We don't know how much was said in that time.
+- The threshold stays at 0.4.

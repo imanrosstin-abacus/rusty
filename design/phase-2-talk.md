@@ -16,15 +16,15 @@
 
 ## Calculations: delay
 
-| Step | Estimate |
-| --- | --- |
-| Silence that shows you finished speaking | 0.6 s |
-| Speech to text | 0.5 s |
-| Language model, first sentence | 1.0 s |
-| Piper speaks that sentence | 0.8 s |
-| **Total** | **2.9 s** |
+| Step | Estimate for the Pi | Measured on the Mac |
+| --- | --- | --- |
+| Silence that shows you finished speaking | 0.6 s | 0.6 s |
+| Speech to text | 0.5 s | 0.27 s |
+| Language model, the whole answer | 1.0 s | 0.34 s |
+| Piper prepares the first sentence | 0.8 s | 0.08 s |
+| **Total** | **2.9 s** | **1.3 s, at most 1.6 s** |
 
-These are estimates, not measurements, and leave almost no margin. Two things help: start speaking after the first sentence, and play a short sound at once so the wait feels shorter.
+Measured on 2026-12-25: the average of 16 questions in three conversations. The Groq steps should take about as long on the Pi, which leaves about 1.8 s for Piper there. Playing the sound adds a little that is not measured.
 
 **The least certain step is Piper on a Pi 3B.** We found no published benchmark. Measure it before buying anything else for this phase.
 
@@ -34,9 +34,12 @@ These are estimates, not measurements, and leave almost no margin. Two things he
 | --- | --- |
 | One voice command, Groq | about 0.0003 |
 | 10-turn conversation, Groq with GPT-OSS 20B | about 0.003 |
+| **Measured:** one question and answer, Groq | 0.0003, so 0.003 for 10 turns |
 | 10-turn conversation, Claude Haiku 5.5 | about 0.02, mostly speech to text |
 | 10-turn conversation, Claude Sonnet 5.6 | about 0.05 |
 | No wake word, 16 hours of room sound to speech to text | **7.39 a day** |
+
+The measured cost is counted by our program. It is not compared with Groq's usage page yet. On the free plan it costs nothing, but 100 requests a day for each model allow only about 100 questions a day.
 
 This confirms the rule in the [rusty-pi README](../engineering/dev/rusti-pi/README.md): the wake word must run on the Pi. The model figures leave out thinking tokens, so keep the effort setting low.
 
