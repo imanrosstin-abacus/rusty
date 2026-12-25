@@ -1,6 +1,16 @@
 # QA
 
-How we check that rusty-pi works. There are no automated unit tests yet.
+How we check that rusty-pi works.
+
+## Automatic tests
+
+From the project root. They need no ESP32 and no Docker:
+
+```bash
+engineering/qa/test.sh
+```
+
+The first run installs what they need in `engineering/dev/rusti-pi/.venv`. Extra arguments go to pytest, such as `-k simulator`. They must pass before a deployment.
 
 ## Sanity tests
 

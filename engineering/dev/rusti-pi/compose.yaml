@@ -8,6 +8,9 @@ services:
     restart: unless-stopped
     ports:
       - "8000:8000"
+    environment:
+      # 1 invents readings, for developing without the board. Never use it on Rusty.
+      ESP32_SIMULATED: ${ESP32_SIMULATED:-0}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
       interval: 10s

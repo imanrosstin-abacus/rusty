@@ -27,4 +27,9 @@ rusty-pi reads the JSON lines and keeps the latest value of each sensor in memor
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- `/health` now also says whether the ESP32 is connected. The status stays `ok` without one, or a loose cable would make a deployment roll back.
+- Broken lines are logged at most 5 times a minute. After opening the port, the Mac can replay a lot of old text.
+- A line can arrive in two parts, so the reader joins them.
+- The code also runs on Python 3.9, because the Mac has that version. The container has 3.12.
+- Test 1: pass. 43 tests, on Python 3.9 and 3.13.
