@@ -6,6 +6,7 @@ import types
 import numpy as np
 import pytest
 
+from rusty_voice import speech
 from rusty_voice.speech import Loudspeaker, Speaker, piper
 
 
@@ -61,12 +62,12 @@ def test_missing_voice_is_explained():
 
 
 class Stream:
-    """Plays 100 frames each time someone looks."""
+    """Plays 100 frames each time someone looks. It starts full of silence, as on the Mac."""
 
     opened = 0
 
     def __init__(self, rate, **_):
-        self.samplerate, self.waiting, self.most, self.written = rate, 0, 0, 0
+        self.samplerate, self.waiting, self.most, self.written = rate, 1000, 0, 0
         self.on_write, self.closed = lambda: None, False
         Stream.opened += 1
 
@@ -92,6 +93,7 @@ class Stream:
 def play(monkeypatch):
     monkeypatch.setitem(sys.modules, "sounddevice", types.SimpleNamespace(OutputStream=Stream))
     monkeypatch.setattr(Stream, "opened", 0)
+    monkeypatch.setattr(speech, "STEADY_S", 0.05)
     return Loudspeaker()
 
 
@@ -100,6 +102,7 @@ def test_loudspeaker_plays_all_in_one_stream(play):
     play(np.zeros(500), 10_000)
     stream = play._stream
     assert Stream.opened == 1 and stream.written == 13_000
+    assert play._room == 20_000
     assert stream.waiting == 0  # it returned when everything was heard
     assert stream.most <= 10_000 * Loudspeaker.AHEAD_S + 500
 

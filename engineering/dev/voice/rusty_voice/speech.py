@@ -32,6 +32,9 @@ def piper(name: str = DEFAULT_VOICE) -> Synthesize:
     return lambda text: ((c.audio_float_array, c.sample_rate) for c in voice.synthesize(text))
 
 
+STEADY_S = 0.4  # the room in the sound buffer grows in steps of up to 0.2 s
+
+
 class Loudspeaker:
     """One stream for all sentences, because opening and closing one costs about a second on the Mac.
 
@@ -44,20 +47,21 @@ class Loudspeaker:
         self._stream = None
         self._silenced = threading.Event()
 
-    def _open(self, rate: int):
+    def open(self, rate: int = 22_050):
+        """Takes about a second the first time, so call it when the program starts."""
         import sounddevice
 
         if self._stream is None or self._stream.samplerate != rate:
             self.close()
-            self._stream = sounddevice.OutputStream(rate, channels=1, dtype="float32", latency=0.2)
+            self._stream = sounddevice.OutputStream(rate, channels=1, dtype="float32", latency=0.1)
             self._stream.start()
-            self._room = self._stream.write_available  # when nothing is waiting
+            self._room = self._empty(self._stream)
         return self._stream
 
     def __call__(self, samples: np.ndarray, rate: int) -> None:
         self._silenced.clear()
         try:
-            stream = self._open(rate)
+            stream = self.open(rate)
             samples = np.asarray(samples, np.float32).reshape(-1, 1)
             piece = rate // 20
             for i in range(0, len(samples), piece):
@@ -70,6 +74,19 @@ class Loudspeaker:
         except Exception:
             self.close()  # for example, headphones were unplugged. The next sentence opens a new one
             raise
+
+    @staticmethod
+    def _empty(stream) -> int:
+        """The room in the buffer when nothing is waiting. It starts full of silence, so wait until that is gone."""
+        end = time.monotonic() + 5
+        room, since = 0, time.monotonic()
+        while not room or time.monotonic() - since < STEADY_S:
+            if time.monotonic() > end:
+                raise OSError("the loudspeaker does not play")
+            time.sleep(0.01)
+            if (now := stream.write_available) != room:
+                room, since = now, time.monotonic()
+        return room
 
     def _until_waiting(self, stream, frames: int) -> None:
         """Returns when at most this many frames have not been played yet."""

@@ -17,7 +17,7 @@ from .brain import Brain
 from .groq import Groq, GroqError, read_key
 from .microphone import RATE, Microphone, MicrophoneError, record_sentence, speech_detector
 from .senses import Senses
-from .speech import Speaker, chime, piper
+from .speech import Speaker, chime, loudspeaker, piper
 from .usage import Usage
 from .wake import WakeWord, interruption, wake_name, wake_word
 
@@ -134,6 +134,7 @@ def main() -> None:
         groq = Groq(read_key(), usage=Usage())
         word, stop_word = wake_word(), interruption()
         score, speaker = speech_detector(), Speaker(piper())
+        loudspeaker.open()
         with Microphone() as microphone:
             conversation = Conversation(
                 lambda: record_sentence(microphone.frames(), score),

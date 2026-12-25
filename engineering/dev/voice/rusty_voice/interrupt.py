@@ -8,7 +8,7 @@ import logging
 import time
 
 from .microphone import Microphone, MicrophoneError
-from .speech import Speaker, piper
+from .speech import Speaker, loudspeaker, piper
 from .talk import say_unless_interrupted
 from .wake import WAIT, interruption, wake_name
 
@@ -27,6 +27,7 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s: %(message)s")
     logging.getLogger("rusty.wake").setLevel(logging.INFO)
     word, speaker = interruption(), Speaker(piper())
+    loudspeaker.open()
     words = f'"{wake_name()}"' + (' or "wait wait wait"' if WAIT.exists() else "")
     print(f"Say {words} while Rusty speaks.", flush=True)
     try:
