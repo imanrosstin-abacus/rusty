@@ -12,32 +12,24 @@ Prices were checked on 2026-12-24, before tax and shipping. **est** marks our ow
 
 ### Phase 0: Healthy Pi
 
-| Item | Qty | Each | Where |
-| --- | --- | --- | --- |
-| Micro USB power supply, 5.1 V 2.5 A | 1 | $9.95 | [PiShop.ca](https://www.pishop.ca/product/micro-usb-power-supply-5-1v-2-5a-ul-listed-new-design/) |
+Everything is [ordered](./ordered.md).
 
 ### Phase 1: Sense
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| 1 kΩ resistors, pack of 25 (two in series make 2 kΩ) | 1 | $1.95 | [PiShop.ca](https://www.pishop.ca/product/resistor-1k-ohm-16-watt-pth-pack-of-25/) |
 | Female to female jumper wires, 20 cm, pack of 10 | 2 | $1.00 | Local maker store, in person |
 
 ### Phase 2: Talk
 
-| Item | Qty | Each | Where |
-| --- | --- | --- | --- |
-| Mini USB microphone | 1 | $8.95 | [PiShop.ca](https://www.pishop.ca/product/mini-usb-microphone/) |
-| Mini USB speaker | 1 | $18.95 | [PiShop.ca](https://www.pishop.ca/product/mini-external-usb-stereo-speaker/) |
+Everything is [ordered](./ordered.md).
 
 ### Phase 3: Drive
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | MG996R servo, 360° continuous version | 2 | $11.99 | [Canada Robotix](https://www.canadarobotix.com/products/3055) |
-| Battery module, Waveshare UPS Module 3S, with charger | 1 | $30.95 | [PiShop.ca](https://www.pishop.ca/product/uninterruptible-power-supply-module-supports-charging-and-power-output-at-the-same-time-3s-5v-5a-output/) |
 | 18650 cell, 2600 mAh or more, known brand, flat top, under 67 mm long | 3 | ~$12 est | Battery shop |
-| 5 V 3 A regulator (UBEC) for the servos | 1 | $14.94 | [PiShop.ca](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/) |
 | LEGO wheels with tyres, 81.6 mm, pair | 1 | ~$12 est | Canadian LEGO parts seller, or your own LEGO |
 | Swivel caster, 40 mm wheel | 1 | ~$6 est | Hardware store |
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
@@ -63,13 +55,13 @@ Prices were checked on 2026-12-24, before tax and shipping. **est** marks our ow
 
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
-| Phase 0: Healthy Pi | 9.95 | – |
-| Phase 1: Sense | 3.95 | – |
-| Phase 2: Talk | 27.90 | – |
-| Phase 3: Drive | 82.07 | 69.00 |
+| Phase 0: Healthy Pi | – | – |
+| Phase 1: Sense | 2.00 | – |
+| Phase 2: Talk | – | – |
+| Phase 3: Drive | 36.18 | 69.00 |
 | Phase 4: Self-drive | 125.52 | – |
 | Phase 5: Be aware | 55.99 | – |
-| **All phases** | **305.38** | **69.00** |
+| **All phases** | **219.69** | **69.00** |
 
 ## Buy only if needed
 

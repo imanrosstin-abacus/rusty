@@ -42,7 +42,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 [Design](../design/phase-0-healthy-pi.md)
 - Replace the SD card. **Done 2026-12-24.**
 - Deploy rusty-pi with the [deploy script](../engineering/deploy/deploy.md). **Done 2026-12-24.**
-- Replace the power supply. **Waiting for the part.** The Pi is unplugged since 2026-12-24, because it kept warning about low voltage. Before that it also refused SSH connections: check this when it is back.
+- Replace the power supply. **Waiting for the part.** Keep the Pi off until then, because it kept warning about low voltage. A 5 V 3 A power bank with another cable was not enough either: the voltage dropped twice during startup, then stayed stable for 4 minutes. With a shorter cable it was worse: too low for almost all of the first 70 seconds.
 
 **Done when:** `/health` answers from Rusty, and a day of running logs no undervoltage or file system errors.
 
