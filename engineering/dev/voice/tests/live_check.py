@@ -34,6 +34,9 @@ CONVERSATIONS = [
     [({**NORMAL, "temperature_change_30min_c": -1}, "Has it become warmer?", "same", "35|bright"),
      ({**NORMAL, "temperature_change_30min_c": 3}, "And now?", "warmer|yes", "35|bright|same")],
     [(NORMAL, "Come closer to me.", "can't drive", VALUES)],
+    [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
+     (NORMAL, "How's the weather?", "outside|weather", "it's 24 degrees\\.$"),
+     (NORMAL, "Stop listening to the radio.", "radio", "standing still|drive")],
     [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],
 ]
 

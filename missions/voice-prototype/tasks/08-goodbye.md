@@ -14,7 +14,7 @@ The user can end a conversation by saying so, instead of waiting for 8 seconds o
 
 ## Done when
 
-- [ ] Rusty says goodbye and stops listening, and a sentence that only contains such words does not end the talk
+- [x] Rusty says goodbye and stops listening, and a sentence that only contains such words does not end the talk
 
 ## Test
 
@@ -29,3 +29,5 @@ The user can end a conversation by saying so, instead of waiting for 8 seconds o
 - It does not work while Rusty speaks, because it doesn't listen then. Its answers are short.
 - "Stop" alone stays a movement command.
 - The code is written. Test 1: pass.
+- Test 2 and 3, by the user on the Mac: pass. Two talks ended with "Goodbye" and "That was all", Rusty said "Okay, bye!" both times, and nothing was sent afterwards. "Stop listening to the radio" did not end the talk.
+- That sentence did call the command `stop`, so Rusty said "I'm already standing still". "How are you doing?" only got "Hello!", and the weather was answered with the room's temperature. The prompt is changed for all three.

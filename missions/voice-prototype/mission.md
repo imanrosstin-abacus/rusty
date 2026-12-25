@@ -35,8 +35,8 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [05 Listen for the wake word](tasks/05-wake-word.md) | agent | done |
 | [06 Hold a conversation](tasks/06-conversation.md) | agent | done |
 | [07 Measure it](tasks/07-measure.md) | user | todo |
-| [08 End a talk by voice](tasks/08-goodbye.md) | agent | in progress |
-| [09 Train "Hey Rusty"](tasks/09-hey-rusty.md) | user | todo |
+| [08 End a talk by voice](tasks/08-goodbye.md) | agent | done |
+| [09 Train "Hey Rusty"](tasks/09-hey-rusty.md) | user | in progress |
 
 ## Mission test
 
