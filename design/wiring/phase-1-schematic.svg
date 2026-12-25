@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" width="1000" height="670" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Schematic for phase 1">
+<rect width="1000" height="670" fill="#fff"/>
+<text x="500" y="34" font-size="20" text-anchor="middle" fill="#111" font-weight="bold">Schematic: what is connected to what</text>
+<rect x="640" y="100" width="220" height="480" rx="6" fill="#eef2f7" stroke="#333"/>
+<text x="765" y="330" font-size="22" text-anchor="middle" fill="#111" font-weight="bold">ESP32</text>
+<text x="765" y="352" font-size="12" text-anchor="middle" fill="#555">powered over USB</text>
+<polyline points="750,100 750,78" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="734,78 766,78" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="772" y="82" font-size="12" text-anchor="start" fill="#d11a1a" font-weight="bold">3.3 V</text>
+<text x="750" y="118" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">3V3</text>
+<polyline points="750,580 750,594" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="734" y1="594" x2="766" y2="594" stroke="#111" stroke-width="3"/>
+<line x1="740" y1="600" x2="760" y2="600" stroke="#111" stroke-width="3"/>
+<line x1="746" y1="606" x2="754" y2="606" stroke="#111" stroke-width="3"/>
+<text x="750" y="572" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">GND</text>
+<rect x="120" y="100" width="220" height="100" rx="6" fill="#f6f5f0" stroke="#333"/>
+<text x="136" y="148" font-size="17" text-anchor="start" fill="#111" font-weight="bold">KY-018</text>
+<text x="136" y="166" font-size="12" text-anchor="start" fill="#555">light, analog</text>
+<polyline points="230,100 230,78" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214,78 246,78" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="252" y="82" font-size="12" text-anchor="start" fill="#d11a1a" font-weight="bold">3.3 V</text>
+<text x="230" y="116" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">middle</text>
+<polyline points="230,200 230,214" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="214" y1="214" x2="246" y2="214" stroke="#111" stroke-width="3"/>
+<line x1="220" y1="220" x2="240" y2="220" stroke="#111" stroke-width="3"/>
+<line x1="226" y1="226" x2="234" y2="226" stroke="#111" stroke-width="3"/>
+<text x="230" y="194" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">-</text>
+<text x="332" y="154" font-size="13" text-anchor="end" fill="#111" font-weight="bold">S</text>
+<polyline points="340,150 640,150" fill="none" stroke="#1f5fd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="490" y="142" font-size="12" text-anchor="middle" fill="#1f5fd0">ADC input</text>
+<text x="648" y="154" font-size="13" text-anchor="start" fill="#111" font-weight="bold">34</text>
+<rect x="120" y="280" width="220" height="100" rx="6" fill="#f6f5f0" stroke="#333"/>
+<text x="136" y="328" font-size="17" text-anchor="start" fill="#111" font-weight="bold">Tilt switch</text>
+<text x="136" y="346" font-size="12" text-anchor="start" fill="#555">digital</text>
+<polyline points="230,280 230,258" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214,258 246,258" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="252" y="262" font-size="12" text-anchor="start" fill="#d11a1a" font-weight="bold">3.3 V</text>
+<text x="230" y="296" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">VCC</text>
+<polyline points="230,380 230,394" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="214" y1="394" x2="246" y2="394" stroke="#111" stroke-width="3"/>
+<line x1="220" y1="400" x2="240" y2="400" stroke="#111" stroke-width="3"/>
+<line x1="226" y1="406" x2="234" y2="406" stroke="#111" stroke-width="3"/>
+<text x="230" y="374" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">GND</text>
+<text x="332" y="334" font-size="13" text-anchor="end" fill="#111" font-weight="bold">DO</text>
+<polyline points="340,330 640,330" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="490" y="322" font-size="12" text-anchor="middle" fill="#d97706">digital input</text>
+<text x="648" y="334" font-size="13" text-anchor="start" fill="#111" font-weight="bold">14</text>
+<rect x="120" y="460" width="220" height="100" rx="6" fill="#f6f5f0" stroke="#333"/>
+<text x="136" y="508" font-size="17" text-anchor="start" fill="#111" font-weight="bold">DHT11</text>
+<text x="136" y="526" font-size="12" text-anchor="start" fill="#555">temperature, humidity</text>
+<polyline points="230,460 230,438" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214,438 246,438" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="252" y="442" font-size="12" text-anchor="start" fill="#d11a1a" font-weight="bold">3.3 V</text>
+<text x="230" y="476" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">+</text>
+<polyline points="230,560 230,574" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="214" y1="574" x2="246" y2="574" stroke="#111" stroke-width="3"/>
+<line x1="220" y1="580" x2="240" y2="580" stroke="#111" stroke-width="3"/>
+<line x1="226" y1="586" x2="234" y2="586" stroke="#111" stroke-width="3"/>
+<text x="230" y="554" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">-</text>
+<text x="332" y="514" font-size="13" text-anchor="end" fill="#111" font-weight="bold">out</text>
+<polyline points="340,510 640,510" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="490" y="502" font-size="12" text-anchor="middle" fill="#15803d">digital, two-way</text>
+<text x="648" y="514" font-size="13" text-anchor="start" fill="#111" font-weight="bold">4</text>
+<text x="500" y="650" font-size="13" text-anchor="middle" fill="#555">All points marked 3.3 V are connected to each other, and so are all ground symbols.</text>
+</svg>

@@ -10,12 +10,9 @@ All sensors are in the [inventory](../logistics/inventory.md).
 
 | Fact | Sensor | Read every |
 | --- | --- | --- |
-| Temperature, and its trend | BMP280 | 10 s |
+| Temperature, and its trend | DHT11 | 10 s |
 | Humidity | DHT11 | 10 s |
-| Air pressure, and its trend | BMP280 | 10 s |
-| Bright or dark | LM393 light sensor | 10 s |
-| Someone moved nearby | SR501, only when parked | At once |
-| Someone touched Rusty | TTP223B | At once |
+| Bright or dark | KY-018 light sensor | 10 s |
 | Picked up or tipped over | Tilt switch | At once |
 
 Phase 4 adds free space around Rusty. Phase 5 adds who is there and where.
@@ -27,19 +24,19 @@ There are three ways. Keeping them apart is the main design decision here:
 1. **Summary with every message.** rusty-pi adds a short text, about 100 tokens:
 
    ```json
-   {"time": "Thu 21:40", "temperature_c": 18.2, "temperature_change_30min_c": -3.1,
-    "humidity_pct": 41, "light": "dark", "last_motion_s": 12, "being_held": false}
+   {"time": "Thu 21:40", "temperature_c": 18, "temperature_change_30min_c": -3,
+    "humidity_pct": 41, "light": "dark", "being_held": false}
    ```
 
 2. **A tool for details.** The agent calls `get_history(sensor, hours)` for questions such as "was it colder last night?"
-3. **Events.** "Picked up", "touched" or a fast temperature drop can make Rusty speak first. These replies are fixed sentences, so they cost nothing and need no internet. At most one every 10 minutes.
+3. **Events.** "Picked up" or a fast temperature drop can make Rusty speak first. These replies are fixed sentences, so they cost nothing and need no internet. At most one every 10 minutes.
 
 ## Bottlenecks
 
 - **Meaning, not data.** Sending raw readings wastes tokens, and a small model reads trends badly. rusty-pi therefore works out trends and words such as "dark" itself.
 - **Old readings.** A value older than 60 seconds is sent as `unknown`, so that the agent does not state something false.
-- **Accuracy.** The DHT11 is only accurate to ±2 °C. Temperature comes from the BMP280, and the DHT11 gives only humidity.
-- **Rusty's own heat.** The BMP280 sits outside at the front, away from the Pi. Compare it with a room thermometer and store the difference.
+- **Accuracy.** The DHT11 is only accurate to ±2 °C. That is enough for "is it cold in here?", but not for small changes. Our BMP280 is more accurate and also measures air pressure, but its pins need soldering, so it is left out for now.
+- **Rusty's own heat.** The DHT11 sits outside at the front, away from the Pi. Compare it with a room thermometer and store the difference.
 - **Storage** is not a problem: about 1.7 MB a day.
 
 ## Options
@@ -53,20 +50,22 @@ There are three ways. Keeping them apart is the main design decision here:
 
 ## Wiring (one ESP32, also used in phases 3 and 4)
 
+To connect the sensors, follow the [wiring guide](wiring/phase-1-sense.md).
+
 | Pin | Connects to |
 | --- | --- |
-| 21, 22 | I2C bus 1: BMP280, motion sensor, left drop sensor |
+| 21, 22 | I2C bus 1, from phase 4: motion sensor, left drop sensor |
 | 32, 33 | I2C bus 2: right drop sensor |
 | 25, 26 | Left and right servo |
 | 19 / 18 | HC-SR04 trigger / echo |
 | 4 | DHT11 |
 | 34 | Light sensor (analog) |
-| 27 | Touch |
+| 27 | Free. Was the touch sensor, which is lost |
 | 14 | Tilt switch |
-| 35 | SR501 motion |
+| 35 | Free. Was the SR501 motion sensor, left out because its pins have no labels |
 | 23 | Senses the motor stop switch |
 
-- This uses 14 pins and avoids the ones that affect how the ESP32 starts. The second ESP32 is a spare.
+- This uses 12 pins and avoids the ones that affect how the ESP32 starts. The second ESP32 is a spare.
 - **HC-SR04 echo is 5 V, and the ESP32 accepts 3.3 V.** Use a divider of 1 kΩ and 2 kΩ.
 - Analog inputs work only on pins 32 to 39 while Wi-Fi is on.
 

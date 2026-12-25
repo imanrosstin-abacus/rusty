@@ -16,7 +16,7 @@ Build the circuit on the breadboard by following `design/wiring/phase-1-sense.md
 
 ## Done when
 
-- [ ] All six sensors are connected as in the guide
+- [ ] All three sensors are connected as in the guide
 - [ ] The ESP32 still starts, and nothing gets hot
 
 ## Test

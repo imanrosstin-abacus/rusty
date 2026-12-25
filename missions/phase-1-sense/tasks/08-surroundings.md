@@ -8,7 +8,7 @@ Add `GET /surroundings`, the short summary that the chat agent will get with eve
 
 ## Steps
 
-1. Return the fields from the design. Add air pressure, its trend and the last touch, which the design lists as facts but leaves out of its example.
+1. Return the fields from the design.
 2. Work out the 30-minute changes from the stored readings, so that they survive a restart. With less than 30 minutes of history, the change is `unknown`.
 3. Report any value older than 60 seconds as `unknown`, including `being_held`.
 4. Show the local time. The container runs in UTC, so set the time zone in `compose.yaml`.

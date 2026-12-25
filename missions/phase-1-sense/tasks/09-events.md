@@ -4,11 +4,11 @@
 
 ## Description
 
-Notice when Rusty is picked up, touched, or when the temperature drops fast, and choose a fixed sentence for it. Rusty has no speaker until phase 2, so for now the sentence goes to the log.
+Notice when Rusty is picked up, or when the temperature drops fast, and choose a fixed sentence for it. Rusty has no speaker until phase 2, so for now the sentence goes to the log.
 
 ## Steps
 
-1. Detect the three events. Picked up and touched are handled as soon as the line arrives, not at the next batch.
+1. Detect the two events. The DHT11 is coarse, so choose a temperature drop that its normal jumps can't reach. Picked up is handled as soon as the line arrives, not at the next batch.
 2. Pick a fixed sentence for each event, without a language model.
 3. Allow at most one sentence every 10 minutes, across all events. The summary still updates every time.
 4. Keep the output in one place, so that phase 2 can send it to the speaker instead of the log.
@@ -16,7 +16,7 @@ Notice when Rusty is picked up, touched, or when the temperature drops fast, and
 
 ## Done when
 
-- [ ] Each of the three events is detected and has a sentence
+- [ ] Both events are detected and have a sentence
 - [ ] The 10-minute limit works
 
 ## Test

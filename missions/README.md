@@ -10,7 +10,7 @@ Missions are worked on from top to bottom. This table is the only place that hol
 
 | Mission | Goal | Status |
 | --- | --- | --- |
-| [Phase 1: Sense](phase-1-sense/mission.md) | Know the conditions around Rusty, and sum them up for a chat agent | todo |
+| [Phase 1: Sense](phase-1-sense/mission.md) | Know the conditions around Rusty, and sum them up for a chat agent | in progress |
 
 ## Structure
 
@@ -52,8 +52,15 @@ missions/
 1. Take the first task in the queue that is not `done` or `dropped`. Only one task is `in progress` at a time.
 2. Set it to `in progress`, along with the mission, and do what the task file says.
 3. Run its test. Write the result in the task's log, including failures.
-4. If it passed, set the task to `done` and take the next one. If it can't continue, set it to `blocked`, write why, and tell the user. Do not skip ahead unless the user says so.
+4. If it passed, set the task to `done`, then commit and push it (see below), and take the next one. If it can't continue, set it to `blocked`, write why, and tell the user. Do not skip ahead unless the user says so.
 5. When no task is left, run the mission test. If it passes, set the mission to `done` and update the plan.
+
+### Push after every task
+
+When a task is `done`, commit its changes, including the task log and the statuses, and push them to `main` on GitHub. Use one commit per task, with the mission and task number in the message, such as `Phase 1, task 03: write the wiring guide`. The user approved this on 2026-12-24, so do not ask again.
+
+- Check first that nothing private goes along: no secrets, and no photos that contain a location.
+- If the push fails, tell the user. Never force it.
 
 ## Changing the queue
 

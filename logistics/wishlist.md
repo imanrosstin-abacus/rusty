@@ -82,7 +82,7 @@ Prices were checked on 2026-12-24, before tax and shipping. **est** marks our ow
 
 ## Before you buy
 
-- Check what the two ESP32 starter kits contain. They probably include resistors and jumper wires.
+- The ESP32 kits contained no resistors or jumper wires. The sensor kit came with some jumper wires.
 - Buy phase by phase. Later choices depend on what the earlier tests show.
 - PiShop.ca also sells 18650 cells ($12.95) and the camera ($50.95), but both were out of stock when checked.
 - Buy 18650 cells only from a shop you trust. Fakes are common, and bad cells can catch fire.

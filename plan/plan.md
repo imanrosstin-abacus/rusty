@@ -27,7 +27,7 @@ Based on the [inventory](../logistics/inventory.md):
 - **The Pi 3B is small** (1 GB of memory). Heavy work, such as speech recognition and mapping, runs on an external API or the development machine.
 - **The Pi has no analog inputs.** The ESP32 does, so it should read the sensors.
 
-The contents of the two ESP32 starter kits are not itemized in the inventory. Check them before buying anything.
+The two ESP32 kits turned out to hold only the boards. We own three breadboards, but no resistors.
 
 ## Proposed split of work
 
@@ -42,14 +42,14 @@ The contents of the two ESP32 starter kits are not itemized in the inventory. Ch
 [Design](../design/phase-0-healthy-pi.md)
 - Replace the SD card. **Done 2026-12-24.**
 - Deploy rusty-pi with the [deploy script](../engineering/deploy/deploy.md). **Done 2026-12-24.**
-- Replace the power supply. **Waiting for the part.**
+- Replace the power supply. **Waiting for the part.** The Pi is unplugged since 2026-12-24, because it kept warning about low voltage. Before that it also refused SSH connections: check this when it is back.
 
 **Done when:** `/health` answers from Rusty, and a day of running logs no undervoltage or file system errors.
 
 ### Phase 1: Sense
 [Design](../design/phase-1-sense.md)
 - Connect one ESP32 to the Pi over USB.
-- Read temperature, humidity, air pressure, light, movement, touch and tilt.
+- Read temperature, humidity, light and tilt.
 - Store the readings in SQLite, and give the chat agent a short summary with every message.
 
 **Done when:** `/surroundings` gives a correct summary, and it reacts when someone picks Rusty up.
@@ -101,7 +101,7 @@ The contents of the two ESP32 starter kits are not itemized in the inventory. Ch
 ### Phase 6: Remember people
 [Design](../design/phase-6-remember-people.md)
 - Recognize people and start conversations, with a profile and conversation log for each person.
-- Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still.
+- Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still, and we must first find out which of its pins is which.
 
 Before storing faces or conversations, decide who has to agree to it, where the data is kept and how to delete it.
 

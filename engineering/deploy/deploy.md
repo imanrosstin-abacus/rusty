@@ -8,7 +8,7 @@ engineering/deploy/deploy.sh
 
 It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. All the code to deploy lives in [../dev](../dev).
 
-> **Status, 2026-12-24:** rusty-pi runs on Rusty. The Pi still logs undervoltage and slows down until its new power supply arrives.
+> **Status, 2026-12-24:** rusty-pi is deployed, but the Pi is unplugged because of low voltage. Do not deploy until its new power supply is installed.
 
 ## Requirements
 
@@ -65,8 +65,23 @@ To see what is running on Rusty:
 ssh iman@rusty 'cd rusty-pi && docker compose ps && docker compose logs --tail 50'
 ```
 
+## Deploying to the ESP32
+
+The [ESP32 firmware](../dev/esp32/README.md) has its own command. Connect the ESP32 to this machine over USB first:
+
+```bash
+engineering/deploy/deploy-esp32.sh
+```
+
+It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and checks that it reports the version it just got. The command exits with 0 only if every step worked. The first run also installs PlatformIO and the compiler, which can take 10 minutes.
+
+- With more than one USB serial device, choose the ESP32: `ESP32_PORT=/dev/cu.usbserial-0001 engineering/deploy/deploy-esp32.sh`
+- There is no rollback. If a new version does not work, check out the previous code and run the script again.
+- `no ESP32 found` usually means a loose plug, or a cable that only charges.
+
 ## Files
 
 - `install-docker.sh`: runs on Rusty, once per fresh OS
+- `deploy-esp32.sh`: runs on the development machine, for the ESP32
 - `deploy.sh`: runs on the development machine
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.

@@ -17,3 +17,11 @@ __pycache__/
 # Local data
 *.db
 *.sqlite*
+
+# Original phone photos: they contain the location where they were taken.
+# Clean copies are in logistics/raw/photos.
+/logistics/raw/*.HEIC
+/logistics/raw/*.jpg
+
+# ESP32 build output
+.pio/

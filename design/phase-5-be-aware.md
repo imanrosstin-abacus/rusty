@@ -9,7 +9,7 @@
 | Free space and obstacles all around | Lidar, 10 times a second |
 | Edges and things right in front | Drop sensors and HC-SR04 from phase 4 |
 | Whether a person is there, and where | Camera and lidar (legs) |
-| Temperature, humidity, light, touch, being picked up | Sensors from phase 1 |
+| Temperature, humidity, light, being picked up | Sensors from phase 1 |
 | Which room it is in | A map of the floor (second step) |
 
 This extends the `/surroundings` summary from [phase 1](phase-1-sense.md), which the chat agent already gets with every message. "What's around you?" then gets a real answer.

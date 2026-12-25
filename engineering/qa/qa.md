@@ -35,3 +35,5 @@ Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development 
 | Successful deployment, on the new SD card | Rusty | Pass |
 | Unreachable host stops the deployment | Development machine | Pass |
 | Unknown option is refused | Development machine | Pass |
+| `deploy-esp32.sh`: build, flash and version check | ESP32 on the development machine | Pass |
+| `deploy-esp32.sh`: missing port and unknown option are refused | Development machine | Pass |
