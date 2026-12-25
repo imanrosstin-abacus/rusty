@@ -42,7 +42,9 @@ class Loudspeaker:
 
     def __init__(self) -> None:
         self._stream = None
-        self.    def _open(self, rate: int):
+        self._silenced = threading.Event()
+
+    def _open(self, rate: int):
         import sounddevice
 
         if self._stream is None or self._stream.samplerate != rate:
