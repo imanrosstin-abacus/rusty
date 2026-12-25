@@ -1,10 +1,12 @@
+import sys
 import threading
 import time
+import types
 
 import numpy as np
 import pytest
 
-from rusty_voice.speech import Speaker, piper
+from rusty_voice.speech import Loudspeaker, Speaker, piper
 
 
 def sound(n):
@@ -58,37 +60,70 @@ def test_missing_voice_is_explained():
         piper("xx_XX-nobody-low")
 
 
-def test_loudspeaker_plays_all_and_can_be_silenced(monkeypatch):
-    import sys
-    import types
+class Stream:
+    """Plays 100 frames each time someone looks."""
 
-    from rusty_voice import speech
+    opened = 0
 
-    written, ended = [], []
+    def __init__(self, rate, **_):
+        self.samplerate, self.waiting, self.most, self.written = rate, 0, 0, 0
+        self.on_write, self.closed = lambda: None, False
+        Stream.opened += 1
 
-    class Stream:
-        def __init__(self, *args, **kwargs):
-            pass
+    def start(self):
+        pass
 
-        def __enter__(self):
-            return self
+    def close(self):
+        self.closed = True
 
-        def __exit__(self, *_):
-            pass
+    @property
+    def write_available(self):
+        self.waiting = max(0, self.waiting - 100)
+        return 20_000 - self.waiting
 
-        def write(self, piece):
-            written.append(len(piece))
-            if len(written) == 5:
-                speech.silence()
+    def write(self, piece):
+        self.waiting += len(piece)
+        self.written += len(piece)
+        self.most = max(self.most, self.waiting)
+        self.on_write()
 
-        def stop(self):
-            ended.append("stop")
 
-        def abort(self):
-            ended.append("abort")
-
+@pytest.fixture
+def play(monkeypatch):
     monkeypatch.setitem(sys.modules, "sounddevice", types.SimpleNamespace(OutputStream=Stream))
-    speech.loudspeaker(np.zeros(2500), 20_000)
-    assert sum(written) == 2500 and ended == ["stop"]
-    speech.loudspeaker(np.zeros(20_000), 20_000)
-    assert len(written) == 5 and ended == ["stop", "abort"]
+    monkeypatch.setattr(Stream, "opened", 0)
+    return Loudspeaker()
+
+
+def test_loudspeaker_plays_all_in_one_stream(play):
+    play(np.zeros(12_500), 10_000)
+    play(np.zeros(500), 10_000)
+    stream = play._stream
+    assert Stream.opened == 1 and stream.written == 13_000
+    assert stream.waiting == 0  # it returned when everything was heard
+    assert stream.most <= 10_000 * Loudspeaker.AHEAD_S + 500
+
+
+def test_loudspeaker_can_be_silenced_and_used_again(play):
+    play(np.zeros(500), 10_000)
+    stream = play._stream
+    stream.on_write = play.silence
+    play(np.zeros(10_000), 10_000)
+    assert stream.written == 1000
+    stream.on_write = lambda: None
+    play(np.zeros(1000), 10_000)
+    assert stream.written == 2000 and Stream.opened == 1
+
+
+def test_unplugged_loudspeaker_is_opened_again(play):
+    play(np.zeros(500), 10_000)
+    stream = play._stream
+
+    def unplugged():
+        raise OSError("gone")
+
+    stream.on_write = unplugged
+    with pytest.raises(OSError):
+        play(np.zeros(500), 10_000)
+    play(np.zeros(500), 10_000)
+    assert stream.closed and Stream.opened == 2

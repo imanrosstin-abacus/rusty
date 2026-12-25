@@ -16,8 +16,6 @@ log = logging.getLogger("rusty.speech")
 VOICES = Path(__file__).parent.parent / "voices"
 DEFAULT_VOICE = "en_US-hfc_female-medium"  # chosen by the user
 
-_silenced = threading.Event()
-
 # Text in, one (samples, samples per second) for every sentence out
 Synthesize = Callable[[str], Iterable[tuple[np.ndarray, int]]]
 # Plays the samples, and returns when they have been heard
@@ -34,26 +32,62 @@ def piper(name: str = DEFAULT_VOICE) -> Synthesize:
     return lambda text: ((c.audio_float_array, c.sample_rate) for c in voice.synthesize(text))
 
 
-def loudspeaker(samples: np.ndarray, rate: int) -> None:
-    import sounddevice
+class Loudspeaker:
+    """One stream for all sentences, because opening and closing one costs about a second on the Mac.
 
-    _silenced.clear()
-    samples = np.asarray(samples, np.float32).reshape(-1, 1)
-    piece = rate // 20
-    # A buffer of 0.2 s, because this computer also listens meanwhile. sounddevice.play() ran dry
-    with sounddevice.OutputStream(rate, channels=1, dtype="float32", latency=0.2) as stream:
-        for i in range(0, len(samples), piece):
-            if _silenced.is_set():
-                stream.abort()
-                return
-            if stream.write(samples[i:i + piece]):
-                log.warning("the sound ran dry")
-        stream.stop()  # returns when everything was heard
+    PortAudio plays from a buffer of its own, so the sound doesn't crackle while Python listens as well.
+    """
+
+    AHEAD_S = 0.25  # how much is handed over in advance: also what is still heard after `silence()`
+
+    def __init__(self) -> None:
+        self._stream = None
+        self.    def _open(self, rate: int):
+        import sounddevice
+
+        if self._stream is None or self._stream.samplerate != rate:
+            self.close()
+            self._stream = sounddevice.OutputStream(rate, channels=1, dtype="float32", latency=0.2)
+            self._stream.start()
+            self._room = self._stream.write_available  # when nothing is waiting
+        return self._stream
+
+    def __call__(self, samples: np.ndarray, rate: int) -> None:
+        self._silenced.clear()
+        try:
+            stream = self._open(rate)
+            samples = np.asarray(samples, np.float32).reshape(-1, 1)
+            piece = rate // 20
+            for i in range(0, len(samples), piece):
+                self._until_waiting(stream, int(rate * self.AHEAD_S))
+                if self._silenced.is_set():
+                    return
+                if stream.write(samples[i:i + piece]) and i:
+                    log.warning("the sound ran dry")
+            self._until_waiting(stream, 0)
+        except Exception:
+            self.close()  # for example, headphones were unplugged. The next sentence opens a new one
+            raise
+
+    def _until_waiting(self, stream, frames: int) -> None:
+        """Returns when at most this many frames have not been played yet."""
+        end = time.monotonic() + 2
+        while self._room - stream.write_available > frames and not self._silenced.is_set():
+            if time.monotonic() > end:
+                raise OSError("the loudspeaker does not play")
+            time.sleep(0.005)
+
+    def silence(self) -> None:
+        """Ends what is playing, from another thread."""
+        self._silenced.set()
+
+    def close(self) -> None:
+        stream, self._stream = self._stream, None
+        if stream is not None:
+            stream.close()
 
 
-def silence() -> None:
-    """Ends what is playing, from another thread."""
-    _silenced.set()
+loudspeaker = Loudspeaker()
 
 
 def chime(low: bool = False, wait: bool = True) -> None:
@@ -68,7 +102,7 @@ def chime(low: bool = False, wait: bool = True) -> None:
 
 class Speaker:
     def __init__(self, synthesize: Synthesize, play: Play = loudspeaker,
-                 silence: Callable[[], None] = silence):
+                 silence: Callable[[], None] = loudspeaker.silence):
         self._synthesize = synthesize
         self._play = play
         self._silence = silence

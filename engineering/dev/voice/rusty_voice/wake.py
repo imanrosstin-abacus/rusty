@@ -19,42 +19,42 @@ RUSTY = OWN / "hey_rusty.onnx"
 WAIT = OWN / "wait_wait_wait.onnx"  # only stops Rusty while it speaks
 JARVIS = "hey_jarvis"  # ready-made. All three allow only non-commercial use
 THRESHOLD = 0.4
+WHILE_SPEAKING = 0.25  # words are harder to hear over Rusty, whose own voice scores 0.00
 ALMOST = 0.1  # logged, to choose the threshold
 
 
 class WakeWord:
-    def __init__(self, score: Callable[[np.ndarray], float], reset: Callable[[], None] = lambda: None):
+    def __init__(self, score: Callable[[np.ndarray], float], reset: Callable[[], None] = lambda: None,
+                 threshold: float = THRESHOLD):
         self._score = score
         self._reset = reset
+        self._threshold = threshold
+        self._almost = 0.0
         self.peak = 0.0  # the highest score since the last reset
 
     def reset(self) -> None:
         """Forgets the sound before, otherwise it hears the previous word again."""
-        self.peak = 0.0
+        self.peak = self._almost = 0.0
         self._reset()
 
     def heard(self, frame: np.ndarray) -> bool:
         score = self._score(frame)
         self.peak = max(self.peak, score)
-        if score >= THRESHOLD:
+        if score >= self._threshold:
             log.info("wake word, score %.2f", score)
-        return score >= THRESHOLD
+            self._almost = 0.0
+            return True
+        if score >= ALMOST:
+            self._almost = max(self._almost, score)
+        elif self._almost:
+            log.info("almost a wake word, score %.2f", self._almost)
+            self._almost = 0.0
+        return False
 
     def wait(self, frames: Iterator[np.ndarray]) -> bool:
         """Returns True when it is heard, and False if the sound ends."""
         self.reset()
-        peak = 0.0
-        for frame in frames:
-            score = self._score(frame)
-            if score >= THRESHOLD:
-                log.info("wake word, score %.2f", score)
-                return True
-            if score < ALMOST and peak:
-                log.info("almost a wake word, score %.2f", peak)
-                peak = 0.0
-            elif score >= ALMOST:
-                peak = max(peak, score)
-        return False
+        return any(self.heard(frame) for frame in frames)
 
 
 def wake_name() -> str:
@@ -67,14 +67,15 @@ def wake_word() -> WakeWord:
 
 def interruption() -> WakeWord:
     """What stops Rusty while it speaks: the wake word, and "wait wait wait"."""
-    return load(str(RUSTY) if RUSTY.exists() else JARVIS, *([str(WAIT)] if WAIT.exists() else []))
+    return load(str(RUSTY) if RUSTY.exists() else JARVIS, *([str(WAIT)] if WAIT.exists() else []),
+                threshold=WHILE_SPEAKING)
 
 
-def load(*models: str) -> WakeWord:
+def load(*models: str, threshold: float = THRESHOLD) -> WakeWord:
     from openwakeword.model import Model
 
     model = Model(wakeword_models=list(models), inference_framework="onnx")
-    return WakeWord(lambda frame: float(max(model.predict(frame).values())), model.reset)
+    return WakeWord(lambda frame: float(max(model.predict(frame).values())), model.reset, threshold)
 
 
 def main() -> None:

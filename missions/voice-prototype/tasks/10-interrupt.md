@@ -29,3 +29,6 @@
 - Chosen: a model of its own. Sending the sound to Groq while Rusty speaks would cost requests for Rusty's own voice.
 - The code is written, and works with the wake word already. Test 1: pass. How well a word is heard over Rusty's own voice is not known yet.
 - "Wait wait" counts as well, but a single "wait" does not: it is too short to recognize well, and part of many normal sentences.
+- Test with "Hey Jarvis" over a fixed story (`rusty_voice.interrupt`): the user stopped it in 5 of 5 rounds, with 0.86, 0.99, 0.88, 0.40 and 0.50. Round 4 took 34 seconds, so earlier tries may have been missed there. Without anyone speaking, 2 of 2 stories played to the end, highest score 0.00. Test 2 asks for 5.
+- The user heard knocking in the first two stories, when the Mac listened and spoke at once. It is gone with a larger sound buffer. That added a second of silence after each sentence, so all sentences now share one stream.
+- While Rusty speaks, 0.25 is now enough instead of 0.4: words are harder to hear over its voice, and its own voice scored 0.00.

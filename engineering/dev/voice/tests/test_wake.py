@@ -20,6 +20,13 @@ def test_heard_and_reset_each_time(caplog):
     assert "almost a wake word, score 0.35" in caplog.text and "score 0.90" in caplog.text
 
 
+def test_almost_heard_while_speaking_is_logged(caplog):
+    caplog.set_level(logging.INFO)
+    word = WakeWord(lambda score: score, threshold=0.25)
+    assert [word.heard(s) for s in (0.0, 0.15, 0.2, 0.0, 0.3)] == [False] * 4 + [True]
+    assert "almost a wake word, score 0.20" in caplog.text and word.peak == 0.3
+
+
 def frames_of(sound):
     return iter([sound[i:i + FRAME] for i in range(0, len(sound) - FRAME, FRAME)])
 
