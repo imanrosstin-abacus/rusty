@@ -15,8 +15,8 @@ Keep the readings in SQLite, so that trends and questions about last night work.
 
 ## Done when
 
-- [ ] Readings survive a restart and a new release
-- [ ] The database is written about once a minute, not for every reading
+- [x] Readings survive a restart and a new release
+- [x] The database is written about once a minute, not for every reading
 
 ## Test
 
@@ -32,3 +32,4 @@ Keep the readings in SQLite, so that trends and questions about last night work.
 - Invented readings go to a separate file, so that they never mix with real ones.
 - Test 1: pass, 58 tests.
 - Tests 2 and 3 in a Linux container: pass. The readings survived a new release, and an unknown sensor gets a 422 error that lists the sensors. Next: the same on the Mac.
+- On the Mac: all three tests pass. With the simulated ESP32, the readings survived a second `deploy.sh --local`. With the real one, 38 readings were stored in 76 seconds, 6 of them at shutdown. The Mac repeated 34,395 broken lines after opening the port, and none was stored.
