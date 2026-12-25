@@ -16,7 +16,7 @@ Parts that project Rusty owns and can use.
 | Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac, and later to the Pi. | 1 | 1 | – |
 | Micro USB to USB-A cable, black | Not proven to carry data. Probably the cable of the failed first try. Don't use it for the ESP32 until it is tested. | 1 | 0 | ![Black USB cable, plugged into an ESP32](./raw/photos/esp32.jpg) |
 | Breadboard, 30 rows | Phase 1 uses one. | 3 | 1 | ![Three breadboards](./raw/sensors/breadboards.jpg) |
-| DuPont cable (male to female) | Jumper wires. The phase 1 wiring uses 14. From the sensor kit. | 20 | 14 | ![DuPont cable (male to female)](./raw/sensors/dupont-cable.jpg) |
+| DuPont cable (male to female) | Jumper wires. The phase 1 wiring uses 19. From the sensor kit. | 20 | 19 | ![DuPont cable (male to female)](./raw/sensors/dupont-cable.jpg) |
 | 2.4-inch SPI touch display, D-FLIFE | Full color, 240×320, 3.3 V, RGB 65K. Board marked V1.3. Has touch pins and an SD card slot, whose four pins have no header. Works with 8051, AVR, PIC, ARM and STM32. Shows when Rusty is listening (phase 2). | 1 | 1 | ![Front and back of the 2.4-inch display](./raw/photos/display.jpg) |
 | MG995 servo, 180° | 55 g, high speed, metal gears. Backup only: we buy two 360° servos to drive Rusty. | 4 | 0 | – |
 | DHT11 temperature and humidity sensor | Phase 1. From the sensor kit. | 1 | 1 | ![DHT11 temperature and humidity sensor](./raw/sensors/dht11.jpg) |
@@ -24,7 +24,7 @@ Parts that project Rusty owns and can use.
 | Angle tilt switch sensor | Notices when Rusty is picked up or tipped over (phase 1). From the sensor kit. | 1 | 1 | ![Angle tilt switch sensor](./raw/sensors/tilt-switch.jpg) |
 | HC-SR04 ultrasonic sensor | Sees obstacles in front (phase 4). From the sensor kit. | 1 | 1 | ![HC-SR04 ultrasonic sensor](./raw/sensors/hc-sr04.jpg) |
 | SW-420 vibration switch sensor | Might be added in phase 1, if the tilt switch misses a level lift. From the sensor kit. | 1 | 0 | ![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg) |
-| SR501 infrared sensor (PIR motion) | Its pins have no labels, not in use. Optional in phase 6, to detect animals. From the sensor kit. | 1 | 0 | ![SR501 infrared sensor (PIR motion)](./raw/sensors/sr501.jpg) |
+| SR501 infrared sensor (PIR motion) | Notices when someone moves nearby (phase 1), and optionally animals (phase 6). Pins `VCC`, `OUT`, `GND`: the labels are under the dome. Needs 5 V, sends 3.3 V. Board marked MH. The picture shows it without the dome, here is [the back](./raw/sensors/sr501.jpg). From the sensor kit. | 1 | 1 | ![SR501 without its dome, with the pin labels](./raw/photos/sr501.jpg) |
 | GY-BMP280 pressure sensor | Its pins need soldering, not in use. From the sensor kit. | 1 | 0 | ![GY-BMP280 pressure sensor](./raw/sensors/bmp280.jpg) |
 | LM393 photosensitive sensor | Only says light or dark, so we use the KY-018. From the sensor kit. | 1 | 0 | ![LM393 photosensitive sensor](./raw/sensors/lm393-light.jpg) |
 | KY-037 microphone sensor | Detects sound level, can't record speech. From the sensor kit. | 1 | 0 | ![KY-037 microphone sensor](./raw/sensors/ky-037-microphone.jpg) |

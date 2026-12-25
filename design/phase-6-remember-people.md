@@ -15,7 +15,7 @@ Nothing extra to buy: it uses the camera and microphone from earlier phases.
 
 ## Animals (optional)
 
-The SR501 detects warm movement, but only while Rusty stands still, because its own movement triggers it. When it fires, Rusty takes a picture and looks for an animal.
+The SR501, connected since phase 1, detects warm movement, but only while Rusty stands still, because its own movement triggers it. When it fires, Rusty takes a picture and looks for an animal.
 
 ## Tests
 

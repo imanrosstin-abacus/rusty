@@ -49,7 +49,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 ### Phase 1: Sense
 [Design](../design/phase-1-sense.md)
 - Connect one ESP32 to the Pi over USB.
-- Read temperature, humidity, light and tilt.
+- Read temperature, humidity, light, tilt and movement nearby.
 - Store the readings in SQLite, and give the chat agent a short summary with every message.
 
 **Done when:** `/surroundings` gives a correct summary, and it reacts when someone picks Rusty up.
@@ -101,7 +101,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 ### Phase 6: Remember people
 [Design](../design/phase-6-remember-people.md)
 - Recognize people and start conversations, with a profile and conversation log for each person.
-- Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still, and we must first find out which of its pins is which.
+- Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still.
 
 Before storing faces or conversations, decide who has to agree to it, where the data is kept and how to delete it.
 

@@ -10,7 +10,7 @@ Add `GET /surroundings`, the short summary that the chat agent will get with eve
 
 1. Return the fields from the design.
 2. Work out the 30-minute changes from the stored readings, so that they survive a restart. With less than 30 minutes of history, the change is `unknown`.
-3. Report any value older than 60 seconds as `unknown`, including `being_held`.
+3. Report any value older than 60 seconds as `unknown`, including `being_held`. `last_motion_s` counts from the last movement seen, so there only the sensor's own state must be fresh. If no movement is stored, it is `none`.
 4. Show the local time. The container runs in UTC, so set the time zone in `compose.yaml`.
 5. Keep the light threshold and the temperature correction as settings. Task 11 finds their values.
 6. Add tests for trends, old values and missing sensors, and describe the endpoint in the README.

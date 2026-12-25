@@ -26,7 +26,7 @@ Cropped from the user's [photos](../../../logistics/raw/photos/overview.jpg) of 
 | DHT11 | ![DHT11](../../../logistics/raw/sensors/dht11.jpg) | Blue box with a grid of holes, on a small black board. |
 | LM393 light sensor | ![LM393 light sensor](../../../logistics/raw/sensors/lm393-light.jpg) | Blue board with a round light sensor at the end. 3 pins, no `AO`. Not used. |
 | KY-018, the replacement | ![KY-018, the replacement](../../../logistics/raw/sensors/ky-018-light.jpg) | Black board with a small round light sensor at the end, and 3 pins. |
-| SR501 | ![SR501](../../../logistics/raw/sensors/sr501.jpg) | White dome on a green board. The picture shows the back. |
+| SR501 | ![SR501](../../../logistics/raw/sensors/sr501.jpg) | White dome on a green board. The picture shows the back. The [pin labels](../../../logistics/raw/photos/sr501.jpg) are under the dome. |
 | Tilt switch | ![Tilt switch](../../../logistics/raw/sensors/tilt-switch.jpg) | Like the LM393 light sensor, but with a brass tube at the end. |
 
 ### The rest of the kit, not needed now
@@ -42,7 +42,7 @@ Cropped from the user's [photos](../../../logistics/raw/photos/overview.jpg) of 
 ## Done when
 
 - [x] The contents of the kits are in the inventory
-- [x] The pin labels are in the diary below, except the SR501, which has none
+- [x] The pin labels are in the diary below
 - [x] Missing parts are on the wishlist, or there are none
 
 ## Test
@@ -76,5 +76,7 @@ Cropped from the user's [photos](../../../logistics/raw/photos/overview.jpg) of 
 **Closed on 2026-12-24.** The user confirmed that the TTP223B is lost and asked to go on. It is not on the wishlist: phase 1 works without it. What was still open moved to the tasks that need it:
 - Does the USB cable carry data? Task 02.
 - The pin labels of the SR501, and what is at the other ends of the jumper wires: task 03.
+
+**2026-12-25: the SR501 is back in phase 1.** The user found its pin labels and sent a [photo](../../../logistics/raw/photos/sr501.jpg) without the dome. From left to right, with the pins at the top: `VCC` `OUT` `GND`. This corrects the table above, and the user asked to add it again.
 
 Sources: [SR501](https://components101.com/sensors/hc-sr501-pir-sensor), [LM393 light sensor with 3 or 4 pins](https://kunkune.co.uk/shop/arduino-sensors/lm393-optical-sensitive-resistance-light-detection-photosensitive-sensor-4-pin-3-pin/).

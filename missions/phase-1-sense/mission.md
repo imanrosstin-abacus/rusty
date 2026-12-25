@@ -6,7 +6,7 @@
 
 ## Description
 
-An ESP32 reads three sensors and sends the readings over USB. rusty-pi stores them, works out what they mean, and offers a short summary at `/surroundings`.
+An ESP32 reads four sensors and sends the readings over USB. rusty-pi stores them, works out what they mean, and offers a short summary at `/surroundings`.
 
 Tasks 01 to 09 need only the Mac, the ESP32 and the sensors, so they can start before the Pi has its new power supply. The Pi comes in at task 10.
 
@@ -14,14 +14,13 @@ Tasks 01 to 09 need only the Mac, the ESP32 and the sensors, so they can start b
 - The chat agent, its `get_history` tool, and speaking when something happens: these come with [phase 2](../../design/phase-2-talk.md). This mission delivers what they build on: `/surroundings`, `/readings` and the event sentences.
 - Air pressure: the BMP280 needs soldering, so the user left it out.
 - Touch: the TTP223B is lost.
-- Movement nearby: the pins of the SR501 have no labels, so the user left it out.
 - The other pins in the design's wiring table, such as servos and distance sensors: phases 3 and 4.
 
 ## Needed before we start
 
 - Two ESP32 boards, breadboards and the sensor kit: [owned](../../logistics/inventory.md). One ESP32 is enough; the other is a spare.
 - A USB hub or adapter to connect the ESP32 to the Mac: the user has one.
-- 20 jumper wires: owned. The wiring needs 14.
+- 20 jumper wires: owned. The wiring needs 19.
 - Before task 10: the new power supply, still on the wishlist, and phase 0 done.
 - Before task 11: a room thermometer.
 
@@ -52,7 +51,8 @@ Run this on Rusty when every task is done.
 1. Unplug the ESP32: within 60 seconds the summary says `unknown`, and it recovers when plugged in.
 2. Turn the lights off and on: `/surroundings` says `dark`, then `bright`. The design asks the chat agent "is it dark?"; repeat it that way in phase 2.
 3. Pick Rusty up: within a second `being_held` is `true`, and the log shows a sentence. Until the chassis exists, pick up the breadboard.
-4. Leave it running for a day: `/readings` has no gaps longer than 2 minutes, and `/health` still answers.
+4. Walk past while it stands still: `last_motion_s` starts again from 0, and counts up when nothing moves.
+5. Leave it running for a day: `/readings` has no gaps longer than 2 minutes, and `/health` still answers.
 
 ## Open questions
 

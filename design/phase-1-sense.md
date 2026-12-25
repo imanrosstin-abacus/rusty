@@ -14,6 +14,7 @@ All sensors are in the [inventory](../logistics/inventory.md).
 | Humidity | DHT11 | 10 s |
 | Bright or dark | KY-018 light sensor | 10 s |
 | Picked up or tipped over | Tilt switch | At once |
+| Someone moved nearby | SR501, only while Rusty stands still | At once |
 
 Phase 4 adds free space around Rusty. Phase 5 adds who is there and where.
 
@@ -25,7 +26,7 @@ There are three ways. Keeping them apart is the main design decision here:
 
    ```json
    {"time": "Thu 21:40", "temperature_c": 18, "temperature_change_30min_c": -3,
-    "humidity_pct": 41, "light": "dark", "being_held": false}
+    "humidity_pct": 41, "light": "dark", "last_motion_s": 12, "being_held": false}
    ```
 
 2. **A tool for details.** The agent calls `get_history(sensor, hours)` for questions such as "was it colder last night?"
@@ -37,6 +38,7 @@ There are three ways. Keeping them apart is the main design decision here:
 - **Old readings.** A value older than 60 seconds is sent as `unknown`, so that the agent does not state something false.
 - **Accuracy.** The DHT11 is only accurate to ±2 °C. That is enough for "is it cold in here?", but not for small changes. Our BMP280 is more accurate and also measures air pressure, but its pins need soldering, so it is left out for now.
 - **Rusty's own heat.** The DHT11 sits outside at the front, away from the Pi. Compare it with a room thermometer and store the difference.
+- **Movement, not presence.** The SR501 sees warm things that move, up to about 7 m away. It misses someone who sits still, and Rusty's own driving triggers it. It also needs about a minute after power-on before its signal means anything.
 - **Storage** is not a problem: about 1.7 MB a day.
 
 ## Options
@@ -62,11 +64,12 @@ To connect the sensors, follow the [wiring guide](wiring/phase-1-sense.md).
 | 34 | Light sensor (analog) |
 | 27 | Free. Was the touch sensor, which is lost |
 | 14 | Tilt switch |
-| 35 | Free. Was the SR501 motion sensor, left out because its pins have no labels |
+| 35 | SR501 movement sensor. Its supply is the `5V` pin |
 | 23 | Senses the motor stop switch |
 
-- This uses 12 pins and avoids the ones that affect how the ESP32 starts. The second ESP32 is a spare.
+- This uses 13 pins and avoids the ones that affect how the ESP32 starts. The second ESP32 is a spare.
 - **HC-SR04 echo is 5 V, and the ESP32 accepts 3.3 V.** Use a divider of 1 kΩ and 2 kΩ.
+- **The SR501 needs a 5 V supply**, but its signal is 3.3 V, so it needs no divider.
 - Analog inputs work only on pins 32 to 39 while Wi-Fi is on.
 
 ## Software
@@ -82,3 +85,4 @@ Up to a minute of readings is lost if the power fails. In return the SD card get
 1. Unplug the ESP32: within 60 seconds the summary says `unknown`, and it recovers when plugged in.
 2. Ask "is it dark?" with the lights on and off: the answer is right both times.
 3. Pick Rusty up: it reacts within a second.
+4. Walk past while Rusty stands still: `last_motion_s` starts again from 0.
