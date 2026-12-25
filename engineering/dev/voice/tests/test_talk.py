@@ -110,7 +110,9 @@ def test_interruption(monkeypatch, scores, sentences):
 
     speaker = Speaker(lambda text: [(s, 1) for s in text.split()], play, silent.set)
     microphone = FakeMicrophone(scores)
-    delay = talk.say_unless_interrupted("a b c", speaker, microphone, WakeWord(lambda score: score))
+    talk_word = WakeWord(lambda score: score)
+    delay = talk.say_unless_interrupted("a b c", speaker, microphone, talk_word)
+    assert talk_word.peak == max(scores)
     assert len(started) == sentences and delay is not None and microphone.cleared == 2
     silent.clear()
     speaker.say("d")

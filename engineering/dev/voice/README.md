@@ -22,6 +22,7 @@ From this folder:
 | --- | --- |
 | **Talk with Rusty**: say "Hey Jarvis", then ask | `.venv/bin/python -m rusty_voice.talk` |
 | Only test the wake word, without internet | `.venv/bin/python -m rusty_voice.wake` |
+| Test interrupting Rusty, 5 times, without internet | `.venv/bin/python -m rusty_voice.interrupt --times 5` |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
 | With another voice | `.venv/bin/python -m rusty_voice.say --voice en_US-lessac-medium "Hello, I am Rusty."` |
 | See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |

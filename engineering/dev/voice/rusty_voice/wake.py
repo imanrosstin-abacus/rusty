@@ -26,13 +26,16 @@ class WakeWord:
     def __init__(self, score: Callable[[np.ndarray], float], reset: Callable[[], None] = lambda: None):
         self._score = score
         self._reset = reset
+        self.peak = 0.0  # the highest score since the last reset
 
     def reset(self) -> None:
         """Forgets the sound before, otherwise it hears the previous word again."""
+        self.peak = 0.0
         self._reset()
 
     def heard(self, frame: np.ndarray) -> bool:
         score = self._score(frame)
+        self.peak = max(self.peak, score)
         if score >= THRESHOLD:
             log.info("wake word, score %.2f", score)
         return score >= THRESHOLD
