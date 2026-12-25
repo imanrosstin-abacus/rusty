@@ -115,9 +115,17 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 
 - Buy three identical new cells from a known brand, flat top and **shorter than 67 mm**. Cells with a built-in protection board are often too long.
 - The module needs 1.4 A normally and 3.4 A at peak, of its 5 A.
-- **The servos get their own regulator, fed from the module's battery voltage.** On the 5 V output, the total could reach 5.8 A. Check on the module how much current that output allows.
-- Put a 3 A fuse between the module and the servo regulator.
+- **The servos get their own regulator, fed from the module's battery voltage.** On the 5 V output, the total could reach 5.8 A.
+- **Put a 2 A fuse between the module and the servo regulator.** Waveshare lists the battery output (XH2.54) at 2 A. At its full 3 A, the regulator draws about 1.9 A from nearly empty cells (9 V, 90% efficiency assumed). If the fuse blows in normal driving, measure the current before fitting a bigger one.
 - Use the Pi's own power supply at the desk. It saves battery cycles.
+
+### Wiring the module to the Pi
+
+A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi) for the Pi, so the module connects straight to the Pi's pin header, without a USB cable.
+
+- **Short, thick wires**, on two 5 V pins (2 and 4) and two ground pins (such as 6 and 9). No thin jumper wires. At the 3.4 A peak, everything between the module and the Pi may have at most about 110 mΩ before the Pi reports undervoltage.
+- **Check plus and minus with care before the first power-on.** These pins bypass the Pi's input fuse, so a mistake can destroy it.
+- **One supply at a time.** Take the module's 5 V wires off the Pi before plugging in the wall supply.
 
 ## Chassis
 
@@ -141,6 +149,7 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 3. Drive over the highest rug edge and threshold in the house.
 4. Full speed back and forth for 5 minutes: no undervoltage on the Pi.
 5. Weigh Rusty. Above 1.4 kg, run the calculations again.
+6. Before the first drive, on battery with everything plugged in: 10 minutes of full CPU load on the Pi. `vcgencmd get_throttled` still returns `0x0`.
 
 ## Sources
 
