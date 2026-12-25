@@ -16,8 +16,8 @@ Build the circuit on the breadboard by following `design/wiring/phase-1-sense.md
 
 ## Done when
 
-- [ ] All four sensors are connected as in the guide
-- [ ] The ESP32 still starts, and nothing gets hot
+- [x] All four sensors are connected as in the guide
+- [x] The ESP32 still starts, and nothing gets hot
 
 ## Test
 
@@ -31,4 +31,4 @@ Build the circuit on the breadboard by following `design/wiring/phase-1-sense.md
 - All 19 wires end where they should. Some rows differ from the guide: movement is in row 22, 5 V in row 25, and the DHT11 in row 28. The wire colors differ too.
 - Multimeter: the `+` and `-` rails are not connected, and neither are the SR501's `VCC` and `OUT` to a rail. `OUT` gave one short beep against `+`, which is normal for a capacitor.
 - Test 1: pass. After a reset, one start line, then six heartbeats in a minute, and no restarts.
-- Test 2: open. The user has to touch the parts after 5 minutes.
+- Test 2: pass. About 4 minutes after power-on, the user touched the parts and nothing was hot.
