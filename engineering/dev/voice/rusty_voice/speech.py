@@ -16,6 +16,8 @@ log = logging.getLogger("rusty.speech")
 VOICES = Path(__file__).parent.parent / "voices"
 DEFAULT_VOICE = "en_US-hfc_female-medium"  # chosen by the user
 
+_silenced = threading.Event()
+
 # Text in, one (samples, samples per second) for every sentence out
 Synthesize = Callable[[str], Iterable[tuple[np.ndarray, int]]]
 # Plays the samples, and returns when they have been heard
@@ -35,14 +37,23 @@ def piper(name: str = DEFAULT_VOICE) -> Synthesize:
 def loudspeaker(samples: np.ndarray, rate: int) -> None:
     import sounddevice
 
-    sounddevice.play(samples, rate, blocking=True)
+    _silenced.clear()
+    samples = np.asarray(samples, np.float32).reshape(-1, 1)
+    piece = rate // 20
+    # A buffer of 0.2 s, because this computer also listens meanwhile. sounddevice.play() ran dry
+    with sounddevice.OutputStream(rate, channels=1, dtype="float32", latency=0.2) as stream:
+        for i in range(0, len(samples), piece):
+            if _silenced.is_set():
+                stream.abort()
+                return
+            if stream.write(samples[i:i + piece]):
+                log.warning("the sound ran dry")
+        stream.stop()  # returns when everything was heard
 
 
 def silence() -> None:
     """Ends what is playing, from another thread."""
-    import sounddevice
-
-    sounddevice.stop()
+    _silenced.set()
 
 
 def chime(low: bool = False, wait: bool = True) -> None:

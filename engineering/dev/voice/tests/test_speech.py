@@ -56,3 +56,39 @@ def test_failing_loudspeaker_leaves_no_thread():
 def test_missing_voice_is_explained():
     with pytest.raises(FileNotFoundError, match="setup.sh"):
         piper("xx_XX-nobody-low")
+
+
+def test_loudspeaker_plays_all_and_can_be_silenced(monkeypatch):
+    import sys
+    import types
+
+    from rusty_voice import speech
+
+    written, ended = [], []
+
+    class Stream:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+        def write(self, piece):
+            written.append(len(piece))
+            if len(written) == 5:
+                speech.silence()
+
+        def stop(self):
+            ended.append("stop")
+
+        def abort(self):
+            ended.append("abort")
+
+    monkeypatch.setitem(sys.modules, "sounddevice", types.SimpleNamespace(OutputStream=Stream))
+    speech.loudspeaker(np.zeros(2500), 20_000)
+    assert sum(written) == 2500 and ended == ["stop"]
+    speech.loudspeaker(np.zeros(20_000), 20_000)
+    assert len(written) == 5 and ended == ["stop", "abort"]
