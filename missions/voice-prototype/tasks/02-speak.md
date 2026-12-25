@@ -27,4 +27,4 @@ Set up the voice project on the Mac, and turn a sentence into sound with Piper. 
 
 **2026-12-25**
 - Checked that every package has a version for an Intel Mac with Python 3.12.
-- The code is written, and its 6 tests pass on Linux with a pretend voice. Not tried on the Mac yet: Python 3.12 waits for the user's OK.
+- The code is written, and its 6 tests pass on Linux with a pretend voice. The user approved the plan, and installing Python 3.12 and the voices.
