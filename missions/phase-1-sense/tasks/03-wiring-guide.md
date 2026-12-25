@@ -9,7 +9,7 @@ Turn the pin table of the [design](../../../design/phase-1-sense.md#wiring-one-e
 ## Steps
 
 1. Ask the user what the other ends of the jumper wires are, and how many there are.
-2. Write `design/wiring/phase-1-sense.md`: a table of every wire, from sensor pin to ESP32 pin, using the pin labels from the log of task 01.
+2. Write `design/wiring/phase-1-sense.md`: a table of every wire, from sensor pin to ESP32 pin, using the pin labels from the diary of task 01.
 3. State the supply of each sensor. Everything that feeds an ESP32 pin must stay at or below 3.3 V. Check the data sheets for this.
 4. Add a check for shorts between power and ground before the first power-on.
 5. Draw a schematic and a layout diagram, as the user asked.
@@ -26,7 +26,7 @@ Turn the pin table of the [design](../../../design/phase-1-sense.md#wiring-one-e
 1. Compare the guide with the pin table in the design doc: the pins for all three sensors are the same.
 2. The user reads the guide and has no open questions.
 
-## Log
+## Diary
 
 **2026-12-24**
 - The [guide](../../../design/wiring/phase-1-sense.md) has a schematic, a layout and a table of 14 wires.

@@ -23,7 +23,7 @@ Create the program for the ESP32, and prove that we can build it, flash it and h
 1. Flash the ESP32 and watch the serial output for a minute: one start line, then a heartbeat every 10 seconds, all valid JSON.
 2. Press the reset button: the start line appears again.
 
-## Log
+## Diary
 
 **2026-12-24**
 - The firmware project is in `engineering/dev/esp32/`, with PlatformIO 6.1.18 and platform espressif32 6.10.0. It builds without errors and uses 20% of the flash.

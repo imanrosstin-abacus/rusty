@@ -26,6 +26,6 @@ Add `GET /surroundings`, the short summary that the chat agent will get with eve
 2. With the real ESP32 on the Mac, cover the light sensor: `light` changes to `dark` within 10 seconds, and back when uncovered.
 3. Unplug the ESP32: within 60 seconds every sensor value is `unknown`. Plug it in: the values return.
 
-## Log
+## Diary
 
 Nothing yet.

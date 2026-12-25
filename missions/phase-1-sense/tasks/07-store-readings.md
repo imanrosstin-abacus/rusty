@@ -24,6 +24,6 @@ Keep the readings in SQLite, so that trends and questions about last night work.
 2. Run `deploy.sh --local` with the simulated ESP32 for 3 minutes, then deploy again: `/readings` still returns the readings from before.
 3. Ask for an unknown sensor: a 4xx error that names the problem.
 
-## Log
+## Diary
 
 Nothing yet.

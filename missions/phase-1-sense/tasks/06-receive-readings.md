@@ -25,6 +25,6 @@ rusty-pi reads the JSON lines and keeps the latest value of each sensor in memor
 2. Run rusty-pi directly on the Mac, with the real ESP32 plugged in: the log shows readings arriving. Unplug it and plug it back in: they resume without a restart.
 3. Run `engineering/deploy/deploy.sh --local`: it succeeds without an ESP32.
 
-## Log
+## Diary
 
 Nothing yet.
