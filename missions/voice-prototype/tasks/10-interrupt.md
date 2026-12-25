@@ -28,3 +28,4 @@
 - Asked for by the user, after a "That was all" got lost while Rusty spoke.
 - Chosen: a model of its own. Sending the sound to Groq while Rusty speaks would cost requests for Rusty's own voice.
 - The code is written, and works with the wake word already. Test 1: pass. How well a word is heard over Rusty's own voice is not known yet.
+- "Wait wait" counts as well, but a single "wait" does not: it is too short to recognize well, and part of many normal sentences.
