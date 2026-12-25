@@ -139,7 +139,7 @@ def main() -> None:
             conversation = Conversation(
                 lambda: record_sentence(microphone.frames(), score),
                 lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
-                lambda text: say_unless_interrupted(text, speaker, microphone, stop_word))
+                lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text)))
             print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
             while word.wait(microphone.frames()):
                 chime(wait=False)  # a question in the same breath is still heard

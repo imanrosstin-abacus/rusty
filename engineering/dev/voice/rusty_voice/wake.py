@@ -61,21 +61,31 @@ def wake_name() -> str:
     return "Hey Rusty" if RUSTY.exists() else "Hey Jarvis"
 
 
+def interruption() -> Callable[[str], WakeWord]:
+    """What stops Rusty while it says this text: the wake word, and "wait wait wait".
+
+    "I'm Rusty" in its own voice sounds like "Hey Rusty". So the wake word does not count when Rusty says its name.
+    """
+    model = _model(str(RUSTY) if RUSTY.exists() else JARVIS, *([str(WAIT)] if WAIT.exists() else []))
+
+    def word(but_not: str = "") -> WakeWord:
+        return WakeWord(lambda frame: float(max((score for name, score in model.predict(frame).items()
+                                                 if name != but_not), default=0)),
+                        model.reset, WHILE_SPEAKING)
+
+    any_word, without_name = word(), word(but_not=RUSTY.stem)
+    return lambda text: without_name if "rusty" in text.lower() else any_word
+
+
 def wake_word() -> WakeWord:
-    return load(str(RUSTY) if RUSTY.exists() else JARVIS)
+    model = _model(str(RUSTY) if RUSTY.exists() else JARVIS)
+    return WakeWord(lambda frame: float(max(model.predict(frame).values())), model.reset)
 
 
-def interruption() -> WakeWord:
-    """What stops Rusty while it speaks: the wake word, and "wait wait wait"."""
-    return load(str(RUSTY) if RUSTY.exists() else JARVIS, *([str(WAIT)] if WAIT.exists() else []),
-                threshold=WHILE_SPEAKING)
-
-
-def load(*models: str, threshold: float = THRESHOLD) -> WakeWord:
+def _model(*names: str):
     from openwakeword.model import Model
 
-    model = Model(wakeword_models=list(models), inference_framework="onnx")
-    return WakeWord(lambda frame: float(max(model.predict(frame).values())), model.reset, threshold)
+    return Model(wakeword_models=list(names), inference_framework="onnx")
 
 
 def main() -> None:

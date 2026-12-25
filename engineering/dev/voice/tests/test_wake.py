@@ -6,7 +6,7 @@ import pytest
 
 from rusty_voice.microphone import FRAME, RATE
 from rusty_voice.speech import DEFAULT_VOICE, VOICES
-from rusty_voice.wake import WakeWord, wake_word
+from rusty_voice.wake import RUSTY, WakeWord, interruption, wake_name, wake_word
 
 
 def test_heard_and_reset_each_time(caplog):
@@ -53,6 +53,24 @@ def test_real_model_with_rustys_voice():
         return np.pad(sound, (RATE, RATE)).astype(np.int16)
 
     word = wake_word()
-    assert word.wait(frames_of(spoken("Hey Jarvis!")))
+    assert word.wait(frames_of(spoken(wake_name() + "!")))
     assert not word.wait(frames_of(np.zeros(RATE * 5, np.int16)))  # not the same one again
     assert not word.wait(frames_of(spoken("It is quite dark in here today, but I like the weather.")))
+
+
+def test_rusty_can_say_its_own_name(monkeypatch):
+    from rusty_voice import wake
+
+    class Model:
+        def predict(self, frame):
+            return {"hey_rusty": frame[0], "wait_wait_wait": frame[1]}
+
+        def reset(self):
+            pass
+
+    monkeypatch.setattr(wake, "_model", lambda *names: Model())
+    stop = interruption()
+    assert stop("It is warm.").heard((0.9, 0.0))
+    assert not stop("Hello! I'm Rusty.").heard((0.9, 0.0))
+    assert stop("Hello! I'm Rusty.").heard((0.0, 0.9))
+    assert RUSTY.stem == "hey_rusty"

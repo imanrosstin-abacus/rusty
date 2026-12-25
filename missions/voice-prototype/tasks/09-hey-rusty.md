@@ -29,3 +29,6 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 - Chosen: the training script of openWakeWord, because our program and the Pi can run its models. The original notebook no longer runs on today's Colab. A public domain version from August 2026 does, and ours is based on it. Its author reports 1.5 to 2 hours on the free graphics card, and that free sessions can be cut off.
 - Not chosen: LiveKit's trainer. Its own comparison says that it hears better, but it needs another account and another program to run the model. It is the next thing to try if ours is too weak.
 - The notebook ran here from start to end in a tiny version, without a graphics card and with made-up background data. It has not run on Colab yet.
+- Trained on Colab in 1 hour and 45 minutes. Of 200 new voices it hears 98.5%, and 0.5% of 200 sentences that sound alike, at every limit from 0.3 to 0.5.
+- Test 1: pass. On the Mac the scores of 60 voices differ by at most 0.0005.
+- Rusty can wake itself: "I'm Rusty" in its own voice scores up to 0.94, and a higher limit does not solve that. So the wake word does not count while Rusty says a text with its name. "Wait wait wait" will.

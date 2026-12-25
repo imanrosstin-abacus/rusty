@@ -2,7 +2,7 @@
 
 Lets you talk to Rusty. For now it runs on the Mac, with the Mac's microphone and speakers. See the [mission](../../../missions/voice-prototype/mission.md) and the [design](../../../design/phase-2-talk.md).
 
-**Status:** it can speak, and turn what you say into text. You can talk with it after "Hey Jarvis". It is a prototype and still being tested.
+**Status:** it can speak, and turn what you say into text. You can talk with it after "Hey Rusty". It is a prototype and still being tested.
 
 ## Set up
 
@@ -20,7 +20,7 @@ From this folder:
 
 | What | Command |
 | --- | --- |
-| **Talk with Rusty**: say "Hey Jarvis", then ask | `.venv/bin/python -m rusty_voice.talk` |
+| **Talk with Rusty**: say "Hey Rusty", then ask | `.venv/bin/python -m rusty_voice.talk` |
 | Only test the wake word, without internet | `.venv/bin/python -m rusty_voice.wake` |
 | Test interrupting Rusty, 5 times, without internet | `.venv/bin/python -m rusty_voice.interrupt --times 5` |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
@@ -40,11 +40,11 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 
 ## How a conversation goes
 
-- A high tone means that Rusty listens, a low tone that it stopped. Before "Hey Jarvis", nothing leaves this computer.
-- After an answer you can go on without "Hey Jarvis". After 8 seconds of silence it stops listening.
+- A high tone means that Rusty listens, a low tone that it stopped. Before "Hey Rusty", nothing leaves this computer.
+- After an answer you can go on without "Hey Rusty". After 8 seconds of silence it stops listening.
 - Say "goodbye", "stop listening" or "that was all" to end it at once. Rusty answers "Okay, bye!". It has to be the whole sentence.
 - While Rusty speaks, it hears only the wake word and "wait wait wait". Both make it stop and listen to you. It ignores everything else then, because it would hear itself.
-- "Hey Rusty" replaces "Hey Jarvis" as soon as `wake-words/hey_rusty.onnx` is there. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
+- "Hey Rusty" is `wake-words/hey_rusty.onnx`, trained with `training/wake_word.ipynb`. Without it, "Hey Jarvis" is used. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
 - It forgets the conversation when it ends. The words are shown in the terminal, and not saved.
 - A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. The count is in `usage.json`.
 

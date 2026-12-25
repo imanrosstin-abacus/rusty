@@ -26,7 +26,7 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s: %(message)s")
     logging.getLogger("rusty.wake").setLevel(logging.INFO)
-    word, speaker = interruption(), Speaker(piper())
+    word, speaker = interruption()(STORY), Speaker(piper())
     loudspeaker.open()
     words = f'"{wake_name()}"' + (' or "wait wait wait"' if WAIT.exists() else "")
     print(f"Say {words} while Rusty speaks.", flush=True)
