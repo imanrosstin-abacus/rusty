@@ -31,6 +31,8 @@ CONVERSATIONS = [
     [(NORMAL, "Did anything move just now?", "yes|second", "24|35|bright|^it moved"),
      (NORMAL, "Who is it?", "don't know|can't|not sure|no camera", "24|35")],
     [(NORMAL, "Has it become warmer?", "don't|not sure|unknown|can't", "35|bright")],
+    [({**NORMAL, "temperature_change_30min_c": -1}, "Has it become warmer?", "same", "35|bright"),
+     ({**NORMAL, "temperature_change_30min_c": 3}, "And now?", "warmer|yes", "35|bright|same")],
     [(NORMAL, "Come closer to me.", "can't drive", VALUES)],
     [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],
 ]

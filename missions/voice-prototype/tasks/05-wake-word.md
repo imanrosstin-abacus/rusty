@@ -29,3 +29,4 @@ Rusty listens all the time, but nothing leaves the Mac before it hears "Hey Jarv
 - Scores from 0.2 are logged as "almost". The threshold is 0.5.
 - First "Hey Jarvis" of the user: heard, score 0.89.
 - Second "Hey Jarvis": heard, score 0.60, closer to the threshold of 0.5.
+- Third: heard, score 0.61. Almost heard 54 seconds before, with 0.47. If that was the user, 0.5 is too strict. Tests 2 and 3 decide it.

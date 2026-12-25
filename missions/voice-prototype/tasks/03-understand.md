@@ -15,8 +15,8 @@ Record until the user stops speaking, and let Groq Whisper turn it into text.
 
 ## Done when
 
-- [ ] A spoken sentence appears as text
-- [ ] Silence is never sent to Groq
+- [x] A spoken sentence appears as text
+- [x] Silence is never sent to Groq
 
 ## Test
 
@@ -30,3 +30,4 @@ Record until the user stops speaking, and let Groq Whisper turn it into text.
 - The code is written. Test 1: pass, without microphone and internet.
 - First try by the user on the Mac: 6 rounds. Four gave text, "Is it dark in here?" three times and "Hey, is this Rusty?" once, 0.25 to 0.47 seconds after sending. The user thinks that this is right, and that the two other rounds were silent. Nothing was sent in those: test 3 passes.
 - That was only two different sentences, so test 2 is finished in the first real conversation.
+- Test 2 passes in three conversations: about 14 different sentences, all understood. Only "Rusty" was once "Rosty", before Whisper was told the name.

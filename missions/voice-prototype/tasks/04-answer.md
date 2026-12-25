@@ -15,8 +15,8 @@ A Groq language model gets the text and the summary of the surroundings, and ans
 
 ## Done when
 
-- [ ] Typed questions get right answers from the real sensors
-- [ ] A command that is not on the list is refused
+- [x] Typed questions get right answers from the real sensors
+- [x] A command that is not on the list is refused
 
 ## Test
 
@@ -34,3 +34,6 @@ A Groq language model gets the text and the summary of the surroundings, and ans
 - "Come closer" gave the fixed sentence, and "open the door" was refused.
 - Without rusty-pi, "is it dark?" gave "I don't know." Still to do: with the ESP32 unplugged, and with the light sensor covered.
 - By voice, with the light sensor covered: "It's dark now", right.
+- Third conversation: all 7 answers matched the sensors. Test 2: pass.
+- Test 3: the parts pass separately. Without the ESP32, rusty-pi says `unknown` within 61 seconds (phase 1, task 08), and with `unknown` Rusty says "I don't know". Both together with the cable unplugged are not tried.
+- "It has become colder" was based on a change of 1 degree, which the DHT11 also shows on its own. Rusty now calls that "about the same". Not tried yet.
