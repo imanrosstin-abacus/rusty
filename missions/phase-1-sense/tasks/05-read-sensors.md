@@ -33,5 +33,6 @@ Add the four sensors to the firmware, at the rates in the [design](../../../desi
 - Tilt: works. 1 at rest, 0 when tipped. All three tips showed up.
 - Movement: works. Nothing for 143 seconds while the user was away, then signals again. They are pulses of about 1.2 seconds, so the SR501's jumper may be on `L` instead of `H`.
 - **Light: does not work yet.** It reads 0 all the time. The user covered it for only a couple of seconds, which the reading every 10 seconds can miss, so covering is not tested yet. The user is checking the wires of the KY-018.
+- Light, second test: still 0 while the sensor was covered for 30 seconds, so bright light is not the cause. A photo shows the three wires on the right pins. Next: measure the KY-018 with a multimeter.
 - Opening the serial port on the Mac can reset the ESP32. Movement is then `null` for a minute.
 - Test 3, with the DHT11 disconnected, is not done yet.
