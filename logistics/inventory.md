@@ -20,7 +20,7 @@ Parts that project Rusty owns and can use.
 | 2.4-inch SPI touch display, D-FLIFE | Full color, 240×320, 3.3 V, RGB 65K. Board marked V1.3. Has touch pins and an SD card slot, whose four pins have no header. Works with 8051, AVR, PIC, ARM and STM32. Shows when Rusty is listening (phase 2). | 1 | 1 | ![Front and back of the 2.4-inch display](./raw/photos/display.jpg) |
 | MG995 servo, 180° | 55 g, high speed, metal gears. Backup only: we buy two 360° servos to drive Rusty. | 4 | 0 | – |
 | DHT11 temperature and humidity sensor | Phase 1. From the sensor kit. | 1 | 1 | ![DHT11 temperature and humidity sensor](./raw/sensors/dht11.jpg) |
-| KY-018 photosensitive sensor | Light sensor for phase 1. From the sensor kit. | 1 | 1 | ![KY-018 photosensitive sensor](./raw/sensors/ky-018-light.jpg) |
+| KY-018 photosensitive sensor | Light sensor for phase 1. The labels `S` and `-` on ours are swapped. From the sensor kit. | 1 | 1 | ![KY-018 photosensitive sensor](./raw/sensors/ky-018-light.jpg) |
 | Angle tilt switch sensor | Notices when Rusty is picked up or tipped over (phase 1). From the sensor kit. | 1 | 1 | ![Angle tilt switch sensor](./raw/sensors/tilt-switch.jpg) |
 | HC-SR04 ultrasonic sensor | Sees obstacles in front (phase 4). From the sensor kit. | 1 | 1 | ![HC-SR04 ultrasonic sensor](./raw/sensors/hc-sr04.jpg) |
 | SW-420 vibration switch sensor | Might be added in phase 1, if the tilt switch misses a level lift. From the sensor kit. | 1 | 0 | ![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg) |

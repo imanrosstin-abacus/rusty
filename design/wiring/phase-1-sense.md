@@ -12,7 +12,7 @@ How to connect the four sensors to one ESP32. The pins come from the [phase 1 de
 
 - **The ESP32 and the sensors lie next to the breadboard.** The socket end of a wire goes on their pins, the pin end goes into the breadboard. The ESP32 does not go into the breadboard: it is so wide that it would cover the holes we need.
 - **Left rails only:** red `+` is 3.3 V, blue `-` is ground. Any hole of the same rail will do.
-- **Trust the labels printed on your parts**, not the order of the pins in the drawing.
+- **Trust the labels printed on your parts**, not the order of the pins in the drawing. The one exception is the KY-018: **on ours, `S` and `-` are swapped.** Wired by its labels it always reads 0, as we measured on 2026-12-25.
 - **5 V goes to the SR501 and nowhere else.** It has its own row, 22, marked pink. Only wires 15 and 16 go there, because 5 V can damage the ESP32's other pins. Never put it on the red rail.
 
 ## Before you start
@@ -55,8 +55,8 @@ Hold the board with the labels facing you and the USB port at the bottom, as in 
 | 1 | ESP32 `3V3` | `+` rail | 3.3 V for the rail |
 | 2 | ESP32 `GND` | `-` rail | Ground for the rail |
 | 3 | KY-018 middle pin | `+` rail | Power |
-| 4 | KY-018 `-` | `-` rail | Ground |
-| 5 | KY-018 `S` | Row 5, `a` | Signal, analog |
+| 4 | KY-018 pin labeled `S` | `-` rail | Ground. The labels of our KY-018 are swapped, see below |
+| 5 | KY-018 pin labeled `-` | Row 5, `a` | Signal, analog |
 | 6 | ESP32 `34` | Row 5, `e` | Signal, analog |
 | 7 | Tilt switch `VCC` | `+` rail | Power |
 | 8 | Tilt switch `GND` | `-` rail | Ground |

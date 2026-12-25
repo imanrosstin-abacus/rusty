@@ -48,8 +48,8 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 | --- | --- | --- | --- |
 | `temperature` | `C` | Whole degrees, from the DHT11 | Every 10 seconds |
 | `humidity` | `%` | Whole percent, from the DHT11 | Every 10 seconds |
-| `light` | `raw` | 0 to 4095, the voltage on the KY-018's signal pin | Every 10 seconds |
-| `tilt` | `bool` | 0 or 1, the level of the tilt switch's `DO` pin | At once when it changes, and every 10 seconds |
+| `light` | `raw` | 0 to 4095, the voltage on the KY-018's signal pin. **Dark is high, bright is low** | Every 10 seconds |
+| `tilt` | `bool` | 1 at rest, 0 when tipped | At once when it changes, and every 10 seconds |
 | `motion` | `bool` | 1 while the SR501 sees movement | At once when it changes, and every 10 seconds |
 
 - **Movement is `null` for the first minute**, with `"error":"warming up"`, because the SR501 sends false signals then.
