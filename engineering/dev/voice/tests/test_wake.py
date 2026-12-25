@@ -13,11 +13,11 @@ def test_heard_and_reset_each_time(caplog):
     caplog.set_level(logging.INFO)
     resets = []
     word = WakeWord(lambda score: score, lambda: resets.append(1))
-    frames = iter([0.0, 0.3, 0.4, 0.1, 0.9, 0.0, 0.8, 0.1])
+    frames = iter([0.0, 0.3, 0.35, 0.0, 0.9, 0.0, 0.8, 0.0])
     assert word.wait(frames) and word.wait(frames)
     assert not word.wait(frames)
     assert len(resets) == 3
-    assert "almost a wake word, score 0.40" in caplog.text and "score 0.90" in caplog.text
+    assert "almost a wake word, score 0.35" in caplog.text and "score 0.90" in caplog.text
 
 
 def frames_of(sound):
