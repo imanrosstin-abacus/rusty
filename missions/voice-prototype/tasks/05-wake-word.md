@@ -25,5 +25,5 @@ Rusty listens all the time, but nothing leaves the Mac before it hears "Hey Jarv
 ## Diary
 
 **2026-12-25**
-- The code is written. Test 1: pass, except the sample with a generated voice, which needs the voice on the Mac.
+- The code is written. Test 1: pass on the Mac, including Rusty's own voice saying "Hey Jarvis" to the real model.
 - Scores from 0.2 are logged as "almost". The threshold is 0.5.
