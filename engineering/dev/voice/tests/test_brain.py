@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from rusty_voice.brain import COMMANDS, Brain, clean
+from rusty_voice.brain import COMMANDS, EMPTY, Brain, clean
 from rusty_voice.groq import Groq, GroqError
 
 
@@ -46,7 +46,7 @@ def test_question_with_senses(make):
     brain, requests, _ = make(text("Yes, it is dark."))
     assert brain.answer("Is it dark?") == "Yes, it is dark."
     messages = requests[0]["messages"]
-    assert '"light": "dark"' in messages[0]["content"] and messages[-1]["content"] == "Is it dark?"
+    assert '"light": "dark"' in messages[-2]["content"] and messages[-1]["content"] == "Is it dark?"
 
 
 def test_remembers_until_told_to_forget(make):
@@ -55,7 +55,7 @@ def test_remembers_until_told_to_forget(make):
     brain.answer("two")
     assert [m["content"] for m in requests[1]["messages"] if m["role"] != "system"] == \
         ["one", "Hello.", "two"]
-    assert sum("Your senses at this" in m["content"] for m in requests[1]["messages"]) == 1  # only the newest
+    assert sum("Your senses now" in m["content"] for m in requests[1]["messages"]) == 1  # only the newest
     brain.forget()
     brain.answer("three")
     assert [m["content"] for m in requests[2]["messages"] if m["role"] == "user"] == ["three"]
@@ -109,8 +109,10 @@ def test_strange_answers(make, strange):
         make(strange)[0].answer("x")
 
 
-def test_empty_answer(make):
-    assert make(text(None))[0].answer("x")
+def test_empty_answer_is_tried_again(make):
+    assert make(text(None), text("Hi."))[0].answer("x") == "Hi."
+    brain, requests, _ = make(text(None))
+    assert brain.answer("x") == EMPTY and len(requests) == 2
 
 
 def test_clean():

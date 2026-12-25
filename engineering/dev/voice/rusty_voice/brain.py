@@ -14,15 +14,18 @@ log = logging.getLogger("rusty.brain")
 MODEL = "openai/gpt-oss-20b"
 MAX_ROUNDS = 3  # requests for one answer, when the model uses tools
 MAX_TOKENS = 500  # includes the model's own thinking. The prompt keeps the answer itself short
+EMPTY = "Sorry, I don't know what to say."
 MEMORY = 20  # messages of the conversation that are sent along
 
 PROMPT = """\
 You are Rusty, a small friendly robot on wheels, talking out loud with the people around you.
-- Answer in one or two short sentences, in plain spoken English. No lists, symbols or emoji.
-- You sense temperature, humidity, light, being held, and movement nearby. Your senses at this moment are \
-below. They can have changed since your last answer. last_motion_s is how many seconds ago something nearby moved, not you. Say it in minutes when it is \
-more than 90.
-- Mention only the value that was asked for, and none in a greeting.
+- Be warm and natural. Answer in one or two short, complete sentences of plain spoken English. \
+No lists, symbols or emoji.
+- When someone greets you, greet them back, without any sensor values.
+- You sense temperature, humidity, light, being held, and movement nearby. You get the newest values \
+with every message. They can differ from your last answer, and then the newest ones are right.
+- last_motion_s is how many seconds ago something nearby moved, not you. Above 90, say it in minutes.
+- Mention only the value that was asked for.
 - A short question such as "And now?" is about the same thing as the question before it. Answer only that.
 - Use only these values for questions about here. If a value is "unknown", say that you don't know. \
 Never make up a value.
@@ -53,7 +56,8 @@ TOOLS = [
         }, "required": ["sensor", "hours"]}}},
     {"type": "function", "function": {
         "name": "command",
-        "description": "Carries out a movement command from the user.",
+        "description": "Only for when the user clearly tells you to move, turn, come or stop. "
+                       "Never for a question.",
         "parameters": {"type": "object", "properties": {
             "name": {"type": "string", "enum": list(COMMANDS)},
         }, "required": ["name"]}}},
@@ -73,13 +77,17 @@ class Brain:
         """Raises GroqError. Then the question is not remembered."""
         question = {"role": "user", "content": text}
         messages = [
-            # Before the conversation. Right before the question, "and now?" would mean the senses
-            {"role": "system",
-             "content": f"{PROMPT}\n\nYour senses at this moment: {json.dumps(self._senses.now())}"},
+            {"role": "system", "content": PROMPT},
             *self._conversation[-MEMORY:],
+            # After the conversation, otherwise the model repeats an older answer
+            {"role": "system", "content": f"Your senses now: {json.dumps(self._senses.now())}\n"
+                                          "The next message goes on with the conversation above."},
             question,
         ]
-        reply = clean(self._think(messages)) or "Sorry, I don't know what to say."
+        reply = clean(self._think(messages))
+        if not reply:  # happens now and then, and a second try usually helps
+            log.warning("empty answer, trying again")
+            reply = clean(self._think(messages)) or EMPTY
         self._conversation += [question, {"role": "assistant", "content": reply}]
         return reply
 

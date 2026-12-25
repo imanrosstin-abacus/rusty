@@ -3,11 +3,12 @@
 Run it after a change of the prompt. It uses about 20 of the 100 free requests a day, in 3 minutes.
 """
 
+import logging
 import re
 import sys
 import time
 
-from rusty_voice.brain import Brain
+from rusty_voice.brain import EMPTY, Brain
 from rusty_voice.groq import Groq, GroqError, read_key
 from rusty_voice.usage import Usage
 
@@ -19,14 +20,14 @@ VALUES = r"24|35|degrees|percent|bright|dark|second"  # what a greeting must not
 
 # One conversation a row: (senses, question, must match, must not match)
 CONVERSATIONS = [
-    [(NORMAL, "Hello Rusty!", ".", VALUES)],
+    [(NORMAL, "Hello Rusty!", "hi|hello|hey", VALUES)],
     [(NORMAL, "Is it dark in here?", "bright|not dark|isn't dark", "24|35|don't know"),
      (DARK, "And now...", "dark", "24|35|not dark|bright"),
      (NORMAL, "Is the light back on?", "yes|bright|on", "24|35|can't|don't know"),
      (NORMAL, "How warm is it?", "24", "35|bright|dark")],
     [(DARK, "How about now? Is it dark in here?", "dark", "24|35|bright|not dark"),
      (NORMAL, "How about now?", "bright|not dark|isn't dark", "24|35")],
-    [(NORMAL, "Did anything move just now?", "yes|second", "24|35|bright"),
+    [(NORMAL, "Did anything move just now?", "yes|second", "24|35|bright|^it moved"),
      (NORMAL, "Who is it?", "don't know|can't|not sure|no camera", "24|35")],
     [(NORMAL, "Has it become warmer?", "don't|not sure|unknown|can't", "35|bright")],
     [(NORMAL, "Come closer to me.", "can't drive", VALUES)],
@@ -45,6 +46,8 @@ class PretendSenses:
 
 
 def main() -> None:
+    logging.basicConfig(level=logging.WARNING, format="      %(name)s: %(message)s")
+    logging.getLogger("rusty.brain").setLevel(logging.INFO)
     senses = PretendSenses()
     brain = Brain(Groq(read_key(), usage=Usage()), senses)
     wrong = 0
@@ -54,7 +57,7 @@ def main() -> None:
                 reply = brain.answer(question).replace("’", "'")
             except GroqError as e:
                 sys.exit(f"ERROR: {e}")
-            ok = re.search(must, reply, re.I) and not re.search(must_not, reply, re.I)
+            ok = reply != EMPTY and re.search(must, reply, re.I) and not re.search(must_not, reply, re.I)
             wrong += not ok
             print(f"{'ok   ' if ok else 'WRONG'} {question} -> {reply}", flush=True)
             time.sleep(PAUSE_S)
