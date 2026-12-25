@@ -26,4 +26,7 @@ A Groq language model gets the text and the summary of the surroundings, and ans
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- A command gets a fixed sentence from the program, not from the model.
+- A history is summed up in 12 parts with the lowest, highest and average value.
+- Test 1: pass, with a pretend Groq.

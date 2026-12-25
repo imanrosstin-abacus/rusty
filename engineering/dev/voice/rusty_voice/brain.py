@@ -1,0 +1,131 @@
+"""Thinks up what Rusty says. The language model runs at Groq."""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+
+from .groq import Groq, GroqError
+from .senses import MAX_HOURS, Senses
+
+log = logging.getLogger("rusty.brain")
+
+MODEL = "openai/gpt-oss-20b"
+MAX_ROUNDS = 3  # requests for one answer, when the model uses tools
+MAX_TOKENS = 500  # includes the model's own thinking. The prompt keeps the answer itself short
+MEMORY = 20  # messages of the conversation that are sent along
+
+PROMPT = """\
+You are Rusty, a small friendly robot on wheels, talking out loud with the people around you.
+- Answer in one or two short sentences, in plain spoken English. No lists, symbols or emoji.
+- You sense temperature, humidity, light, being held, and movement nearby. Your current senses come \
+with every message. last_motion_s is how many seconds ago something moved.
+- Use only these values for questions about here. If a value is "unknown", say that you don't know. \
+Never make up a value.
+- For questions about earlier, use get_history.
+- If someone asks you to move, turn, come or stop, use command.
+- You can't see, and you don't know who is speaking."""
+
+COMMANDS = {  # the only ones that exist, and what Rusty says. It can't drive before phase 3
+    "stop": "I'm already standing still.",
+    "move_forward": "I can't drive yet.",
+    "move_back": "I can't drive yet.",
+    "turn_left": "I can't drive yet.",
+    "turn_right": "I can't drive yet.",
+    "come_closer": "I can't drive yet, so please come to me.",
+}
+SENSORS = ["temperature", "humidity", "light", "tilt", "motion"]
+
+TOOLS = [
+    {"type": "function", "function": {
+        "name": "get_history",
+        "description": "Earlier sensor readings: lowest, highest and average, in 12 parts. "
+                       "light: 0 is very bright, 4095 is dark, above 2500 counts as dark. "
+                       "tilt: 0 means picked up or tipped. motion: 1 means movement.",
+        "parameters": {"type": "object", "properties": {
+            "sensor": {"type": "string", "enum": SENSORS},
+            "hours": {"type": "number", "description": f"How far back, at most {MAX_HOURS}"},
+        }, "required": ["sensor", "hours"]}}},
+    {"type": "function", "function": {
+        "name": "command",
+        "description": "Carries out a movement command from the user.",
+        "parameters": {"type": "object", "properties": {
+            "name": {"type": "string", "enum": list(COMMANDS)},
+        }, "required": ["name"]}}},
+]
+
+
+class Brain:
+    def __init__(self, groq: Groq, senses: Senses):
+        self._groq = groq
+        self._senses = senses
+        self._conversation: list[dict] = []
+
+    def forget(self) -> None:
+        self._conversation = []
+
+    def answer(self, text: str) -> str:
+        """Raises GroqError. Then the question is not remembered."""
+        question = {"role": "user", "content": text}
+        messages = [
+            {"role": "system", "content": PROMPT},
+            *self._conversation[-MEMORY:],
+            {"role": "system", "content": f"Your senses now: {json.dumps(self._senses.now())}"},
+            question,
+        ]
+        reply = clean(self._think(messages)) or "Sorry, I don't know what to say."
+        self._conversation += [question, {"role": "assistant", "content": reply}]
+        return reply
+
+    def _think(self, messages: list[dict]) -> str:
+        for _ in range(MAX_ROUNDS):
+            answer = self._groq.post("/chat/completions", json={
+                "model": MODEL, "messages": messages, "tools": TOOLS,
+                "reasoning_effort": "low", "max_completion_tokens": MAX_TOKENS, "temperature": 0.3})
+            try:
+                message = answer["choices"][0]["message"]
+                calls = message.get("tool_calls") or []
+            except (KeyError, IndexError, TypeError, AttributeError) as e:
+                raise GroqError(f"unexpected answer: {e!r}", "Something went wrong in my brain.") from e
+            log.info("tokens: %s", (answer.get("usage") or {}).get("total_tokens"))
+            if not calls:
+                return message.get("content") or ""
+            messages.append({"role": "assistant", "content": message.get("content") or "",
+                             "tool_calls": calls})
+            for call in calls:
+                name, arguments = _arguments(call)
+                log.info("tool %s %s", name, arguments)
+                if name == "command" and arguments.get("name") in COMMANDS:
+                    return COMMANDS[arguments["name"]]  # a fixed sentence, not the model's words
+                messages.append({"role": "tool", "tool_call_id": call.get("id"), "name": name,
+                                 "content": json.dumps(self._use(name, arguments))})
+        return "That was too complicated for me."
+
+    def _use(self, name: str, arguments: dict) -> dict:
+        if name == "command":
+            return {"problem": "This command does not exist, so nothing was done."}
+        if name != "get_history":
+            return {"problem": "This tool does not exist."}
+        sensor, hours = arguments.get("sensor"), arguments.get("hours")
+        if sensor not in SENSORS or isinstance(hours, bool) or not isinstance(hours, (int, float)):
+            return {"problem": "Wrong sensor or hours."}
+        return self._senses.history(sensor, hours)
+
+
+def _arguments(call: dict) -> tuple[str, dict]:
+    function = call.get("function") or {}
+    try:
+        arguments = json.loads(function.get("arguments") or "{}")
+    except ValueError:
+        arguments = {}
+    return str(function.get("name")), arguments if isinstance(arguments, dict) else {}
+
+
+def clean(text: str) -> str:
+    """Makes text speakable."""
+    text = re.sub(r"\s*°\s*C\b", " degrees", text)
+    text = text.replace("°", " degrees").replace("%", " percent")
+    text = re.sub(r"[*_#`]", "", text)
+    text = re.sub("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", text)
+    return re.sub(r"\s+", " ", text).strip()

@@ -1,0 +1,117 @@
+import json
+
+import httpx
+import pytest
+
+from rusty_voice.brain import COMMANDS, Brain, clean
+from rusty_voice.groq import Groq, GroqError
+
+
+class FakeSenses:
+    asked = None
+
+    def now(self):
+        return {"light": "dark"}
+
+    def history(self, sensor, hours):
+        self.asked = (sensor, hours)
+        return {"lowest": 17}
+
+
+def text(content):
+    return {"choices": [{"message": {"role": "assistant", "content": content}}]}
+
+
+def tool(name, arguments):
+    return {"choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": name, "arguments": arguments}}]}}]}
+
+
+@pytest.fixture
+def make():
+    def brain(*answers):
+        answers, requests = list(answers), []
+
+        def handle(request):
+            requests.append(json.loads(request.content))
+            answer = answers.pop(0) if len(answers) > 1 else answers[0]
+            return httpx.Response(200, json=answer) if isinstance(answer, dict) else answer
+
+        senses = FakeSenses()
+        return Brain(Groq("k", httpx.MockTransport(handle)), senses), requests, senses
+    return brain
+
+
+def test_question_with_senses(make):
+    brain, requests, _ = make(text("Yes, it is dark."))
+    assert brain.answer("Is it dark?") == "Yes, it is dark."
+    messages = requests[0]["messages"]
+    assert '"light": "dark"' in messages[-2]["content"] and messages[-1]["content"] == "Is it dark?"
+
+
+def test_remembers_until_told_to_forget(make):
+    brain, requests, _ = make(text("Hello."))
+    brain.answer("one")
+    brain.answer("two")
+    assert [m["content"] for m in requests[1]["messages"] if m["role"] != "system"] == \
+        ["one", "Hello.", "two"]
+    assert sum("senses now" in m["content"] for m in requests[1]["messages"]) == 1  # only the newest
+    brain.forget()
+    brain.answer("three")
+    assert [m["content"] for m in requests[2]["messages"] if m["role"] == "user"] == ["three"]
+
+
+def test_history(make):
+    brain, requests, senses = make(
+        tool("get_history", '{"sensor": "temperature", "hours": 12}'), text("It was 17 degrees."))
+    assert brain.answer("Was it colder last night?") == "It was 17 degrees."
+    assert senses.asked == ("temperature", 12)
+    assert requests[1]["messages"][-1] == {
+        "role": "tool", "tool_call_id": "c1", "name": "get_history", "content": '{"lowest": 17}'}
+
+
+@pytest.mark.parametrize("name", COMMANDS)
+def test_command_gets_its_fixed_sentence(make, name):
+    brain, requests, _ = make(tool("command", json.dumps({"name": name})))
+    assert brain.answer("go") == COMMANDS[name]
+    assert len(requests) == 1
+
+
+@pytest.mark.parametrize("name, arguments", [
+    ("command", '{"name": "explode"}'), ("command", "{}"), ("open_door", "{}"),
+    ("get_history", '{"sensor": "camera", "hours": 1}'), ("get_history", "not json"),
+    ("get_history", '{"sensor": "light", "hours": "many"}'), ("get_history", "[1]"),
+])
+def test_what_is_not_on_the_list_is_refused(make, name, arguments):
+    brain, requests, senses = make(tool(name, arguments), text("I can't do that."))
+    assert brain.answer("x") == "I can't do that."
+    assert "problem" in requests[1]["messages"][-1]["content"]
+    assert senses.asked is None
+
+
+def test_endless_tools_end(make):
+    brain, requests, _ = make(tool("get_history", '{"sensor": "light", "hours": 1}'))
+    assert "too complicated" in brain.answer("x")
+    assert len(requests) == 3
+
+
+def test_failure_is_not_remembered(make):
+    brain, requests, _ = make(httpx.Response(500), text("Hi."))
+    with pytest.raises(GroqError):
+        brain.answer("lost")
+    brain.answer("next")
+    assert "lost" not in json.dumps(requests[1])
+
+
+@pytest.mark.parametrize("strange", [{}, {"choices": []}, {"choices": [{}]}, {"choices": None}])
+def test_strange_answers(make, strange):
+    with pytest.raises(GroqError):
+        make(strange)[0].answer("x")
+
+
+def test_empty_answer(make):
+    assert make(text(None))[0].answer("x")
+
+
+def test_clean():
+    assert clean("**24 °C** and 36% 😀\n- ok_") == "24 degrees and 36 percent - ok"
