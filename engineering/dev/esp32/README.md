@@ -62,5 +62,6 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 ## Files
 
 - `src/main.cpp`: the firmware. It is C++, the language of the Arduino framework. Raise `FIRMWARE` with every change, because the deploy script checks it
+- `greet_on_motion.py`: an extra for the Mac, not part of the firmware. It says a greeting when the SR501 sees movement. How to run it is at the top of the file
 - `platformio.ini`: board, and the fixed platform and library versions
 - `requirements.txt`: the fixed PlatformIO version
