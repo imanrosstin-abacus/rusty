@@ -15,9 +15,9 @@ rusty-pi reads the JSON lines and keeps the latest value of each sensor in memor
 
 ## Done when
 
-- [ ] The latest value and its time are known for every sensor
-- [ ] A missing ESP32 or a broken line does not stop the server
-- [ ] The tests run with one documented command
+- [x] The latest value and its time are known for every sensor
+- [x] A missing ESP32 or a broken line does not stop the server
+- [x] The tests run with one documented command
 
 ## Test
 
@@ -33,3 +33,6 @@ rusty-pi reads the JSON lines and keeps the latest value of each sensor in memor
 - A line can arrive in two parts, so the reader joins them.
 - The code also runs on Python 3.9, because the Mac has that version. The container has 3.12.
 - Test 1: pass. 43 tests, on Python 3.9 and 3.13.
+- Test 2, with the real ESP32 on the Mac: all five sensors arrive, and opening the port does not restart the ESP32. The Mac repeated the same half line 22,526 times right after opening; the server skipped them, and the log stayed short.
+- Test 3: pass. `deploy.sh --local` succeeds without an ESP32, and `/health` says `not set up`.
+- Test 2, unplugged for 15 seconds: pass. `/health` said `disconnected`, then `connected`, and the readings resumed without a restart. So all three tests pass.
