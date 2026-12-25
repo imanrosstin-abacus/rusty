@@ -17,8 +17,8 @@ Add `GET /surroundings`, the short summary that the chat agent will get with eve
 
 ## Done when
 
-- [ ] The summary has every fact from the design and stays near 100 tokens
-- [ ] Old or missing values are `unknown`, never a guess
+- [x] The summary has every fact from the design and stays near 100 tokens
+- [x] Old or missing values are `unknown`, never a guess
 
 ## Test
 
@@ -33,3 +33,5 @@ Add `GET /surroundings`, the short summary that the chat agent will get with eve
 - `dark` starts at 2500 for now. An open sensor gave 0 to 1350 in the room, and a covered one 4095. Task 11 sets the final value.
 - The time zone is America/Toronto, where the user is.
 - Test 1: pass, 72 tests.
+- Tests 2 and 3, with the real ESP32: pass. `light` went to `dark` at the first reading after covering (4095) and back to `bright` after uncovering (1130). Unplugged for 99 seconds, every value was `unknown` within 61 seconds, and all came back. Movement took a minute longer, because the SR501 warms up.
+- The 30-minute change is tested only automatically so far.
