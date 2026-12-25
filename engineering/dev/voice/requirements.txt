@@ -1,0 +1,4 @@
+# onnxruntime 1.23.2 still has a package for Intel Macs, newer versions do not.
+onnxruntime==1.23.2
+piper-tts==1.9.2
+sounddevice==0.5.6

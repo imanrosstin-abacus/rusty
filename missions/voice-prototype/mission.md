@@ -29,7 +29,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 
 | Task | Who | Status |
 | --- | --- | --- |
-| [01 Create the Groq key](tasks/01-groq-key.md) | user | todo |
+| [01 Create the Groq key](tasks/01-groq-key.md) | user | done |
 | [02 Let Rusty speak](tasks/02-speak.md) | agent | todo |
 | [03 Understand speech](tasks/03-understand.md) | agent | todo |
 | [04 Answer with the sensors](tasks/04-answer.md) | agent | todo |

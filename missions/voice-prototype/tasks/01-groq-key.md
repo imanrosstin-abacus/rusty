@@ -19,7 +19,7 @@ Groq turns speech into text and writes the answers. The key is like a password, 
 
 ## Done when
 
-- [ ] The key is in `~/.config/rusty/env`, readable only by the user
+- [x] The key is in `~/.config/rusty/env`, readable only by the user
 
 ## Test
 
@@ -30,4 +30,5 @@ The agent never prints or opens this file. Only the voice program reads it.
 
 ## Diary
 
-Nothing yet.
+**2026-12-25**
+- The user created the key. Test 1: pass. The file has one line in the right form, and only the user can read it. The key itself was not opened.

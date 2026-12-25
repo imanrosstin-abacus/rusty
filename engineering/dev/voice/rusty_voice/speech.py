@@ -1,0 +1,87 @@
+"""Turns text into sound with Piper, on this computer."""
+
+from __future__ import annotations
+
+import logging
+import queue
+import threading
+import time
+from collections.abc import Callable, Iterable
+from pathlib import Path
+
+import numpy as np
+
+log = logging.getLogger("rusty.speech")
+
+VOICES = Path(__file__).parent.parent / "voices"
+DEFAULT_VOICE = "en_US-lessac-medium"
+
+# Text in, one (samples, samples per second) for every sentence out
+Synthesize = Callable[[str], Iterable[tuple[np.ndarray, int]]]
+# Plays the samples, and returns when they have been heard
+Play = Callable[[np.ndarray, int], None]
+
+
+def piper(name: str = DEFAULT_VOICE) -> Synthesize:
+    from piper_tts import PiperVoice
+
+    path = VOICES / f"{name}.onnx"
+    if not path.exists():
+        raise FileNotFoundError(f"no voice {name}. Run setup.sh, or choose one from {VOICES}")
+    voice = PiperVoice.load(path)
+    return lambda text: ((c.audio_float_array, c.sample_rate) for c in voice.synthesize(text))
+
+
+def loudspeaker(samples: np.ndarray, rate: int) -> None:
+    import sounddevice
+
+    sounddevice.play(samples, rate, blocking=True)
+
+
+class Speaker:
+    def __init__(self, synthesize: Synthesize, play: Play = loudspeaker):
+        self._synthesize = synthesize
+        self._play = play
+
+    def say(self, text: str) -> float | None:
+        """Speaks, and returns the seconds until the first sound. None if there was nothing to say.
+
+        The next sentence is prepared while one is playing, so a long answer starts early.
+        """
+        started = time.monotonic()
+        ready: queue.Queue = queue.Queue(maxsize=2)
+        stop = threading.Event()
+
+        def put(item) -> bool:
+            while not stop.is_set():
+                try:
+                    ready.put(item, timeout=0.1)
+                    return True
+                except queue.Full:
+                    pass
+            return False
+
+        def prepare() -> None:
+            try:
+                for sentence in self._synthesize(text):
+                    if not put(sentence):
+                        return
+                put(None)
+            except Exception as e:
+                put(e)
+
+        worker = threading.Thread(target=prepare, name="piper", daemon=True)
+        worker.start()
+        delay = None
+        try:
+            while (item := ready.get()) is not None:
+                if isinstance(item, Exception):
+                    raise item
+                if delay is None:
+                    delay = time.monotonic() - started
+                    log.info("first sound after %.2f s", delay)
+                self._play(*item)
+        finally:
+            stop.set()
+            worker.join()
+        return delay
