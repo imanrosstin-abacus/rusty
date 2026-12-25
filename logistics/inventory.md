@@ -13,7 +13,7 @@ Parts that project Rusty owns and can use.
 | Raspberry Pi 3B V1.2 | Rusty's main computer. | 1 | 1 | – |
 | 32 GB microSD card | In the Pi. | 1 | 1 | – |
 | ESP32-DevKitC board, model ESP-32U | Reads the sensors and controls the motors. One goes into Rusty, the other is a spare. Both are tested. They came without accessories. The Wi-Fi antenna is external, and we have none. | 2 | 1 | ![ESP32 board with the black USB cable](./raw/photos/esp32.jpg) |
-| Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac, and later to the Pi. | 1 | 1 | – |
+| Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac. Too long for inside Rusty, so a short one is on the [wishlist](./wishlist.md). | 1 | 1 | – |
 | Micro USB to USB-A cable, black | Not proven to carry data. Probably the cable of the failed first try. Don't use it for the ESP32 until it is tested. | 1 | 0 | ![Black USB cable, plugged into an ESP32](./raw/photos/esp32.jpg) |
 | Breadboard, 30 rows | Phase 1 uses one. | 3 | 1 | ![Three breadboards](./raw/sensors/breadboards.jpg) |
 | DuPont cable (male to female) | Jumper wires. The phase 1 wiring uses 19. From the sensor kit. | 20 | 19 | ![DuPont cable (male to female)](./raw/sensors/dupont-cable.jpg) |
@@ -44,7 +44,7 @@ The sensor kit has 21 of its 22 pieces: the TTP223B touch sensor is lost. The [s
 
 ## Micro USB cables
 
-**We need one, and have it.** It connects the ESP32 to the Mac, and later to the Pi. Nothing else needs one from us:
+**We need two, and have one.** The white one connects the ESP32 to the Mac. A short one, on the [wishlist](./wishlist.md), will connect it to the Pi inside Rusty. Nothing else needs one from us:
 
 | Part | How it connects |
 | --- | --- |
@@ -52,5 +52,3 @@ The sensor kit has 21 of its 22 pieces: the TTP223B touch sensor is lost. The [s
 | Pi, on battery | Wires from the battery module to the pin header |
 | USB microphone and speaker | Plug straight into the Pi |
 | Lidar | Comes with its own USB cable. Sellers disagree on whether it is micro USB or USB-C, so check the listing before ordering |
-
-A second cable that carries data is only a convenience: it lets the spare ESP32 stay on the Mac while the other one is in Rusty.
