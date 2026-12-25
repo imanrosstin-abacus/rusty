@@ -19,7 +19,7 @@ The voice program runs next to [rusty-pi](../../engineering/dev/rusti-pi/README.
 ## Needed before we start
 
 - The Mac: Intel, macOS 15, 32 GB of memory, with a built-in microphone and speakers. Checked on 2026-12-25.
-- **Python 3.12 on the Mac.** It has only 3.9, which is too old for the speech packages. Task 02 installs it with Homebrew, next to the existing one.
+- **Python 3.12 on the Mac.** It has only 3.9, which is too old for the speech packages. Task 02 downloads a ready-made one into the voice folder, next to the existing one. Homebrew would have to compile it, because it hardly supports Intel Macs any more.
 - A free Groq account and an API key: task 01.
 - The ESP32 with its sensors, for the real answers. The simulated one works too.
 

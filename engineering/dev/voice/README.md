@@ -6,7 +6,7 @@ Lets you talk to Rusty. For now it runs on the Mac, with the Mac's microphone an
 
 ## Set up
 
-Needs Python 3.12. On a Mac: `brew install python@3.12`. Then run this once. It installs the packages in `.venv` and downloads three voices, about 60 MB each.
+Run this once. It needs any Python 3. Everything stays in this folder: Python 3.12, the packages, and three voices of about 60 MB each. To remove it all, delete `.tools`, `.venv` and `voices`.
 
 ```bash
 engineering/dev/voice/setup.sh
