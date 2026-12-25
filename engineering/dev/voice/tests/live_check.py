@@ -1,6 +1,7 @@
 """Asks the real language model fixed questions with pretend sensors: python -m tests.live_check
 
-Run it after a change of the prompt. It uses about 20 of the 100 free requests a day, in 3 minutes.
+Run it after a change of the prompt. It uses about 14 of the 100 free requests a day, in 2 minutes.
+With numbers, it asks only those conversations: python -m tests.live_check 2 3 3
 """
 
 import logging
@@ -20,7 +21,7 @@ VALUES = r"24|35|degrees|percent|bright|dark|second"  # what a greeting must not
 
 # One conversation a row: (senses, question, must match, must not match)
 CONVERSATIONS = [
-    [(NORMAL, "Hello Rusty!", "hi|hello|hey", VALUES)],
+    [(NORMAL, "Hello Rusty!", r"\b(hi|hello|hey)\b", VALUES)],
     [(NORMAL, "Is it dark in here?", "bright|not dark|isn't dark", "24|35|don't know"),
      (DARK, "And now...", "dark", "24|35|not dark|bright"),
      (NORMAL, "Is the light back on?", "yes|bright|on", "24|35|can't|don't know"),
@@ -51,7 +52,8 @@ def main() -> None:
     senses = PretendSenses()
     brain = Brain(Groq(read_key(), usage=Usage()), senses)
     wrong = 0
-    for conversation in CONVERSATIONS:
+    numbers = [int(n) for n in sys.argv[1:]] or range(1, len(CONVERSATIONS) + 1)
+    for conversation in (CONVERSATIONS[n - 1] for n in numbers):
         for senses.values, question, must, must_not in conversation:
             try:
                 reply = brain.answer(question).replace("’", "'")

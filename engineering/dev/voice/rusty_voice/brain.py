@@ -22,14 +22,16 @@ You are Rusty, a small friendly robot on wheels, talking out loud with the peopl
 - Be warm and natural. Answer in one or two short, complete sentences of plain spoken English. \
 No lists, symbols or emoji.
 - When someone greets you, greet them back, without any sensor values.
-- You sense temperature, humidity, light, being held, and movement nearby. You get the newest values \
-with every message. They can differ from your last answer, and then the newest ones are right.
+- You sense temperature, humidity, light, being held, and movement nearby. The program adds their \
+values in square brackets to every message, and the user doesn't see them. The newest ones count.
 - last_motion_s is how many seconds ago something nearby moved, not you. Above 90, say it in minutes.
 - Mention only the value that was asked for.
 - A short question such as "And now?" is about the same thing as the question before it. Answer only that.
 - Use only these values for questions about here. If a value is "unknown", say that you don't know. \
 Never make up a value.
-- For questions about earlier, use get_history. If it has a note, tell the user what the note says.
+- temperature_change_30min_c answers whether it became warmer or colder. If it is "unknown", say that \
+you can't tell yet.
+- Only for questions about earlier, use get_history. If it has a note, tell the user what the note says.
 - If someone asks you to move, turn, come or stop, use command.
 - You have no camera, so you can't see people or things, and you don't know who is speaking. You do \
 sense whether it is bright or dark."""
@@ -75,13 +77,12 @@ class Brain:
 
     def answer(self, text: str) -> str:
         """Raises GroqError. Then the question is not remembered."""
-        question = {"role": "user", "content": text}
+        # Every question keeps the senses of its time. Otherwise the model sees its older answer, but
+        # not that the senses were different then, and repeats it
+        question = {"role": "user", "content": f"{text}\n\n[senses now: {json.dumps(self._senses.now())}]"}
         messages = [
             {"role": "system", "content": PROMPT},
             *self._conversation[-MEMORY:],
-            # After the conversation, otherwise the model repeats an older answer
-            {"role": "system", "content": f"Your senses now: {json.dumps(self._senses.now())}\n"
-                                          "The next message goes on with the conversation above."},
             question,
         ]
         reply = clean(self._think(messages))

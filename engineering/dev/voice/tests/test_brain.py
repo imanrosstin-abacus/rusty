@@ -46,19 +46,19 @@ def test_question_with_senses(make):
     brain, requests, _ = make(text("Yes, it is dark."))
     assert brain.answer("Is it dark?") == "Yes, it is dark."
     messages = requests[0]["messages"]
-    assert '"light": "dark"' in messages[-2]["content"] and messages[-1]["content"] == "Is it dark?"
+    assert '"light": "dark"' in messages[-1]["content"] and messages[-1]["content"].startswith("Is it dark?")
 
 
 def test_remembers_until_told_to_forget(make):
     brain, requests, _ = make(text("Hello."))
     brain.answer("one")
     brain.answer("two")
-    assert [m["content"] for m in requests[1]["messages"] if m["role"] != "system"] == \
-        ["one", "Hello.", "two"]
-    assert sum("Your senses now" in m["content"] for m in requests[1]["messages"]) == 1  # only the newest
+    said = [m["content"] for m in requests[1]["messages"][1:]]
+    assert [s.split("\n")[0] for s in said] == ["one", "Hello.", "two"]
+    assert '"dark"' in said[0] and '"dark"' in said[2]  # each question with the senses of its time
     brain.forget()
     brain.answer("three")
-    assert [m["content"] for m in requests[2]["messages"] if m["role"] == "user"] == ["three"]
+    assert len(requests[2]["messages"]) == 2 and "three" in requests[2]["messages"][1]["content"]
 
 
 def test_history(make):
