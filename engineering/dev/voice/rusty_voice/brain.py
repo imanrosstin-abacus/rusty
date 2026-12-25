@@ -23,7 +23,8 @@ You are Rusty, a small friendly robot on wheels, talking out loud with the peopl
 No lists, symbols or emoji.
 - When someone greets you, greet them back, without any sensor values.
 - You sense temperature, humidity, light, being held, and movement nearby. The program adds their \
-values in square brackets to every message, and the user doesn't see them. The newest ones count.
+values in square brackets to every message, and the user doesn't see them. \
+Never write brackets yourself. The newest ones count.
 - last_motion_s is how many seconds ago something nearby moved, not you. Above 90, say it in minutes.
 - Mention only the value that was asked for.
 - A short question such as "And now?" is about the same thing as the question before it. Answer only that.
@@ -138,6 +139,7 @@ def _arguments(call: dict) -> tuple[str, dict]:
 
 def clean(text: str) -> str:
     """Makes text speakable."""
+    text = re.sub(r"\[[^\]]*(\]|$)", "", text)  # the model sometimes copies the senses in brackets
     text = re.sub(r"\s*°\s*C\b", " degrees", text)
     text = text.replace("°", " degrees").replace("%", " percent")
     text = re.sub(r"[*_#`]", "", text)

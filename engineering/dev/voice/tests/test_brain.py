@@ -117,3 +117,4 @@ def test_empty_answer_is_tried_again(make):
 
 def test_clean():
     assert clean("**24 °C** and 36% 😀\n- ok_") == "24 degrees and 36 percent - ok"
+    assert clean("It is dark. [light: dark]") == clean("It is dark. [light") == "It is dark."

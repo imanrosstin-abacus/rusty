@@ -35,3 +35,4 @@ Join the parts: idle, wake word, listening, thinking, speaking, and listening ag
 - "How about now? Is it dark in here?" got "It's still bright", because the light was measured only every 10 seconds. Firmware 0.3.0 reports a big change within half a second.
 - A greeting got a list of sensor values, and "Rusty" was written as "Rosty". Both are changed, and not tried yet.
 - Second conversation, 4 turns. With firmware 0.3.0, "dark" was known 3 seconds before the question was understood. Two answers were poor: "And now?" got all sensor values, and "Is the light back on?" got "I can't see the light". The prompt is changed, and `tests/live_check.py` asks the real model such questions after every change.
+- "How about now?" got the older answer again in the check. Now each question keeps the senses of its time, and 15 of 15 answers were right.
