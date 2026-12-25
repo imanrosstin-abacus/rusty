@@ -64,6 +64,7 @@ The stop rules on the ESP32 always win over this.
 | --- | --- | --- |
 | **Passes** | Stays as it is. The measured speed replaces 1.25 images a second | Buy the camera when phase 5 starts |
 | **Passes, at 3 images a second or more** | Also look while driving, at most 7 cm between images, so that Rusty notices if the person moves. Following stays out | The same |
+| **A little too slow: 1.3 to 3 s per image** | Rusty looks only while it stands still, and drives by lidar alone. "Come closer" takes up to 27 s instead of 20 s, if the user accepts that. Otherwise one of the next rows | The same |
 | **Too slow or too little memory with the voice loaded, but passes alone** | Pause the wake word and the voice while Rusty searches. It says "Coming!" first, and can't be called or stopped by voice until it arrives. The button and the ESP32 stop rules still work | The same |
 | **Too slow or too little memory even alone** | Vision moves to the development machine: the Pi sends single images over Wi-Fi, which stay at home. If that machine is off, Rusty says that it can't look for anyone | The camera stays. The user chooses between this and a Pi 5 |
 | **The same, and Rusty should work without the Mac** | A Pi 5 replaces the Pi 3B. Check the battery module (up to 5 A), the running time, the cooling, the camera cable and the mounting holes again | Pi 5, $156.85, a power supply for the desk and probably a different camera cable. Phases 0, 3 and 5 change |
