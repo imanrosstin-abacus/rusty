@@ -36,6 +36,8 @@ Everything is [ordered](./ordered.md).
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
 | Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
 | M3 screws and nuts. The threaded inserts are [ordered](./ordered.md) | 1 | ~$5 est | Local maker store, in person, from $0.10 each |
+| M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
+| M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26 |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 ### Phase 4: Self-drive
@@ -58,10 +60,10 @@ Everything is [ordered](./ordered.md).
 | Phase 0: Healthy Pi | – | – |
 | Phase 1: Sense | 2.45 | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 100.96 | 5.00 |
+| Phase 3: Drive | 102.45 | 6.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **274.75** | **5.00** |
+| **All phases** | **276.24** | **6.00** |
 
 ## Online instead of the local maker store
 
@@ -87,6 +89,7 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 ## Before you buy
 
 - The ESP32 kits contained no resistors or jumper wires. The sensor kit came with some jumper wires.
+- Buy the M3 and M2.5 screws after the chassis is designed. It decides their lengths.
 - Buy phase by phase. Later choices depend on what the earlier tests show.
 - The camera is cheaper at PiShop.ca ($50.95) but was out of stock. Canada Robotix ($55.99) has it on backorder, 2 to 4 weeks.
 - Brick Wizard Supply on Brick Owl has the LEGO rims and tyres, all used, for $17.10 a set. Ask for its shipping price first.
