@@ -42,3 +42,4 @@
 - The same test with the filter, at 44 to 57 % volume instead of 26 %: 4 of 4 stories stopped, after 7, 12, 11.5 and 22 seconds, with 0.72, 0.45, 0.32 and 0.75. The user: "it picked up all of my commands", and "it only failed when my son was 4 meters away". Nobody speaking: played to the end, highest score 0.00.
 - In the real room, Rusty gets 10 dB quieter in the first story, learning included, instead of the simulated 19. The limit of 0.25 is needed: 0.32 would have been missed at 0.4.
 - Open: "Wait wait wait". A child at 4 meters is not heard over Rusty's voice. That is worth testing again with the microphone Rusty will use, since the Mac's own is made for someone sitting in front of it.
+- Google refused the free graphics card again at 15:32. Without one, its free computer makes 0.8 voices per second, about 38 hours for all 110,000. Kaggle is the free alternative, and the notebook now saves its result there too. Not tried yet.
