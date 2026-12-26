@@ -1,0 +1,19 @@
+partdown 3
+part "Servo stop button" {
+  material "304 stainless"
+  color "#f0b429"
+  mass 20 g
+  bought
+  designation "16 mm latching push button, 12 V, 3 A or more, for the servo power"
+  // rough: drawn from a common 16 mm button, none is chosen yet
+  frame pad = place(origin: [50.558 mm, 74.528 mm, 120.238 mm], z: [0.55824, 0.52777, 0.64018])
+  sketch rim_plan on pad { n = circle(d: 19 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  rim_edge = fillet(edges(rim.end), 0.8 mm)
+  sketch cap_plan on pad { c = circle(d: 13 mm) }
+  cap = extrude(cap_plan, 3 mm)
+  cap_edge = fillet(edges(cap.end), 0.8 mm)
+  sketch case_plan on pad { c = circle(d: 15.8 mm) }
+  case = extrude(case_plan, 25 mm, from: -24.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "SR501 motion sensor" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#f4f2ec"
+  mass 6 g
+  bought
+  designation "SR501 motion sensor, owned"
+  sketch board_plan on xz(86 mm) { b = rect(32.5 mm, 24 mm, center: [0, 39 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch dome_plan on yz { d = path([-87.4 mm, 39 mm], line([-87.4 mm, 50.4 mm]), line([-91 mm, 50.4 mm]), arc([-101.5 mm, 39 mm], through: [-98.5 mm, 47.2 mm])) }
+  dome = revolve(dome_plan, axis: x, at: 39 mm)
+  color board "#2f7d46"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

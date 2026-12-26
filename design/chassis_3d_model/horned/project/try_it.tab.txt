@@ -1,0 +1,170 @@
+{
+ "title": "Try it",
+ "about": "Drive Rusty across the living room",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "living_room",
+ "design": {
+  "finish": {
+   "eyes": "glow",
+   "lidar": "gloss"
+  },
+  "at": [
+   0,
+   "350 mm",
+   0
+  ]
+ },
+ "joints": {
+  "drive_r": {
+   "sound": "motor"
+  },
+  "drive_l": {
+   "sound": "motor"
+  },
+  "swivel": {
+   "friction": "0.002 N\u00b7m"
+  },
+  "roll": {
+   "friction": "0.0005 N\u00b7m"
+  }
+ },
+ "let": {
+  "r": "40.8 mm",
+  "way": "450 mm",
+  "turn": "way / r * 1 rad",
+  "spin": "70.2 mm * 180 deg / r"
+ },
+ "grips": {
+  "design": {
+   "kind": "edge",
+   "at": [
+    0,
+    "60 mm",
+    "140 mm"
+   ],
+   "from": [
+    0,
+    1,
+    0.4
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "actors": {
+  "cat": {
+   "model": "cat",
+   "at": [
+    "30 mm",
+    "-520 mm",
+    0
+   ],
+   "facing": "95 deg",
+   "pose": "sit"
+  }
+ },
+ "camera": {
+  "from": [
+   "68 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   "-60 mm",
+   "130 mm"
+  ],
+  "span": "1250 mm"
+ },
+ "scenes": [
+  {
+   "title": "Come closer",
+   "duration": "6 s",
+   "expect": [
+    "design stays upright",
+    "travel of design over 0.35 m"
+   ],
+   "inputs": [
+    "chassis.xmax > 0 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "actor": "cat",
+     "look": "design"
+    },
+    {
+     "t": "0.8 s",
+     "for": "3.2 s",
+     "drive": "drive_r",
+     "to": "turn",
+     "most": "0.9 N\u00b7m",
+     "button": "Come closer"
+    },
+    {
+     "t": "0.8 s",
+     "for": "3.2 s",
+     "drive": "drive_l",
+     "to": "-turn",
+     "most": "0.9 N\u00b7m"
+    },
+    {
+     "t": "1 s",
+     "for": "3 s",
+     "camera": {
+      "at": [
+       0,
+       "-240 mm",
+       "130 mm"
+      ],
+      "span": "880 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Turn around",
+   "duration": "7 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "chassis.xmax > 0 mm"
+   ],
+   "camera": {
+    "from": [
+     "30 deg",
+     "12 deg"
+    ],
+    "at": [
+     0,
+     "340 mm",
+     "100 mm"
+    ],
+    "span": "560 mm"
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "5 s",
+     "drive": "drive_r",
+     "to": "2 * spin",
+     "most": "0.9 N\u00b7m",
+     "button": "Turn around"
+    },
+    {
+     "t": "0.6 s",
+     "for": "5 s",
+     "drive": "drive_l",
+     "to": "2 * spin",
+     "most": "0.9 N\u00b7m"
+    }
+   ]
+  }
+ ]
+}

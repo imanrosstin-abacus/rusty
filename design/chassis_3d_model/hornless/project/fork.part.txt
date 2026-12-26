@@ -1,0 +1,13 @@
+partdown 3
+part "Caster plate and fork" {
+  material "1018 steel"
+  color "#b9bcbf"
+  mass 40 g
+  bought
+  designation "Swivel caster, 1-1/2 in rubber wheel"
+  // rough: plate from the listing, 38 x 44 mm. Height listed as 1-7/8 or 2 in, drawn as 2 in
+  sketch plate_plan on xy(49 mm) { p = rect(38 mm, 44.5 mm, center: [0, 70 mm], corner: 3 mm) - repeat(circle(d: 4.8 mm), at: grid(center: [0, 70 mm], count: [2, 2], step: [25 mm, 32 mm])) }
+  plate = extrude(plate_plan, 2 mm)
+  frame swivel = place(origin: [0, 70 mm, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

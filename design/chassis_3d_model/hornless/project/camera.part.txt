@@ -1,0 +1,17 @@
+partdown 3
+part "Camera Module 3 Wide" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1b1c20"
+  mass 4 g
+  bought
+  designation "Raspberry Pi Camera Module 3 Wide"
+  frame back = place(origin: [0, -77.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
+  sketch board_plan on back { b = rect(25 mm, 24 mm, center: [0, 31 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.1 mm, from: -6 mm)
+  sketch lens_plan on back { c = rect(11 mm, 11 mm, center: [0, 29 mm], corner: 1 mm) }
+  lens = extrude(lens_plan, 5 mm, from: -5 mm)
+  sketch eye_plan on back { c = circle(d: 7.5 mm, center: [0, 29 mm]) }
+  eye = extrude(eye_plan, 3 mm, from: -0.5 mm)
+  color board "#2f7d46"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

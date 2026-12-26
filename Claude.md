@@ -17,7 +17,7 @@ Rusty is a small AI robot on wheels with a wide range of sensors. It communicate
 | Folder | What it holds |
 | --- | --- |
 | `./plan` | The plan, broken into phases |
-| `./design` | A design doc per phase, the calculations, and folders for the chassis 3D model (still empty) and wiring |
+| `./design` | A design doc per phase, the calculations, and folders for the [chassis 3D model](design/chassis_3d_model/README.md) and wiring |
 | `./missions` | Missions: the work, broken into tasks that run one after another |
 | `./engineering` | Software: development, deployment and QA |
 | `./logistics` | Parts: what we own, what is on order, what to buy |

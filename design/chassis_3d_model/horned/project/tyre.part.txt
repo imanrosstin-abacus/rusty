@@ -1,0 +1,18 @@
+partdown 3
+part "LEGO tyre" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#26272a"
+  mass 37 g
+  bought
+  designation "LEGO tyre 56907, 81.6 x 36 mm"
+  sketch half on xy { r = polygon([[1 mm, 28 mm], [33 mm, 28 mm], [35 mm, 32 mm], [34 mm, 38.5 mm], [29 mm, 40.8 mm], [5 mm, 40.8 mm], [0, 38.5 mm], [-1 mm, 32 mm]], corner: 1.5 mm) }
+  tyre = revolve(half, axis: x)
+  sketch lugs on xy { g = rect(3 mm, 6 mm, center: [17 mm, 41 mm]) }
+  mid_groove = cut(lugs, axis: x)
+  sketch tread on yz(8 mm) { t = spin(rect(3 mm, 5 mm, center: [0, 41 mm]), count: 24) }
+  tread_right = cut(tread, depth: 12 mm)
+  sketch tread2 on yz(35 mm) { t = turn(spin(rect(3 mm, 5 mm, center: [0, 41 mm]), count: 24), 7.5 deg) }
+  tread_left = cut(tread2, depth: 11 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

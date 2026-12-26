@@ -16,9 +16,7 @@ Everything is [ordered](./ordered.md).
 
 ### Phase 1: Sense
 
-| Item | Qty | Each | Where |
-| --- | --- | --- | --- |
-| Short micro USB to USB-A cable, 15 cm, USB 2.0 data. Connects the ESP32 to the Pi, because the white one is too long | 1 | $2.45 | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/) |
+Everything is [ordered](./ordered.md).
 
 ### Phase 2: Talk
 
@@ -28,14 +26,13 @@ Everything is [ordered](./ordered.md).
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| MG996R servo, 360° continuous version | 2 | $11.99 | [Canada Robotix](https://www.canadarobotix.com/products/3055) |
-| Samsung 30Q 18650 cells, 3000 mAh, flat top, 65 mm, pack of 2. We need 3 cells, so one is spare | 2 | $15.99 | [Rotor Village](https://rotorvillage.ca/samsung-30q-18650-3000mah-15a-li-ion-2pc/), Manitoba. Ships from January 4 |
 | LEGO [rim 44772](https://www.brickowl.com/catalog/lego-wheel-rim-56-x-34-with-3-holes-44772), 56 x 34 mm | 2 | $5.96 | Will's on Brick Owl, new. Or your own LEGO |
 | LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
 | Swivel caster, 1-1/2 in (38 mm) rubber wheel | 1 | $4.79 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/shepherd-hardware-light-duty-rubber-single-swivel-caster-40-lb-capacity-black-1-1-2-in-0460676p.html) |
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
 | Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
-| M3 screws and nuts. The threaded inserts are [ordered](./ordered.md) | 1 | ~$5 est | Local maker store, in person, from $0.10 each |
+| M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
+| M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 ### Phase 4: Self-drive
@@ -56,12 +53,12 @@ Everything is [ordered](./ordered.md).
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
 | Phase 0: Healthy Pi | – | – |
-| Phase 1: Sense | 2.45 | – |
+| Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 100.96 | 5.00 |
+| Phase 3: Drive | 46.49 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **274.75** | **5.00** |
+| **All phases** | **217.83** | **1.00** |
 
 ## Online instead of the local maker store
 
@@ -71,9 +68,6 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 | --- | --- | --- |
 | PETG filament, 1 kg spool | $12.99 | [3D Printing Canada](https://3dprintingcanada.com/products/black-budget-petg-filament-1-75mm-1kg), Hamilton |
 | Red and black wire pair, 18 AWG, 25 ft | $16.95 | [Sayal](https://secure.sayal.com/STORE4/prodetails.php?SKU=249532), stores around Toronto |
-| M3 x 10 mm screws, pack of 10 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/831), which also sells the servos |
-
-- M3 nuts were sold out at Canada Robotix and 3D Printing Canada. Buy those at the local store.
 
 ## Buy only if needed
 
@@ -87,6 +81,7 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 ## Before you buy
 
 - The ESP32 kits contained no resistors or jumper wires. The sensor kit came with some jumper wires.
+- Buy the M2.5 screws after the chassis is designed. It decides their length.
 - Buy phase by phase. Later choices depend on what the earlier tests show.
 - The camera is cheaper at PiShop.ca ($50.95) but was out of stock. Canada Robotix ($55.99) has it on backorder, 2 to 4 weeks.
 - Brick Wizard Supply on Brick Owl has the LEGO rims and tyres, all used, for $17.10 a set. Ask for its shipping price first.

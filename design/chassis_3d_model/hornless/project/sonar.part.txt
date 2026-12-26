@@ -1,0 +1,14 @@
+partdown 3
+part "HC-SR04 distance sensor" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#c9ccd0"
+  mass 9 g
+  bought
+  designation "HC-SR04 ultrasonic sensor, owned"
+  sketch board_plan on xz(86 mm) { b = rect(45 mm, 20 mm, center: [0, 66 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch cans_plan on board.front { c = circle(d: 16 mm, center: [13 mm, 66 mm]) + circle(d: 16 mm, center: [-13 mm, 66 mm]) }
+  cans = extrude(cans_plan, 12 mm)
+  color board "#2461a8"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Horn with ear" {
+  material "PETG"
+  color "#f0e2c4"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: tips are blunt, 8 mm across, and stay below the lidar's beam
+  frame seat = place(origin: [64.884 mm, -36.420 mm, 125.618 mm], z: [-0.75341, 0.16795, -0.63574], x: [0, 1, 0])
+  frame out = place(origin: [64.884 mm, -36.420 mm, 125.618 mm], z: [0.75341, -0.16795, 0.63574], x: [0, 1, 0])
+  horn = sculpt([
+    limb([[61.870 mm, -35.748 mm, 123.076 mm], [70.911 mm, -37.763 mm, 130.704 mm], [77.185 mm, -39.939 mm, 135.155 mm], [81.884 mm, -42.420 mm, 141.118 mm], [86.884 mm, -43.420 mm, 147.118 mm], [88.884 mm, -39.420 mm, 153.118 mm], [87.384 mm, -32.420 mm, 157.118 mm]], d: [34 mm, 31 mm, 26 mm, 20.5 mm, 15.5 mm, 11.5 mm, 8 mm]),
+    cut(ball([71.614 mm, -56.180 mm, 131.298 mm], d: 16 mm), blend: 2 mm)
+  ], blend: 6 mm, detail: 0.6 mm)
+  // Flat foot that sits on the body
+  sketch foot_plan on seat { s = rect(80 mm, 80 mm) }
+  foot = cut(foot_plan, depth: 50 mm, from: -50 mm)
+  // The USB microphone, 22 x 18 x 7 mm, slides in here
+  sketch mic_plan on seat { s = rect(8.4 mm, 19.4 mm, corner: 1 mm) }
+  mic = cut(mic_plan, depth: 16 mm)
+  // Sound holes from the ear to the microphone
+  frame ear_front = place(origin: [72.513 mm, -49.279 mm, 132.056 mm], z: [-0.12836, -0.98580, -0.10831])
+  sound = hole(ear_front, at: [[0, 0], [3.6 mm, 0], [-3.6 mm, 0], [0, 3.6 mm], [0, -3.6 mm]], d: 2 mm, depth: 9 mm)
+  // rough: insert diameter
+  inserts = hole(seat, at: [[12 mm, 0], [-12 mm, 0]], d: 4 mm, depth: 5.5 mm)
+  frame print_bed = place(origin: [64.884 mm, -36.420 mm, 125.618 mm], z: [-0.75341, 0.16795, -0.63574])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

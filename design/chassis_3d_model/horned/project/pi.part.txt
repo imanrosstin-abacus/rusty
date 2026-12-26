@@ -1,0 +1,25 @@
+partdown 3
+part "Raspberry Pi 3B" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f7d46"
+  mass 45 g
+  bought
+  designation "Raspberry Pi 3B V1.2"
+  let cx = 36 mm
+  let cy = 0.5 mm
+  sketch board_plan on xy(95 mm) { b = rect(56 mm, 85 mm, center: [cx, cy], corner: 3 mm) - repeat(circle(d: 2.7 mm), at: [[cx - 24.5 mm, cy - 39 mm], [cx + 24.5 mm, cy - 39 mm], [cx - 24.5 mm, cy + 19 mm], [cx + 24.5 mm, cy + 19 mm]]) }
+  board = extrude(board_plan, 1.4 mm)
+  sketch usb_plan on board.top { a = rect(13.2 mm, 17.5 mm, center: [cx - 19 mm, cy + 35.8 mm]) + rect(13.2 mm, 17.5 mm, center: [cx - 1 mm, cy + 35.8 mm]) }
+  usb = extrude(usb_plan, 16 mm)
+  sketch eth_plan on board.top { a = rect(16 mm, 21.3 mm, center: [cx + 17.75 mm, cy + 33.8 mm]) }
+  eth = extrude(eth_plan, 13.5 mm)
+  sketch pins_plan on board.top { a = rect(5 mm, 51 mm, center: [cx - 24.5 mm, cy - 10 mm]) }
+  pins = extrude(pins_plan, 8.5 mm)
+  sketch chip_plan on board.top { a = rect(14 mm, 14 mm, center: [cx - 2 mm, cy - 17 mm]) }
+  chip = extrude(chip_plan, 1.2 mm)
+  color usb "#c9ccd0"
+  color eth "#c9ccd0"
+  color pins "#26272a"
+  color chip "#26272a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

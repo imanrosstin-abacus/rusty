@@ -1,0 +1,18 @@
+partdown 3
+part "Battery module" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f4e8c"
+  mass 205 g
+  bought
+  designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
+  // rough: only the 60 x 93 mm board is published. Heights and holes are guesses
+  sketch board_plan on xy(55 mm) { b = rect(60 mm, 93 mm, center: [0, -6 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -6 mm], count: [2, 2], step: [53 mm, 86 mm])) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch holder_plan on board.top { h = rect(59 mm, 74 mm, center: [0, -2 mm]) }
+  holder = extrude(holder_plan, 8 mm)
+  sketch cells_plan on xz(35 mm) { c = circle(d: 18.4 mm, center: [0, 67.5 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 67.5 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 67.5 mm]) }
+  cells = extrude(cells_plan, 65 mm, down: true)
+  color cells "#4fa36a"
+  color holder "#26272a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
