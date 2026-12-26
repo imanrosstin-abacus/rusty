@@ -45,3 +45,4 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 - Test 3, the ten minutes of normal talking, is still open, and matters more with two models.
 - The user and their son tried both models together: "works good enough". Done.
 - Test 3 was not run: nobody talked normally for ten minutes with these models. The day-long test in task 07 covers it, so false wake-ups are not known yet.
+- The log of that last test: 6 heard in 2 minutes, all by both models, with 0.79 to 0.94, and one almost heard (0.00 and 0.23). It does not show who spoke, or that two models hear more than one.
