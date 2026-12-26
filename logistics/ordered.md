@@ -61,3 +61,13 @@ Total: $2.45, plus $2.00 shipping and $0.58 tax = $5.03.
 | [MG996R servos, 360° continuous](https://www.amazon.ca/dp/B08743N181), Treedix, metal gears, 3.0 to 7.2 V, pack of 2. **Before mounting, test that both spin non-stop in both directions**: a 180° version can be sent by mistake | 1 | $21.61 | Phase 3 | 2026-12-30 |
 
 Total: $21.61. The email lists no extra shipping or tax.
+
+### Rotor Village, 2026-12-26
+
+No delivery date yet. The shop is closed until January 1, so expect it to ship from January 4.
+
+| Item | Qty | Each | For | Where |
+| --- | --- | --- | --- | --- |
+| Samsung 30Q 18650 cells, 3000 mAh, flat top, 65 mm, pack of 2. We need 3 cells, so one is spare. They have no protection of their own: use them only in the battery module, and keep loose cells in a plastic case | 2 | $15.99 | Phase 3 | [Rotor Village](https://rotorvillage.ca/samsung-30q-18650-3000mah-15a-li-ion-2pc/) |
+
+Total: $31.98, plus $15.73 shipping and $6.20 tax = $53.91.
