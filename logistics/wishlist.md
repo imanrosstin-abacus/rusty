@@ -18,7 +18,6 @@ Everything is [ordered](./ordered.md).
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| Female to female jumper wires, 20 cm, pack of 10 | 2 | $1.00 | Local maker store, in person |
 | Short micro USB to USB-A cable, 15 cm, USB 2.0 data. Connects the ESP32 to the Pi, because the white one is too long | 1 | $2.45 | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/) |
 
 ### Phase 2: Talk
@@ -36,9 +35,7 @@ Everything is [ordered](./ordered.md).
 | Swivel caster, 1-1/2 in (38 mm) rubber wheel | 1 | $4.79 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/shepherd-hardware-light-duty-rubber-single-swivel-caster-40-lb-capacity-black-1-1-2-in-0460676p.html) |
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
 | Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
-| M3 screws, nuts and threaded inserts | 1 | ~$5 est | Local maker store, in person, from $0.10 each |
-| 2 A blade fuses, pack of 5. Size ATO, because mini fuses don't fit the holder below | 1 | ~$6 est | Canadian Tire or an auto parts shop. Ask in the store: we found ATO online only in [3 A](https://www.canadiantire.ca/en/pdp/littelfuse-ato-blade-fuse-5-pk-0201571p.0201574.html), which is too big |
-| In-line holder for ATO fuses, with 16-gauge leads | 1 | $6.29 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/littelfuse-ato-in-line-fuseholder-0200003p.0200003.html) |
+| M3 screws and nuts. The threaded inserts are [ordered](./ordered.md) | 1 | ~$5 est | Local maker store, in person, from $0.10 each |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 ### Phase 4: Self-drive
@@ -46,7 +43,6 @@ Everything is [ordered](./ordered.md).
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | SLAMTEC RPLIDAR C1 | 1 | $98.57 | [RobotShop Canada](https://ca.robotshop.com/products/slamtec-rplidar-c1-360-dtof-laser-scanner) |
-| VL53L0X laser distance sensor, GY-530 board | 2 | $4.00 | Local maker store, in person |
 | LSM6DSOX motion sensor, Adafruit | 1 | $18.95 | [PiShop.ca](https://www.pishop.ca/product/adafruit-lsm6dsox-6-dof-accelerometer-and-gyroscope-stemma-qt-qwiic/) |
 
 ### Phase 5: Be aware
@@ -60,12 +56,12 @@ Everything is [ordered](./ordered.md).
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
 | Phase 0: Healthy Pi | – | – |
-| Phase 1: Sense | 4.45 | – |
+| Phase 1: Sense | 2.45 | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 107.25 | 11.00 |
-| Phase 4: Self-drive | 125.52 | – |
+| Phase 3: Drive | 100.96 | 5.00 |
+| Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **291.04** | **11.00** |
+| **All phases** | **274.75** | **5.00** |
 
 ## Online instead of the local maker store
 
@@ -73,14 +69,11 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 
 | Item | Price | Where |
 | --- | --- | --- |
-| Female to female jumper wires, 20 cm, 40 wires | $2.95 | [PiShop.ca](https://www.pishop.ca/product/40-x-jumper-cable-for-arduino-20cm/) |
 | PETG filament, 1 kg spool | $12.99 | [3D Printing Canada](https://3dprintingcanada.com/products/black-budget-petg-filament-1-75mm-1kg), Hamilton |
 | Red and black wire pair, 18 AWG, 25 ft | $16.95 | [Sayal](https://secure.sayal.com/STORE4/prodetails.php?SKU=249532), stores around Toronto |
 | M3 x 10 mm screws, pack of 10 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/831), which also sells the servos |
-| VL53L0X on an Adafruit board | $22.50 | [DigiKey Canada](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/3317/6569762) |
 
-- M3 nuts were sold out at Canada Robotix and 3D Printing Canada, and M3 inserts at 3D Printing Canada. Buy those at the local store.
-- Universal Solder sells a VL53L0X for [$6.99](https://www.universal-solder.ca/product/vl53l0x-time-of-flight-sensor-i2c/), but its signals are 5 V and the ESP32 takes 3.3 V. Don't connect it directly.
+- M3 nuts were sold out at Canada Robotix and 3D Printing Canada. Buy those at the local store.
 
 ## Buy only if needed
 
