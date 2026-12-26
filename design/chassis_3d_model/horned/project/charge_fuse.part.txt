@@ -1,0 +1,12 @@
+partdown 3
+part "Charging fuse" {
+  material "ABS"
+  color "#c23b32"
+  mass 15 g
+  bought
+  designation "In-line ATO fuse holder with a 3 A fuse"
+  // rough: size guessed from similar holders, to measure on arrival
+  sketch plan on xy(55 mm) { p = rect(40 mm, 13 mm, center: [0, -60.5 mm], corner: 2 mm) }
+  box = extrude(plan, 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

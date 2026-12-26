@@ -16,9 +16,14 @@ The model links are private to their owner.
 
 Measure these when they arrive, then correct the holes: servos, battery module, LEGO wheels, caster, display and M3 inserts. Lines marked `rough:` in the design files show each guess. Have someone qualified check the design before it is used.
 
-## Room for the charging station
+## Contacts for the charging station
 
-The [station of phase 7](../phase-7-charge-itself.md#what-the-chassis-needs) needs two metal contacts on the body. Neither model has them yet. Add them before printing, or the body must be printed again. The hole for the charging cable is already there and stays: Rusty charges both ways.
+**Draft, waiting for the user's opinion.** Both bodies have the two contacts of [phase 7](../phase-7-charge-itself.md#what-the-chassis-needs), one on each side of the motion sensor. The online models in the table don't have them yet.
+
+- **Brass:** one strip per side, about 65 x 18 mm, 0.5 mm thick, its ends cut to 12 mm. They fold into the body, so no screw head is in the way of the station's springs. The front lies flush in the pad, at y = -102.2 mm.
+- **Wire:** an M3 x 6 screw and a ring terminal behind each pad, screwed into an insert. Use a plug in these wires, because the contacts lift off with the shell.
+- **Inside:** there is room for the fuse holder in front of the battery and for the diode in open air behind the distance sensor. Neither has a mount yet, and the fuse holder's size is a guess. Keep the warm diode away from printed parts.
+- **Cable:** its socket stays where it was, high at the back.
 
 ## Files
 

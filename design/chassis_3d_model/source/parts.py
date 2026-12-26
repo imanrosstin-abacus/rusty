@@ -505,6 +505,49 @@ W['roller']=HEAD%'Caster wheel'+'''  material "Rubber" (density: 1100 kg/m3)
   roller = revolve(half, axis: x)
   frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 '''+O
+W['contact']=HEAD%'Charging contact'+'''  material "C260 brass" (density: 8530 kg/m3)
+  color "#d9ab35"
+  made by shear then bend
+  // why: one strip 18 mm wide and about 65 mm long. Its ends, cut to 12 mm, fold into the body, so no screw head is in the spring's way
+  param thick = 0.5 mm in 0.4..0.8 mm "Brass thickness"
+  sketch front_plan on xz(101.7 mm) { p = rect(18 mm, 32 mm, center: [48 mm, 55 mm], corner: 1.3 mm) }
+  front = extrude(front_plan, thick)
+  sketch upper_plan on xz(95 mm) { p = rect(12 mm, thick, center: [48 mm, 70.75 mm]) }
+  upper = extrude(upper_plan, 7 mm)
+  sketch lower_plan on xz(92.5 mm) { p = rect(12 mm, thick, center: [48 mm, 39.25 mm]) }
+  lower = extrude(lower_plan, 9.5 mm)
+  sketch tab_plan on xz(92.5 mm) { p = rect(12 mm, 11 mm, center: [48 mm, 44.5 mm]) - circle(d: 3.4 mm, center: [48 mm, 45 mm]) }
+  tab = extrude(tab_plan, thick)
+'''+O
+W['terminal']=HEAD%'Contact screw and ring terminal'+'''  material "18-8 stainless"
+  color "#b9bcbf"
+  mass 2 g
+  bought
+  designation "M3 x 6 socket head screw and M3 ring terminal"
+  sketch ring_plan on xz(91.7 mm) { p = circle(d: 6.5 mm, center: [48 mm, 45 mm]) + rect(4 mm, 9 mm, center: [48 mm, 50 mm]) }
+  ring = extrude(ring_plan, 0.8 mm)
+  sketch head_plan on xz(88.7 mm) { p = circle(d: 5.5 mm, center: [48 mm, 45 mm]) }
+  head = extrude(head_plan, 3 mm)
+'''+O
+W['charge_fuse']=HEAD%'Charging fuse'+'''  material "ABS"
+  color "#c23b32"
+  mass 15 g
+  bought
+  designation "In-line ATO fuse holder with a 3 A fuse"
+  // rough: size guessed from similar holders, to measure on arrival
+  sketch plan on xy(55 mm) { p = rect(40 mm, 13 mm, center: [0, -60.5 mm], corner: 2 mm) }
+  box = extrude(plan, 22 mm)
+'''+O
+W['charge_diode']=HEAD%'Charging diode'+'''  material "ABS"
+  color "#26272a"
+  mass 1 g
+  bought
+  designation "1N5822 Schottky diode, 3 A 40 V"
+  // why: it gets warm, so it is drawn in open air, away from every printed part
+  frame body_axis = place(origin: [-4.75 mm, -76 mm, 68 mm], z: [1, 0, 0])
+  sketch plan on body_axis { p = circle(d: 5.3 mm) }
+  body = extrude(plan, 9.5 mm)
+'''+O
 W['stop_switch']=HEAD%'Servo stop button'+f'''  material "304 stainless"
   color "#f0b429"
   mass 20 g
@@ -525,10 +568,10 @@ A='''partdown 3
 assembly "Rusty" {
   use chassis = part("chassis.part")
 '''
-simple=['tray','mast','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch']+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
+simple=['tray','mast','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','charge_fuse','charge_diode','shell','stop_switch','contact_r','contact_l','terminal_r','terminal_l']+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
 A+='  // Everything is drawn where it sits, so most parts share one origin\n'
 for s in simple:
-    fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')
+    fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','contact_r':'part("contact.part")','contact_l':'part("contact.part", mirror: yz)','terminal_r':'part("terminal.part")','terminal_l':'part("terminal.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')
     A+=f'  use {s} = {fn}\n  joint {s}_on = fixed(chassis.o, {s}.o, same_way: true)\n'
 for s,m in (('r',''),('l',', mirror: yz')):
     lim=''
