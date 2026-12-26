@@ -53,3 +53,11 @@ No delivery date yet.
 | Short micro USB to USB-A cable, 15 cm, black, USB 2.0 data. Connects the ESP32 to the Pi, in place of the long white one | 1 | $2.45 | Phase 1 | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/) |
 
 Total: $2.45, plus $2.00 shipping and $0.58 tax = $5.03.
+
+### Amazon.ca, 2026-12-26, third order
+
+| Item | Qty | Each | For | Arrives |
+| --- | --- | --- | --- | --- |
+| [MG996R servos, 360° continuous](https://www.amazon.ca/dp/B08743N181), Treedix, metal gears, 3.0 to 7.2 V, pack of 2. **Before mounting, test that both spin non-stop in both directions**: a 180° version can be sent by mistake | 1 | $21.61 | Phase 3 | 2026-12-30 |
+
+Total: $21.61. The email lists no extra shipping or tax.

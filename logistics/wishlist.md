@@ -26,7 +26,6 @@ Everything is [ordered](./ordered.md).
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| MG996R servo, 360° continuous version | 2 | $11.99 | [Canada Robotix](https://www.canadarobotix.com/products/3055) |
 | Samsung 30Q 18650 cells, 3000 mAh, flat top, 65 mm, pack of 2. We need 3 cells, so one is spare | 2 | $15.99 | [Rotor Village](https://rotorvillage.ca/samsung-30q-18650-3000mah-15a-li-ion-2pc/), Manitoba. Ships from January 4 |
 | LEGO [rim 44772](https://www.brickowl.com/catalog/lego-wheel-rim-56-x-34-with-3-holes-44772), 56 x 34 mm | 2 | $5.96 | Will's on Brick Owl, new. Or your own LEGO |
 | LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
@@ -34,7 +33,7 @@ Everything is [ordered](./ordered.md).
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
 | Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
 | M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
-| M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26 |
+| M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 ### Phase 4: Self-drive
@@ -57,10 +56,10 @@ Everything is [ordered](./ordered.md).
 | Phase 0: Healthy Pi | – | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 102.45 | 1.00 |
+| Phase 3: Drive | 78.47 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **273.79** | **1.00** |
+| **All phases** | **249.81** | **1.00** |
 
 ## Online instead of the local maker store
 
