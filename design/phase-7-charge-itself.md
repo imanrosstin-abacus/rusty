@@ -52,8 +52,19 @@ wall ─ 12.6 V charger ─ socket ─ 3 A fuse ─ switch pressed by Rusty ─ 
 - **The station gets its own charger,** so that the one from the battery module stays free for the cable.
 - **The cable socket stays reachable from outside,** also when Rusty is parked on the station.
 - The fuses and holders come from the ordered pack.
-- The contacts slide against each other instead of meeting head-on, which keeps them clean. Different widths or places for plus and minus, so that they can't meet the wrong way round.
+- The springs slide a little along the flat contacts as they bend, which helps to keep them clean. Rusty can only park nose first, so plus and minus can't be swapped.
 - Rusty's own weight on the base keeps the station from sliding away.
+
+### Sketch
+
+![Contacts on Rusty and on the station](charging_station/contact-sketch.png)
+
+A first idea, drawn on the hornless body. The positions are not tested, and the marker's pattern is a placeholder.
+
+- **On Rusty:** two flat contacts, 18 x 30 mm, one on each side of the white motion sensor, on small raised pads. They are about 78 mm apart, so a coin can't touch both.
+- **On the station:** two bowed brass springs. They give way by several millimetres, so Rusty doesn't have to stop at an exact spot.
+- **The switch** sits above the springs. Rusty presses it with its nose in the last millimetres.
+- **Guides** between the wheels centre Rusty as it drives in.
 
 ## Finding the station
 
@@ -68,8 +79,7 @@ Rusty goes to charge when asked ("go charge"), or by itself at 30%. It does not 
 
 ## What the chassis needs
 
-- Two flat contacts, about 15 x 50 mm, at least 20 mm apart, low on the body.
-- The front is the first choice, because the camera looks forward. The motion sensor's dome and the drop sensors are already there, so check the space. The rear is the second choice, but then Rusty parks without seeing the marker.
+- Two raised pads at the front with flat contacts, as in the [sketch](#sketch). The front is the first choice, because the camera looks forward. Check that the pads don't block the drop sensors or the screws behind them.
 - The cable socket stays where the models have it, high at the back, clear of the station.
 - A way for two wires to the battery module, and room for a fuse holder and the diode, which gets warm (about 0.9 W).
 - **Decide this before printing.** The [body](chassis_3d_model/README.md) has no place for contacts yet.

@@ -55,7 +55,7 @@ For the [charging station](../design/phase-7-charge-itself.md), as proposed with
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | Small switch with a roller lever, 3 A DC or more. Gives the station power only when Rusty is on it | 1 | $2.50 | [RobotShop Canada](https://ca.robotshop.com/products/mini-microswitch-spdt-roller-lever). Check the DC rating and stock. Order it with the lidar to share the shipping |
-| Brass strip, about 0.5 mm thick, for 4 contacts of 15 x 50 mm | 1 | ~$10 est | Hobby or hardware store, in person |
+| Brass strip, about 0.5 mm thick, for 2 flat contacts of 18 x 30 mm and 2 springs of about 14 x 60 mm | 1 | ~$10 est | Hobby or hardware store, in person |
 | Schottky diode, 3 A 40 V, such as 1N5822 | 1 | ~$1 est | Electronics store, in person |
 | Charger, 12.6 V 2 A, for 3 lithium-ion cells, plug 5.5 x 2.1 mm, with a Canadian safety mark (CSA, cUL or cETL). For the station | 1 | ~$20 est | Not chosen yet |
 | Socket for the charger plug, 5.5 x 2.1 mm, panel mount, for the station | 1 | ~$3 est | Electronics store, in person |
