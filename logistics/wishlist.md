@@ -16,9 +16,7 @@ Everything is [ordered](./ordered.md).
 
 ### Phase 1: Sense
 
-| Item | Qty | Each | Where |
-| --- | --- | --- | --- |
-| Short micro USB to USB-A cable, 15 cm, USB 2.0 data. Connects the ESP32 to the Pi, because the white one is too long | 1 | $2.45 | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/) |
+Everything is [ordered](./ordered.md).
 
 ### Phase 2: Talk
 
@@ -57,12 +55,12 @@ Everything is [ordered](./ordered.md).
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
 | Phase 0: Healthy Pi | – | – |
-| Phase 1: Sense | 2.45 | – |
+| Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
 | Phase 3: Drive | 102.45 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **276.24** | **1.00** |
+| **All phases** | **273.79** | **1.00** |
 
 ## Online instead of the local maker store
 
