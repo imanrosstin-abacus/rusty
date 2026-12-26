@@ -36,3 +36,5 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 - **It misses high voices, among them the user's 7-year-old son.** The training voices are all adults. A silent test agrees: raised by 5 semitones, 27 of 30 voices are heard, by 7 semitones 17, and by 9 only 9. A lower limit hardly helps.
 - So it is trained again, with 40% of all voices raised by 2.5 to 10 semitones, in pitch and in the size of the throat. Sentences that sound alike are raised too, or it would learn that every high voice counts. No child is recorded for this. "Wait wait wait" gets the same.
 - Test 3, ten minutes of normal talking, waits for the new model.
+- Trained again with raised voices. Of the raised test voices it now hears 85% instead of 62%, of the normal ones 95% instead of 96%, and still about 1% of the sentences that sound alike. On the Mac, voices raised by 9 semitones: 26 of 30 instead of 9. A real child has not tried it yet.
+- "I'm Rusty" in its own voice still wakes it about as often, so the rule for its name stays.
