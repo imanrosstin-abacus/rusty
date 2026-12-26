@@ -124,7 +124,7 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 The battery module comes with its own charger, 12.6 V 2 A. Plug it into the charging socket at the back of Rusty, which is wired to the module's round socket (5.5 x 2.1 mm).
 
 - **Use only that charger.** A phone charger, or an ordinary 12 V adapter, is not made for this battery.
-- From empty it takes about 2 h with Rusty off and 2.7 h with Rusty on. Rusty can stay on.
+- From empty it takes about 2.3 h with Rusty off and 3.5 h with Rusty on. Rusty can stay on.
 - Charge on a hard floor, away from fabric. Stay in the room for the first few charges, and stop if anything gets hot, swells or smells.
 - Don't drive with the cable in.
 - Check that the charger carries a Canadian safety mark (CSA, cUL or cETL). If it doesn't, replace it with a certified 12.6 V charger for 3 lithium-ion cells.

@@ -24,7 +24,7 @@ Run `python3 design/calculations.py` from the project root to get every number a
 | Speed | 0.2 m/s |
 | Battery | 3 cells 18650 in a UPS module, 24 Wh usable with 2600 mAh cells |
 | Running time | about 3.1 h parked, 2.3 h driving all the time |
-| Charging time | about 2 h switched off, 2.7 h switched on, with the ordered 3000 mAh cells |
+| Charging time | about 2.3 h switched off, 3.5 h switched on, with the ordered 3000 mAh cells |
 
 ## How the parts connect
 

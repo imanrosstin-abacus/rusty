@@ -9,7 +9,7 @@
 | Spec | Value | Reason |
 | --- | --- | --- |
 | Power into Rusty | 12.6 V, 2 A | What the battery module takes |
-| Charging time | Under 3 h from empty, with Rusty on | About as long as it runs |
+| Charging time | Under 4 h from empty, with Rusty on | About as long as it runs |
 | Parking | Within 10 mm sideways | Printed guides do the rest |
 | Station with no Rusty on it | No power on the contacts | A child is around |
 | Base height | 3 mm, with sloped edges | Rusty climbs 5 mm at most |
@@ -21,7 +21,9 @@ Rusty uses about 7.8 W just by being on. Anything weaker never fills the battery
 | Source | Into the battery | Result with Rusty on |
 | --- | --- | --- |
 | Small Qi receiver, 5 V 0.5 A | about 2 W | Battery still runs empty |
-| **A 12.6 V 2 A charger through contacts** | up to 2 A | Full in about 2.7 h |
+| **A 12.6 V 2 A charger through contacts** | up to 2 A | Full in about 3.5 h |
+
+**Full in one hour is out of reach with these parts.** The Samsung 30Q cells take at most 4 A, about 50 W, and even then need 70 minutes. With Rusty on, that is about 58 W. The battery module takes 2 A, about 25 W, so a stronger charger or station does not help unless the module is replaced too. Charging gently also makes the cells last longer.
 
 ## Options
 
@@ -92,4 +94,4 @@ Rusty goes to charge when asked ("go charge"), or by itself at 30%. It does not 
 
 ## Sources
 
-[UPS Module 3S](https://waveshare.com/wiki/UPS_Module_3S), [its charger](https://www.pishop.ca/product/uninterruptible-power-supply-module-supports-charging-and-power-output-at-the-same-time-3s-5v-5a-output/), [Qi receiver, 5 V 500 mA](https://www.adafruit.com/product/1901), [coil kit, 12 V 3 A](https://core-electronics.com.au/wireless-charging-module-12v-3a.html), [how other builders dock their robots](https://groups.google.com/g/hbrobotics/c/s7yVHEiOGow) (sliding brass contacts, power only when docked, AprilTag)
+[Samsung 30Q data sheet](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/samsung_5F00_30q_5F00_data_5F00_sheet.pdf), [UPS Module 3S](https://waveshare.com/wiki/UPS_Module_3S), [its charger](https://www.pishop.ca/product/uninterruptible-power-supply-module-supports-charging-and-power-output-at-the-same-time-3s-5v-5a-output/), [Qi receiver, 5 V 500 mA](https://www.adafruit.com/product/1901), [coil kit, 12 V 3 A](https://core-electronics.com.au/wireless-charging-module-12v-3a.html), [how other builders dock their robots](https://groups.google.com/g/hbrobotics/c/s7yVHEiOGow) (sliding brass contacts, power only when docked, AprilTag)
