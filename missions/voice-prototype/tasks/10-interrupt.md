@@ -33,3 +33,9 @@
 - The user heard knocking in the first two stories, when the Mac listened and spoke at once. It is gone with a larger sound buffer. That added a second of silence after each sentence, so all sentences now share one stream.
 - While Rusty speaks, 0.25 is now enough instead of 0.4: words are harder to hear over its voice, and its own voice scored 0.00.
 - The first training of "Wait wait wait" was lost. Google ended the free session after about 3 hours, half an hour before the end, because the free graphics card time was used up. "Hey Rusty" had been trained twice in the same session. Next time: this word alone, and download the voices or features as soon as they are made.
+
+**2026-12-26**
+- Test 3 with "Hey Rusty": 3 of 4 stories stopped, after 24, 19 and 7 seconds, with 0.85, 0.67 and 0.45. The user says that at least half of the tries were missed. Rusty's voice was "crystal clear", so the knocking is gone. Not good enough: Rusty's own voice covers the word, and a lower limit would not help.
+- New: `rusty_voice/echo.py` removes Rusty's own voice from the microphone. We know the sound that is played, so an adaptive filter learns how it arrives, and subtracts it. It works on sound and not on words, so it does not matter whether the microphone would understand Rusty's words differently.
+- Simulated with 40 generated "Hey Rusty" over speech in an echoing room, with an unknown delay: 40 of 40 are heard when both are equally loud, instead of 13. When Rusty is 5 dB louder, 39 of 40. Nobody speaking: no false alarm. Rusty gets 19 dB quieter, for 2 % of one processor core. The ready-made filter of WebRTC heard only 11 of 40 in a similar simulation.
+- A real loudspeaker distorts more than a simulated one, so the user's test decides.

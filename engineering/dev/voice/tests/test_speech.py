@@ -100,8 +100,10 @@ def play(monkeypatch):
 def test_loudspeaker_plays_all_in_one_stream(play):
     play(np.zeros(12_500), 10_000)
     play(np.zeros(500), 10_000)
+    play.finish()
     stream = play._stream
-    assert Stream.opened == 1 and stream.written == 13_000
+    assert Stream.opened == 1 and stream.written == 13_000 + 10_000 * speech.PAUSE_S
+    assert play.played.stretch == 1  # the sentences followed each other without a gap
     assert play._room == 20_000
     assert stream.waiting == 0  # it returned when everything was heard
     assert stream.most <= 10_000 * Loudspeaker.AHEAD_S + 500

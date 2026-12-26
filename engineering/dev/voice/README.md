@@ -53,6 +53,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/talk.py`: the conversation, which joins all other parts
 - `rusty_voice/wake.py`: waits for the wake word, on this computer
 - `rusty_voice/usage.py`: counts the cost of today
+- `rusty_voice/echo.py`: removes Rusty's own voice from the sound of the microphone while it speaks
 - `rusty_voice/speech.py`: turns text into sound with Piper, sentence by sentence
 - `rusty_voice/say.py`: says one sentence
 - `rusty_voice/microphone.py`: records one sentence. It decides on this computer whether someone speaks, and sends nothing when it is silent

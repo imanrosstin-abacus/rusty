@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import queue
+import time
 from collections import deque
 from collections.abc import Callable, Iterator
 
@@ -31,15 +32,21 @@ class Microphone:
     """Use it with `with`. Sound is kept only in memory."""
 
     def __init__(self):
-        self._frames: queue.Queue = queue.Queue()
+        self._frames: queue.Queue = queue.Queue()  # (samples since the start, frame)
+        self._count = 0
+        self.started = 0.0  # on the clock time.monotonic()
+        self.position = 0  # of the last frame that `next` gave
 
     def __enter__(self) -> Microphone:
         import sounddevice
 
-        def callback(data, frames, time, status) -> None:
+        def callback(data, frames, _, status) -> None:
             if status:
                 log.warning("microphone: %s", status)
-            self._frames.put(np.frombuffer(bytes(data), dtype=np.int16))
+            if not self._count:
+                self.started = time.monotonic() - FRAME_S
+            self._frames.put((self._count, np.frombuffer(bytes(data), dtype=np.int16)))
+            self._count += frames
 
         try:
             self._stream = sounddevice.RawInputStream(
@@ -60,7 +67,8 @@ class Microphone:
 
     def next(self, timeout: float) -> np.ndarray | None:
         try:
-            return self._frames.get(timeout=timeout)
+            self.position, frame = self._frames.get(timeout=timeout)
+            return frame
         except queue.Empty:
             return None
 
@@ -68,7 +76,7 @@ class Microphone:
         dead = 0
         while True:
             try:
-                frame = self._frames.get(timeout=3)
+                _, frame = self._frames.get(timeout=3)
             except queue.Empty:
                 raise MicrophoneError("the microphone stopped sending sound") from None
             # A real microphone is never exactly silent. macOS sends zeros without permission.

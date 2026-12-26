@@ -14,6 +14,7 @@ import time
 from collections.abc import Callable
 
 from .brain import Brain
+from .echo import EchoCanceller
 from .groq import Groq, GroqError, read_key
 from .microphone import RATE, Microphone, MicrophoneError, record_sentence, speech_detector
 from .senses import Senses
@@ -96,7 +97,8 @@ class Conversation:
             self._brain.forget()
 
 
-def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWord) -> float | None:
+def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWord,
+                           echo: EchoCanceller | None = None) -> float | None:
     """Speaks, and stops when the word is heard. Afterwards the microphone starts fresh."""
     finished = threading.Event()
     interrupted = threading.Event()
@@ -104,6 +106,8 @@ def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWo
     def listen() -> None:
         while not finished.is_set():
             frame = microphone.next(timeout=0.1)
+            if frame is not None and echo:
+                frame = echo.clean(frame, microphone.position, microphone.started)
             if interrupted.is_set() or (frame is not None and word.heard(frame)):
                 interrupted.set()
                 speaker.interrupt()  # again and again, in case the next sentence was just starting
@@ -136,10 +140,11 @@ def main() -> None:
         score, speaker = speech_detector(), Speaker(piper())
         loudspeaker.open()
         with Microphone() as microphone:
+            echo = EchoCanceller(loudspeaker.played)
             conversation = Conversation(
                 lambda: record_sentence(microphone.frames(), score),
                 lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
-                lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text)))
+                lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text), echo))
             print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
             while word.wait(microphone.frames()):
                 chime(wait=False)  # a question in the same breath is still heard

@@ -108,7 +108,7 @@ def test_interruption(monkeypatch, scores, sentences):
         started.append(samples)
         silent.wait(0.1)
 
-    speaker = Speaker(lambda text: [(s, 1) for s in text.split()], play, silent.set)
+    speaker = Speaker(lambda text: [(s, 1) for s in text.split()], play, silent.set, lambda: None)
     microphone = FakeMicrophone(scores)
     talk_word = WakeWord(lambda score: score)
     delay = talk.say_unless_interrupted("a b c", speaker, microphone, talk_word)

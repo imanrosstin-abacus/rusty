@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .echo import Played
+
 log = logging.getLogger("rusty.speech")
 
 VOICES = Path(__file__).parent.parent / "voices"
@@ -18,7 +20,7 @@ DEFAULT_VOICE = "en_US-hfc_female-medium"  # chosen by the user
 
 # Text in, one (samples, samples per second) for every sentence out
 Synthesize = Callable[[str], Iterable[tuple[np.ndarray, int]]]
-# Plays the samples, and returns when they have been heard
+# Plays the samples. It may return a moment before the end, so that the next sentence follows without a gap
 Play = Callable[[np.ndarray, int], None]
 
 
@@ -32,6 +34,7 @@ def piper(name: str = DEFAULT_VOICE) -> Synthesize:
     return lambda text: ((c.audio_float_array, c.sample_rate) for c in voice.synthesize(text))
 
 
+PAUSE_S = 0.1  # between two sentences
 STEADY_S = 0.4  # the room in the sound buffer grows in steps of up to 0.2 s
 
 
@@ -46,6 +49,8 @@ class Loudspeaker:
     def __init__(self) -> None:
         self._stream = None
         self._silenced = threading.Event()
+        self._written = 0  # frames of the current stretch of sound without a gap
+        self.played = Played()
 
     def open(self, rate: int = 22_050):
         """Takes about a second the first time, so call it when the program starts."""
@@ -59,10 +64,18 @@ class Loudspeaker:
         return self._stream
 
     def __call__(self, samples: np.ndarray, rate: int) -> None:
+        cut_off = self._silenced.is_set()
         self._silenced.clear()
         try:
             stream = self.open(rate)
             samples = np.asarray(samples, np.float32).reshape(-1, 1)
+            if self._room - stream.write_available > 0 and not cut_off:
+                samples = np.concatenate([np.zeros((int(rate * PAUSE_S), 1), np.float32), samples])
+            else:
+                self.played.start()
+                self._written = 0
+            self.played.add(self._written, samples[:, 0], rate)
+            self._written += len(samples)
             piece = rate // 20
             for i in range(0, len(samples), piece):
                 self._until_waiting(stream, int(rate * self.AHEAD_S))
@@ -70,10 +83,14 @@ class Loudspeaker:
                     return
                 if stream.write(samples[i:i + piece]) and i:
                     log.warning("the sound ran dry")
-            self._until_waiting(stream, 0)
         except Exception:
             self.close()  # for example, headphones were unplugged. The next sentence opens a new one
             raise
+
+    def finish(self) -> None:
+        """Returns when everything has been heard."""
+        if self._stream is not None:
+            self._until_waiting(self._stream, 0)
 
     @staticmethod
     def _empty(stream) -> int:
@@ -121,10 +138,12 @@ def chime(low: bool = False, wait: bool = True) -> None:
 
 class Speaker:
     def __init__(self, synthesize: Synthesize, play: Play = loudspeaker,
-                 silence: Callable[[], None] = loudspeaker.silence):
+                 silence: Callable[[], None] = loudspeaker.silence,
+                 finish: Callable[[], None] = loudspeaker.finish):
         self._synthesize = synthesize
         self._play = play
         self._silence = silence
+        self._finish = finish
         self._interrupted = False
 
     def interrupt(self) -> None:
@@ -171,6 +190,7 @@ class Speaker:
                     delay = time.monotonic() - started
                     log.info("first sound after %.2f s", delay)
                 self._play(*item)
+            self._finish()
         finally:
             stop.set()
             worker.join()

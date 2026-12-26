@@ -40,7 +40,7 @@ def test_endless_speech_is_cut():
 def test_microphone_without_permission_is_explained():
     m = Microphone()
     for _ in range(50):
-        m._frames.put(np.zeros(FRAME, np.int16))
+        m._frames.put((0, np.zeros(FRAME, np.int16)))
     with pytest.raises(MicrophoneError, match="Privacy"):
         list(m.frames())
 
@@ -48,7 +48,7 @@ def test_microphone_without_permission_is_explained():
 def test_clear():
     m = Microphone()
     for i in (1, 2, 3):
-        m._frames.put(np.full(FRAME, i, np.int16))
+        m._frames.put((i, np.full(FRAME, i, np.int16)))
     m.clear()
-    m._frames.put(np.full(FRAME, 4, np.int16))
+    m._frames.put((4, np.full(FRAME, 4, np.int16)))
     assert next(m.frames())[0] == 4

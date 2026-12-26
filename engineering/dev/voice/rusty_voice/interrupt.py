@@ -7,6 +7,7 @@ import argparse
 import logging
 import time
 
+from .echo import EchoCanceller
 from .microphone import Microphone, MicrophoneError
 from .speech import Speaker, loudspeaker, piper
 from .talk import say_unless_interrupted
@@ -25,18 +26,22 @@ def main() -> None:
     parser.add_argument("--times", type=int, default=5)
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s: %(message)s")
-    logging.getLogger("rusty.wake").setLevel(logging.INFO)
+    for name in ("wake", "echo"):
+        logging.getLogger(f"rusty.{name}").setLevel(logging.INFO)
     word, speaker = interruption()(STORY), Speaker(piper())
     loudspeaker.open()
     words = f'"{wake_name()}"' + (' or "wait wait wait"' if WAIT.exists() else "")
     print(f"Say {words} while Rusty speaks.", flush=True)
     try:
         with Microphone() as microphone:
+            echo = EchoCanceller(loudspeaker.played)
             for i in range(args.times):
                 print(f"[{i + 1} of {args.times}]", flush=True)
                 started = time.monotonic()
-                say_unless_interrupted(STORY, speaker, microphone, word)
-                print(f"{time.monotonic() - started:.1f} s, highest score {word.peak:.2f}", flush=True)
+                echo.loud = echo.left = 0.0
+                say_unless_interrupted(STORY, speaker, microphone, word, echo)
+                print(f"{time.monotonic() - started:.1f} s, highest score {word.peak:.2f},"
+                      f" Rusty {echo.removed_db:.0f} dB quieter", flush=True)
                 time.sleep(3)
     except MicrophoneError as e:
         raise SystemExit(f"ERROR: {e}") from e
