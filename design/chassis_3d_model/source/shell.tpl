@@ -128,7 +128,7 @@ part "Body shell" {
   // why: a low round push button in place of a toggle lever, which could hurt someone who falls on it
   // rough: size of a common 16 mm button, none is chosen yet
   switch_hole = hole(switch_pad, at: [0, 0], d: 16.4 mm)
-  // rough: the charging socket is not chosen yet
+  // rough: fits a round 5.5 x 2.1 mm socket with an 11 mm thread, none is chosen yet
   charge_hole = hole(charge_pad, at: [0, 0], d: 11.2 mm)
 
   // <horned>
@@ -139,6 +139,7 @@ part "Body shell" {
   tail_screws = hole(tail_seat, at: [[6 mm, 0], [-6 mm, 0]], d: 3.4 mm)
 
   // </horned>
+  // <contacts>
   // why: two raised pads carry the brass contacts for the charging station
   sketch contact_plan on xz(95 mm) { p = rect(24 mm, 38 mm, center: [48 mm, 55 mm], corner: 4 mm) }
   contact_pad = extrude(contact_plan, 7.2 mm)
@@ -170,6 +171,7 @@ part "Body shell" {
   terminal_insert = cut(insert_plan, depth: 5.5 mm, from: -5.5 mm)
   terminal_insert_left = mirror(terminal_insert, across: yz)
 
+  // </contacts>
   // rough: insert diameter, to check against the inserts that arrive
   frame deck_side = place(origin: [0, 0, 55.3 mm], z: [0, 0, -1], x: [1, 0, 0])
   inserts = hole(deck_side, at: [[49 mm, 76 mm], [-49 mm, 76 mm], [52 mm, -77 mm], [-52 mm, -77 mm]], d: 4 mm, depth: 6 mm)

@@ -505,6 +505,25 @@ W['roller']=HEAD%'Caster wheel'+'''  material "Rubber" (density: 1100 kg/m3)
   roller = revolve(half, axis: x)
   frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 '''+O
+Q,qn=S*[-1,1,1],sn*[-1,1,1]
+W['charge_socket']=HEAD%'Charging socket'+f'''  material "ABS"
+  color "#26272a"
+  mass 6 g
+  bought
+  designation "Panel socket 5.5 x 2.1 mm for the 12.6 V charger, with a built-in switch, 2 A or more"
+  // why: the battery module charges through a round plug, not USB
+  // rough: drawn from common sockets with an 11 mm thread, none is chosen yet
+  frame pad = place(origin: {v(Q+qn)}, z: {d(qn)})
+  sketch rim_plan on pad {{ r = circle(d: 14.5 mm) - circle(d: 6.2 mm) }}
+  rim = extrude(rim_plan, 2 mm)
+  sketch tube_plan on pad {{ r = circle(d: 10.8 mm) - circle(d: 6.2 mm) }}
+  tube = extrude(tube_plan, 10.5 mm, from: -10 mm)
+  sketch back_plan on pad {{ r = circle(d: 10.8 mm) }}
+  back = extrude(back_plan, 9 mm, from: -18 mm)
+  sketch pin_plan on pad {{ r = circle(d: 2 mm) }}
+  pin = extrude(pin_plan, 9 mm, from: -9.5 mm)
+  color pin "#d8d8d4"
+'''+O
 W['contact']=HEAD%'Charging contact'+'''  material "C260 brass" (density: 8530 kg/m3)
   color "#d9ab35"
   made by shear then bend
@@ -548,6 +567,7 @@ W['charge_diode']=HEAD%'Charging diode'+'''  material "ABS"
   sketch plan on body_axis { p = circle(d: 5.3 mm) }
   body = extrude(plan, 9.5 mm)
 '''+O
+if not CONTACTS: del W['contact'],W['terminal'],W['charge_fuse'],W['charge_diode']
 W['stop_switch']=HEAD%'Servo stop button'+f'''  material "304 stainless"
   color "#f0b429"
   mass 20 g
@@ -568,7 +588,7 @@ A='''partdown 3
 assembly "Rusty" {
   use chassis = part("chassis.part")
 '''
-simple=['tray','mast','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','charge_fuse','charge_diode','shell','stop_switch','contact_r','contact_l','terminal_r','terminal_l']+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
+simple=['tray','mast','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch','charge_socket']+(['charge_fuse','charge_diode','contact_r','contact_l','terminal_r','terminal_l'] if CONTACTS else [])+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
 A+='  // Everything is drawn where it sits, so most parts share one origin\n'
 for s in simple:
     fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','contact_r':'part("contact.part")','contact_l':'part("contact.part", mirror: yz)','terminal_r':'part("terminal.part")','terminal_l':'part("terminal.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')
