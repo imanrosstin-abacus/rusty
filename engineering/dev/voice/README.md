@@ -44,7 +44,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - After an answer you can go on without "Hey Rusty". After 8 seconds of silence it stops listening.
 - Say "goodbye", "stop listening" or "that was all" to end it at once. Rusty answers "Okay, bye!". It has to be the whole sentence.
 - While Rusty speaks, it hears only the wake word and "wait wait wait". Both make it stop and listen to you. It ignores everything else then, because it would hear itself.
-- "Hey Rusty" is `wake-words/hey_rusty.onnx`, trained with `training/wake_word.ipynb`. Without it, "Hey Jarvis" is used. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
+- "Hey Rusty" is `wake-words/hey_rusty.onnx`, and `hey_rusty_high.onnx` for children, trained with `training/wake_word.ipynb`. Without it, "Hey Jarvis" is used. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
 - It forgets the conversation when it ends. The words are shown in the terminal, and not saved.
 - A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. The count is in `usage.json`.
 

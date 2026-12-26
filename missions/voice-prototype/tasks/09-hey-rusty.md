@@ -38,3 +38,8 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 - Test 3, ten minutes of normal talking, waits for the new model.
 - Trained again with raised voices. Of the raised test voices it now hears 85% instead of 62%, of the normal ones 95% instead of 96%, and still about 1% of the sentences that sound alike. On the Mac, voices raised by 9 semitones: 26 of 30 instead of 9. A real child has not tried it yet.
 - "I'm Rusty" in its own voice still wakes it about as often, so the rule for its name stays.
+
+**2026-12-26**
+- The user and their son tried the second model: it hears the son better, but misses the user much more often. In 3.5 minutes 9 were heard and 5 almost, up to 0.34. The silent checks did not show this: computer voices are only a rough guide.
+- So both models listen now, and either one is enough. The first is `hey_rusty.onnx` again, the second `hey_rusty_high.onnx`. With 120 test voices, 53 of 60 are heard, and 1 of 60 sentences that sound alike, the same one as with each model alone. The log shows the score of each model.
+- Test 3, the ten minutes of normal talking, is still open, and matters more with two models.

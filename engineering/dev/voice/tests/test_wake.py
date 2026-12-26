@@ -63,7 +63,7 @@ def test_rusty_can_say_its_own_name(monkeypatch):
 
     class Model:
         def predict(self, frame):
-            return {"hey_rusty": frame[0], "wait_wait_wait": frame[1]}
+            return {"hey_rusty": frame[0], "hey_rusty_high": frame[0], "wait_wait_wait": frame[1]}
 
         def reset(self):
             pass
@@ -74,3 +74,20 @@ def test_rusty_can_say_its_own_name(monkeypatch):
     assert not stop("Hello! I'm Rusty.").heard((0.9, 0.0))
     assert stop("Hello! I'm Rusty.").heard((0.0, 0.9))
     assert RUSTY.stem == "hey_rusty"
+
+
+def test_either_model_is_enough(monkeypatch, caplog):
+    from rusty_voice import wake
+
+    class Model:
+        def predict(self, frame):
+            return {"hey_rusty": frame[0], "hey_rusty_high": frame[1]}
+
+        def reset(self):
+            pass
+
+    caplog.set_level(logging.INFO)
+    monkeypatch.setattr(wake, "_model", lambda *names: Model())
+    word = wake_word()
+    assert word.heard((0.9, 0.0)) and word.heard((0.0, 0.9)) and not word.heard((0.3, 0.3))
+    assert "(hey_rusty 0.00, hey_rusty_high 0.90)" in caplog.text

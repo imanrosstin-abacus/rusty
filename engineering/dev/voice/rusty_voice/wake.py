@@ -16,6 +16,7 @@ log = logging.getLogger("rusty.wake")
 
 OWN = Path(__file__).parent.parent / "wake-words"
 RUSTY = OWN / "hey_rusty.onnx"
+HIGH = OWN / "hey_rusty_high.onnx"  # the same words, for children. It hears adults less well, so both listen
 WAIT = OWN / "wait_wait_wait.onnx"  # only stops Rusty while it speaks
 JARVIS = "hey_jarvis"  # ready-made. All three allow only non-commercial use
 THRESHOLD = 0.4
@@ -25,10 +26,11 @@ ALMOST = 0.1  # logged, to choose the threshold
 
 class WakeWord:
     def __init__(self, score: Callable[[np.ndarray], float], reset: Callable[[], None] = lambda: None,
-                 threshold: float = THRESHOLD):
+                 threshold: float = THRESHOLD, detail: Callable[[], str] = str):
         self._score = score
         self._reset = reset
         self._threshold = threshold
+        self._detail = detail
         self._almost = 0.0
         self.peak = 0.0  # the highest score since the last reset
 
@@ -41,7 +43,7 @@ class WakeWord:
         score = self._score(frame)
         self.peak = max(self.peak, score)
         if score >= self._threshold:
-            log.info("wake word, score %.2f", score)
+            log.info("wake word, score %.2f %s", score, self._detail())
             self._almost = 0.0
             return True
         if score >= ALMOST:
@@ -66,20 +68,32 @@ def interruption() -> Callable[[str], WakeWord]:
 
     "I'm Rusty" in its own voice sounds like "Hey Rusty". So the wake word does not count when Rusty says its name.
     """
-    model = _model(str(RUSTY) if RUSTY.exists() else JARVIS, *([str(WAIT)] if WAIT.exists() else []))
-
-    def word(but_not: str = "") -> WakeWord:
-        return WakeWord(lambda frame: float(max((score for name, score in model.predict(frame).items()
-                                                 if name != but_not), default=0)),
-                        model.reset, WHILE_SPEAKING)
-
-    any_word, without_name = word(), word(but_not=RUSTY.stem)
+    model = _model(*_wake_models(), *([str(WAIT)] if WAIT.exists() else []))
+    any_word = _best_of(model, WHILE_SPEAKING)
+    without_name = _best_of(model, WHILE_SPEAKING, but_not=RUSTY.stem)
     return lambda text: without_name if "rusty" in text.lower() else any_word
 
 
 def wake_word() -> WakeWord:
-    model = _model(str(RUSTY) if RUSTY.exists() else JARVIS)
-    return WakeWord(lambda frame: float(max(model.predict(frame).values())), model.reset)
+    return _best_of(_model(*_wake_models()), THRESHOLD)
+
+
+def _wake_models() -> list[str]:
+    return [str(path) for path in (RUSTY, HIGH) if path.exists()] if RUSTY.exists() else [JARVIS]
+
+
+def _best_of(model, threshold: float, but_not: str | None = None) -> WakeWord:
+    """Listens with all words of the model, except those whose name begins with `but_not`."""
+    scores: dict[str, float] = {}
+
+    def score(frame: np.ndarray) -> float:
+        scores.clear()
+        scores.update((name, float(value)) for name, value in model.predict(frame).items()
+                      if but_not is None or not name.startswith(but_not))
+        return max(scores.values(), default=0.0)
+
+    return WakeWord(score, model.reset, threshold,
+                    lambda: "(" + ", ".join(f"{name} {value:.2f}" for name, value in scores.items()) + ")")
 
 
 def _model(*names: str):
