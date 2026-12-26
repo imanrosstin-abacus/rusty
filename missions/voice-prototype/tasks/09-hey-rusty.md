@@ -14,7 +14,7 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 
 ## Done when
 
-- [ ] "Hey Rusty" starts a conversation, about as reliably as "Hey Jarvis" did
+- [x] "Hey Rusty" starts a conversation, about as reliably as "Hey Jarvis" did
 
 ## Test
 
@@ -43,3 +43,5 @@ Replace the borrowed "Hey Jarvis" with Rusty's own name.
 - The user and their son tried the second model: it hears the son better, but misses the user much more often. In 3.5 minutes 9 were heard and 5 almost, up to 0.34. The silent checks did not show this: computer voices are only a rough guide.
 - So both models listen now, and either one is enough. The first is `hey_rusty.onnx` again, the second `hey_rusty_high.onnx`. With 120 test voices, 53 of 60 are heard, and 1 of 60 sentences that sound alike, the same one as with each model alone. The log shows the score of each model.
 - Test 3, the ten minutes of normal talking, is still open, and matters more with two models.
+- The user and their son tried both models together: "works good enough". Done.
+- Test 3 was not run: nobody talked normally for ten minutes with these models. The day-long test in task 07 covers it, so false wake-ups are not known yet.

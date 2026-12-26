@@ -36,8 +36,8 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [06 Hold a conversation](tasks/06-conversation.md) | agent | done |
 | [07 Measure it](tasks/07-measure.md) | user | todo |
 | [08 End a talk by voice](tasks/08-goodbye.md) | agent | done |
-| [09 Train "Hey Rusty"](tasks/09-hey-rusty.md) | user | in progress |
-| [10 Interrupt Rusty](tasks/10-interrupt.md) | agent | todo |
+| [09 Train "Hey Rusty"](tasks/09-hey-rusty.md) | user | done |
+| [10 Interrupt Rusty](tasks/10-interrupt.md) | agent | in progress |
 
 ## Mission test
 
@@ -45,7 +45,7 @@ Run this when every task is done.
 
 **Done when:** Rusty answers when called, holds a conversation of several turns, and uses no tokens while idle.
 
-1. Say "Hey Jarvis, is it dark in here?" with the lights on, then off: the answer is right both times.
+1. Say "Hey Rusty, is it dark in here?" with the lights on, then off: the answer is right both times.
 2. Ask how warm it is, then "and was it warmer half an hour ago?": the second answer understands the first question.
 3. Say "move forward": Rusty says that it can't drive yet.
 4. Turn off Wi-Fi and ask something: Rusty says that it has no internet, and does not crash.
