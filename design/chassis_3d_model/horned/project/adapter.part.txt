@@ -1,0 +1,29 @@
+partdown 3
+part "Wheel adapter" {
+  material "PETG"
+  color "#f0e2c4"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: servo horn and LEGO rim are not measured yet
+  param axle = 4.7 mm in 4.5..5 mm "LEGO cross axle width"
+  // Axis along X, inner face at x = 0, against the servo's round horn
+  sketch disc_plan on yz { d = circle(d: 26 mm) }
+  disc = extrude(disc_plan, 5 mm)
+  // why: this boss reaches almost to the rim's spokes, so the pegs are short and a jammed wheel can't snap them easily
+  // rough: how deep the spokes sit in the rim
+  boss = extrude(disc_plan, 9 mm, from: 5 mm)
+  // A printed LEGO cross axle, only to center the wheel
+  sketch cross_plan on yz(13 mm) { x = rect(axle, 1.75 mm) + rect(1.75 mm, axle) }
+  cross = extrude(cross_plan, 16 mm)
+  horn_screws = hole(boss.end, at: ring(center: [0, 0], d: 14 mm, count: 3, start: 105 deg), d: 3.3 mm, counterbore_d: 6 mm, counterbore_depth: 11 mm)
+  // why: three pegs in the rim's own holes carry the turning force, so the cross axle doesn't
+  sketch peg_plan on yz(13 mm) { p = repeat(circle(d: 4.7 mm), at: ring(center: [0, 0], d: 18.4 mm, count: 3, start: 45 deg)) }
+  pegs = extrude(peg_plan, 8 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  peg_foot = fillet(edges(boss.end, pegs, concave), 0.6 mm)
+  // The rim starts 4 mm out from the horn
+  frame seat = place(origin: [5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(disc.start, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

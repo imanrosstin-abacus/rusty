@@ -1,0 +1,37 @@
+partdown 3
+part "Face frame" {
+  material "PETG"
+  color "#4b2f45"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param insert_d = 4 mm in 3.8..5 mm "Hole for M3 inserts"
+
+  // The mask leans back 31 degrees, just behind the visor
+  frame lean = place(origin: [0, -79.928 mm, 104.176 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
+  sketch mask_plan on lean { m = polygon([[-41 mm, -26 mm], [41 mm, -26 mm], [41 mm, 14 mm], [17 mm, 43 mm], [-17 mm, 43 mm], [-41 mm, 14 mm]], corner: 5 mm) }
+  mask = extrude(mask_plan, 3 mm, down: true)
+
+  // Upright plate for the two lower sensors
+  sketch chest_plan on xz(87.6 mm) { c = rect(68 mm, 24.3 mm, center: [0, 66 mm], corner: 3 mm) + rect(48 mm, 40 mm, center: [0, 47 mm], corner: 3 mm) }
+  chest = extrude(chest_plan, 3 mm)
+  // Joins the upright plate to the mask
+  sketch shelf_plan on yz { s = polygon([[-89.6 mm, 74 mm], [-89.6 mm, 78 mm], [-91 mm, 80.8 mm], [-93 mm, 82 mm], [-93 mm, 77 mm]]) }
+  shelf = extrude(shelf_plan, 68 mm, both: true)
+  // Two feet screwed to the deck from below
+  sketch feet_plan on xy(55 mm) { f = rect(10 mm, 18 mm, center: [29 mm, -79.4 mm]) + rect(10 mm, 18 mm, center: [-29 mm, -79.4 mm]) }
+  feet = extrude(feet_plan, 7 mm)
+  feet_inserts = hole(feet.bottom, at: [[29 mm, 76 mm], [-29 mm, 76 mm]], d: insert_d, depth: 5 mm)
+
+  // rough: position of the picture on the display board is not measured
+  sketch screen_plan on lean { s = rect(50 mm, 37.6 mm, center: [0, -3.5 mm], corner: 1.5 mm) }
+  screen = cut(screen_plan, depth: 20 mm, both: true)
+  sketch lens_plan on lean { c = circle(d: 9 mm, center: [0, 29 mm]) }
+  lens = cut(lens_plan, depth: 20 mm, both: true)
+
+  sketch sonar_plan on chest.front { c = circle(d: 16.5 mm, center: [13 mm, 66 mm]) + circle(d: 16.5 mm, center: [-13 mm, 66 mm]) }
+  sonar = cut(sonar_plan, depth: 3 mm)
+  sketch dome_plan on chest.front { c = circle(d: 23.6 mm, center: [0, 39 mm]) }
+  dome = cut(dome_plan, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "LEGO wheel rim" {
+  material "ABS"
+  color "#a9adb0"
+  mass 14 g
+  bought
+  designation "LEGO rim 44772, 56 x 34 mm"
+  // rough: spokes and hub are drawn from the listing, not measured
+  sketch half on xy { r = polygon([[0, 24 mm], [34 mm, 24 mm], [34 mm, 28 mm], [30 mm, 28 mm], [28 mm, 26.5 mm], [6 mm, 26.5 mm], [4 mm, 28 mm], [0, 28 mm]]) + polygon([[10 mm, 3 mm], [26 mm, 3 mm], [26 mm, 7 mm], [16 mm, 9 mm], [18 mm, 24.5 mm], [12 mm, 24.5 mm], [10 mm, 13 mm]]) }
+  rim = revolve(half, axis: x)
+  sketch holes_plan on yz { h = spin(circle(d: 4.9 mm, center: [6.5 mm, 6.5 mm]), count: 3) + spin(slot(from: [16 mm, 4 mm], to: [19 mm, 4 mm], width: 7 mm), count: 6) }
+  holes = cut(holes_plan)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

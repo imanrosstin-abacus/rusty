@@ -1,0 +1,18 @@
+partdown 3
+part "ESP32 on breadboard" {
+  material "ABS"
+  color "#eceae4"
+  mass 55 g
+  bought
+  designation "ESP32-DevKitC and 30-row breadboard, both owned"
+  // rough: common sizes, not measured
+  sketch plan on xy(95 mm) { b = rect(55 mm, 82 mm, center: [-35.5 mm, -1 mm], corner: 1 mm) }
+  board = extrude(plan, 9 mm)
+  sketch esp_plan on board.top { e = rect(28 mm, 52 mm, center: [-35.5 mm, -8 mm]) }
+  esp = extrude(esp_plan, 4 mm)
+  color esp "#26272a"
+  sketch can_plan on esp.top { e = rect(16 mm, 18 mm, center: [-35.5 mm, -20 mm]) }
+  can = extrude(can_plan, 3 mm)
+  color can "#c9ccd0"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

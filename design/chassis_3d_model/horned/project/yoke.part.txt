@@ -1,0 +1,16 @@
+partdown 3
+part "Caster yoke" {
+  material "1018 steel"
+  color "#b9bcbf"
+  mass 20 g
+  bought
+  designation ""
+  sketch top_plan on xy(43 mm) { c = circle(d: 24 mm, center: [0, 0]) + rect(22 mm, 14 mm, center: [0, 4 mm], corner: 2 mm) }
+  top = extrude(top_plan, 5.8 mm)
+  sketch side_plan on yz(9 mm) { s = polygon([[-8 mm, 46 mm], [10 mm, 46 mm], [20 mm, 14 mm], [11 mm, 14 mm]], corner: [0, 0, 4 mm, 4 mm]) }
+  side = extrude(side_plan, 2 mm)
+  side_left = mirror(side, across: yz)
+  frame swivel = place(origin: [0, 0, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 15 mm, 19 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

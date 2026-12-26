@@ -1,0 +1,16 @@
+partdown 3
+part "2.4 inch display" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#17181c"
+  mass 25 g
+  bought
+  designation "2.4 inch SPI touch display, owned"
+  // rough: common board size, 77 x 43 mm, not measured
+  frame back = place(origin: [0, -77.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
+  sketch glass_plan on back { g = rect(60 mm, 42.7 mm, center: [0, -3.5 mm]) }
+  glass = extrude(glass_plan, 3.2 mm, down: true)
+  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [0, -3.5 mm]) }
+  board = extrude(board_plan, 1.6 mm, from: -4.7 mm)
+  color board "#a43b32"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
