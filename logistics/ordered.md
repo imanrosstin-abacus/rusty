@@ -35,3 +35,11 @@ Total: $85.69, plus $2.00 shipping and $11.38 tax = $99.07.
 | [VL53L0X laser distance sensors](https://www.amazon.ca/dp/B082143FJJ), DAOKI, GY-530 board, 2.8 to 5 V, pack of 2 | 1 | $17.39 | Phase 4 | January 11 |
 
 Total: $73.45, plus $11.13 shipping and tax = $84.58.
+
+### Amazon.ca, 2026-12-26, second order
+
+| Item | Qty | Each | For | Arrives |
+| --- | --- | --- | --- | --- |
+| [M3 screw and nut kit](https://www.amazon.ca/dp/B0B51BFSWZ), KADRICK, socket head, black. 200 screws (40 each of 6 and 8 mm, 30 each of 10, 12, 16 and 20 mm), 200 nuts and a hex key, no washers. Counts are from [another shop's listing](https://everymarket.com/products/kadrick-small-metric-screws-suitable-for-3d-printer-diy-400-pcs-m3-screw-and-nut-assortment-hex-socket-head-cap-129-grade-alloy-steelblack-zinc-plated), so check them on arrival | 1 | $17.74 | Phase 3 | 2026-12-30 |
+
+Total: $17.74. The email lists no extra shipping or tax.
