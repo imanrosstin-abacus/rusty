@@ -61,7 +61,7 @@ wall ─ 12.6 V charger ─ socket ─ 3 A fuse ─ switch pressed by Rusty ─ 
 
 A first idea, drawn on the hornless body. The positions are not tested, and the marker's pattern is a placeholder.
 
-- **On Rusty:** two flat contacts, 18 x 30 mm, one on each side of the white motion sensor, on small raised pads. They are about 78 mm apart, so a coin can't touch both.
+- **On Rusty:** two flat contacts, showing 18 x 32 mm each, one on each side of the white motion sensor, on small raised pads. They are about 78 mm apart, so a coin can't touch both.
 - **On the station:** two bowed brass springs. They give way by several millimetres, so Rusty doesn't have to stop at an exact spot.
 - **The switch** sits above the springs. Rusty presses it with its nose in the last millimetres.
 - **Guides** between the wheels centre Rusty as it drives in.
@@ -79,10 +79,10 @@ Rusty goes to charge when asked ("go charge"), or by itself at 30%. It does not 
 
 ## What the chassis needs
 
-- Two raised pads at the front with flat contacts, as in the [sketch](#sketch). The front is the first choice, because the camera looks forward. Check that the pads don't block the drop sensors or the screws behind them.
+- Two raised pads at the front with flat contacts, as in the [sketch](#sketch). The front is the first choice, because the camera looks forward. Both [body models](chassis_3d_model/README.md#contacts-for-the-charging-station) have them. In the models they don't block the drop sensors or the screws behind them.
 - The cable socket stays where the models have it, high at the back, clear of the station.
-- A way for two wires to the battery module, and room for a fuse holder and the diode, which gets warm (about 0.9 W).
-- **Decide this before printing.** The [body](chassis_3d_model/README.md) has no place for contacts yet.
+- A way for two wires to the battery module, and room for a fuse holder and the diode, which gets warm (about 0.9 W). The models leave room for both, but neither has a mount yet.
+- **Before printing:** add the two mounts, and measure the fuse holder. Its size in the models is a guess.
 
 ## Safety
 
