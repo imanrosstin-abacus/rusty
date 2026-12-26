@@ -11,6 +11,7 @@ import time
 from collections import deque
 
 import numpy as np
+from scipy.signal import resample_poly  # loaded here, because it takes too long at the first sentence
 
 from .microphone import FRAME, RATE
 
@@ -42,8 +43,6 @@ class Played:
 
     def add(self, start: int, samples: np.ndarray, rate: int) -> None:
         """`start` is counted from the start of the stretch, at the given rate."""
-        from scipy.signal import resample_poly
-
         if rate != RATE:
             divisor = np.gcd(rate, RATE)
             samples = resample_poly(samples, RATE // divisor, rate // divisor)
