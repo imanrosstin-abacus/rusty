@@ -50,7 +50,7 @@ Everything is [ordered](./ordered.md).
 
 ### Phase 7: Charge itself
 
-For the [charging station](../design/phase-7-charge-itself.md), as proposed with metal contacts. **Don't buy yet:** first the user confirms contacts, and the chassis gets a place for them. The charger of the ordered battery module stays with the cable, so the station needs its own.
+For the [charging station](../design/phase-7-charge-itself.md), with metal contacts. **Don't buy yet:** first the chassis gets a place for the contacts. The charger of the ordered battery module stays with the cable, so the station needs its own.
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |

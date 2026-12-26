@@ -2,7 +2,7 @@
 
 **Goal:** Rusty can also charge without a cable. First you park it on a station, later it goes there by itself. **The cable stays:** both ways work from this phase on (decided by the user, 2026-12-26).
 
-**Status: proposal of 2026-12-26.** The user asked for a wireless station. We propose metal contacts instead, and the user has not confirmed that yet. Until the station exists, [charge with the cable](phase-3-drive.md#how-to-charge).
+**Status: first draft of 2026-12-26.** The user first asked for wireless coils, then chose metal contacts and liked the [sketch](#sketch). Until the station exists, [charge with the cable](phase-3-drive.md#how-to-charge).
 
 ## Specs
 
@@ -29,11 +29,11 @@ Rusty uses about 7.8 W just by being on. Anything weaker never fills the battery
 
 | Option | For | Against |
 | --- | --- | --- |
-| **Metal contacts (proposed)** | Full charging power. Few parts, about $45 with a second charger. Tolerates a few millimetres | Visible metal. Contacts wear and need wiping |
+| **Metal contacts (chosen)** | Full charging power. Few parts, about $45 with a second charger. Tolerates a few millimetres | Visible metal. Contacts wear and need wiping |
 | Qi, as for phones | Nothing exposed, certified chargers detect metal objects | The hobby receiver we found gives 2.5 W. Rusty needs three times that just to stay on |
 | Coil kit, 12 V 3 A | Enough power on paper, nothing exposed | The one we found is retired. It needs a 24 V supply and one more converter, because 12 V does not fill a 12.6 V battery. It warns to keep metal away from the coil and mentions no detection of metal objects, so a coin or toy on it could get hot |
 
-To the user both stations work the same way: Rusty drives on and charges. A stronger Qi receiver may exist. If the user prefers coils, finding one that gives at least 20 W is the first task.
+To the user both stations work the same way: Rusty drives on and charges. A stronger Qi receiver may exist. To switch to coils later, first find one that gives at least 20 W.
 
 ## Design
 

@@ -133,9 +133,7 @@ Before storing faces or conversations, decide who has to agree to it, where the 
 - 2026-12-24: Rusty should be aware of its surroundings and obey commands such as "come closer", so the lidar stays.
 - 2026-12-24: build a voice command prototype on the Mac once the new SD card and power supply have arrived. Changed on 2026-12-25: start now, because it does not need the Pi.
 - 2026-12-26: the charging cable stays when the station comes. Rusty can charge both ways.
-
-**Proposed, waiting for the user**
-- 2026-12-26: a charging station with metal contacts instead of wireless coils. The user asked for a wireless station; [the design](../design/phase-7-charge-itself.md#options) says why contacts suit Rusty better.
+- 2026-12-26: the charging station uses metal contacts, not wireless coils. [The design](../design/phase-7-charge-itself.md#options) says why contacts suit Rusty better.
 
 **Open, for the user**
 1. **3D printer:** do you have one? The chassis now fits a common 22 cm bed in one piece.

@@ -11,7 +11,7 @@ One design doc per phase of the [plan](../plan/plan.md). Each lists the specs, t
 | [4. Self-drive](phase-4-self-drive.md) | Thin legs and stairs | Lidar, drop sensors, 0.2 m/s |
 | [5. Be aware](phase-5-be-aware.md) | Finding the person who spoke | Look around with the camera, then lidar |
 | [6. Remember people](phase-6-remember-people.md) | Privacy | Ask first, keep face data at home |
-| [7. Charge itself](phase-7-charge-itself.md) | Enough power without a cable, and parking precisely | A station with metal contacts (proposed), found by camera |
+| [7. Charge itself](phase-7-charge-itself.md) | Enough power without a cable, and parking precisely | A station with metal contacts, found by camera |
 
 ## Whole-system numbers
 
