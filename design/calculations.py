@@ -98,6 +98,15 @@ for mah in (2200, 2600, 3000):
     print(f"  {mah} mAh: {usable:.0f} Wh usable; parked ({parked:.1f} W) {usable / parked:.1f} h; "
           f"always driving ({moving:.1f} W) {usable / moving:.1f} h")
 
+head("Charging: 3 cells of 3000 mAh, charger 12.6 V 2 A")
+AH, PACK, TAPER = 3.0, 11.1, 0.75  # Ah, average pack voltage, hours of slow finish (ASSUMED)
+own = mt * 5 / 0.9  # W, Rusty parked and switched on
+for name, amps in (("Rusty off", 2.0), ("Rusty on, parked", 2.0 - own / PACK)):
+    print(f"  {name}: {amps:.1f} A left for the cells, {AH * 0.85 / amps + TAPER:.1f} h from empty")
+qi = 5 * 0.5 * 0.9  # W, 5 V 500 mA receiver, stepped up at 90% (ASSUMED)
+print(f"  small Qi receiver: {qi:.1f} W into the battery, Rusty parked uses {own:.1f} W")
+print(f"  Schottky diode, 0.45 V (ASSUMED): cells stop at {(12.6 - 0.45) / 3:.2f} V, diode heat {2 * 0.45:.1f} W")
+
 # ---------------------------------------------------------------- sensing
 head("Sensor storage")
 rows = 5 * 86400 / 10

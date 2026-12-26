@@ -48,6 +48,20 @@ Everything is [ordered](./ordered.md).
 | --- | --- | --- | --- |
 | Raspberry Pi Camera Module 3 Wide, after the [vision test](../missions/phase-1-sense/tasks/12-vision-test.md) | 1 | $53.82 | [Newark Canada](https://canada.newark.com/raspberry-pi/sc0874/raspberry-pi-camera-module-3-wide/dp/62AK8684), ships from the UK in 4 to 6 business days |
 
+### Phase 7: Charge itself
+
+For the [charging station](../design/phase-7-charge-itself.md), as proposed with metal contacts. **Don't buy yet:** first the user confirms contacts, and the chassis gets a place for them. The charger of the ordered battery module stays with the cable, so the station needs its own.
+
+| Item | Qty | Each | Where |
+| --- | --- | --- | --- |
+| Small switch with a roller lever, 3 A DC or more. Gives the station power only when Rusty is on it | 1 | $2.50 | [RobotShop Canada](https://ca.robotshop.com/products/mini-microswitch-spdt-roller-lever). Check the DC rating and stock. Order it with the lidar to share the shipping |
+| Brass strip, about 0.5 mm thick, for 4 contacts of 15 x 50 mm | 1 | ~$10 est | Hobby or hardware store, in person |
+| Schottky diode, 3 A 40 V, such as 1N5822 | 1 | ~$1 est | Electronics store, in person |
+| Charger, 12.6 V 2 A, for 3 lithium-ion cells, plug 5.5 x 2.1 mm, with a Canadian safety mark (CSA, cUL or cETL). For the station | 1 | ~$20 est | Not chosen yet |
+| Socket for the charger plug, 5.5 x 2.1 mm, panel mount, for the station | 1 | ~$3 est | Electronics store, in person |
+| The same socket with a built-in switch that carries 2 A, for Rusty. It turns the station off when the cable is plugged in | 1 | ~$3 est | Electronics store, in person |
+| Printed station, PETG, about 250 g | 1 | ~$8 est | Filament only. A printing service costs more |
+
 ### Total
 
 | Phase | Checked, CA$ | Estimated, CA$ |
@@ -58,7 +72,8 @@ Everything is [ordered](./ordered.md).
 | Phase 3: Drive | 46.49 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| **All phases** | **217.83** | **1.00** |
+| Phase 7: Charge itself | 2.50 | 45.00 |
+| **All phases** | **220.33** | **46.00** |
 
 ## Online instead of the local maker store
 

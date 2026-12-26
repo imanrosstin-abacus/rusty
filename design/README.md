@@ -11,6 +11,7 @@ One design doc per phase of the [plan](../plan/plan.md). Each lists the specs, t
 | [4. Self-drive](phase-4-self-drive.md) | Thin legs and stairs | Lidar, drop sensors, 0.2 m/s |
 | [5. Be aware](phase-5-be-aware.md) | Finding the person who spoke | Look around with the camera, then lidar |
 | [6. Remember people](phase-6-remember-people.md) | Privacy | Ask first, keep face data at home |
+| [7. Charge itself](phase-7-charge-itself.md) | Enough power without a cable, and parking precisely | A station with metal contacts (proposed), found by camera |
 
 ## Whole-system numbers
 
@@ -23,6 +24,7 @@ Run `python3 design/calculations.py` from the project root to get every number a
 | Speed | 0.2 m/s |
 | Battery | 3 cells 18650 in a UPS module, 24 Wh usable with 2600 mAh cells |
 | Running time | about 3.1 h parked, 2.3 h driving all the time |
+| Charging time | about 2 h switched off, 2.7 h switched on, with the ordered 3000 mAh cells |
 
 ## How the parts connect
 
