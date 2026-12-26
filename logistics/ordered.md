@@ -7,7 +7,11 @@ Parts that have been ordered but have not arrived.
 
 ## Items
 
-Ordered from PiShop.ca on 2026-12-24. No delivery date yet. Prices are in CA$, before tax and shipping.
+Prices are in CA$, before tax and shipping.
+
+### PiShop.ca, 2026-12-24
+
+No delivery date yet.
 
 | Item | Qty | Each | For | Where |
 | --- | --- | --- | --- | --- |
@@ -19,3 +23,15 @@ Ordered from PiShop.ca on 2026-12-24. No delivery date yet. Prices are in CA$, b
 | 5 V 3 A regulator (UBEC) for the servos | 1 | $14.94 | Phase 3 | [PiShop.ca](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/) |
 
 Total: $85.69, plus $2.00 shipping and $11.38 tax = $99.07.
+
+### Amazon.ca, 2026-12-26
+
+| Item | Qty | Each | For | Arrives |
+| --- | --- | --- | --- | --- |
+| [GeeekPi power supply](https://www.amazon.ca/dp/B07X8C6PV6), 5 V 3.6 A, USB-C with a micro USB adapter and an on/off switch. A second one, next to the PiShop.ca supply | 1 | $18.99 | Phase 0 | 2026-12-26, 5 to 10 p.m. |
+| [In-line fuse holders](https://www.amazon.ca/dp/B0B3J33H38), Riseuvo, 12-gauge leads, pack of 5, with 60 ATO fuses from 2 A to 50 A. Use a **2 A** fuse | 1 | $14.99 | Phase 3 | 2026-12-26, 5 to 10 p.m. |
+| [M3 threaded inserts](https://www.amazon.ca/dp/B0DRNC197G), 3 mm long, pack of 100 | 1 | $13.09 | Phase 3 | January 6 to 13 |
+| [Female to female jumper wires](https://www.amazon.ca/dp/B09FPL7ZGM), Chanzon, 20 cm, 40 wires | 1 | $8.99 | Phase 1 | January 7 to 18 |
+| [VL53L0X laser distance sensors](https://www.amazon.ca/dp/B082143FJJ), DAOKI, GY-530 board, 2.8 to 5 V, pack of 2 | 1 | $17.39 | Phase 4 | January 11 |
+
+Total: $73.45, plus $11.13 shipping and tax = $84.58.

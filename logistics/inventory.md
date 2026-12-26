@@ -48,7 +48,7 @@ The sensor kit has 21 of its 22 pieces: the TTP223B touch sensor is lost. The [s
 
 | Part | How it connects |
 | --- | --- |
-| Pi, at the desk | The ordered power supply has its own fixed cable |
+| Pi, at the desk | Both [ordered](./ordered.md) power supplies have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
 | Pi, on battery | Wires from the battery module to the pin header |
 | USB microphone and speaker | Plug straight into the Pi |
 | Lidar | Comes with its own USB cable. Sellers disagree on whether it is micro USB or USB-C, so check the listing before ordering |
