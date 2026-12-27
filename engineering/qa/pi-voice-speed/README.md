@@ -1,0 +1,36 @@
+# Speed test of the voice program on the Pi
+
+Can Rusty's Pi do what the [voice prototype](../../dev/voice) does on the Mac?
+
+```bash
+engineering/qa/pi-voice-speed/speed-test.sh prepare   # packs everything, without the Pi
+engineering/qa/pi-voice-speed/speed-test.sh           # also copies it to the Pi, runs it, and removes it again
+```
+
+It needs no microphone, loudspeaker or internet. rusty-pi keeps running. The test ends early at 78 °C, or when less than 80 MB of memory is free. Each run on the Pi needs Iman's own yes.
+
+## Results, 2026-12-27
+
+Pi 3B, rusty-pi running, no fan. Whether the lid was on is not noted. The Mac is an Intel i9.
+
+| Part | Pi | Mac |
+| --- | --- | --- |
+| Piper loads, once | 9.1 s | 1.0 s |
+| **Piper, a sentence of 10 words (goal: under 1 s)** | **2.7 to 5.3 s, average 3.6 s** | 0.11 to 0.18 s |
+| Wake word, of every 80 ms | 45 ms, worst 70 | 2 ms |
+| Words that interrupt, of every 80 ms | 42 ms, worst 47 | 2 ms |
+| Is it speech?, of every 80 ms | 7 ms, worst 21 | 0.5 ms |
+| Remove Rusty's own voice, of every 80 ms | 21 ms, worst 236 | 1.4 ms |
+| A story of 27 s while listening: ready after | 39 s, the first sentence after 5.8 s | 1.0 s, 0.1 s |
+| The listener meanwhile | up to 14 s late | never late |
+| Waiting for the wake word | 65 % of one core, never late | 8 % |
+
+- **Power:** no low voltage and no slowdown (`0x0` before, during and after).
+- **Temperature:** 73.6 °C at most, during the story of 40 s. Waiting for the wake word stays at 59 to 61 °C.
+- **Memory:** the whole test used 451 MB, and 141 MB stayed free at the lowest, with about 100 MB moved to the SD card (swap). The kernel of the Pi has no memory limits for containers.
+
+## What it means
+
+- **Hearing "Hey Rusty" on the Pi works.**
+- **Piper on this Pi is too slow**, also for long answers: speech takes longer to prepare than to say, so it would have gaps.
+- Interrupting takes about 62 of every 80 ms by itself. Next to Piper it falls behind. Without Piper it should keep up, but that is not measured yet.

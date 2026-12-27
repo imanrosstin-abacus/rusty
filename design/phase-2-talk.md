@@ -21,12 +21,18 @@
 | Silence that shows you finished speaking | 0.6 s | 0.6 s |
 | Speech to text | 0.5 s | 0.27 s |
 | Language model, the whole answer | 1.0 s | 0.34 s |
-| Piper prepares the first sentence | 0.8 s | 0.08 s |
-| **Total** | **2.9 s** | **1.3 s, at most 1.6 s** |
+| Piper prepares the first sentence | ~~0.8 s~~ **3.6 s, measured** | 0.08 s |
+| **Total** | **about 4.8 s with the measured steps, too slow** | **1.3 s, at most 1.6 s** |
 
 Measured on 2026-12-25: the average of 16 questions in three conversations. The Groq steps should take about as long on the Pi, which leaves about 1.8 s for Piper there. Playing the sound adds a little that is not measured.
 
-**The least certain step is Piper on a Pi 3B.** We found no published benchmark. Measure it before buying anything else for this phase.
+**Piper on our Pi 3B is too slow.** Measured on 2026-12-27: a sentence of 10 words takes 2.7 to 5.3 s, and long answers would have gaps. See the [speed test](../engineering/qa/pi-voice-speed/README.md). Waiting for the wake word works there. Where the voice is made instead is open, and the user decides:
+
+| Option | For | Against |
+| --- | --- | --- |
+| Groq's voices (recommended) | No new hardware; $22 per 1 million characters, about $0.003 an answer | Another voice than the chosen one; the free plan allows 100 requests and 3,600 tokens a day; its delay is not measured yet |
+| The Mac runs Piper | The chosen voice, free, under 0.2 s | Only while the Mac is awake |
+| Raspberry Pi 5 | Everything stays inside Rusty; more power for the camera | CA$156.85 for 4 GB; a stronger power supply and a new battery plan; its speed is not measured by us |
 
 ## Calculations: cost
 
@@ -86,7 +92,7 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 | Speaker | **USB speaker (chosen)** | $18.95, one cable for power and sound | Takes a second USB port |
 | Speech to text | **Groq Whisper large v3 turbo (chosen)** | Fast, US$0.04 an hour | Needs internet; streaming not confirmed |
 | | Whisper on the Pi 3B | Private | Far too slow for conversation |
-| Speech | **Piper on the Pi (chosen)** | Free, no internet | Possibly slow; low-quality voice |
+| Speech | **Piper on the Pi (was chosen)** | Free, no internet | Too slow on the Pi 3B |
 | | External API | Better voice | Costs money; the fallback if Piper is too slow |
 | Language model | **Groq, GPT-OSS 20B (chosen to start)** | One provider for both steps; can pick commands from a list | A small model, so weaker conversation |
 | | Claude Haiku 5.5 | Also low cost; an alternative if conversations are too weak | A second provider and key |
@@ -94,7 +100,7 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 ## Design
 
 - Idle → wake word → listening → thinking → speaking → listening again. Back to idle after 8 seconds of silence.
-- **Rusty doesn't listen while it speaks.** Otherwise the plain microphone would hear Rusty's own voice. You can't interrupt it, so answers stay short.
+- **While Rusty speaks, it listens only for "Hey Rusty" and "wait wait wait".** It removes its own voice from the microphone. This works on the Mac. On the Pi it works only if the Pi doesn't make the voice at the same time.
 - Limits: 20 turns or 5 minutes a conversation, 80 tokens an answer, US$1 a day. Then Rusty says it is tired.
 - "Rusty, stop" is a second wake word that works without internet. **While driving, the servo noise may drown it out**, so the stop button on the control page and the servo switch remain the reliable ways to stop.
 - API keys live in a file on the Pi, never in the image or the project folder.
@@ -108,11 +114,11 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 
 ## Tests
 
-1. Piper on the Pi 3B: a 10-word sentence in under 1 second.
+1. Piper on the Pi 3B: a 10-word sentence in under 1 second. **Failed on 2026-12-27: 3.6 s on average.**
 2. Wake word at 1, 1.5 and 3 m, with quiet and with music: 9 out of 10 at 1.5 m. **The result at 3 m decides about the microphone array**, because "come closer" in phase 5 needs it.
 3. In phase 3, repeat it while driving.
 4. A day of normal household noise: fewer than 1 false wake-up, zero API calls outside conversations.
 
 ## Sources
 
-[openWakeWord](https://github.com/dscripka/openWakeWord), [ReSpeaker XVF3800](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [speech to text prices](https://dasha.ai/blog/speech-to-text-pricing) (third-party page), [Groq speech to text](https://console.groq.com/docs/speech-to-text), [GPT-OSS 20B on Groq](https://console.groq.com/docs/model/openai/gpt-oss-20b)
+[openWakeWord](https://github.com/dscripka/openWakeWord), [ReSpeaker XVF3800](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [speech to text prices](https://dasha.ai/blog/speech-to-text-pricing) (third-party page), [Groq speech to text](https://console.groq.com/docs/speech-to-text), [GPT-OSS 20B on Groq](https://console.groq.com/docs/model/openai/gpt-oss-20b), [Groq voices](https://console.groq.com/docs/text-to-speech/orpheus), [Groq limits](https://console.groq.com/docs/rate-limits), [Raspberry Pi 5 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/)
