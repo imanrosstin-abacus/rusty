@@ -161,5 +161,13 @@ class Groq:
             raise GroqError(
                 f"limit reached, retry after {response.headers.get('retry-after', '?')} s", fixed.NO_REQUESTS)
         if response.is_error:
-            raise GroqError(f"error {response.status_code}: {response.text[:300]}", fixed.BROKEN)
+            raise GroqError(f"error {response.status_code} {_code(response)}", fixed.BROKEN)
         return response
+
+
+def _code(response: httpx.Response) -> str:
+    """Groq's name for the error. Its message is left out, because it could repeat what someone said."""
+    try:
+        return str(response.json()["error"]["code"])
+    except (ValueError, KeyError, TypeError):
+        return "without a reason"

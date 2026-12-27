@@ -110,6 +110,13 @@ def test_every_failure_has_a_sentence(answer, spoken):
     assert "secret-key" not in str(e.value)
 
 
+def test_the_log_never_repeats_what_was_said():
+    error = {"error": {"code": "model_terms_required", "message": "You said: my secret"}}
+    with pytest.raises(GroqError) as e:
+        groq(lambda r: httpx.Response(400, json=error)).speak("my secret", "autumn")
+    assert str(e.value) == "error 400 model_terms_required"
+
+
 def test_key(tmp_path, monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     file = tmp_path / "env"

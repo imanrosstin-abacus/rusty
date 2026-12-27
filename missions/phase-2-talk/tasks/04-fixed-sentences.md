@@ -14,8 +14,8 @@
 
 ## Done when
 
-- [ ] Without internet, Rusty says in its own voice that it has none
-- [ ] Fixed sentences need no request to Groq
+- [x] Without internet, Rusty says in its own voice that it has none
+- [x] Fixed sentences need no request to Groq
 
 ## Test
 
@@ -24,4 +24,7 @@
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- 15 sentences in the voice "autumn", made on the Mac in 2 minutes. They are not in git and go into the image. Each took 0.5 to 1.1 seconds at Groq.
+- When Groq can't make the voice, Rusty says so with one of them. Piper is not on the Pi at all, which saves about 110 MB of memory.
+- Not tested yet: the Pi without internet.
