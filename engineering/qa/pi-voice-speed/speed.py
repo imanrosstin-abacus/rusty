@@ -3,7 +3,7 @@
 It needs no microphone, loudspeaker or internet. speed-test.sh runs it on Rusty.
 """
 
-import sys
+import os
 import threading
 import time
 from collections.abc import Callable
@@ -18,7 +18,8 @@ from rusty_voice.speech import piper
 from rusty_voice.wake import interruption, wake_word
 
 TEN_WORDS = "It is warm and quiet here, and nobody moved today."
-STOP_C = 80
+STOP_C = 78  # the Pi slows itself down from 80 °C
+COOL_C = 60  # each heavy part starts below this
 HEAT = Path("/sys/class/thermal/thermal_zone0/temp")
 
 
@@ -26,14 +27,21 @@ def temperature() -> float:
     return int(HEAT.read_text()) / 1000 if HEAT.exists() else 0.0
 
 
-def check_heat() -> None:
-    if temperature() >= STOP_C:
-        sys.exit(f"STOPPED: {temperature():.1f} °C")
+def watch_heat() -> None:
+    while (now := temperature()) < STOP_C:
+        time.sleep(0.5)
+    print(f"STOPPED: {now:.1f} °C", flush=True)
+    os._exit(1)
+
+
+def cool_down() -> None:
+    end = time.monotonic() + 120
+    while temperature() > COOL_C and time.monotonic() < end:
+        time.sleep(1)
 
 
 def show(name: str, value: str) -> None:
     print(f"{name:<42} {value:<38} {temperature():.1f} °C", flush=True)
-    check_heat()
 
 
 def per_frame(name: str, work: Callable[[np.ndarray], object], frames: list[np.ndarray]) -> None:
@@ -58,18 +66,18 @@ def listen(seconds: float, work: Callable[[np.ndarray], object], frames: list[np
         work(frames[i % len(frames)])
         busy += time.perf_counter() - begin
         late = max(late, time.perf_counter() - due - FRAME_S)
-        if i % 12 == 0:
-            check_heat()
     return busy / (time.perf_counter() - started), late
 
 
 def main() -> None:
+    threading.Thread(target=watch_heat, daemon=True).start()
     show("Start", "")
     started = time.perf_counter()
     synthesize = piper()
     list(synthesize("Hello."))
     show("Piper loads, once", f"{time.perf_counter() - started:.1f} s")
     for _ in range(5):
+        time.sleep(3)
         started = time.perf_counter()
         sound = sum(len(samples) / rate for samples, rate in synthesize(TEN_WORDS))
         show("Piper, 10 words (goal: under 1 s)", f"{time.perf_counter() - started:.2f} s for {sound:.1f} s of speech")
@@ -98,6 +106,7 @@ def main() -> None:
     per_frame("Remove Rusty's own voice", clean, list(heard.reshape(-1, FRAME)))
 
     # Everything at once: prepare the sentences of a story, while listening for someone who interrupts
+    cool_down()
     finished = threading.Event()
     result = []
     listener = threading.Thread(
@@ -114,6 +123,7 @@ def main() -> None:
     show("Story while listening", f"first sentence {first:.1f} s, {took:.1f} s for {sound:.0f} s")
     show("  the listener meanwhile", f"at most {result[0][1]:.2f} s late" if result else "stopped")
 
+    cool_down()
     for minute in range(3):
         share, late = listen(60, wake.heard, frames)
         show(f"Wait for the wake word, minute {minute + 1}", f"{share:.0%} of one core, {late:.2f} s late")

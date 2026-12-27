@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Measures how fast the voice program is on Rusty's Pi. Runs from the development machine, over SSH.
-# About 5 minutes of work for the Pi. Stops at 80 °C. It needs engineering/dev/voice/setup.sh to have run here.
+# About 5 minutes of work for the Pi. Stops at 78 °C. It needs engineering/dev/voice/setup.sh to have run here.
 #   speed-test.sh prepare   packs everything in build/, and does not touch the Pi
 #   speed-test.sh           also copies it to the Pi (about 400 MB), runs it, and removes it again
 set -euo pipefail
@@ -26,7 +26,7 @@ du -sh build
 [ "${1:-}" = prepare ] && exit
 
 remote() { ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=10 "$HOST" "$@"; }
-flags() { remote 'echo "$(vcgencmd get_throttled) $(vcgencmd measure_temp)"; free -m | sed -n 2p; docker ps --format "{{.Names}} {{.Status}}"'; }
+flags() { remote 'date +%T; echo "$(vcgencmd get_throttled) $(vcgencmd measure_temp) undervoltage=$(dmesg | grep -ci "undervoltage detected")"; free -m | sed -n 2p; docker ps --format "{{.Names}} {{.Status}}"'; }
 trap 'remote "docker rm -f voice-speed-test >/dev/null 2>&1; rm -rf ~/$FOLDER"' EXIT
 flags
 tar -C build -czf - . | remote "mkdir -p ~/$FOLDER && tar -C ~/$FOLDER -xzf -"
