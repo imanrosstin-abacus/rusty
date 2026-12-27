@@ -62,6 +62,8 @@ def test_pieces_fit_in_one_request():
     assert parts[0] == "It is 21.5 degrees."
     assert all(len(p) <= 200 for p in parts) and " ".join(parts[1:]) == long.strip()
     assert pieces("One. Two! Three?") == ["One. Two! Three?"]
+    a, b = "a" * 69 + ".", "b" * 69 + "."
+    assert pieces(f"{a} {b} {b}") == [a, f"{b} {b}"]
     assert pieces(" ") == []
 
 

@@ -26,6 +26,7 @@ SPEECH_MODEL = "whisper-large-v3-turbo"
 VOICE_MODEL = "canopylabs/orpheus-v1-english"
 VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the user chose autumn
 MAX_CHARACTERS = 200  # of one request for speech
+FIRST_CHARACTERS = 100  # a short sentence took about 0.8 s, and 190 took 2 to 2.7 s. So Rusty starts with a short piece
 NAMES = "A conversation with Rusty."  # so that Whisper spells the name right
 VOICE_REST_S = 30  # after a failure, the backup speaks at once instead of after another long wait
 NO_SPEECH = 0.6  # Whisper invents text for noise. Above this, there was probably no speech
@@ -62,11 +63,12 @@ def as_wav(samples: np.ndarray, rate: int) -> bytes:
 
 
 def pieces(text: str) -> list[str]:
-    """As few requests as possible: whole sentences together, up to the limit. Only longer ones are cut."""
+    """Whole sentences together, for few requests. The first piece is short. Only very long sentences are cut."""
     packed: list[str] = []
     for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
         for part in textwrap.wrap(sentence, MAX_CHARACTERS):
-            if packed and len(packed[-1]) + 1 + len(part) <= MAX_CHARACTERS:
+            limit = FIRST_CHARACTERS if len(packed) == 1 else MAX_CHARACTERS
+            if packed and len(packed[-1]) + 1 + len(part) <= limit:
                 packed[-1] += " " + part
             else:
                 packed.append(part)
