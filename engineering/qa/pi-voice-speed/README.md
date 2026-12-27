@@ -7,7 +7,9 @@ engineering/qa/pi-voice-speed/speed-test.sh prepare   # packs everything, withou
 engineering/qa/pi-voice-speed/speed-test.sh           # also copies it to the Pi, runs it, and removes it again
 ```
 
-It needs no microphone, loudspeaker or internet. rusty-pi keeps running. The test ends early at 78 °C, or when less than 80 MB of memory is free. Each run on the Pi needs Iman's own yes.
+`speed-test.sh speaking` is the second test: does the Pi hear "Hey Rusty" and "wait wait wait" in time while it speaks with Groq's voice? It computes what a microphone would hear in a room. The first time, Groq makes the story in Rusty's voice.
+
+Both tests need no microphone or loudspeaker. On the Pi, they have no internet. rusty-pi keeps running. The test ends early at 78 °C, or when less than 80 MB of memory is free. Each run on the Pi needs Iman's own yes.
 
 ## Results, 2026-12-27
 

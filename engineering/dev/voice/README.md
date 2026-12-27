@@ -25,13 +25,13 @@ From this folder:
 | Test interrupting Rusty, 5 times, without internet | `.venv/bin/python -m rusty_voice.interrupt --times 5` |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
 | With another voice | `.venv/bin/python -m rusty_voice.say --voice en_US-lessac-medium "Hello, I am Rusty."` |
-| With a voice of Groq (autumn, diana or hannah). The text goes to Groq | `.venv/bin/python -m rusty_voice.say --voice hannah "Hello, I am Rusty."` |
+| With a voice of Groq, such as autumn, diana or hannah. The text goes to Groq | `.venv/bin/python -m rusty_voice.say --voice autumn "Hello, I am Rusty."` |
 | See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |
 | Ask something by typing | `.venv/bin/python -m rusty_voice.chat --speak` |
 | Check the answers of the real model, after a change of the prompt | `.venv/bin/python -m tests.live_check` |
 | Run the tests | `.venv/bin/python -m pytest -q tests` |
 
-Rusty's voice is `en_US-hfc_female-medium`, chosen by the user. To try another one, download it first: `.venv/bin/python -m piper_tts.download_voices --download-dir voices en_US-lessac-medium`.
+Rusty's voice is `autumn` from Groq, chosen by the user on 2026-12-27. When Groq can't make it, for example without internet, the backup on this computer speaks: `en_US-hfc_female-medium`. To try another one, download it first: `.venv/bin/python -m piper_tts.download_voices --download-dir voices en_US-lessac-medium`.
 
 Answers use [rusty-pi](../rusti-pi/README.md#run-it), which must run on this computer with the ESP32, or with the simulated one. Without it, Rusty says that it doesn't know. Another address goes in `RUSTY_URL`.
 
@@ -55,10 +55,10 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/wake.py`: waits for the wake word, on this computer
 - `rusty_voice/usage.py`: counts the cost of today
 - `rusty_voice/echo.py`: removes Rusty's own voice from the sound of the microphone while it speaks
-- `rusty_voice/speech.py`: turns text into sound with Piper, sentence by sentence
+- `rusty_voice/speech.py`: plays the sound, and holds the backup voice, Piper
 - `rusty_voice/say.py`: says one sentence
 - `rusty_voice/microphone.py`: records one sentence. It decides on this computer whether someone speaks, and sends nothing when it is silent
-- `rusty_voice/groq.py`: sends requests to Groq. Every failure has a sentence that Rusty can say
+- `rusty_voice/groq.py`: sends requests to Groq, also for Rusty's voice. Every failure has a sentence that Rusty can say
 - `rusty_voice/brain.py`: asks the language model for an answer. It holds the list of commands, and checks each one
 - `rusty_voice/senses.py`: asks rusty-pi what Rusty senses
 - `rusty_voice/chat.py`: answers typed questions

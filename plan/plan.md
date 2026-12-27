@@ -62,7 +62,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 [Design](../design/phase-2-talk.md)
 - Prototype on the Mac with a simulated Rusty, right after phase 0.
 - Listen for a wake word on the Pi. Nothing is sent to a paid API before it is heard.
-- Then: speech to text and language model through external APIs, and speech with Piper on the Pi.
+- Then: speech to text and language model through external APIs, and speech too, because Piper is too slow on the Pi 3B.
 - Voice commands from a fixed list. rusty-pi checks each one before Rusty moves.
 - Limit the length and cost of each conversation.
 

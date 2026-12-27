@@ -9,12 +9,13 @@ import re
 import textwrap
 import time
 import wave
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from pathlib import Path
 
 import httpx
 import numpy as np
 
+from .speech import Synthesize
 from .usage import Usage
 
 log = logging.getLogger("rusty.groq")
@@ -23,9 +24,10 @@ URL = "https://api.groq.com/openai/v1"
 KEY_FILE = Path.home() / ".config" / "rusty" / "env"
 SPEECH_MODEL = "whisper-large-v3-turbo"
 VOICE_MODEL = "canopylabs/orpheus-v1-english"
-VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the first three are female
+VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the user chose autumn
 MAX_CHARACTERS = 200  # of one request for speech
 NAMES = "A conversation with Rusty."  # so that Whisper spells the name right
+VOICE_REST_S = 30  # after a failure, the backup speaks at once instead of after another long wait
 NO_SPEECH = 0.6  # Whisper invents text for noise. Above this, there was probably no speech
 
 
@@ -59,10 +61,16 @@ def as_wav(samples: np.ndarray, rate: int) -> bytes:
     return file.getvalue()
 
 
-def sentences(text: str) -> list[str]:
-    """Pieces that are short enough for one request each. Only a sentence that is too long is cut between words."""
-    return [piece for sentence in re.split(r"(?<=[.!?])\s+", text.strip())
-            for piece in textwrap.wrap(sentence, MAX_CHARACTERS)]
+def pieces(text: str) -> list[str]:
+    """As few requests as possible: whole sentences together, up to the limit. Only longer ones are cut."""
+    packed: list[str] = []
+    for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
+        for part in textwrap.wrap(sentence, MAX_CHARACTERS):
+            if packed and len(packed[-1]) + 1 + len(part) <= MAX_CHARACTERS:
+                packed[-1] += " " + part
+            else:
+                packed.append(part)
+    return packed
 
 
 def from_wav(data: bytes) -> tuple[np.ndarray, int]:
@@ -114,9 +122,28 @@ class Groq:
         except (ValueError, EOFError, wave.Error) as e:
             raise GroqError(f"the speech is not a sound: {e!r}", "Something went wrong with my voice.") from e
 
-    def voice(self, name: str) -> Callable[[str], Iterator[tuple[np.ndarray, int]]]:
-        """Like `speech.piper`, but Groq makes the sound."""
-        return lambda text: (self.speak(sentence, name) for sentence in sentences(text))
+    def voice(self, name: str, backup: Synthesize | None = None) -> Synthesize:
+        """Like `speech.piper`, but Groq makes the sound. `backup` says the rest when that fails."""
+        rest_until = float("-inf")
+
+        def synthesize(text: str) -> Iterator[tuple[np.ndarray, int]]:
+            nonlocal rest_until
+            parts = pieces(text)
+            while parts and time.monotonic() >= rest_until:
+                try:
+                    sound = self.speak(parts[0], name)
+                except GroqError as e:
+                    if not backup:
+                        raise
+                    log.warning("the backup speaks: %s", e)
+                    rest_until = time.monotonic() + VOICE_REST_S
+                    break
+                yield sound
+                del parts[0]
+            if parts:
+                yield from backup(" ".join(parts))
+
+        return synthesize
 
     def post(self, path: str, **request) -> dict:
         try:

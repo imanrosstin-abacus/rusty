@@ -24,6 +24,7 @@ from .wake import WakeWord, interruption, wake_name, wake_word
 
 log = logging.getLogger("rusty.talk")
 
+VOICE = "autumn"  # chosen by the user
 MAX_TURNS = 20
 MAX_S = 5 * 60
 ECHO_S = 0.2  # the room is not silent at once after Rusty spoke
@@ -137,7 +138,7 @@ def main() -> None:
     try:
         groq = Groq(read_key(), usage=Usage())
         word, stop_word = wake_word(), interruption()
-        score, speaker = speech_detector(), Speaker(piper())
+        score, speaker = speech_detector(), Speaker(groq.voice(VOICE, backup=piper()))
         loudspeaker.open()
         with Microphone() as microphone:
             echo = EchoCanceller(loudspeaker.played)

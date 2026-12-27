@@ -16,7 +16,7 @@ from .echo import Played
 log = logging.getLogger("rusty.speech")
 
 VOICES = Path(__file__).parent.parent / "voices"
-DEFAULT_VOICE = "en_US-hfc_female-medium"  # chosen by the user
+DEFAULT_VOICE = "en_US-hfc_female-medium"  # chosen by the user. Now the backup of Groq's voice, without internet
 
 # Text in, one (samples, samples per second) for every sentence out
 Synthesize = Callable[[str], Iterable[tuple[np.ndarray, int]]]
@@ -30,7 +30,7 @@ def piper(name: str = DEFAULT_VOICE) -> Synthesize:
     path = VOICES / f"{name}.onnx"
     if not path.exists():
         raise FileNotFoundError(f"no voice {name}. Run setup.sh, or choose one from {VOICES}")
-    voice = PiperVoice.load(path)
+    voice = PiperVoice.load(path)  # about a second on the Mac
     return lambda text: ((c.audio_float_array, c.sample_rate) for c in voice.synthesize(text))
 
 
@@ -52,7 +52,7 @@ class Loudspeaker:
         self._written = 0  # frames of the current stretch of sound without a gap
         self.played = Played()
 
-    def open(self, rate: int = 22_050):
+    def open(self, rate: int = 24_000):
         """Takes about a second the first time, so call it when the program starts."""
         import sounddevice
 

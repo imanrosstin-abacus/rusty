@@ -26,11 +26,11 @@
 
 Measured on 2026-12-25: the average of 16 questions in three conversations. The Groq steps should take about as long on the Pi, which leaves about 1.8 s for Piper there. Playing the sound adds a little that is not measured.
 
-**Piper on our Pi 3B is too slow.** Measured on 2026-12-27: a sentence of 10 words takes 2.7 to 5.3 s, and long answers would have gaps. See the [speed test](../engineering/qa/pi-voice-speed/README.md). Waiting for the wake word works there. Where the voice is made instead is open, and the user decides:
+**Piper on our Pi 3B is too slow.** Measured on 2026-12-27: a sentence of 10 words takes 2.7 to 5.3 s, and long answers would have gaps. See the [speed test](../engineering/qa/pi-voice-speed/README.md). Waiting for the wake word works there. **Decided on 2026-12-27: Groq makes the voice, and the user chose "autumn".** Its first sound came after 0.7 to 1.0 s on the Mac, so the total for the Pi is about 2.3 s, estimated. Piper stays as the backup. The options were:
 
 | Option | For | Against |
 | --- | --- | --- |
-| Groq's voices (recommended) | No new hardware; $22 per 1 million characters, about $0.003 an answer | Another voice than the chosen one; the free plan allows 100 requests and 3,600 tokens a day; its delay is not measured yet |
+| Groq's voices (chosen) | No new hardware; $22 per 1 million characters, about $0.003 an answer | Another voice than the chosen one; the free plan allows 100 requests and 3,600 tokens a day |
 | The Mac runs Piper | The chosen voice, free, under 0.2 s | Only while the Mac is awake |
 | Raspberry Pi 5 | Everything stays inside Rusty; more power for the camera | CA$156.85 for 4 GB; a stronger power supply and a new battery plan; its speed is not measured by us |
 
@@ -92,8 +92,8 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 | Speaker | **USB speaker (chosen)** | $18.95, one cable for power and sound | Takes a second USB port |
 | Speech to text | **Groq Whisper large v3 turbo (chosen)** | Fast, US$0.04 an hour | Needs internet; streaming not confirmed |
 | | Whisper on the Pi 3B | Private | Far too slow for conversation |
-| Speech | **Piper on the Pi (was chosen)** | Free, no internet | Too slow on the Pi 3B |
-| | External API | Better voice | Costs money; the fallback if Piper is too slow |
+| Speech | Piper on the Pi | Free, no internet | Too slow on the Pi 3B, so only the backup |
+| | **Groq, voice "autumn" (chosen)** | First sound after 0.7 to 1.0 s, no work for the Pi | About $0.003 an answer; the free plan is small |
 | Language model | **Groq, GPT-OSS 20B (chosen to start)** | One provider for both steps; can pick commands from a list | A small model, so weaker conversation |
 | | Claude Haiku 5.5 | Also low cost; an alternative if conversations are too weak | A second provider and key |
 

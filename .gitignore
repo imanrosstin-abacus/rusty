@@ -28,3 +28,4 @@ __pycache__/
 
 # Packed for a test on the Pi
 engineering/qa/pi-voice-speed/build/
+engineering/qa/pi-voice-speed/sounds/
