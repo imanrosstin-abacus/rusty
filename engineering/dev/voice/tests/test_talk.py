@@ -1,6 +1,7 @@
 import threading
 import time
 
+import numpy as np
 import pytest
 
 from rusty_voice import talk
@@ -29,13 +30,18 @@ class FakeBrain:
 def run():
     def run(sentences, turn_s=1):
         """Each sentence is what the microphone gives. None is a silence."""
-        sentences, said, brain, now = iter(sentences), [], FakeBrain(), [0.0]
+        sentences, texts, said, brain, now = iter(sentences), [], [], FakeBrain(), [0.0]
 
         def listen():
             now[0] += turn_s
-            return next(sentences)
+            sentence = next(sentences)
+            texts.append(sentence)
+            return None if sentence is None else np.zeros(9)
 
-        why = Conversation(listen, lambda s: s, brain, said.append, lambda: now[0]).hold()
+        def transcribe(_):
+            return texts[-1]
+
+        why = Conversation(listen, transcribe, brain, said.append, lambda: now[0]).hold()
         assert brain.forgotten == 1
         return why, brain.asked, said
     return run
@@ -48,6 +54,10 @@ def test_several_turns_until_silence(run):
 def test_noise_and_the_wake_word_are_not_questions(run):
     why, asked, said = run(["", "Hey Jarvis.", "Hey, Jarvis, is it dark?", None])
     assert (why, asked) == ("silence", ["is it dark?"])
+
+
+def test_stops_after_sounds_without_words(run):
+    assert run(["", "", "one", "", "", "", "more"])[:2] == ("no words", ["one"])
 
 
 def test_turn_limit(run):

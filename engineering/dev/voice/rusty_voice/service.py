@@ -55,7 +55,7 @@ def talk(alive: Alive) -> None:
     groq = Groq(read_key(), usage=Usage())
     log.info("microphone: %s, loudspeaker: %s", microphone, speaker)
     sound.set_levels(microphone, speaker)
-    run(groq, voice(groq), alive=alive)
+    run(groq, voice(groq), alive=alive, can_mute=True)
 
 
 def main() -> None:
@@ -65,10 +65,11 @@ def main() -> None:
     alive, before = Alive(), ""
     while True:
         alive()
+        started = time.monotonic()
         try:
             talk(alive)
         except (MicrophoneError, GroqError, OSError) as e:
-            if str(e) != before:
+            if str(e) != before or time.monotonic() - started > AGAIN_S:  # not every 10 seconds the same
                 log.warning("waiting: %s", e)
                 before = str(e)
         loudspeaker.close()

@@ -31,9 +31,11 @@ class MicrophoneError(Exception):
 class Microphone:
     """Use it with `with`. Sound is kept only in memory."""
 
-    def __init__(self, alive: Callable[[], None] = lambda: None):
-        """`alive` is called for every frame that the program takes."""
+    def __init__(self, alive: Callable[[], None] = lambda: None, can_mute: bool = False):
+        """`alive` is called for every frame that the program takes. With `can_mute`, silence is no error."""
         self._alive = alive
+        self._can_mute = can_mute
+        self._starts: deque[float] = deque(maxlen=50)  # when it started, as each of the last frames suggests
         self._frames: queue.Queue = queue.Queue()  # (samples since the start, frame)
         self._count = 0
         self.started = 0.0  # on the clock time.monotonic()
@@ -45,10 +47,12 @@ class Microphone:
         def callback(data, frames, _, status) -> None:
             if status:
                 log.warning("microphone: %s", status)
-            if not self._count:
-                self.started = time.monotonic() - FRAME_S
             self._frames.put((self._count, np.frombuffer(bytes(data), dtype=np.int16)))
             self._count += frames
+            # Again for every frame: the clock of a microphone can drift by seconds a day, and frames can get lost.
+            # A frame can come late but never early, so the earliest is right
+            self._starts.append(time.monotonic() - self._count / RATE)
+            self.started = min(self._starts)
 
         try:
             self._stream = sounddevice.RawInputStream(
@@ -83,7 +87,9 @@ class Microphone:
                 raise MicrophoneError("the microphone stopped sending sound") from None
             # A real microphone is never exactly silent. macOS sends zeros without permission.
             dead = 0 if frame.any() else dead + 1
-            if dead * FRAME_S > 3:
+            if self._can_mute and dead == round(3.2 / FRAME_S):
+                log.info("the microphone is silent, so it is probably muted")
+            if dead * FRAME_S > 3 and not self._can_mute:
                 raise MicrophoneError(
                     "the microphone sends only silence. Allow it for this app in System Settings,"
                     " Privacy & Security, Microphone")

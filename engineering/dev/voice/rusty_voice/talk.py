@@ -13,6 +13,8 @@ import threading
 import time
 from collections.abc import Callable
 
+import numpy as np
+
 from . import fixed
 from .brain import Brain
 from .echo import EchoCanceller
@@ -28,6 +30,7 @@ log = logging.getLogger("rusty.talk")
 VOICE = "autumn"  # chosen by the user
 MAX_TURNS = 20
 MAX_S = 5 * 60
+MAX_UNCLEAR = 3  # sounds in a row without words, such as other people talking. Each one costs a request
 ECHO_S = 0.2  # the room is not silent at once after Rusty spoke
 WAKE_WORD = re.compile(
     r"^\W*((hey|hi|hay)\W+)?(jarvis|rusty)\b\W*|^\W*(wait\b\W*){2,}|^\W*wait\W*$", re.IGNORECASE)
@@ -66,6 +69,7 @@ class Conversation:
         """Returns why it ended. Afterwards nothing of it is remembered."""
         started = self._clock()
         try:
+            unclear = 0
             for _ in range(MAX_TURNS):
                 if self._clock() - started >= MAX_S:
                     break
@@ -75,7 +79,12 @@ class Conversation:
                 heard = self._clock()
                 text = without_wake_word(self._transcribe(samples))
                 if not text:
+                    unclear += 1
+                    log.info("no words in %.1f s of sound, loudness %.0f", len(samples) / RATE, _loudness(samples))
+                    if unclear == MAX_UNCLEAR:
+                        return "no words"
                     continue
+                unclear = 0
                 self._show(f"You:   {text}")
                 if is_goodbye(text):
                     self._show(f"Rusty: {fixed.BYE}")
@@ -97,6 +106,10 @@ class Conversation:
             return "error"
         finally:
             self._brain.forget()
+
+
+def _loudness(samples: np.ndarray) -> float:
+    return float(np.sqrt(np.mean(np.asarray(samples, float) ** 2)))
 
 
 def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWord,
@@ -133,12 +146,12 @@ def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWo
 
 
 def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line: None,
-        alive: Callable[[], None] = lambda: None) -> None:
+        alive: Callable[[], None] = lambda: None, can_mute: bool = False) -> None:
     """Never returns. `show` gets the words of the conversation. Raises MicrophoneError when the microphone is missing or stops."""
     word, stop_word = wake_word(), interruption()
     score, speaker = speech_detector(), Speaker(voice)
     loudspeaker.open()
-    with Microphone(alive) as microphone:
+    with Microphone(alive, can_mute) as microphone:
         echo = EchoCanceller(loudspeaker.played)
         conversation = Conversation(
             lambda: record_sentence(microphone.frames(), score),
