@@ -79,4 +79,6 @@ Cropped from the user's [photos](../../../logistics/raw/photos/overview.jpg) of 
 
 **2026-12-25: the SR501 is back in phase 1.** The user found its pin labels and sent a [photo](../../../logistics/raw/photos/sr501.jpg) without the dome. From left to right, with the pins at the top: `VCC` `OUT` `GND`. This corrects the table above, and the user asked to add it again.
 
+**2026-12-26: the TTP223B is found.** The user sent a [photo](../../../logistics/raw/photos/touch.jpg). With the pins at the top, from left to right: `SIG` `VCC` `GND`. It is in the inventory, but not back in phase 1.
+
 Sources: [SR501](https://components101.com/sensors/hc-sr501-pir-sensor), [LM393 light sensor with 3 or 4 pins](https://kunkune.co.uk/shop/arduino-sensors/lm393-optical-sensitive-resistance-light-detection-photosensitive-sensor-4-pin-3-pin/).
