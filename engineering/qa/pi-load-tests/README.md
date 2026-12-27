@@ -47,10 +47,27 @@ Pi 3B with heat sinks on both hot chips, GeeekPi 5 V 3.6 A supply with its USB-C
 
 - **Heat is the problem.** Taking the lid off helped only a little. In test 3 the average rose from 71.0 °C in the first 2 minutes of bursts to 77.4 °C in the last 2, and was still creeping up.
 - **The supply holds under load.** Tests 1 and 2 prove less than they seem to, because a slowed-down Pi draws less power.
-- **Startup is separate.** The voltage dropped twice, 15 and 29 seconds after power-on, for about 4 seconds each. The load tests don't cover that.
+- **Startup is separate.** The load tests don't cover it, see [startups and USB devices](#startups-and-usb-devices).
 - **Next:** repeat with the [fan](../../../logistics/wishlist.md), then with the lid on.
 
-**About the data**
+## Startups and USB devices
+
+All on the GeeekPi supply. The kernel log and the flags count from each startup. Times are from Toronto.
+
+| When | Connected over USB | Voltage drops | Flags |
+| --- | --- | --- | --- |
+| Startup, 2026-12-26 21:41 | Nothing | 2, after 15 and 29 s, about 4 s each | `0x50000` |
+| Startup, 2026-12-27 00:00, after the adapter was to be pushed in firmly | Nothing | 0 | `0x0` |
+| Startup, 2026-12-27 09:38 | Nothing | 0 | `0x0` |
+| Plugging in the fifine microphone while the Pi runs, 10:38 | fifine | 1, for 6 s | `0x50000` |
+| 90 s with the microphone in use, its light off, 2 cores at full load, 10:48 | fifine | 0 | No live flag |
+| Startup, 2026-12-27 11:15 | fifine with its light on, ESP32 | 1, after 16 s, for 2 s | `0x50000` |
+
+- With nothing connected, the last two startups were clean. A loose adapter probably caused the first two drops, but that isn't proven.
+- With USB devices the supply has little to spare. We can't tell the ESP32 and the microphone's light apart as the cause of the last drop.
+- **So the full day without drops waits for the PiShop.ca supply.** Until then: plug USB devices in only while the Pi is off, and keep the microphone's light off.
+
+## About the data
 
 - [2026-12-26-readings.csv](2026-12-26-readings.csv) holds the readings that were saved. More were taken but not kept: 27 of 34 in test 1, 60 of 73 in test 2 and 200 of 258 in test 3. The highest value of test 3 comes from the test's summary. `load-test.sh` now prints every reading.
 - Test 3 ran an earlier version of `load-test.sh`, with the same load, timing and stop rules. The current version has been tried only with stand-in sensors, not yet on the Pi.

@@ -22,7 +22,7 @@ GeeekPi 5 V 3.6 A supply with its USB-C to micro USB adapter. The Pi has heat si
 | Full load without a break, lid off | 84.4 °C | 765 MHz | Stopped after 6 of 10 minutes because of heat |
 | The new load test, lid off | 81.1 °C | 1087 MHz | Ran to the end. Slightly slower in 5 of 132 readings, and still warming slowly |
 
-No new voltage drops in any load test, and no SD card errors. So power is a problem only at startup, and heat is a second problem: the Pi slows down from 80 °C, which also sets the flags. Not passed yet.
+No new voltage drops in any load test, and no SD card errors. On 2026-12-27 two startups with nothing on USB were clean, but the voltage dropped when a USB microphone was plugged in, and at the startup with the microphone and the ESP32. So the supply has little to spare, and heat is a second problem: the Pi slows down from 80 °C, which also sets the flags. Not passed yet.
 
 Method, chart and readings: [load tests on the Pi](../engineering/qa/pi-load-tests/README.md).
 
