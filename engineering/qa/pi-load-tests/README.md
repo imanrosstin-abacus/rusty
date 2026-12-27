@@ -62,9 +62,14 @@ All on the GeeekPi supply. The kernel log and the flags count from each startup.
 | Plugging in the fifine microphone while the Pi runs, 10:38 | fifine | 1, for 6 s | `0x50000` |
 | 90 s with the microphone in use, its light off, 2 cores at full load, 10:48 | fifine | 0 | No live flag |
 | Startup, 2026-12-27 11:15 | fifine with its light on, ESP32 | 1, after 16 s, for 2 s | `0x50000` |
+| Startup, 2026-12-27 12:36 | fifine with its light on, ESP32, and the display on the pins | 1, after 16 s, for 4 s | `0x50000` |
+| Copying and unpacking a new version, 12:47:02 | The same | 1, for 4 s | |
+| Almost no load, just after that copy was stopped, 12:47:18 | The same | 1, for 4 s. Cause unknown | |
+| The same copy with the processor at 600 MHz, 12:57 to 12:59 | The same, light off | 0 | No live flag |
 
 - With nothing connected, the last two startups were clean. A loose adapter probably caused the first two drops, but that isn't proven.
 - With USB devices the supply has little to spare. We can't tell the ESP32 and the microphone's light apart as the cause of the last drop.
+- With the display too, the voltage also dropped while the Pi was running. No file system or SD card errors followed, but low voltage during writing is a risk for the card. At 600 MHz the same copy caused no drop.
 - **So the full day without drops waits for the PiShop.ca supply.** Until then: plug USB devices in only while the Pi is off, and keep the microphone's light off.
 
 ## About the data
