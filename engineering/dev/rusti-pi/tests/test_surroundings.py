@@ -102,3 +102,15 @@ def test_time_is_local(make, monkeypatch):
     finally:
         monkeypatch.undo()
         time.tzset()
+
+
+@pytest.mark.parametrize("light, moved, sleepy", [
+    (4000, 301, True), (4000, 200, False), (100, 301, False), (None, 301, False), (4000, None, False)])
+def test_dark_and_quiet(tmp_path, monkeypatch, light, moved, sleepy):
+    monkeypatch.setattr(time, "time", lambda: NOW)
+    s = Surroundings(Store(tmp_path / "x.db"), Settings())
+    s.add(Reading("light", light, "", None, NOW - 5))
+    if moved:
+        s.add(Reading("motion", 1, "", None, NOW - moved))
+    s.add(Reading("motion", 0, "", None, NOW - 5))
+    assert s.dark_and_quiet() is sleepy

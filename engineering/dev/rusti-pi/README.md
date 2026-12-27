@@ -20,7 +20,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
 | Notice being picked up, and a fast temperature drop | Done. The sentence goes to the log until there is a speaker |
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
-| Show on the display when Rusty is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
+| Show Rusty's eyes, and whether it is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
 
@@ -36,7 +36,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 
 `version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `display` is one of the first three. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
 
-`PUT /talking` with `{"awake": true}` turns the background of the display green, and `false` turns it dark blue. The voice program repeats `true` every 3 seconds, because it is forgotten after 10.
+`PUT /talking` with `{"awake": true}` turns the background of the display green, and `false` turns it dark blue. With `"thinking": true` as well, the eyes look around. The voice program repeats it every 3 seconds, because it is forgotten after 10.
 
 `GET /surroundings` returns the summary that the chat agent will get with every message:
 
@@ -108,7 +108,8 @@ Environment variables:
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
-- `app/display.py`: draws the display. The background shows whether Rusty is awake
+- `app/face.py`: what the eyes do, and the picture. The background shows whether Rusty is awake
+- `app/display.py`: finds the display and shows the picture
 - `app/events.py`: notices events, and chooses a sentence. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32

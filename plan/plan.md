@@ -65,6 +65,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 - Then: speech to text, the language model and Rusty's voice, all at Groq. The Pi 3B is too slow to make the voice itself.
 - Voice commands from a fixed list. rusty-pi checks each one before Rusty moves.
 - Limit the length and cost of each conversation.
+- A display shows Rusty's eyes, and whether it is awake. **Connected 2026-12-27.**
 
 **Buy:** USB microphone, USB speaker. A microphone array only if the tests show we need one.
 

@@ -58,13 +58,15 @@ class Conversation:
     """`listen` returns the samples of one sentence, or None after a silence."""
 
     def __init__(self, listen: Callable, transcribe: Callable, brain, say: Callable,
-                 clock: Callable[[], float] = time.monotonic, show: Callable[[str], None] = lambda line: None):
+                 clock: Callable[[], float] = time.monotonic, show: Callable[[str], None] = lambda line: None,
+                 think: Callable[[bool], None] = lambda thinking: None):
         self._listen = listen
         self._transcribe = transcribe
         self._brain = brain
         self._say = say
         self._clock = clock
         self._show = show
+        self._think = think
 
     def hold(self) -> str:
         """Returns why it ended. Afterwards nothing of it is remembered."""
@@ -74,10 +76,12 @@ class Conversation:
             for _ in range(MAX_TURNS):
                 if self._clock() - started >= MAX_S:
                     break
+                self._think(False)
                 samples = self._listen()
                 if samples is None:
                     return "silence"
                 heard = self._clock()
+                self._think(True)
                 text = without_wake_word(self._transcribe(samples))
                 if not text:
                     unclear += 1
@@ -150,7 +154,13 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
         alive: Callable[[], None] = lambda: None, can_mute: bool = False) -> None:
     """Never returns. `show` gets the words of the conversation. Raises MicrophoneError when the microphone is missing or stops."""
     word, stop_word = wake_word(), interruption()
-    score, speaker = speech_detector(), Speaker(voice)
+    awake = Awake()
+
+    def play(*sound) -> None:
+        awake.think(False)
+        loudspeaker(*sound)
+
+    score, speaker = speech_detector(), Speaker(voice, play)
     loudspeaker.open()
     with Microphone(alive, can_mute) as microphone:
         echo = EchoCanceller(loudspeaker.played)
@@ -158,8 +168,7 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
             lambda: record_sentence(microphone.frames(), score),
             lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
             lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text), echo),
-            show=show)
-        awake = Awake()
+            show=show, think=awake.think)
         print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
         while word.wait(microphone.frames()):
             chime(wait=False)  # a question in the same breath is still heard

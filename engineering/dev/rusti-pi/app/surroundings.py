@@ -17,6 +17,7 @@ log = logging.getLogger("rusty.surroundings")
 
 UNKNOWN = "unknown"
 MAX_AGE_S = 60
+QUIET_S = 5 * 60  # without movement
 TREND_S = 30 * 60
 TREND_WINDOW_S = 5 * 60  # the older temperature is the average of these 5 minutes
 
@@ -63,6 +64,12 @@ class Surroundings:
             "last_motion_s": self._since_motion(now),
             "being_held": UNKNOWN if tilt is None else tilt == 0,
         }
+
+    def dark_and_quiet(self) -> bool:
+        """Then Rusty closes its eyes. False when it isn't known."""
+        now = time.time()
+        light, since = self._fresh("light", now), self._since_motion(now)
+        return light is not None and light > self._settings.dark_above and isinstance(since, int) and since >= QUIET_S
 
     def _fresh(self, sensor: str, now: float) -> float | None:
         reading = self._latest.get(sensor)

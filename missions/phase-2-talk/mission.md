@@ -37,6 +37,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [07 Measure it in the room](tasks/07-measure.md) | user | todo |
 | [08 Start by itself](tasks/08-starts-by-itself.md) | agent | in progress |
 | [09 Show on the display when Rusty is awake](tasks/09-show-awake.md) | user | done |
+| [10 Give Rusty a living face](tasks/10-living-face.md) | agent | in progress |
 
 ## Mission test
 

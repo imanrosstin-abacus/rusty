@@ -47,6 +47,18 @@ def run():
     return run
 
 
+def test_thinks_from_the_question_until_it_speaks():
+    did, sentences = [], iter([np.zeros(9), None])
+
+    def listen():
+        did.append("listen")
+        return next(sentences)
+
+    Conversation(listen, lambda _: "hi", FakeBrain(), lambda text: did.append("say"),
+                 think=did.append).hold()
+    assert did == [False, "listen", True, "say", False, "listen"]
+
+
 def test_several_turns_until_silence(run):
     assert run(["one", "two", None]) == ("silence", ["one", "two"], ["re one", "re two"])
 

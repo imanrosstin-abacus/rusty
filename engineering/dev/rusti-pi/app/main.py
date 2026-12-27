@@ -34,6 +34,7 @@ log = logging.getLogger("rusty")
 
 class Talking(BaseModel):
     awake: bool
+    thinking: bool = False
 
 
 Sensor = Enum("Sensor", {name: name for name in SENSORS}, type=str)
@@ -78,7 +79,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
     app.state.surroundings = surroundings
     awake, screens = Awake(), os.getenv("DISPLAY_DEVICE", "")
-    display = Display(screens, awake) if screens else None
+    display = Display(screens, awake, surroundings.dark_and_quiet) if screens else None
     app.state.awake, app.state.display = awake, display
     store.start()
     surroundings.load()
@@ -126,8 +127,8 @@ async def health() -> dict:
 
 @app.put("/talking", status_code=204, response_model=None)
 async def talking(now: Talking) -> None:
-    """The voice program tells when it wakes up, repeats it while it is awake, and tells when it stops."""
-    app.state.awake.set(now.awake)
+    """The voice program tells when it wakes up, thinks and stops, and repeats it while it is awake."""
+    app.state.awake.set(now.awake, now.thinking)
 
 
 @app.get("/surroundings")

@@ -106,6 +106,7 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 - **The Groq key** lives in a file on the Pi that only its owner can read, never in the image, the project folder or git. [One command](../engineering/deploy/deploy.md#the-groq-key) puts it there or replaces it.
 - The voice program is a container of its own, next to rusty-pi. If one fails, the other goes on.
 - **The background of the display is green while Rusty is awake**, from the wake word until the conversation ends, because what you say then goes to Groq. Otherwise it is dark blue. Everything else is drawn on top. See the [wiring](wiring/display.md).
+- **Rusty's face is two eyes.** They blink, look around while Rusty thinks, and close when it is dark and nothing has moved for 5 minutes. Only movements are drawn, so the Pi has almost nothing to do for it.
 
 ## Compromises
 

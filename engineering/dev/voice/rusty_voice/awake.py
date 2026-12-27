@@ -16,33 +16,41 @@ REPEAT_S = 3  # rusty-pi takes it as over after 10 seconds without news
 
 
 class Awake:
-    """`with awake:` around a conversation. It never raises, and never holds up the conversation."""
+    """`with awake:` around a conversation, and `think` in it. It never raises, and never holds up the conversation."""
 
     def __init__(self, url: str = URL, transport: httpx.BaseTransport | None = None):
         self._http = httpx.Client(base_url=url, timeout=2, transport=transport)
-        self._news: queue.Queue[bool] = queue.Queue()
+        self._news: queue.Queue[dict] = queue.Queue()
+        self._thinking = False
         self._reached = True
         threading.Thread(target=self._run, name="awake", daemon=True).start()
 
     def __enter__(self) -> Awake:
-        self._news.put(True)
+        self._thinking = False
+        self._news.put({"awake": True})
         return self
 
     def __exit__(self, *_) -> None:
-        self._news.put(False)
+        self._news.put({"awake": False})
+
+    def think(self, thinking: bool) -> None:
+        """From the end of a question until the first sound of the answer."""
+        if thinking != self._thinking:
+            self._thinking = thinking
+            self._news.put({"awake": True, "thinking": thinking})
 
     def _run(self) -> None:
-        awake = False
+        now: dict = {"awake": False}
         while True:
             try:
-                awake = self._news.get(timeout=REPEAT_S if awake else None)
+                now = self._news.get(timeout=REPEAT_S if now["awake"] else None)
             except queue.Empty:
                 pass  # still awake, so say it again
-            self._tell(awake)
+            self._tell(now)
 
-    def _tell(self, awake: bool) -> None:
+    def _tell(self, now: dict) -> None:
         try:
-            self._http.put("/talking", json={"awake": awake}).raise_for_status()
+            self._http.put("/talking", json=now).raise_for_status()
             self._reached = True
         except httpx.HTTPError as e:
             if self._reached:  # not every 3 seconds the same
