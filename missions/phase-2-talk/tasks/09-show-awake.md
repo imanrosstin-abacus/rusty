@@ -14,7 +14,7 @@ The voice program tells rusty-pi, and rusty-pi draws. If the voice program dies,
 ## Steps
 
 1. The agent writes both parts, and tests them without the display.
-2. The user connects the [display](../../../design/wiring/display.md), after the PiShop supply is in use.
+2. The user connects the [display](../../../design/wiring/display.md).
 3. The agent changes the settings on the Pi, installs both programs and restarts it.
 
 ## Done when
@@ -31,4 +31,5 @@ The voice program tells rusty-pi, and rusty-pi draws. If the voice program dies,
 
 **2026-12-27**
 - Step 1 is done, with a file in place of the display. Not installed on the Pi yet: that would restart the voice program while the user counts mistaken wake-ups.
-- Waits for 8 wires and the PiShop supply.
+- The user has 7 female to female wires, so the light gets its 3.3 V from the breadboard.
+- The user asked whether a voltage drop at the start should block this. It should not: the drops were short, without file errors, and the Pi runs cleanly after the start.

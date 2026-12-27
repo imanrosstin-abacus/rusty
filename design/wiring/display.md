@@ -4,7 +4,7 @@ The [2.4-inch display](../../logistics/inventory.md) connects straight to the Pi
 
 ## Before you start
 
-- **Wait for the PiShop supply.** The display's light takes extra power, and the Amazon supply already lets the voltage drop.
+- The display's light takes extra power, and the Amazon supply has little to spare. We don't wait for the PiShop supply, but restart rarely until then. If the voltage drops during normal use, take the display off again.
 - **Shut the Pi down and pull its plug.**
 - You need 8 jumper wires with a socket at both ends, because the Pi and the display both have pins. With 7, see [below](#with-only-7-wires).
 - Trust the labels on the back of the display, not their order.
