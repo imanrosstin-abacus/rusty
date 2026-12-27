@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from rusty_voice.interrupt import STORY
 from rusty_voice.microphone import FRAME, RATE
 from rusty_voice.speech import DEFAULT_VOICE, VOICES
 from rusty_voice.wake import RUSTY, WakeWord, interruption, wake_name, wake_word
@@ -75,7 +76,8 @@ def test_rusty_can_say_its_own_name(monkeypatch):
     assert stop("Hello! I'm Rusty.").heard((0.0, 0.9))
     assert not stop("Please wait, I'm thinking.").heard((0.0, 0.9))
     assert stop("Please wait, I'm thinking.").heard((0.9, 0.0))
-    assert not stop("Rusty waits.").heard((0.9, 0.9))
+    assert not stop("Wait, Rusty!").heard((0.9, 0.9))
+    assert stop(STORY).heard((0.0, 0.9))  # it contains "waited", which does not sound like it
     assert RUSTY.stem == "hey_rusty"
 
 

@@ -6,6 +6,7 @@ Our own words are in `wake-words`. Until "Hey Rusty" is there, it listens for "H
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -71,7 +72,7 @@ def interruption() -> Callable[[str], WakeWord]:
     model = _model(*_wake_models(), *([str(WAIT)] if WAIT.exists() else []))
     own_words = {"rusty": RUSTY.stem, "wait": WAIT.stem}
     return lambda text: _best_of(model, WHILE_SPEAKING, but_not=tuple(
-        name for word, name in own_words.items() if word in text.lower()))
+        name for word, name in own_words.items() if re.search(rf"\b{word}\b", text.lower())))
 
 
 def wake_word() -> WakeWord:
