@@ -14,7 +14,18 @@ The model links are private to their owner.
 
 ## Do not print yet
 
-Measure these when they arrive, then correct the holes: servos, battery module, LEGO wheels, caster, display and M3 inserts. Lines marked `rough:` in the design files show each guess. Have someone qualified check the design before it is used.
+Measure these when they arrive, then correct the holes: servos, battery module, LEGO wheels, caster, display, M3 inserts, the fan with its screw holes, and the height of the Pi's heat sink. Lines marked `rough:` in the design files show each guess. Have someone qualified check the design before it is used.
+
+## Cooling
+
+Rusty gets a small 5 V fan (decided by the user, 2026-12-27), because the Pi reached 84.4 °C under full load with its case open.
+
+- **Fan:** drawn for the [HighPi Pro](https://www.pishop.ca/product/highpi-pro-5v-cooling-fan/), 30 x 30 x 7.7 mm. The user hasn't confirmed or ordered it yet. It sits above the Pi and blows down on the heat sink.
+- **Mount:** a printed bracket, screwed to the lidar mast with 2 M3 screws into inserts. Its slots let it move 5 mm down or 3 mm up. As drawn, it is about 6 mm above a 6 mm heat sink. It takes screw holes 24 to 25 mm apart.
+- **Order:** screw the bracket to the mast before the mast goes on the tray.
+- **Air:** it comes in from below, around the wheels, and leaves through 8 slots at the back, about 800 mm² in all. That is more than the fan's own opening. Each slot is 4 mm high.
+- **Wires:** the fan's are only 70 mm long. It hangs right beside pins 4, 6 and 8.
+- **Not tested:** how warm the Pi gets in the closed body. Repeat the load test once the body is printed.
 
 ## Charging
 
