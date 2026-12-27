@@ -13,7 +13,7 @@ After a restart of the Pi, Rusty listens again without anyone doing anything.
 
 ## Done when
 
-- [ ] After a restart, "Hey Rusty" works without any other step
+- [x] After a restart, "Hey Rusty" works without any other step
 
 ## Test
 
@@ -22,4 +22,7 @@ After a restart of the Pi, Rusty listens again without anyone doing anything.
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- Test 1 passes: after two starts of the Pi, everything came back without help. The voice program was ready about 1 minute 40 seconds after power-on, and the user talked with it.
+- Test 2 waits: plugging in the microphone while the Pi runs lets the voltage drop on the Amazon supply.
+- Step 2 is open. The voice program has no `/health`, only a sign of life that Docker checks.

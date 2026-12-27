@@ -35,8 +35,8 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [05 Hold a conversation with recorded questions](tasks/05-recorded-questions.md) | agent | done |
 | [06 Connect the microphone and the speaker](tasks/06-connect-sound.md) | user | todo |
 | [07 Measure it in the room](tasks/07-measure.md) | user | todo |
-| [08 Start by itself](tasks/08-starts-by-itself.md) | agent | todo |
-| [09 Show on the display when Rusty is awake](tasks/09-show-awake.md) | user | in progress |
+| [08 Start by itself](tasks/08-starts-by-itself.md) | agent | in progress |
+| [09 Show on the display when Rusty is awake](tasks/09-show-awake.md) | user | done |
 
 ## Mission test
 

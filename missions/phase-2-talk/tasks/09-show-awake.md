@@ -19,7 +19,7 @@ The voice program tells rusty-pi, and rusty-pi draws. If the voice program dies,
 
 ## Done when
 
-- [ ] The background is green during a conversation, and dark blue at all other times
+- [x] The background is green during a conversation, and dark blue at all other times
 
 ## Test
 
@@ -35,4 +35,5 @@ The voice program tells rusty-pi, and rusty-pi draws. If the voice program dies,
 - The user asked whether a voltage drop at the start should block this. It should not: the drops were short, without file errors, and the Pi runs cleanly after the start.
 - **Connected, and it works.** The user saw the eyes, and green during a test signal ("It's green now. Wow."). In a real conversation of 7 answers, rusty-pi drew green from the wake word to the goodbye, 52 s. The answers started as fast as before, after 1.2 s on average.
 - The voltage dropped once, for 4 s, 16 s after power-on. Not since. So the last part of test 3 fails until the PiShop supply is here.
-- Open: test 2, and the user's word that the screen was green during the conversation.
+- Asked whether the screen stayed green during the conversation and dark blue afterwards, the user said: "Yes! looks good!"
+- Test 2 passed only in the cloud, with both real programs and a file as the display: dark blue 10 s after the voice program was killed.
