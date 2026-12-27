@@ -1,0 +1,21 @@
+partdown 3
+part "Charging socket" {
+  material "ABS"
+  color "#26272a"
+  mass 6 g
+  bought
+  designation "Panel socket 5.5 x 2.1 mm for the 12.6 V charger, with a built-in switch, 2 A or more"
+  // why: the battery module charges through a round plug, not USB
+  // rough: drawn from common sockets with an 11 mm thread, none is chosen yet
+  frame pad = place(origin: [-50.558 mm, 74.528 mm, 120.238 mm], z: [-0.55824, 0.52777, 0.64018])
+  sketch rim_plan on pad { r = circle(d: 14.5 mm) - circle(d: 6.2 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  sketch tube_plan on pad { r = circle(d: 10.8 mm) - circle(d: 6.2 mm) }
+  tube = extrude(tube_plan, 10.5 mm, from: -10 mm)
+  sketch back_plan on pad { r = circle(d: 10.8 mm) }
+  back = extrude(back_plan, 9 mm, from: -18 mm)
+  sketch pin_plan on pad { r = circle(d: 2 mm) }
+  pin = extrude(pin_plan, 9 mm, from: -9.5 mm)
+  color pin "#d8d8d4"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -30,6 +30,16 @@ engineering/deploy/deploy.sh --local
 
 Expect `"status":"ok"` and the version you deployed.
 
+## Load tests on the Pi
+
+Checks voltage, speed and temperature while the Pi works hard. It takes about 13 minutes:
+
+```bash
+engineering/qa/pi-load-tests/load-test.sh
+```
+
+The method and all results are in [load tests on the Pi](pi-load-tests/README.md). Last result, 2026-12-26: a narrow fail because of heat.
+
 ## Deploy pipeline test results
 
 Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development machine, with an image built for that machine.

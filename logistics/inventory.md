@@ -12,6 +12,7 @@ Parts that project Rusty owns and can use.
 | --- | --- | --- | --- | --- |
 | Raspberry Pi 3B V1.2 | Rusty's main computer. | 1 | 1 | – |
 | 32 GB microSD card | In the Pi. | 1 | 1 | – |
+| GeeekPi power supply, 5 V 3.6 A | Powers the Pi at the desk, through its USB-C to micro USB adapter. [Tested 2026-12-26](../design/phase-0-healthy-pi.md): two voltage drops at startup, stable after that. | 1 | 1 | – |
 | ESP32-DevKitC board, model ESP-32U | Reads the sensors and controls the motors. One goes into Rusty, the other is a spare. Both are tested. They came without accessories. The Wi-Fi antenna is external, and we have none. | 2 | 1 | ![ESP32 board with the black USB cable](./raw/photos/esp32.jpg) |
 | Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac. Too long for inside Rusty, so a short one is [ordered](./ordered.md). | 1 | 1 | – |
 | Micro USB to USB-A cable, black | Not proven to carry data. Probably the cable of the failed first try. Don't use it for the ESP32 until it is tested. | 1 | 0 | ![Black USB cable, plugged into an ESP32](./raw/photos/esp32.jpg) |
@@ -25,6 +26,7 @@ Parts that project Rusty owns and can use.
 | HC-SR04 ultrasonic sensor | Sees obstacles in front (phase 4). From the sensor kit. | 1 | 1 | ![HC-SR04 ultrasonic sensor](./raw/sensors/hc-sr04.jpg) |
 | SW-420 vibration switch sensor | Not used: the motion sensor of phase 4 should notice level lifts better. From the sensor kit. | 1 | 0 | ![SW-420 vibration switch sensor](./raw/sensors/sw-420-vibration.jpg) |
 | SR501 infrared sensor (PIR motion) | Notices when someone moves nearby (phase 1), and optionally animals (phase 6). Pins `VCC`, `OUT`, `GND`: the labels are under the dome. Needs 5 V, sends 3.3 V. Board marked MH. The picture shows it without the dome, here is [the back](./raw/sensors/sr501.jpg). From the sensor kit. | 1 | 1 | ![SR501 without its dome, with the pin labels](./raw/photos/sr501.jpg) |
+| TTP223B touch sensor | Notices a hand on Rusty. Was lost, found again on 2026-12-26. Not in the current design; the [original plan](../design/phase-1-sense.md#the-touch-sensor-found-again) is kept. Pins `SIG`, `VCC`, `GND`. Not tested yet. From the sensor kit. | 1 | 0 | ![TTP223B touch sensor](./raw/photos/touch.jpg) |
 | GY-BMP280 pressure sensor | Its pins need soldering, not in use. From the sensor kit. | 1 | 0 | ![GY-BMP280 pressure sensor](./raw/sensors/bmp280.jpg) |
 | LM393 photosensitive sensor | Only says light or dark, so we use the KY-018. From the sensor kit. | 1 | 0 | ![LM393 photosensitive sensor](./raw/sensors/lm393-light.jpg) |
 | KY-037 microphone sensor | Detects sound level, can't record speech. From the sensor kit. | 1 | 0 | ![KY-037 microphone sensor](./raw/sensors/ky-037-microphone.jpg) |
@@ -40,7 +42,7 @@ Parts that project Rusty owns and can use.
 | Raindrop sensor | Not in the plan. From the sensor kit. | 1 | 0 | ![Raindrop sensor](./raw/sensors/raindrop.jpg) |
 | KY-008 red laser sensor (laser emitter) | Looks broken: the laser head is missing. From the sensor kit. | 1 | 0 | ![KY-008 red laser sensor (laser emitter)](./raw/sensors/ky-008-laser.jpg) |
 
-The sensor kit has 21 of its 22 pieces: the TTP223B touch sensor is lost. The [seller's picture](./raw/sensors.avif) shows the full kit.
+The sensor kit is complete, with all 22 pieces. The [seller's picture](./raw/sensors.avif) shows the full kit.
 
 ## Micro USB cables
 
@@ -48,7 +50,7 @@ The sensor kit has 21 of its 22 pieces: the TTP223B touch sensor is lost. The [s
 
 | Part | How it connects |
 | --- | --- |
-| Pi, at the desk | Both [ordered](./ordered.md) power supplies have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
+| Pi, at the desk | Both power supplies, the GeeekPi one and the [ordered](./ordered.md) PiShop.ca one, have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
 | Pi, on battery | Wires from the battery module to the pin header |
 | USB microphone and speaker | Plug straight into the Pi |
 | Lidar | Comes with its own USB cable. Sellers disagree on whether it is micro USB or USB-C, so check the listing before ordering |

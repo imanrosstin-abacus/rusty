@@ -108,6 +108,11 @@ W['mast']=HEAD%'Lidar mast'+PR%(PLUM,3,20)+'''
   sketch legs_plan on xy(95 mm) { legs = circle(d: 10 mm, center: [24 mm, -51 mm]) + circle(d: 10 mm, center: [-24 mm, -51 mm]) + circle(d: 10 mm, center: [0, 47 mm]) }
   legs = extrude(legs_plan, 40 mm)
   leg_inserts = hole(legs.bottom, at: [[24 mm, 51 mm], [-24 mm, 51 mm], [0, -47 mm]], d: insert_d, depth: 9 mm)
+  // why: the fan bracket hangs from here, because the tray has no free spot beside the Pi
+  sketch hanger_plan on xy(under + 1 mm) { h = rect(16.5 mm, 8 mm, center: [21.25 mm, 6 mm], corner: 1 mm) }
+  hanger = extrude(hanger_plan, 21 mm, down: true)
+  sketch hanger_holes on xz(-2 mm) { h = circle(d: insert_d, center: [18.5 mm, 122 mm]) + circle(d: insert_d, center: [25.5 mm, 122 mm]) }
+  hanger_inserts = cut(hanger_holes, depth: 6 mm)
   // why: with M2.5 x 6 screws about 3 mm goes into the lidar. More than 4 mm damages it
   lidar_screws = hole(plate.bottom, at: grid(center: [0, -2 mm], count: [2, 2], step: [43 mm, 43 mm]), d: 2.8 mm, counterbore_d: 5.4 mm, counterbore_depth: 1 mm)
   frame print_bed = place(plate.top, at: [0, 0])
@@ -505,6 +510,101 @@ W['roller']=HEAD%'Caster wheel'+'''  material "Rubber" (density: 1100 kg/m3)
   roller = revolve(half, axis: x)
   frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 '''+O
+Q,qn=S*[-1,1,1],sn*[-1,1,1]
+W['charge_socket']=HEAD%'Charging socket'+f'''  material "ABS"
+  color "#26272a"
+  mass 6 g
+  bought
+  designation "Panel socket 5.5 x 2.1 mm for the 12.6 V charger, with a built-in switch, 2 A or more"
+  // why: the battery module charges through a round plug, not USB
+  // rough: drawn from common sockets with an 11 mm thread, none is chosen yet
+  frame pad = place(origin: {v(Q+qn)}, z: {d(qn)})
+  sketch rim_plan on pad {{ r = circle(d: 14.5 mm) - circle(d: 6.2 mm) }}
+  rim = extrude(rim_plan, 2 mm)
+  sketch tube_plan on pad {{ r = circle(d: 10.8 mm) - circle(d: 6.2 mm) }}
+  tube = extrude(tube_plan, 10.5 mm, from: -10 mm)
+  sketch back_plan on pad {{ r = circle(d: 10.8 mm) }}
+  back = extrude(back_plan, 9 mm, from: -18 mm)
+  sketch pin_plan on pad {{ r = circle(d: 2 mm) }}
+  pin = extrude(pin_plan, 9 mm, from: -9.5 mm)
+  color pin "#d8d8d4"
+'''+O
+W['contact']=HEAD%'Charging contact'+'''  material "C260 brass" (density: 8530 kg/m3)
+  color "#d9ab35"
+  made by shear then bend
+  // why: one strip 18 mm wide and about 65 mm long. Its ends, cut to 12 mm, fold into the body, so no screw head is in the spring's way
+  param thick = 0.5 mm in 0.4..0.8 mm "Brass thickness"
+  sketch front_plan on xz(101.7 mm) { p = rect(18 mm, 32 mm, center: [48 mm, 55 mm], corner: 1.3 mm) }
+  front = extrude(front_plan, thick)
+  sketch upper_plan on xz(95 mm) { p = rect(12 mm, thick, center: [48 mm, 70.75 mm]) }
+  upper = extrude(upper_plan, 7 mm)
+  sketch lower_plan on xz(92.5 mm) { p = rect(12 mm, thick, center: [48 mm, 39.25 mm]) }
+  lower = extrude(lower_plan, 9.5 mm)
+  sketch tab_plan on xz(92.5 mm) { p = rect(12 mm, 11 mm, center: [48 mm, 44.5 mm]) - circle(d: 3.4 mm, center: [48 mm, 45 mm]) }
+  tab = extrude(tab_plan, thick)
+'''+O
+W['terminal']=HEAD%'Contact screw and ring terminal'+'''  material "18-8 stainless"
+  color "#b9bcbf"
+  mass 2 g
+  bought
+  designation "M3 x 6 socket head screw and M3 ring terminal"
+  sketch ring_plan on xz(91.7 mm) { p = circle(d: 6.5 mm, center: [48 mm, 45 mm]) + rect(4 mm, 9 mm, center: [48 mm, 50 mm]) }
+  ring = extrude(ring_plan, 0.8 mm)
+  sketch head_plan on xz(88.7 mm) { p = circle(d: 5.5 mm, center: [48 mm, 45 mm]) }
+  head = extrude(head_plan, 3 mm)
+'''+O
+W['charge_fuse']=HEAD%'Charging fuse'+'''  material "ABS"
+  color "#c23b32"
+  mass 15 g
+  bought
+  designation "In-line ATO fuse holder with a 3 A fuse"
+  // rough: size guessed from similar holders, to measure on arrival
+  sketch plan on xy(55 mm) { p = rect(40 mm, 13 mm, center: [0, -60.5 mm], corner: 2 mm) }
+  box = extrude(plan, 22 mm)
+'''+O
+W['charge_diode']=HEAD%'Charging diode'+'''  material "ABS"
+  color "#26272a"
+  mass 1 g
+  bought
+  designation "1N5822 Schottky diode, 3 A 40 V"
+  // why: it gets warm, so it is drawn in open air, away from every printed part
+  frame body_axis = place(origin: [-4.75 mm, -76 mm, 68 mm], z: [1, 0, 0])
+  sketch plan on body_axis { p = circle(d: 5.3 mm) }
+  body = extrude(plan, 9.5 mm)
+'''+O
+if not CONTACTS: del W['contact'],W['terminal'],W['charge_fuse'],W['charge_diode']
+W['fan']=HEAD%'Fan for the Pi'+'''  material "ABS"
+  color "#33343a"
+  mass 8 g
+  bought
+  designation "HighPi Pro 5 V fan, 30 x 30 x 7.7 mm"
+  // rough: size from the shop, not ordered yet. Hole size and spacing are not measured
+  let c = [34 mm, -16.5 mm]
+  sketch frame_plan on xy(113 mm) { f = rect(30 mm, 30 mm, center: c, corner: 2.5 mm) - circle(d: 28 mm, center: c) - repeat(circle(d: 3 mm), at: grid(center: c, count: [2, 2], step: [24 mm, 24 mm])) }
+  frame_ring = extrude(frame_plan, 7.7 mm)
+  sketch spider_plan on xy(113 mm) { s = circle(d: 14 mm, center: c) + rect(29 mm, 2 mm, center: c) + rect(2 mm, 29 mm, center: c) }
+  spider = extrude(spider_plan, 1.2 mm)
+  sketch hub_plan on xy(114 mm) { s = circle(d: 14 mm, center: c) }
+  hub = extrude(hub_plan, 6.2 mm)
+  sketch blade_plan on xy(115 mm) { b = move(spin(rect(12 mm, 3 mm, center: [7.5 mm, 0]), count: 7), by: c) }
+  blades = extrude(blade_plan, 4.5 mm)
+'''+O
+W['fan_bracket']=HEAD%'Fan bracket'+PR%(PLUM,4,30)+'''
+  // why: slots let it move 5 mm down or 3 mm up, because the height of the heat sink is not measured yet
+  let c = [34 mm, -16.5 mm]
+  // The fan lies on this plate and blows down through it
+  sketch plate_plan on xy(110 mm) { p = rect(34 mm, 34 mm, center: c, corner: 3 mm) - circle(d: 27.5 mm, center: c) }
+  plate = extrude(plate_plan, 3 mm)
+  // rough: takes holes 24 to 25 mm apart, for M3 screws
+  sketch holes_plan on plate.top { h = slot(from: [45.9 mm, -4.6 mm], to: [46.6 mm, -3.9 mm], width: 3.3 mm) + slot(from: [22.1 mm, -4.6 mm], to: [21.4 mm, -3.9 mm], width: 3.3 mm) + slot(from: [45.9 mm, -28.4 mm], to: [46.6 mm, -29.1 mm], width: 3.3 mm) + slot(from: [22.1 mm, -28.4 mm], to: [21.4 mm, -29.1 mm], width: 3.3 mm) }
+  fan_holes = cut(holes_plan, depth: 3 mm)
+  // This tab is screwed to the lidar mast
+  sketch tab_plan on xz(1 mm) { t = rect(14 mm, 20.7 mm, center: [22 mm, 120.35 mm], corner: [0, 0, 2 mm, 2 mm]) - slot(from: [18.5 mm, 119 mm], to: [18.5 mm, 127 mm], width: 3.4 mm) - slot(from: [25.5 mm, 119 mm], to: [25.5 mm, 127 mm], width: 3.4 mm) }
+  tab = extrude(tab_plan, 3 mm, down: true)
+  sketch foot_plan on xy(110 mm) { f = rect(17 mm, 5 mm, center: [25.5 mm, -0.5 mm]) + rect(14 mm, 3 mm, center: [22 mm, 0.5 mm]) }
+  foot = extrude(foot_plan, 3 mm)
+  frame print_bed = place(origin: [34 mm, -16.5 mm, 110 mm], z: [0, 0, -1], x: [1, 0, 0])
+'''+O
 W['stop_switch']=HEAD%'Servo stop button'+f'''  material "304 stainless"
   color "#f0b429"
   mass 20 g
@@ -525,10 +625,10 @@ A='''partdown 3
 assembly "Rusty" {
   use chassis = part("chassis.part")
 '''
-simple=['tray','mast','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch']+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
+simple=['tray','mast','fan_bracket','fan','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch','charge_socket']+(['charge_fuse','charge_diode','contact_r','contact_l','terminal_r','terminal_l'] if CONTACTS else [])+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
 A+='  // Everything is drawn where it sits, so most parts share one origin\n'
 for s in simple:
-    fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')
+    fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','contact_r':'part("contact.part")','contact_l':'part("contact.part", mirror: yz)','terminal_r':'part("terminal.part")','terminal_l':'part("terminal.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')
     A+=f'  use {s} = {fn}\n  joint {s}_on = fixed(chassis.o, {s}.o, same_way: true)\n'
 for s,m in (('r',''),('l',', mirror: yz')):
     lim=''

@@ -76,7 +76,8 @@ part "Body shell" {
   sketch gill_plan on yz { g = slot(from: [48 mm, 64 mm], to: [55 mm, 80 mm], width: gill_w) + slot(from: [57 mm, 64 mm], to: [64 mm, 80 mm], width: gill_w) }
   gills = cut(gill_plan)
   // Warm air from the Pi leaves here
-  sketch vent_plan on xz(-92 mm) { v = slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
+  // why: about 800 mm2 in all, more than the 30 mm fan's own opening. Each slot is 4 mm, so that a small finger is meant to stay out
+  sketch vent_plan on xz(-92 mm) { v = slot(from: [12 mm, 93 mm], to: [43 mm, 93 mm], width: gill_w) + slot(from: [-12 mm, 93 mm], to: [-43 mm, 93 mm], width: gill_w) + slot(from: [13 mm, 102 mm], to: [37 mm, 102 mm], width: gill_w) + slot(from: [-13 mm, 102 mm], to: [-37 mm, 102 mm], width: gill_w) + slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
   vents = cut(vent_plan, depth: 60 mm, both: true)
   // Speaker grille at the back
   sketch grille_plan on xz(-100 mm) { g = repeat(circle(d: 3.4 mm), at: spread(rect(62 mm, 26 mm, center: [0, 71 mm], corner: 12 mm), step: 5.6 mm, margin: 2 mm, stagger: true)) }
@@ -128,7 +129,7 @@ part "Body shell" {
   // why: a low round push button in place of a toggle lever, which could hurt someone who falls on it
   // rough: size of a common 16 mm button, none is chosen yet
   switch_hole = hole(switch_pad, at: [0, 0], d: 16.4 mm)
-  // rough: the charging socket is not chosen yet
+  // rough: fits a round 5.5 x 2.1 mm socket with an 11 mm thread, none is chosen yet
   charge_hole = hole(charge_pad, at: [0, 0], d: 11.2 mm)
 
   // <horned>
@@ -139,6 +140,39 @@ part "Body shell" {
   tail_screws = hole(tail_seat, at: [[6 mm, 0], [-6 mm, 0]], d: 3.4 mm)
 
   // </horned>
+  // <contacts>
+  // why: two raised pads carry the brass contacts for the charging station
+  sketch contact_plan on xz(95 mm) { p = rect(24 mm, 38 mm, center: [48 mm, 55 mm], corner: 4 mm) }
+  contact_pad = extrude(contact_plan, 7.2 mm)
+  contact_pad_left = mirror(contact_pad, across: yz)
+  // why: thicker behind, but not where the face frame passes when the shell lifts off
+  sketch back_plan on xz(90 mm) { p = rect(18.5 mm, 34 mm, center: [50.75 mm, 55 mm]) }
+  contact_back = extrude(back_plan, 6 mm)
+  contact_back_left = mirror(contact_back, across: yz)
+  contact_edge = fillet(edges(contact_pad.end), 0.6 mm)
+  contact_edge_left = fillet(edges(contact_pad_left.end), 0.6 mm)
+  // why: the brass sits flush, so its edges are meant not to catch on fingers or on the station's springs
+  sketch brass_plan on xz(102.2 mm) { p = rect(18.4 mm, 32.4 mm, center: [48 mm, 55 mm], corner: 1.5 mm) }
+  brass_seat = cut(brass_plan, depth: 0.5 mm)
+  brass_seat_left = mirror(brass_seat, across: yz)
+  // The upper end of the strip is pushed into this slot
+  sketch upper_plan on xz(102.2 mm) { p = rect(12.6 mm, 0.9 mm, center: [48 mm, 70.75 mm]) }
+  upper_slot = cut(upper_plan, depth: 7.6 mm)
+  upper_slot_left = mirror(upper_slot, across: yz)
+  // The lower end passes through here and folds up inside
+  sketch lower_plan on xz(102.2 mm) { p = rect(12.6 mm, 0.9 mm, center: [48 mm, 39.25 mm]) }
+  lower_slot = cut(lower_plan, depth: 14 mm)
+  lower_slot_left = mirror(lower_slot, across: yz)
+  // why: room behind the pad for the screw and the wire's ring terminal
+  sketch terminal_plan on xz(93 mm) { p = rect(13 mm, 16.4 mm, center: [48 mm, 46.7 mm]) }
+  terminal_room = cut(terminal_plan, depth: 14 mm)
+  terminal_room_left = mirror(terminal_room, across: yz)
+  // rough: insert diameter. One M3 x 6 screw holds strip and ring terminal
+  sketch insert_plan on xz(93 mm) { c = circle(d: 4 mm, center: [48 mm, 45 mm]) }
+  terminal_insert = cut(insert_plan, depth: 5.5 mm, from: -5.5 mm)
+  terminal_insert_left = mirror(terminal_insert, across: yz)
+
+  // </contacts>
   // rough: insert diameter, to check against the inserts that arrive
   frame deck_side = place(origin: [0, 0, 55.3 mm], z: [0, 0, -1], x: [1, 0, 0])
   inserts = hole(deck_side, at: [[49 mm, 76 mm], [-49 mm, 76 mm], [52 mm, -77 mm], [-52 mm, -77 mm]], d: 4 mm, depth: 6 mm)

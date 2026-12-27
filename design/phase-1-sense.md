@@ -62,7 +62,7 @@ To connect the sensors, follow the [wiring guide](wiring/phase-1-sense.md).
 | 19 / 18 | HC-SR04 trigger / echo |
 | 4 | DHT11 |
 | 34 | Light sensor (analog) |
-| 27 | Free. Was the touch sensor, which is lost |
+| 27 | Free. Was planned for the [touch sensor](#the-touch-sensor-found-again) |
 | 14 | Tilt switch |
 | 35 | SR501 movement sensor. Its supply is the `5V` pin |
 | 23 | Senses the motor stop switch |
@@ -71,6 +71,16 @@ To connect the sensors, follow the [wiring guide](wiring/phase-1-sense.md).
 - **HC-SR04 echo is 5 V, and the ESP32 accepts 3.3 V.** Use a divider of 1 kΩ and 2 kΩ.
 - **The SR501 needs a 5 V supply**, but its signal is 3.3 V, so it needs no divider.
 - Analog inputs work only on pins 32 to 39 while Wi-Fi is on.
+
+## The touch sensor, found again
+
+The TTP223B was part of the first design. It was dropped on 2026-12-24 because it was lost, and found on 2026-12-26. It is not back in the design yet: that is the user's choice. The original plan was:
+
+- **Fact:** "someone touched Rusty", sent at once, with the time of the last touch in the summary.
+- **Event:** a touch can make Rusty speak first, with a fixed sentence. It shares the limit of one sentence every 10 minutes.
+- **Wiring:** signal on pin 27, which is still free.
+
+Its place on the body was never decided.
 
 ## Software
 

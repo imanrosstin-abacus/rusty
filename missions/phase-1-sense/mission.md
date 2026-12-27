@@ -15,7 +15,7 @@ Task 12 is an extra that sensing does not need. It uses the healthy Pi to find o
 **Not included**
 - The chat agent, its `get_history` tool, and speaking when something happens: these come with [phase 2](../../design/phase-2-talk.md). This mission delivers what they build on: `/surroundings`, `/readings` and the event sentences.
 - Air pressure: the BMP280 needs soldering, so the user left it out.
-- Touch: the TTP223B is lost.
+- Touch: the TTP223B was lost when this mission was planned. It was found on 2026-12-26, and its [original plan](../../design/phase-1-sense.md#the-touch-sensor-found-again) is kept in the design.
 - The other pins in the design's wiring table, such as servos and distance sensors: phases 3 and 4.
 
 ## Needed before we start

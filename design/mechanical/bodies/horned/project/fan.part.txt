@@ -1,0 +1,19 @@
+partdown 3
+part "Fan for the Pi" {
+  material "ABS"
+  color "#33343a"
+  mass 8 g
+  bought
+  designation "HighPi Pro 5 V fan, 30 x 30 x 7.7 mm"
+  // rough: size from the shop, not ordered yet. Hole size and spacing are not measured
+  let c = [34 mm, -16.5 mm]
+  sketch frame_plan on xy(113 mm) { f = rect(30 mm, 30 mm, center: c, corner: 2.5 mm) - circle(d: 28 mm, center: c) - repeat(circle(d: 3 mm), at: grid(center: c, count: [2, 2], step: [24 mm, 24 mm])) }
+  frame_ring = extrude(frame_plan, 7.7 mm)
+  sketch spider_plan on xy(113 mm) { s = circle(d: 14 mm, center: c) + rect(29 mm, 2 mm, center: c) + rect(2 mm, 29 mm, center: c) }
+  spider = extrude(spider_plan, 1.2 mm)
+  sketch hub_plan on xy(114 mm) { s = circle(d: 14 mm, center: c) }
+  hub = extrude(hub_plan, 6.2 mm)
+  sketch blade_plan on xy(115 mm) { b = move(spin(rect(12 mm, 3 mm, center: [7.5 mm, 0]), count: 7), by: c) }
+  blades = extrude(blade_plan, 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,28 @@
+# Mechanical design
+
+Everything about Rusty's body and how it goes together. The phase docs hold the decisions, and this section holds the details.
+
+| Page | What it holds |
+| --- | --- |
+| [Body models](bodies/README.md) | The two bodies, horned and hornless, their 3D models and the scripts that build them. **The user hasn't chosen one yet** |
+| [Screws](screws.md) | Which screw goes where, with sizes and counts |
+| [Cooling](cooling.md) | The fan for the Pi, its mount and the air openings |
+| [Charging](charging/README.md) | The cable socket, and the undecided proposal for metal contacts |
+| [Printing](printing.md) | What to measure first, and the settings for each part |
+
+## How Rusty is stacked
+
+From the floor up. Both bodies share all of it.
+
+1. **Deck:** the servos and the caster hang below it. The battery module, the speaker and the face frame stand on it.
+2. **Tray,** on four legs: the Raspberry Pi on the right, the ESP32 on its breadboard on the left.
+3. **Lidar mast,** on three legs: the lidar on top, the Pi's fan hanging below.
+4. **Shell:** four screws from below hold it to the deck. It lifts straight off.
+
+## Still open
+
+- **Do not print yet.** Several holes are guesses until the parts arrive: see [what to measure](printing.md#measure-first).
+- **Which body,** and whether it gets the metal contacts. Both must be decided before printing.
+- **No screws or clips drawn yet** for the display, camera, distance sensor, motion sensor and drop sensors.
+- **No place yet** for the DHT11, the light sensor, the tilt switch, the servo regulator and the servo fuse.
+- Have someone qualified check the design before it is used.

@@ -103,28 +103,29 @@ part "Body shell" {
   sketch gill_plan on yz { g = slot(from: [48 mm, 64 mm], to: [55 mm, 80 mm], width: gill_w) + slot(from: [57 mm, 64 mm], to: [64 mm, 80 mm], width: gill_w) }
   gills = cut(gill_plan)
   // Warm air from the Pi leaves here
-  sketch vent_plan on xz(-92 mm) { v = slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
+  // why: about 800 mm2 in all, more than the 30 mm fan's own opening. Each slot is 4 mm, so that a small finger is meant to stay out
+  sketch vent_plan on xz(-92 mm) { v = slot(from: [12 mm, 93 mm], to: [43 mm, 93 mm], width: gill_w) + slot(from: [-12 mm, 93 mm], to: [-43 mm, 93 mm], width: gill_w) + slot(from: [13 mm, 102 mm], to: [37 mm, 102 mm], width: gill_w) + slot(from: [-13 mm, 102 mm], to: [-37 mm, 102 mm], width: gill_w) + slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
   vents = cut(vent_plan, depth: 60 mm, both: true)
   // Speaker grille at the back
   sketch grille_plan on xz(-100 mm) { g = repeat(circle(d: 3.4 mm), at: spread(rect(62 mm, 26 mm, center: [0, 71 mm], corner: 12 mm), step: 5.6 mm, margin: 2 mm, stagger: true)) }
   grille = cut(grille_plan, depth: 44 mm, both: true)
 
-  // Flat pads for the horns
-  frame horn_right = place(origin: [63.000 mm, -36.000 mm, 124.029 mm], z: [0.75341, -0.16795, 0.63574], x: [0, 1, 0])
-  frame horn_left = place(origin: [-63.000 mm, -36.000 mm, 124.029 mm], z: [-0.75341, -0.16795, 0.63574], x: [0, -1, 0])
-  sketch pad_r on horn_right { d = circle(d: 36 mm) }
-  horn_pad = extrude(pad_r, 9.5 mm, from: -7 mm)
-  sketch pad_l on horn_left { d = circle(d: 36 mm) }
-  horn_pad_left = extrude(pad_l, 9.5 mm, from: -7 mm)
-  // The microphone slides up into the ear through this slot
-  sketch mic_r on horn_right { s = rect(9 mm, 20 mm, corner: 2 mm) }
-  mic_slot = cut(mic_r, depth: 60 mm, both: true)
-  sketch mic_l on horn_left { s = rect(9 mm, 20 mm, corner: 2 mm) }
-  mic_slot_left = cut(mic_l, depth: 60 mm, both: true)
-  // Two screws hold each horn from inside
-  horn_screws = hole(horn_right, at: [[12 mm, 0], [-12 mm, 0]], d: 3.4 mm)
-  horn_screws_left = hole(horn_left, at: [[12 mm, 0], [-12 mm, 0]], d: 3.4 mm)
-
+  // why: the microphone's plug and lead pass from the ear pod into the body here
+  frame mic_place = place(origin: [72.828 mm, -30.000 mm, 113.000 mm], z: [0.79987, -0.11294, 0.58944], x: [0.06631, 0.99275, 0.10024])
+  sketch lead_plan on mic_place { s = rect(37 mm, 17 mm, center: [19.5 mm, 0], corner: 3 mm) }
+  lead_slot = cut(lead_plan, depth: 24 mm, both: true)
+  lead_slot_left = mirror(lead_slot, across: yz)
+  // Two screws hold each ear pod from inside
+  frame pod_front = place(origin: [69.067 mm, -51.500 mm, 110.850 mm], z: [0.75569, -0.29044, 0.58700])
+  frame pod_rear = place(origin: [70.201 mm, 20.000 mm, 118.000 mm], z: [0.79019, 0.04854, 0.61094])
+  front_screw = hole(pod_front, at: [0, 0], d: 3.4 mm)
+  rear_screw = hole(pod_rear, at: [0, 0], d: 3.4 mm)
+  front_screw_left = mirror(front_screw, across: yz)
+  rear_screw_left = mirror(rear_screw, across: yz)
+  // Two screws hold the spoiler from inside
+  frame wing_seat = place(origin: [20.000 mm, 77.529 mm, 133.000 mm], z: [0.16454, 0.69965, 0.69528])
+  wing_screw = hole(wing_seat, at: [0, 0], d: 3.4 mm)
+  wing_screw_left = mirror(wing_screw, across: yz)
   // The servo stop switch on the right, the charging socket on the left
   frame switch_pad = place(origin: [50.000 mm, 74.000 mm, 119.598 mm], z: [0.55824, 0.52777, 0.64018])
   frame charge_pad = place(origin: [-50.000 mm, 74.000 mm, 119.598 mm], z: [-0.55824, 0.52777, 0.64018])
@@ -135,14 +136,8 @@ part "Body shell" {
   // why: a low round push button in place of a toggle lever, which could hurt someone who falls on it
   // rough: size of a common 16 mm button, none is chosen yet
   switch_hole = hole(switch_pad, at: [0, 0], d: 16.4 mm)
-  // rough: the charging socket is not chosen yet
+  // rough: fits a round 5.5 x 2.1 mm socket with an 11 mm thread, none is chosen yet
   charge_hole = hole(charge_pad, at: [0, 0], d: 11.2 mm)
-
-  // Pad and screw for the tail
-  frame tail_seat = place(origin: [0.001 mm, 92.000 mm, 117.687 mm], z: [0.00000, 0.80963, 0.58694], x: [1, 0, 0])
-  sketch tpad on tail_seat { d = circle(d: 24 mm) }
-  tail_pad = extrude(tpad, 6 mm, from: -5 mm)
-  tail_screws = hole(tail_seat, at: [[6 mm, 0], [-6 mm, 0]], d: 3.4 mm)
 
   // rough: insert diameter, to check against the inserts that arrive
   frame deck_side = place(origin: [0, 0, 55.3 mm], z: [0, 0, -1], x: [1, 0, 0])

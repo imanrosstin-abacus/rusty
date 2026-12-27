@@ -1,4 +1,4 @@
-# Body and chassis
+# Body models
 
 Two looks on the same chassis. Everything inside, the wheels and the face are identical, so either body fits the same parts.
 
@@ -12,9 +12,7 @@ Two looks on the same chassis. Everything inside, the wheels and the face are id
 
 The model links are private to their owner.
 
-## Do not print yet
-
-Measure these when they arrive, then correct the holes: servos, battery module, LEGO wheels, caster, display and M3 inserts. Lines marked `rough:` in the design files show each guess. Have someone qualified check the design before it is used.
+Back to the [mechanical design](../README.md): screws, cooling, charging, printing and what to measure first.
 
 ## Files
 

@@ -2,7 +2,7 @@
 
 **Status: 2026-12-24.** The order of the phases is agreed. Each phase has a [design doc](../design/README.md) with specs, calculations and options. Phases can be reordered, changed or dropped as the budget and priorities change.
 
-Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the achievable goals: self-driving, conversation, awareness of its surroundings, and voice commands such as "come closer". Phase 6 holds the remaining use cases.
+Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the achievable goals: self-driving, conversation, awareness of its surroundings, and voice commands such as "come closer". Phase 6 holds the remaining use cases, and phase 7 lets Rusty charge itself.
 
 | Phase | Rusty can... | Must buy? |
 | --- | --- | --- |
@@ -13,8 +13,11 @@ Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the ach
 | 4. Self-drive | move around a room without hitting things | Yes: lidar, drop sensors, motion sensor |
 | 5. Be aware | tell what is around it, and come closer when asked | Yes: camera |
 | 6. Remember people | recognize people it has met | No |
+| 7. Charge itself | drive to its station and charge there. The cable keeps working | Small parts and a second charger |
 
 Talking comes before driving. It needs only cheap parts and no chassis, so Rusty can do something fun soon. Movement commands start to work in phase 3.
+
+**Charging:** plug the charger that comes with the battery module into Rusty. See [how to charge](../design/phase-3-drive.md#how-to-charge). Phase 7 adds a station next to this.
 
 ## What the inventory means for the plan
 
@@ -42,7 +45,8 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 [Design](../design/phase-0-healthy-pi.md)
 - Replace the SD card. **Done 2026-12-24.**
 - Deploy rusty-pi with the [deploy script](../engineering/deploy/deploy.md). **Done 2026-12-24.**
-- Replace the power supply. **Waiting for the part.** Keep the Pi off until then, because it kept warning about low voltage. A 5 V 3 A power bank with another cable was not enough either: the voltage dropped twice during startup, then stayed stable for 4 minutes. With a shorter cable it was worse: too low for almost all of the first 70 seconds.
+- Replace the power supply. **Not passed yet.** On the GeeekPi supply (2026-12-26) the voltage dropped twice during startup, then held, also under load. Next: try the PiShop.ca supply when it arrives. Before that, the Pi kept warning about low voltage. A 5 V 3 A power bank with another cable was not enough either: the voltage dropped twice during startup, then stayed stable for 4 minutes. With a shorter cable it was worse: too low for almost all of the first 70 seconds.
+- Keep the Pi below 80 °C in the load test. **Open.** It reached 81.1 °C with the case lid off.
 
 **Done when:** `/health` answers from Rusty, and a day of running logs no undervoltage or file system errors.
 
@@ -106,6 +110,16 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 
 Before storing faces or conversations, decide who has to agree to it, where the data is kept and how to delete it.
 
+### Phase 7: Charge itself
+[Design](../design/phase-7-charge-itself.md)
+- **Step 1, the station:** a flat printed base on the floor. Rusty drives onto it and two metal contacts touch. The charging cable stays as a second way. It can be built any time after phase 3: you park Rusty from the `/drive` page.
+- **Step 2, "go charge":** Rusty finds the station with its camera and lidar, and parks by itself, on command or when the battery is low. Needs phases 4 and 5.
+- Decide where the contacts go before the chassis is printed.
+
+**Buy:** brass strip, a small switch, a diode, two sockets, a second charger, and the printed station.
+
+**Done when:** Rusty parks and starts charging in 9 out of 10 tries from anywhere in the room, and the station has no power when Rusty is not on it.
+
 ## Decisions
 
 **Made**
@@ -119,6 +133,8 @@ Before storing faces or conversations, decide who has to agree to it, where the 
 - 2026-12-24: small and light, about 1.1 kg, with servos driving LEGO wheels directly.
 - 2026-12-24: Rusty should be aware of its surroundings and obey commands such as "come closer", so the lidar stays.
 - 2026-12-24: build a voice command prototype on the Mac once the new SD card and power supply have arrived. Changed on 2026-12-25: start now, because it does not need the Pi.
+- 2026-12-26: the charging cable stays when the station comes. Rusty can charge both ways.
+- 2026-12-26: the charging station uses metal contacts, not wireless coils. [The design](../design/phase-7-charge-itself.md#options) says why contacts suit Rusty better.
 
 **Open, for the user**
 1. **3D printer:** do you have one? The chassis now fits a common 22 cm bed in one piece.

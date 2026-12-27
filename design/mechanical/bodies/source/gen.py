@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import PchipInterpolator as PC
 HERE=Path(__file__).parent
+CONTACTS='contacts' in sys.argv[3:]  # draft contacts for the charging station, not decided yet
 VARIANT,P=sys.argv[1],sys.argv[2].rstrip('/')+'/'  # horned or hornless, and the folder to write
 N=8/3; T=2.0
 Z=[28,34,60,88,110,130,148]
@@ -66,7 +67,7 @@ if __name__=='__main__':
     print('horn',H,hn,'switch',S,sn,'tail',TL,tn)
     np.save(P+'../pts.npy',np.array([H,hn,S,sn,TL,tn]))
     s=open(HERE/'shell.tpl').read()
-    keep=lambda m: m.group(2) if m.group(1)==VARIANT else ''
+    keep=lambda m: m.group(2) if m.group(1)==VARIANT or (CONTACTS and m.group(1)=='contacts') else ''
     s=re.sub(r'  // <(\w+)>\n(.*?)  // </\1>\n',keep,s,flags=re.S)
     m,mn=side(POD_MIC,pod_z(POD_MIC)); f,fn=side(POD_FRONT,pod_z(POD_FRONT)); r,rn=side(POD_REAR,pod_z(POD_REAR)); w,wn=back(WING_SCREW,WING_Z)
     for k,x in dict(MP=v(m),MN=d(mn),MX=d(pod_dir(POD_MIC)),FP=v(f),FN=d(fn),RP=v(r),RN=d(rn),WP=v(w),WN=d(wn)).items(): s=s.replace('@'+k+'@',x)

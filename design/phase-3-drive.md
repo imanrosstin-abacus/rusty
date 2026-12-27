@@ -119,6 +119,18 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 - **Put a 2 A fuse between the module and the servo regulator.** Waveshare lists the battery output (XH2.54) at 2 A. At its full 3 A, the regulator draws about 1.9 A from nearly empty cells (9 V, 90% efficiency assumed). If the fuse blows in normal driving, measure the current before fitting a bigger one.
 - Use the Pi's own power supply at the desk. It saves battery cycles.
 
+### How to charge
+
+The battery module comes with its own charger, 12.6 V 2 A. Plug it into the charging socket at the back of Rusty, which is wired to the module's round socket (5.5 x 2.1 mm).
+
+- **Use only that charger.** A phone charger, or an ordinary 12 V adapter, is not made for this battery.
+- From empty it takes about 2.3 h with Rusty off and 3.5 h with Rusty on. Rusty can stay on.
+- Charge on a hard floor, away from fabric. Stay in the room for the first few charges, and stop if anything gets hot, swells or smells.
+- Don't drive with the cable in.
+- Check that the charger carries a Canadian safety mark (CSA, cUL or cETL). If it doesn't, replace it with a certified 12.6 V charger for 3 lithium-ion cells.
+
+Phase 7 adds a [station](phase-7-charge-itself.md). The cable keeps working.
+
 ### Wiring the module to the Pi
 
 A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi) for the Pi, so the module connects straight to the Pi's pin header, without a USB cable.
@@ -128,6 +140,8 @@ A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi)
 - **One supply at a time.** Take the module's 5 V wires off the Pi before plugging in the wall supply.
 
 ## Chassis
+
+The models, screws, cooling and printing are in the [mechanical design](mechanical/README.md).
 
 - 3D-printed in PETG, about 18 × 18 cm, two decks. **Fits a common 22 cm printer bed in one piece.**
 - Battery low and between the driven wheels, so that about 70% of the weight is on them. Less means less grip.
@@ -149,7 +163,7 @@ A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi)
 3. Drive over the highest rug edge and threshold in the house.
 4. Full speed back and forth for 5 minutes: no undervoltage on the Pi.
 5. Weigh Rusty. Above 1.4 kg, run the calculations again.
-6. Before the first drive, on battery with everything plugged in: 10 minutes of full CPU load on the Pi. `vcgencmd get_throttled` still returns `0x0`.
+6. Before the first drive, on battery with everything plugged in: the [load test](../engineering/qa/pi-load-tests/README.md) on the Pi. `vcgencmd get_throttled` still returns `0x0`.
 
 ## Sources
 
