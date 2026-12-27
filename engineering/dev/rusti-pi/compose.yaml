@@ -21,6 +21,7 @@ services:
       # Leave it empty with ESP32_SIMULATED=1
       ESP32_PORT: ${ESP32_PORT-/hostdev/ttyUSB*}
       DISPLAY_DEVICE: /hostdev/fb*
+      DARK_ABOVE: 3250 # measured in the room on 2026-12-27: 2425 at most with the ceiling light, 4059 at least without
       # 1 invents readings, for developing without the board. Never use it on Rusty.
       ESP32_SIMULATED: ${ESP32_SIMULATED:-0}
     healthcheck:

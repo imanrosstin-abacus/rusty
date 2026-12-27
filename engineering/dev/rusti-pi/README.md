@@ -98,7 +98,7 @@ Environment variables:
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
 | `DISPLAY_DEVICE` | The display, or a pattern such as `/dev/fb*`. Without it, nothing is drawn. Monitors are never used |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
-| `DARK_ABOVE` | The light value above which it is `dark`. 2500 until it is [calibrated](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
+| `DARK_ABOVE` | The light value above which it is `dark`. 2500 by default. `compose.yaml` sets 3250, which was [measured](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
 | `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
 | `TZ` | The time zone of `time` in `/surroundings`. `compose.yaml` sets America/Toronto |
 | `LOG_LEVEL` | `INFO` logs only what is new, to spare the SD card. `DEBUG` logs every reading |
