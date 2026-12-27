@@ -6,7 +6,7 @@ The [2.4-inch display](../../logistics/inventory.md) connects straight to the Pi
 
 - **Wait for the PiShop supply.** The display's light takes extra power, and the Amazon supply already lets the voltage drop.
 - **Shut the Pi down and pull its plug.**
-- You need 8 jumper wires with a socket at both ends, because the Pi and the display both have pins.
+- You need 8 jumper wires with a socket at both ends, because the Pi and the display both have pins. With 7, see [below](#with-only-7-wires).
 - Trust the labels on the back of the display, not their order.
 
 ## Wires
@@ -27,6 +27,15 @@ Pin 1 of the Pi is at the corner of the board, next to the SD card. Odd numbers 
 - **Never use pin 2 or 4.** They carry 5 V. Pins 4 and 6 are for the fan.
 - `SDO(MISO)` and the five `T_` pins (touch) stay empty.
 - The light stays off until Linux has found the display, so it takes nothing in the first seconds of a start.
+
+## With only 7 wires
+
+Use the 7 wires for all but `LED`. For `LED`, use the last wire with a pin at one end: its socket goes on `LED`, its pin into the **red `+` rail** of the ESP32's breadboard.
+
+- The red rail is 3.3 V, and the ESP32's USB cable connects its ground to the Pi's. **Never use the pink 5 V row.**
+- The ESP32 must be connected to the Pi, or the display stays dark.
+- The light is then always on, also during the start. In the settings below, leave out `led_pin=18`.
+- `LED` is the right one to move, because it only has to be on. The other wires carry the picture or its power.
 
 ## Settings on the Pi
 
