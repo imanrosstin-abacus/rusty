@@ -90,7 +90,7 @@ Environment variables:
 
 | Name | Meaning |
 | --- | --- |
-| `ESP32_PORT` | The ESP32's serial port. Without it, there are no readings |
+| `ESP32_PORT` | The ESP32's serial port, or a pattern such as `/dev/ttyUSB*`. Without it, there are no readings. `compose.yaml` sets it to the USB ports of the Pi |
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
 | `DARK_ABOVE` | The light value above which it is `dark`. 2500 until it is [calibrated](../../../missions/phase-1-sense/tasks/11-calibrate.md) |

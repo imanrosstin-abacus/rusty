@@ -6,6 +6,7 @@ The line format is described in ../../esp32/README.md.
 from __future__ import annotations  # the Mac has Python 3.9
 
 import json
+import glob
 import logging
 import threading
 import time
@@ -48,6 +49,8 @@ class Port(Protocol):
 
 
 def open_serial(name: str) -> Port:
+    """The name can be a pattern such as /dev/ttyUSB*, because the number can change when it is plugged in again."""
+    name = next(iter(sorted(glob.glob(name))), name)
     port = serial.Serial(name, 115200, timeout=1, exclusive=True)
     try:
         port.rts = False  # RTS before DTR, so that the ESP32 does not restart

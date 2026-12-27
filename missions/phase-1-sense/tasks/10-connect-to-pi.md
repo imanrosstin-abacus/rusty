@@ -30,3 +30,7 @@ Move the ESP32 from the Mac to the Pi and deploy. The container has no access to
 
 **2026-12-25**
 - Blocked: the new power supply was ordered on 2026-12-24 and has not arrived yet.
+
+**2026-12-27**
+- Started before the new power supply is here, because the user asked to connect the ESP32 now. The Amazon supply holds so far, but the voltage dropped when a microphone was plugged into the running Pi. So the ESP32 goes in while the Pi is off. If the voltage drops with both, the ESP32 comes out again.
+- The container sees the folder of all devices, but may only open USB serial ports. So it starts without the ESP32, and finds it later under any number.

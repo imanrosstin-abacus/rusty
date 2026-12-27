@@ -1,6 +1,7 @@
 import json
 import logging
 import time
+from types import SimpleNamespace
 
 import pytest
 
@@ -184,3 +185,19 @@ def test_simulator_sends_valid_lines_for_every_sensor():
     assert motion[0].error == "warming up"
     for sensor in ("light", "tilt", "motion"):
         assert len({r.value for r in readings if r.sensor == sensor} - {None}) == 2
+
+
+def test_port_can_be_a_pattern(tmp_path, monkeypatch):
+    opened = []
+
+    def serial(name, *_, **__):
+        opened.append(name)
+        return SimpleNamespace(reset_input_buffer=lambda: None, close=lambda: None)
+
+    monkeypatch.setattr(sensors.serial, "Serial", serial)
+    monkeypatch.setattr(sensors.time, "sleep", lambda s: None)
+    pattern = str(tmp_path / "ttyUSB*")
+    sensors.open_serial(pattern)  # nothing is plugged in
+    (tmp_path / "ttyUSB1").touch()
+    sensors.open_serial(pattern)
+    assert opened == [pattern, str(tmp_path / "ttyUSB1")]

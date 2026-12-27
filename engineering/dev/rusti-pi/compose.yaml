@@ -10,9 +10,16 @@ services:
       - "8000:8000"
     volumes:
       - data:/data # stays when a new release is deployed
+      # The whole folder, because a single device could not be plugged in later. The rule below allows only USB
+      # serial ports from it, and :ro keeps the files as they are
+      - /dev:/hostdev:ro
+    device_cgroup_rules: ["c 188:* rmw"] # ttyUSB
+    group_add: ["20"] # dialout, which may use serial ports on Raspberry Pi OS
     environment:
       TZ: America/Toronto # for the time in /surroundings
       DATABASE: /data/rusty.db
+      # Leave it empty with ESP32_SIMULATED=1
+      ESP32_PORT: ${ESP32_PORT-/hostdev/ttyUSB*}
       # 1 invents readings, for developing without the board. Never use it on Rusty.
       ESP32_SIMULATED: ${ESP32_SIMULATED:-0}
     healthcheck:
