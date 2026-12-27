@@ -1,0 +1,86 @@
+test,part,seconds_from_start,temp_c,source
+"1 full load, lid on",start,0,46.7,printed sample
+"1 full load, lid on",full load,5,56.9,printed sample
+"1 full load, lid on",full load,36,71.4,printed sample
+"1 full load, lid on",full load,67,80.1,printed sample
+"1 full load, lid on",full load,98,82.2,printed sample
+"1 full load, lid on",full load,129,83.3,printed sample
+"1 full load, lid on",full load,161,83.3,printed sample
+"1 full load, lid on",full load,176,84.4,printed sample
+"1 full load, lid on",about 1 min after stop,239,62.8,printed sample
+"2 full load, lid off",start,0,49.9,printed sample
+"2 full load, lid off",full load,5,58.0,printed sample
+"2 full load, lid off",full load,36,73.1,printed sample
+"2 full load, lid off",full load,67,80.6,printed sample
+"2 full load, lid off",full load,98,82.2,printed sample
+"2 full load, lid off",full load,129,82.7,printed sample
+"2 full load, lid off",full load,161,82.7,printed sample
+"2 full load, lid off",full load,192,83.8,printed sample
+"2 full load, lid off",full load,223,83.8,printed sample
+"2 full load, lid off",full load,255,83.3,printed sample
+"2 full load, lid off",full load,286,83.8,printed sample
+"2 full load, lid off",full load,318,81.7,printed sample
+"2 full load, lid off",full load,349,83.8,printed sample
+"2 full load, lid off",full load,380,84.4,printed sample
+"2 full load, lid off",about 1 min after stop,443,62.8,printed sample
+"3 realistic, lid off",start,0,49.9,printed sample
+"3 realistic, lid off",1 min full load,5,58.5,printed sample
+"3 realistic, lid off",1 min full load,10,62.3,printed sample
+"3 realistic, lid off",1 min full load,15,65.5,printed sample
+"3 realistic, lid off",1 min full load,20,67.7,printed sample
+"3 realistic, lid off",1 min full load,25,69.8,printed sample
+"3 realistic, lid off",1 min full load,30,72.0,printed sample
+"3 realistic, lid off",1 min full load,35,73.6,printed sample
+"3 realistic, lid off",1 min full load,40,74.7,printed sample
+"3 realistic, lid off",1 min full load,45,76.8,printed sample
+"3 realistic, lid off",1 min full load,50,77.9,printed sample
+"3 realistic, lid off",1 min full load,55,79.5,printed sample
+"3 realistic, lid off",1 min full load,58,79.5,printed sample
+"3 realistic, lid off",30 s rest,65,73.1,printed sample
+"3 realistic, lid off",30 s rest,70,68.8,printed sample
+"3 realistic, lid off",30 s rest,75,67.7,printed sample
+"3 realistic, lid off",30 s rest,80,65.5,printed sample
+"3 realistic, lid off",30 s rest,85,64.5,printed sample
+"3 realistic, lid off",30 s rest,88,64.5,printed sample
+"3 realistic, lid off",5 s on/off: end of load,94,71.4,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,99,65.5,printed sample
+"3 realistic, lid off",5 s on/off: end of load,124,73.1,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,129,67.1,printed sample
+"3 realistic, lid off",5 s on/off: end of load,154,74.7,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,159,68.8,printed sample
+"3 realistic, lid off",5 s on/off: end of load,184,75.2,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,189,69.8,printed sample
+"3 realistic, lid off",5 s on/off: end of load,214,75.8,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,219,69.3,printed sample
+"3 realistic, lid off",5 s on/off: end of load,244,77.4,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,249,71.4,printed sample
+"3 realistic, lid off",5 s on/off: end of load,274,76.8,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,279,70.4,printed sample
+"3 realistic, lid off",5 s on/off: end of load,304,77.4,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,309,71.4,printed sample
+"3 realistic, lid off",5 s on/off: end of load,334,77.9,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,339,72.0,printed sample
+"3 realistic, lid off",5 s on/off: end of load,364,77.9,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,369,72.0,printed sample
+"3 realistic, lid off",5 s on/off: end of load,394,78.4,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,399,73.6,printed sample
+"3 realistic, lid off",5 s on/off: end of load,424,77.9,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,429,72.0,printed sample
+"3 realistic, lid off",5 s on/off: end of load,454,79.5,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,459,73.6,printed sample
+"3 realistic, lid off",5 s on/off: end of load,484,79.5,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,489,73.1,printed sample
+"3 realistic, lid off",5 s on/off: end of load,514,79.5,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,519,73.1,printed sample
+"3 realistic, lid off",5 s on/off: end of load,544,79.5,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,549,74.7,printed sample
+"3 realistic, lid off",5 s on/off: end of load,574,80.1,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,579,73.6,printed sample
+"3 realistic, lid off",5 s on/off: end of load,604,80.1,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,609,75.2,printed sample
+"3 realistic, lid off",5 s on/off: end of load,634,80.1,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,639,74.1,printed sample
+"3 realistic, lid off",5 s on/off: end of load,664,80.6,printed sample
+"3 realistic, lid off",5 s on/off: end of rest,669,74.1,printed sample
+"3 realistic, lid off",5 s on/off: highest,564,81.1,summary line only
+"3 realistic, lid off",about 1 min after end,750,61.2,printed sample

@@ -12,7 +12,9 @@ Prices and stock were checked on 2026-12-24, before tax and shipping. **est** ma
 
 ### Phase 0: Healthy Pi
 
-Everything is [ordered](./ordered.md).
+| Item | Qty | Each | Where |
+| --- | --- | --- | --- |
+| [HighPi Pro 5 V fan](https://www.pishop.ca/product/highpi-pro-5v-cooling-fan/), 30 x 30 x 7.7 mm, screw holes 24 mm apart, screws included. Blows on the Pi's heat sinks and can switch itself on only when the Pi is hot | 1 | $6.95 | PiShop.ca, pickup in Nepean for $2, in stock on 2026-12-26 |
 
 ### Phase 1: Sense
 
@@ -66,14 +68,14 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 
 | Phase | Checked, CA$ | Estimated, CA$ |
 | --- | --- | --- |
-| Phase 0: Healthy Pi | – | – |
+| Phase 0: Healthy Pi | 6.95 | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
 | Phase 3: Drive | 46.49 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
 | Phase 7: Charge itself | 2.50 | 45.00 |
-| **All phases** | **220.33** | **46.00** |
+| **All phases** | **227.28** | **46.00** |
 
 ## Online instead of the local maker store
 

@@ -163,7 +163,7 @@ The models, screws, cooling and printing are in the [mechanical design](mechanic
 3. Drive over the highest rug edge and threshold in the house.
 4. Full speed back and forth for 5 minutes: no undervoltage on the Pi.
 5. Weigh Rusty. Above 1.4 kg, run the calculations again.
-6. Before the first drive, on battery with everything plugged in: 10 minutes of full CPU load on the Pi. `vcgencmd get_throttled` still returns `0x0`.
+6. Before the first drive, on battery with everything plugged in: the [load test](../engineering/qa/pi-load-tests/README.md) on the Pi. `vcgencmd get_throttled` still returns `0x0`.
 
 ## Sources
 
