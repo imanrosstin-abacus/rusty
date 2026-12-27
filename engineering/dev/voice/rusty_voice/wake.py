@@ -8,10 +8,14 @@ from __future__ import annotations
 import logging
 import re
 import time
+from collections import deque
 from collections.abc import Callable, Iterator
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+
+from .microphone import FRAME
 
 log = logging.getLogger("rusty.wake")
 
@@ -69,18 +73,14 @@ def interruption() -> Callable[[str], WakeWord]:
 
     "I'm Rusty" in its own voice sounds like "Hey Rusty". So a word does not count while Rusty says it itself.
     """
-    model = _model(*_wake_models(), *([str(WAIT)] if WAIT.exists() else []))
+    model = _model()
     own_words = {"rusty": RUSTY.stem, "wait": WAIT.stem}
     return lambda text: _best_of(model, WHILE_SPEAKING, but_not=tuple(
         name for word, name in own_words.items() if re.search(rf"\b{word}\b", text.lower())))
 
 
 def wake_word() -> WakeWord:
-    return _best_of(_model(*_wake_models()), THRESHOLD)
-
-
-def _wake_models() -> list[str]:
-    return [str(path) for path in (RUSTY, HIGH) if path.exists()] if RUSTY.exists() else [JARVIS]
+    return _best_of(_model(), THRESHOLD, but_not=(WAIT.stem,))
 
 
 def _best_of(model, threshold: float, but_not: tuple[str, ...] = ()) -> WakeWord:
@@ -97,10 +97,29 @@ def _best_of(model, threshold: float, but_not: tuple[str, ...] = ()) -> WakeWord
                     lambda: "(" + ", ".join(f"{name} {value:.2f}" for name, value in scores.items()) + ")")
 
 
-def _model(*names: str):
+@lru_cache
+def _model():
+    """One for all words, because they share most of the work. It is never used for two things at once."""
     from openwakeword.model import Model
 
-    return Model(wakeword_models=list(names), inference_framework="onnx")
+    own = [str(path) for path in (RUSTY, HIGH, WAIT) if path.exists()]
+    model = Model(wakeword_models=own if RUSTY.exists() else [JARVIS, *own], inference_framework="onnx")
+    features = model.preprocessor
+    # It keeps 10 seconds of sound and copies all of it for every frame. It only needs the last one, and a bit
+    features.raw_data_buffer = deque(maxlen=2 * FRAME)
+    # Its reset computes 4 seconds of noise again, which takes over a second on the Pi. We keep the result
+    empty = features.feature_buffer
+
+    def reset() -> None:
+        model.prediction_buffer.clear()
+        features.raw_data_buffer.clear()
+        features.melspectrogram_buffer = np.ones((76, 32))
+        features.accumulated_samples = 0
+        features.raw_data_remainder = np.empty(0)
+        features.feature_buffer = empty
+
+    model.reset = reset
+    return model
 
 
 def main() -> None:

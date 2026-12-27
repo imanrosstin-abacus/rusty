@@ -23,4 +23,9 @@ While Rusty speaks, listening takes about 89 % of one core on the Pi. It keeps u
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- The user asked to proceed with the development. The software tasks start before they have looked at the whole queue, because they are easy to change.
+- **Word models: about 40 % less work in the cloud, with exactly the same scores.** openWakeWord keeps 10 seconds of sound, and copied all of it for every frame. It now keeps 0.16 seconds, which is all it uses.
+- **Its reset took over a second on the Pi, by estimate**: it computes 4 seconds of noise again. Rusty resets before every answer, so every answer would have started later. The result is now kept, and a reset takes 0.1 ms instead of 85 ms in the cloud.
+- Waiting and interrupting now share one model, which saves about 30 MB.
+- **Echo filter: half the work**, with 32-bit numbers and by cutting off the too long parts of the filter in turns. In the same simulation as before, it hears the same: 39 of 40 when equally loud, 37 of 40 when Rusty is 5 dB louder, and no false alarm. The echo gets 17.5 dB quieter, as before.

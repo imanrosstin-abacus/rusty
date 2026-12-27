@@ -11,6 +11,7 @@ import time
 from collections import deque
 
 import numpy as np
+from scipy.fft import irfft, next_fast_len, rfft  # for 32-bit numbers: twice as fast on the Pi as numpy's
 from scipy.signal import resample_poly  # loaded here, because it takes too long at the first sentence
 
 from .microphone import FRAME, RATE
@@ -53,7 +54,7 @@ class Played:
 
     def get(self, start: int, stop: int) -> np.ndarray:
         """Silence where nothing was played."""
-        sound = np.zeros(stop - start)
+        sound = np.zeros(stop - start, np.float32)
         for begin, samples in list(self._parts):
             a, b = max(start, begin), min(stop, begin + len(samples))
             if a < b:
@@ -71,33 +72,42 @@ class Filter:
 
     def __init__(self) -> None:
         shape = (self.PARTS, self.BLOCK + 1)
-        self._echo_path = np.zeros(shape, complex)
-        self._unsure = np.ones(shape)
-        self._noise = np.full(self.BLOCK + 1, 1e-3)
+        self._echo_path = np.zeros(shape, np.complex64)
+        self._unsure = np.ones(shape, np.float32)
+        self._noise = np.full(self.BLOCK + 1, 1e-3, np.float32)
+        self._turn = 0
         self.pause()
 
     def pause(self) -> None:
         """Call it when sound was left out. What it learned stays, but it learns fast again."""
-        self._unsure = np.maximum(self._unsure, 0.1)
-        self._spectra = np.zeros((self.PARTS, self.BLOCK + 1), complex)
-        self._before = np.zeros(self.BLOCK)
+        self._unsure = np.maximum(self._unsure, np.float32(0.1))
+        self._spectra = np.zeros((self.PARTS, self.BLOCK + 1), np.complex64)
+        self._power = np.zeros((self.PARTS, self.BLOCK + 1), np.float32)  # of the spectra
+        self._before = np.zeros(self.BLOCK, np.float32)
 
     def __call__(self, heard: np.ndarray, played: np.ndarray) -> np.ndarray:
         n = self.BLOCK
-        self._spectra = np.roll(self._spectra, 1, axis=0)
-        self._spectra[0] = np.fft.rfft(np.concatenate([self._before, played]))
-        self._before = played.copy()
-        rest = heard - np.fft.irfft((self._spectra * self._echo_path).sum(axis=0))[n:]
-        error = np.fft.rfft(np.concatenate([np.zeros(n), rest]))
-        self._noise = self.SMOOTH * self._noise + (1 - self.SMOOTH) * np.abs(error) ** 2
-        power = (np.abs(self._spectra) ** 2 * self._unsure).sum(axis=0)
-        gain = self._unsure * np.conj(self._spectra) / (power / 2 + self._noise + 1e-8)
-        step = np.fft.irfft(gain * error, axis=1)
-        step[:, n:] = 0
-        self._echo_path += np.fft.rfft(step, axis=1)
+        self._spectra[1:] = self._spectra[:-1]
+        self._power[1:] = self._power[:-1]
+        self._spectra[0] = spectrum = rfft(np.concatenate([self._before, played]))
+        self._power[0] = spectrum.real ** 2 + spectrum.imag ** 2
+        self._before = played
+        rest = heard - irfft((self._spectra * self._echo_path).sum(axis=0))[n:]
+        error = rfft(np.concatenate([np.zeros(n, np.float32), rest]))
+        self._noise = self.SMOOTH * self._noise + (1 - self.SMOOTH) * (error.real ** 2 + error.imag ** 2)
+        both = self._power * self._unsure
+        scale = 1 / (both.sum(axis=0) / 2 + self._noise + 1e-8)
+        self._echo_path += self._unsure * self._spectra.conj() * (scale * error)
+        # Each part may only hold 20 ms of echo. To cut off the rest takes long, so do it for two parts at a time
+        turn = [self._turn, (self._turn + self.PARTS // 2) % self.PARTS]
+        self._turn = (self._turn + 1) % self.PARTS
+        path = irfft(self._echo_path[turn], axis=1)
+        path[:, n:] = 0
+        self._echo_path[turn] = rfft(path, axis=1)
         # Not below 0.8: one loud moment at the start must not make it so sure that it stops learning
-        known = np.clip(1 - (gain * self._spectra).real / 2, 0.8, 1)
-        self._unsure = self.KEEP * known * self._unsure + (1 - self.KEEP) * np.abs(self._echo_path) ** 2
+        known = np.maximum(1 - both * scale / 2, 0.8)
+        self._unsure = self.KEEP * known * self._unsure + (1 - self.KEEP) * (
+            self._echo_path.real ** 2 + self._echo_path.imag ** 2)
         return rest
 
 
@@ -126,7 +136,7 @@ class EchoCanceller:
             self._filter.pause()
             self._until_search = FIRST_S * RATE
         self._next = position + len(frame)
-        heard = frame / 32768
+        heard = frame.astype(np.float32) / 32768
         self._recent.append(heard)
         self._until_search -= len(frame)
         if self._until_search <= 0:
@@ -155,11 +165,11 @@ class EchoCanceller:
         played = self._played.get(start - most, end - first)
         if not played.any():
             return
-        size = 2 ** int(np.ceil(np.log2(len(played) + len(heard))))
-        cross = np.fft.rfft(played, size) * np.conj(np.fft.rfft(heard, size))
+        size = next_fast_len(len(played) + len(heard), real=True)
+        cross = rfft(played, size) * np.conj(rfft(heard, size))
         hz = np.fft.rfftfreq(size, 1 / RATE)
         cross[(hz < 200) | (hz > 4000)] = 0
-        fit = np.abs(np.fft.irfft(cross / (np.abs(cross) + 1e-12), size)[:most - first + 1])
+        fit = np.abs(irfft(cross / (np.abs(cross) + 1e-12), size)[:most - first + 1])
         best = int(fit.argmax())
         if fit[best] < CLEAR * np.sqrt(np.mean(fit ** 2)):
             return  # for example because the sound is off

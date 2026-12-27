@@ -28,7 +28,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 
 | Task | Who | Status |
 | --- | --- | --- |
-| [01 Make listening lighter](tasks/01-lighter-listening.md) | agent | todo |
+| [01 Make listening lighter](tasks/01-lighter-listening.md) | agent | in progress |
 | [02 Pack the voice program for the Pi](tasks/02-pack-for-pi.md) | agent | todo |
 | [03 Put the Groq key on the Pi](tasks/03-key-on-pi.md) | user | todo |
 | [04 Keep fixed sentences as sound](tasks/04-fixed-sentences.md) | agent | todo |
