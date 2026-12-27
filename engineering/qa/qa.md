@@ -30,6 +30,16 @@ engineering/deploy/deploy.sh --local
 
 Expect `"status":"ok"` and the version you deployed.
 
+## Load test on the Pi
+
+From the project root. It takes about 13 minutes, heats the Pi, and stops early on low voltage, an SD card error or 84 °C:
+
+```bash
+engineering/qa/pi-load-test.sh
+```
+
+It passes if it runs to the end with `live_flags_seen=0x0`: no low voltage and no slowdown. The results so far are in the [phase 0 design](../../design/phase-0-healthy-pi.md).
+
 ## Deploy pipeline test results
 
 Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development machine, with an image built for that machine.

@@ -12,6 +12,7 @@ Parts that project Rusty owns and can use.
 | --- | --- | --- | --- | --- |
 | Raspberry Pi 3B V1.2 | Rusty's main computer. | 1 | 1 | – |
 | 32 GB microSD card | In the Pi. | 1 | 1 | – |
+| GeeekPi power supply, 5 V 3.6 A | Powers the Pi at the desk, through its USB-C to micro USB adapter. [Tested 2026-12-26](../design/phase-0-healthy-pi.md): two voltage drops at startup, stable after that. | 1 | 1 | – |
 | ESP32-DevKitC board, model ESP-32U | Reads the sensors and controls the motors. One goes into Rusty, the other is a spare. Both are tested. They came without accessories. The Wi-Fi antenna is external, and we have none. | 2 | 1 | ![ESP32 board with the black USB cable](./raw/photos/esp32.jpg) |
 | Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac. Too long for inside Rusty, so a short one is [ordered](./ordered.md). | 1 | 1 | – |
 | Micro USB to USB-A cable, black | Not proven to carry data. Probably the cable of the failed first try. Don't use it for the ESP32 until it is tested. | 1 | 0 | ![Black USB cable, plugged into an ESP32](./raw/photos/esp32.jpg) |
@@ -49,7 +50,7 @@ The sensor kit is complete, with all 22 pieces. The [seller's picture](./raw/sen
 
 | Part | How it connects |
 | --- | --- |
-| Pi, at the desk | Both [ordered](./ordered.md) power supplies have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
+| Pi, at the desk | Both power supplies, the GeeekPi one and the [ordered](./ordered.md) PiShop.ca one, have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
 | Pi, on battery | Wires from the battery module to the pin header |
 | USB microphone and speaker | Plug straight into the Pi |
 | Lidar | Comes with its own USB cable. Sellers disagree on whether it is micro USB or USB-C, so check the listing before ordering |
