@@ -51,4 +51,5 @@ A story of 36 s in the voice "autumn", in a computed room. Four computer voices 
 
 - Highest temperature 59.1 °C. At least 347 MB of memory stayed free. No low voltage.
 - **Groq makes the voice, and the Pi listens: that works.** One core has little room left for playing the sound at the same time, which is not tested yet.
+- **Repeated the same day, after [making it lighter](../../../missions/phase-2-talk/tasks/01-lighter-listening.md): 63 to 64 % of one core**, usually 0.05 s late and at most 0.26 s. Again 8 of 8 heard and none without a reason, 0.05 to 0.45 s before the end of the clip. Of every 80 ms, the word models now take 37 ms and the echo filter 11 ms.
 - Real voices, a real room and the USB microphone are harder than this test.
