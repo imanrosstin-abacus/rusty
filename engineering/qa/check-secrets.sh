@@ -11,8 +11,9 @@ found() { printf 'ERROR: this looks like a key or a password:\n%s\n' "$1" >&2; e
 
 case "${1:-}" in
   staged)
-    git diff --cached -U0 | grep '^+' | grep -qE "$KEYS" \
-      && found "$(git diff --cached --name-only -G"$KEYS")"
+    # Not grep -q: it stops early, and then the pipe counts as failed
+    git diff --cached -U0 --text | grep -a '^+' | grep -aE "$KEYS" > /dev/null \
+      && found "$(git diff --cached --name-only --text --pickaxe-regex -S"$KEYS")"
     ;;
   install)
     hook="$(git rev-parse --git-path hooks)/pre-commit"
@@ -22,9 +23,9 @@ case "${1:-}" in
     echo "Every commit is checked from now on"
     ;;
   "")
-    files="$(git grep -lE "$KEYS" || true)"
+    files="$(git grep -laE "$KEYS" || true)"
     [ -z "$files" ] || found "$files"
-    commits="$(git log --all --oneline -E -G"$KEYS" --format='%h %s')"
+    commits="$(git log --all --text --pickaxe-regex -S"$KEYS" --format='%h %s')"
     [ -z "$commits" ] || found "$commits"
     echo "No keys in the files or in the history"
     ;;
