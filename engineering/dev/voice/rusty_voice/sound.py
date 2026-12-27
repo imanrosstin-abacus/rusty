@@ -54,7 +54,7 @@ def config(microphone: str | None, speaker: str | None) -> str:
 
 def set_levels(microphone: str, speaker: str) -> None:
     """A new device can start silent. Its microphone must not be played on its own headphones."""
-    wanted = [(speaker, name, f"{VOLUME}%", "unmute") for name in ("Speaker", "Headphone", "PCM")]
+    wanted = [(speaker, name, f"{VOLUME}%", "unmute") for name in ("Speaker", "Headphone", "Headset", "PCM")]
     wanted.append((microphone, "Mic", "0%", "mute"))
     for card, name, level, switch in wanted:
         done = subprocess.run(["amixer", "-q", "-c", card, "sset", name, "playback", level, switch],
