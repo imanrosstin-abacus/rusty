@@ -9,7 +9,8 @@ import re
 import sys
 import time
 
-from rusty_voice.brain import EMPTY, Brain
+from rusty_voice.brain import Brain
+from rusty_voice.fixed import EMPTY
 from rusty_voice.groq import Groq, GroqError, read_key
 from rusty_voice.usage import Usage
 

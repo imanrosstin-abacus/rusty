@@ -4,20 +4,24 @@
 
 ## Description
 
-The voice program on the Pi needs the key. It never goes through the chat, the project or the image.
+The voice program on the Pi needs the key. It never goes through the chat, the project or the image, and it is easy to replace. The user asked the agent to do it, on 2026-12-27.
 
 ## Steps
 
-1. The agent gives one command, which copies the key file from the Mac to the Pi.
-2. The user runs it.
+1. Write [set-groq-key.sh](../../../engineering/deploy/set-groq-key.sh), which copies or replaces the key without showing it, and checks it with Groq.
+2. Write [check-secrets.sh](../../../engineering/qa/check-secrets.sh), which finds keys in the files, the history and every new commit.
+3. Describe both in the [deployment guide](../../../engineering/deploy/deploy.md#the-groq-key).
 
 ## Done when
 
 - [ ] The Pi has the key in a file that only its owner can read
+- [ ] No key is in git, and a commit with a key is refused
 
 ## Test
 
-1. The agent checks that the file exists and who can read it, without opening it. A test request to Groq works.
+1. `engineering/deploy/set-groq-key.sh`: Groq accepts the key from the Pi.
+2. `ls -l ~/.config/rusty/env` on the Pi: only the owner can read it.
+3. `engineering/qa/check-secrets.sh`: no keys. A test commit with an invented key is refused.
 
 ## Diary
 

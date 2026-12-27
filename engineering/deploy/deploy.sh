@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
-# Build rusty-pi here, ship it to Rusty, start it and check it. See deploy.md.
+# Build rusty-pi here, ship it to Rusty, start it and check it. With "voice", the voice program. See deploy.md.
 set -euo pipefail
 
 HOST="${RUSTY_HOST:-iman@rusty}"
 BUILD_CONTEXT="${BUILD_CONTEXT:-desktop-linux}"
-REMOTE_DIR="rusty-pi" # relative to the home directory on the Pi
+APP="rusty-pi" # also the name of the image, and of the folder in the home directory on the Pi
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../dev/rusti-pi" && pwd)"
+if [ "${1:-}" = voice ]; then
+  APP="rusty-voice"
+  APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../dev/voice" && pwd)"
+fi
 TAG="$(date +%Y%m%d-%H%M%S)"
-IMAGE="rusty-pi:$TAG"
+IMAGE="$APP:$TAG"
 
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
@@ -53,18 +57,24 @@ deploy_pi() {
   local platform
   case "$(on_pi 'uname -m; getconf LONG_BIT' | tr '\n' ' ')" in
     "aarch64 64 ") platform=linux/arm64 ;;
-    *) die "$HOST does not run a 64-bit OS. rusty-pi needs 64-bit Raspberry Pi OS (uvloop and httptools have no 32-bit ARM wheels)" ;;
+    *) die "$HOST does not run a 64-bit OS. $APP needs 64-bit Raspberry Pi OS (some packages have no 32-bit ARM wheels)" ;;
   esac
 
   build "$platform"
 
   say "Shipping the image to $HOST"
   local_docker save "$IMAGE" | gzip | on_pi 'gunzip | docker load'
-  on_pi "mkdir -p $REMOTE_DIR && cat > $REMOTE_DIR/compose.yaml.new" < "$APP_DIR/compose.yaml"
+  on_pi "mkdir -p $APP && cat > $APP/compose.yaml.new" < "$APP_DIR/compose.yaml"
 
   say "Starting $TAG (rolls back if it does not become healthy)"
-  on_pi "bash -s -- $REMOTE_DIR $TAG" < "$(dirname "${BASH_SOURCE[0]}")/remote-up.sh" \
+  on_pi "bash -s -- $APP $TAG" < "$(dirname "${BASH_SOURCE[0]}")/remote-up.sh" \
     || die "deployment failed, see the output above"
+
+  if [ "$APP" = rusty-voice ]; then
+    on_pi "cd $APP && docker compose logs --tail 5" # it opens no port, so its log shows what it does
+    say "Deployed $TAG"
+    return
+  fi
 
   say "Checking health from this machine"
   local address
@@ -76,6 +86,13 @@ deploy_pi() {
 
 case "${1:-}" in
   "") deploy_pi ;;
+  voice)
+    ls "$APP_DIR"/voices/fixed/*/*.wav > /dev/null 2>&1 \
+      || die "the fixed sentences have no sound yet. In $APP_DIR, run: .venv/bin/python -m rusty_voice.fixed"
+    # Docker would create the folder of the Groq key as root
+    on_pi 'mkdir -p -m 700 ~/.config/rusty' || die "cannot reach $HOST over ssh. Is Rusty on and on this network?"
+    deploy_pi
+    ;;
   --local) deploy_local ;;
-  *) echo "usage: $0 [--local]" >&2; exit 2 ;;
+  *) echo "usage: $0 [voice | --local]" >&2; exit 2 ;;
 esac

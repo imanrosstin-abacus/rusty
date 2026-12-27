@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .groq import VOICES, Groq, GroqError, as_wav, read_key
-from .speech import DEFAULT_VOICE, Speaker, piper
+from .speech import DEFAULT_VOICE, Speaker, as_samples, piper
 from .usage import Usage
 
 
@@ -26,7 +26,7 @@ def main() -> None:
         if args.save:
             sounds = list(voice(args.text))
             samples = np.concatenate([samples for samples, _ in sounds])
-            args.save.write_bytes(as_wav(np.clip(samples * 32767, -32768, 32767), sounds[0][1]))
+            args.save.write_bytes(as_wav(as_samples(samples), sounds[0][1]))
         else:
             Speaker(voice).say(args.text)
     except (FileNotFoundError, GroqError) as e:

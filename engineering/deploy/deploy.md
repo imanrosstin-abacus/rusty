@@ -1,5 +1,7 @@
 # Deploying to Rusty
 
+> **Status, 2026-12-27:** rusty-pi runs on the Pi again. The voice program is a second container, which can fail or change without rusty-pi.
+
 Deployment is one command that both the user and agents can run, from the project root:
 
 ```bash
@@ -7,8 +9,6 @@ engineering/deploy/deploy.sh
 ```
 
 It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. All the code to deploy lives in [../dev](../dev).
-
-> **Status, 2026-12-24:** rusty-pi is deployed, but the Pi is unplugged because of low voltage. Do not deploy until its new power supply is installed.
 
 ## Requirements
 
@@ -45,8 +45,25 @@ The command exits with 0 only if every step worked.
 | Use | Command |
 | --- | --- |
 | Run on this machine instead of Rusty | `engineering/deploy/deploy.sh --local` |
+| Deploy the [voice program](../dev/voice/README.md) instead of rusty-pi | `engineering/deploy/deploy.sh voice` |
 | Use another SSH address | `RUSTY_HOST=iman@rusty.local engineering/deploy/deploy.sh` |
 | Build with another Docker context (default `desktop-linux`) | `BUILD_CONTEXT=<name> engineering/deploy/deploy.sh` |
+
+## The Groq key
+
+The voice program needs a key from [console.groq.com](https://console.groq.com/keys). It lives in `~/.config/rusty/env`, on the development machine and on Rusty. Only the owner can read it there. It is never in git, in the image, in a log or in a chat.
+
+| Use | Command |
+| --- | --- |
+| Copy the key to Rusty | `engineering/deploy/set-groq-key.sh` |
+| **Replace the key**: create a new one, run this, and paste it | `engineering/deploy/set-groq-key.sh new` |
+
+The script asks Groq whether the key works before it changes anything on Rusty, and restarts the voice program. **After replacing a key, delete the old one** on the page of Groq. Do that at once if a key was ever shown somewhere.
+
+To keep keys out of git:
+
+- `engineering/qa/check-secrets.sh` looks for keys in all files and in the history.
+- `engineering/qa/check-secrets.sh install` checks every commit on this machine, and refuses one with a key. Run it once per machine.
 
 ## When it fails
 
@@ -84,4 +101,5 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 - `install-docker.sh`: runs on Rusty, once per fresh OS
 - `deploy-esp32.sh`: runs on the development machine, for the ESP32
 - `deploy.sh`: runs on the development machine
+- `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.

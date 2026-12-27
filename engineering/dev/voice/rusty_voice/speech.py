@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import io
 import logging
 import queue
 import threading
 import time
+import wave
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
 import numpy as np
 
+from . import fixed
 from .echo import Played
 
 log = logging.getLogger("rusty.speech")
@@ -32,6 +35,29 @@ def piper(name: str = DEFAULT_VOICE) -> Synthesize:
         raise FileNotFoundError(f"no voice {name}. Run setup.sh, or choose one from {VOICES}")
     voice = PiperVoice.load(path)  # about a second on the Mac
     return lambda text: ((c.audio_float_array, c.sample_rate) for c in voice.synthesize(text))
+
+
+def from_wav(data: bytes) -> tuple[np.ndarray, int]:
+    with wave.open(io.BytesIO(data)) as w:
+        if w.getsampwidth() != 2:
+            raise ValueError(f"{w.getsampwidth() * 8} bits a sample instead of 16")
+        rate, channels = w.getframerate(), w.getnchannels()
+        # A streamed file does not know its length, so read what is there
+        samples = np.frombuffer(w.readframes(len(data)), "<i2")
+    return samples.reshape(-1, channels)[:, 0].astype(np.float32) / 32768, rate
+
+
+def as_samples(sound: np.ndarray) -> np.ndarray:
+    """From -1..1 to 16-bit numbers."""
+    return (np.clip(sound, -1, 1) * 32767).astype(np.int16)
+
+
+def with_fixed(synthesize: Synthesize, folder: Path) -> Synthesize:
+    """Plays the sentences of `fixed` from their files, and leaves the others to `synthesize`."""
+    known = {text: file for text in fixed.ALL if (file := fixed.path(text, folder)).exists()}
+    if len(known) < len(fixed.ALL):
+        log.warning("%d fixed sentences have no sound yet. Run python -m rusty_voice.fixed", len(fixed.ALL) - len(known))
+    return lambda text: [from_wav(known[text].read_bytes())] if text in known else synthesize(text)
 
 
 PAUSE_S = 0.1  # between two sentences

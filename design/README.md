@@ -6,7 +6,7 @@ One design doc per phase of the [plan](../plan/plan.md). Each lists the specs, t
 | --- | --- | --- |
 | [0. Healthy Pi](phase-0-healthy-pi.md) | Voltage drop, SD card | New supply and card, few writes |
 | [1. Sense](phase-1-sense.md) | Giving the chat agent facts, not noise | An ESP32 reads the sensors, rusty-pi makes a short summary |
-| [2. Talk](phase-2-talk.md) | Delay, and hearing you from a distance | Wake word on the Pi, then Groq, with a $9 microphone |
+| [2. Talk](phase-2-talk.md) | Delay, and hearing you from a distance | Wake word on the Pi, then Groq for understanding, answering and speaking, with a $9 microphone |
 | [3. Drive](phase-3-drive.md) | Door thresholds | 2 servos driving LEGO wheels directly, plus a caster. Control from a web page |
 | [4. Self-drive](phase-4-self-drive.md) | Thin legs and stairs | Lidar, drop sensors, 0.2 m/s |
 | [5. Be aware](phase-5-be-aware.md) | Finding the person who spoke | Look around with the camera, then lidar |

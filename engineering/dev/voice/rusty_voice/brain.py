@@ -6,6 +6,7 @@ import json
 import logging
 import re
 
+from . import fixed
 from .groq import Groq, GroqError
 from .senses import MAX_HOURS, Senses
 
@@ -14,7 +15,6 @@ log = logging.getLogger("rusty.brain")
 MODEL = "openai/gpt-oss-20b"
 MAX_ROUNDS = 3  # requests for one answer, when the model uses tools
 MAX_TOKENS = 500  # includes the model's own thinking. The prompt keeps the answer itself short
-EMPTY = "Sorry, I don't know what to say."
 MEMORY = 20  # messages of the conversation that are sent along
 
 PROMPT = """\
@@ -41,12 +41,12 @@ you can't tell yet. A change of 1 or -1 can be the sensor's own error: say "abou
 sense whether it is bright or dark."""
 
 COMMANDS = {  # the only ones that exist, and what Rusty says. It can't drive before phase 3
-    "stop": "I'm already standing still.",
-    "move_forward": "I can't drive yet.",
-    "move_back": "I can't drive yet.",
-    "turn_left": "I can't drive yet.",
-    "turn_right": "I can't drive yet.",
-    "come_closer": "I can't drive yet, so please come to me.",
+    "stop": fixed.STANDING,
+    "move_forward": fixed.CANT_DRIVE,
+    "move_back": fixed.CANT_DRIVE,
+    "turn_left": fixed.CANT_DRIVE,
+    "turn_right": fixed.CANT_DRIVE,
+    "come_closer": fixed.CANT_COME,
 }
 SENSORS = ["temperature", "humidity", "light", "tilt", "motion"]
 
@@ -92,7 +92,7 @@ class Brain:
         reply = clean(self._think(messages))
         if not reply:  # happens now and then, and a second try usually helps
             log.warning("empty answer, trying again")
-            reply = clean(self._think(messages)) or EMPTY
+            reply = clean(self._think(messages)) or fixed.EMPTY
         self._conversation += [question, {"role": "assistant", "content": reply}]
         return reply
 
@@ -105,7 +105,7 @@ class Brain:
                 message = answer["choices"][0]["message"]
                 calls = message.get("tool_calls") or []
             except (KeyError, IndexError, TypeError, AttributeError) as e:
-                raise GroqError(f"unexpected answer: {e!r}", "Something went wrong in my brain.") from e
+                raise GroqError(f"unexpected answer: {e!r}", fixed.BROKEN) from e
             log.info("tokens: %s", (answer.get("usage") or {}).get("total_tokens"))
             if not calls:
                 return message.get("content") or ""
@@ -118,7 +118,7 @@ class Brain:
                     return COMMANDS[arguments["name"]]  # a fixed sentence, not the model's words
                 messages.append({"role": "tool", "tool_call_id": call.get("id"), "name": name,
                                  "content": json.dumps(self._use(name, arguments))})
-        return "That was too complicated for me."
+        return fixed.TOO_HARD
 
     def _use(self, name: str, arguments: dict) -> dict:
         if name == "command":

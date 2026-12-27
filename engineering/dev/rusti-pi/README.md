@@ -2,11 +2,11 @@
 
 A FastAPI server that runs on Rusty's Raspberry Pi 3. It has two jobs:
 - Provide telemetry to the development machine in real time.
-- Act as a light harness that calls a few external APIs for voice communication.
+- Tell the [voice program](../voice/README.md) what Rusty senses. That program runs next to it, and calls Groq to understand, answer and speak.
 
 ## Tech stack
 
-Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to text and the language model use external APIs, because the Pi 3B is too slow for Whisper. See the [voice design](../../../design/phase-2-talk.md).
+Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model and Rusty's voice come from Groq, because the Pi 3B is too slow for them. See the [voice design](../../../design/phase-2-talk.md).
 
 ## Status
 
@@ -18,7 +18,7 @@ Python 3.12 (slim image), FastAPI, SQLite, Piper (text to speech). Speech to tex
 | Serve the stored readings | Done: `GET /readings` |
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
 | Notice being picked up, and a fast temperature drop | Done. The sentence goes to the log until there is a speaker |
-| Voice conversation | Planned |
+| Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
 

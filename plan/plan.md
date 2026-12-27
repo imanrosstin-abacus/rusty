@@ -62,7 +62,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 [Design](../design/phase-2-talk.md)
 - Prototype on the Mac with a simulated Rusty, right after phase 0.
 - Listen for a wake word on the Pi. Nothing is sent to a paid API before it is heard.
-- Then: speech to text and language model through external APIs, and speech too, because Piper is too slow on the Pi 3B.
+- Then: speech to text, the language model and Rusty's voice, all at Groq. The Pi 3B is too slow to make the voice itself.
 - Voice commands from a fixed list. rusty-pi checks each one before Rusty moves.
 - Limit the length and cost of each conversation.
 
@@ -133,6 +133,7 @@ Before storing faces or conversations, decide who has to agree to it, where the 
 - 2026-12-24: small and light, about 1.1 kg, with servos driving LEGO wheels directly.
 - 2026-12-24: Rusty should be aware of its surroundings and obey commands such as "come closer", so the lidar stays.
 - 2026-12-24: build a voice command prototype on the Mac once the new SD card and power supply have arrived. Changed on 2026-12-25: start now, because it does not need the Pi.
+- 2026-12-27: Rusty's voice is "autumn" from Groq. Piper on the Pi needed 3.6 s for a short sentence. Without internet, Rusty can only say sentences that are stored on it.
 - 2026-12-26: the charging cable stays when the station comes. Rusty can charge both ways.
 - 2026-12-26: the charging station uses metal contacts, not wireless coils. [The design](../design/phase-7-charge-itself.md#options) says why contacts suit Rusty better.
 

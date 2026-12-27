@@ -1,0 +1,36 @@
+# The image is built on the development machine and shipped by engineering/deploy/deploy.sh voice,
+# which also writes RUSTY_TAG to .env. Separate from rusty-pi, so that one can fail or change without the other.
+name: rusty-voice
+services:
+  rusty-voice:
+    image: rusty-voice:${RUSTY_TAG:?run engineering/deploy/deploy.sh voice}
+    pull_policy: never
+    restart: unless-stopped
+    network_mode: host # reaches rusty-pi on port 8000. It opens no port itself
+    read_only: true
+    tmpfs: /tmp
+    ipc: private
+    group_add: ["${AUDIO_GROUP:-29}"] # audio, on Raspberry Pi OS
+    # The folder and not each device, so that a microphone can be plugged in later
+    volumes:
+      - /dev/snd:/dev/snd
+      - ${HOME}/.config/rusty:/key:ro # the Groq key
+      - data:/data # what Groq cost today
+    device_cgroup_rules: ["c 116:* rmw"] # sound devices
+    oom_score_adj: 500 # if memory runs out, rusty-pi stays
+    environment:
+      TZ: America/Toronto # for the times in answers
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/alive') > 120)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      start_interval: 3s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  data:

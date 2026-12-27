@@ -31,7 +31,9 @@ class MicrophoneError(Exception):
 class Microphone:
     """Use it with `with`. Sound is kept only in memory."""
 
-    def __init__(self):
+    def __init__(self, alive: Callable[[], None] = lambda: None):
+        """`alive` is called for every frame that the program takes."""
+        self._alive = alive
         self._frames: queue.Queue = queue.Queue()  # (samples since the start, frame)
         self._count = 0
         self.started = 0.0  # on the clock time.monotonic()
@@ -85,6 +87,7 @@ class Microphone:
                 raise MicrophoneError(
                     "the microphone sends only silence. Allow it for this app in System Settings,"
                     " Privacy & Security, Microphone")
+            self._alive()
             yield frame
 
 

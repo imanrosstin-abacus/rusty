@@ -1,0 +1,63 @@
+"""The sentences that never change. Make their sound once: python -m rusty_voice.fixed
+
+Then Rusty can say them without internet, at once, and without a request to Groq.
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+import time
+from pathlib import Path
+
+NO_KEY = "I don't have a key for my ears and brain yet."
+BAD_KEY = "My key was refused. Please check it."
+NO_BUDGET = "I have used up my budget for today. Let's talk again tomorrow."
+NO_REQUESTS = "I have used up my free questions for now. Please try again later."
+NO_INTERNET = "I have no internet, so I can't answer."
+SLOW = "My brain is slow right now. Please try again."
+BROKEN = "Something went wrong in my brain. Please try again."
+NO_VOICE = "I have an answer, but I can't say it right now. Please try again later."
+EMPTY = "Sorry, I don't know what to say."
+TOO_HARD = "That was too complicated for me."
+BREAK = "We have talked for a while, so I'll take a break. Call me if you need me."
+BYE = "Okay, bye!"
+STANDING = "I'm already standing still."
+CANT_DRIVE = "I can't drive yet."
+CANT_COME = "I can't drive yet, so please come to me."
+
+ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
+       STANDING, CANT_DRIVE, CANT_COME)
+FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
+BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute
+
+
+def path(text: str, folder: Path = FOLDER) -> Path:
+    return folder / (re.sub(r"[^a-z]+", "-", text.lower().replace("'", "")).strip("-") + ".wav")
+
+
+def main() -> None:
+    from .groq import Groq, GroqError, as_wav, read_key
+    from .speech import as_samples
+    from .talk import VOICE
+    from .usage import Usage
+
+    logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
+    folder = FOLDER / VOICE
+    folder.mkdir(parents=True, exist_ok=True)
+    missing = [text for text in ALL if not path(text, folder).exists()]
+    try:
+        groq = Groq(read_key(), usage=Usage())
+        for i, text in enumerate(missing):
+            if i:
+                time.sleep(BETWEEN_S)
+            samples, rate = groq.speak(text, VOICE)
+            path(text, folder).write_bytes(as_wav(as_samples(samples), rate))
+            print(f"{i + 1} of {len(missing)}: {text}", flush=True)
+    except GroqError as e:
+        raise SystemExit(f"ERROR: {e}. Run it again later: it goes on where it stopped") from e
+    print(f"All {len(ALL)} sentences are in {folder}")
+
+
+if __name__ == "__main__":
+    main()

@@ -16,7 +16,7 @@ It is in this mission because it needs only a healthy Pi, not because sensing de
 2. Keep the photos on the Mac and the Pi only, and never in git. Delete them from the Pi afterwards.
 3. Pick two or three small models that run with NCNN on a 64-bit Pi: the newest YOLO nano, and one or two lighter ones such as NanoDet or YOLOX nano. Note their licences.
 4. Run each one on the Pi at 320 and 640 pixels, in a container of its own. Note the time per image from file to answer, the persons found, and the false ones.
-5. Repeat the best one for 10 minutes while rusty-pi, the wake word and Piper are loaded too. Note the free memory, swap, temperature and `vcgencmd get_throttled`.
+5. Repeat the best one for 10 minutes while rusty-pi, the wake word and the rest of the voice program are loaded too. Note the free memory, swap, temperature and `vcgencmd get_throttled`.
 6. Piper is there anyway, so time a 10-word sentence. That is [test 1 of phase 2](../../../design/phase-2-talk.md#tests).
 7. Find the result in the [table of the design](../../../design/phase-5-be-aware.md#what-the-vision-test-decides), and make the changes it lists. The user decides about anything that costs money.
 

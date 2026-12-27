@@ -70,7 +70,7 @@ Groq bills at least 10 seconds of audio per request. Even though Groq is cheap, 
 - Until phase 3 Rusty can't move, so it answers movement commands with "I can't drive yet".
 - **The model only suggests.** It never controls the motors, and the stop rules on the ESP32 always win.
 - If the text or the command is unclear, Rusty asks. It does not guess a movement.
-- Fixed replies such as "Backing up" are recorded in advance, so they play at once.
+- Fixed replies such as "Backing up" or "I have no internet" are made once with Groq's voice and stored, so they play at once and without internet.
 - We could not confirm that Groq streams speech to text. The design sends each recording when you stop speaking.
 
 **Prototype first:** the voice part can run on the Mac with its own microphone and a simulated Rusty. We build it after phase 0, and use it to replace the delay estimates above with measurements.
@@ -100,15 +100,17 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 ## Design
 
 - Idle → wake word → listening → thinking → speaking → listening again. Back to idle after 8 seconds of silence.
-- **While Rusty speaks, it listens only for "Hey Rusty" and "wait wait wait".** It removes its own voice from the microphone. This works on the Mac. On the Pi it works only if the Pi doesn't make the voice at the same time.
+- **While Rusty speaks, it listens only for "Hey Rusty" and "wait wait wait".** It removes its own voice from the microphone. This works on the Mac, and in time on the Pi, because Groq makes the voice.
 - Limits: 20 turns or 5 minutes a conversation, 80 tokens an answer, US$1 a day. Then Rusty says it is tired.
 - "Rusty, stop" is a second wake word that works without internet. **While driving, the servo noise may drown it out**, so the stop button on the control page and the servo switch remain the reliable ways to stop.
-- API keys live in a file on the Pi, never in the image or the project folder.
+- **The Groq key** lives in a file on the Pi that only its owner can read, never in the image, the project folder or git. [One command](../engineering/deploy/deploy.md#the-groq-key) puts it there or replaces it.
+- The voice program is a container of its own, next to rusty-pi. If one fails, the other goes on.
 - The display shows when Rusty is listening.
 
 ## Compromises
 
-- No internet means no conversation. Wake word and "stop" still work.
+- No internet means no conversation. Wake word, "stop" and stored sentences still work.
+- Every answer that Rusty speaks goes to Groq as text. Groq wrote it, so it learns nothing new.
 - The cheap microphone saves about $80, but you have to be fairly close and speak in turns.
 - What people say near Rusty after the wake word leaves the house. Guests should know that.
 

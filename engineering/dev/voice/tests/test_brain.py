@@ -3,7 +3,8 @@ import json
 import httpx
 import pytest
 
-from rusty_voice.brain import COMMANDS, EMPTY, Brain, clean
+from rusty_voice.brain import COMMANDS, Brain, clean
+from rusty_voice.fixed import EMPTY
 from rusty_voice.groq import Groq, GroqError
 
 

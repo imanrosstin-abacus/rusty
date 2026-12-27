@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import time
 from pathlib import Path
 
 log = logging.getLogger("rusty.usage")
 
-FILE = Path(__file__).parent.parent / "usage.json"
+FILE = Path(os.getenv("RUSTY_USAGE", Path(__file__).parent.parent / "usage.json"))
 MAX_DOLLARS_A_DAY = 1.0
 
 # US dollars, from groq.com/pricing on 2026-12-25. The free plan costs nothing, but is counted too

@@ -15,13 +15,14 @@ from pathlib import Path
 import httpx
 import numpy as np
 
-from .speech import Synthesize
+from . import fixed
+from .speech import Synthesize, from_wav
 from .usage import Usage
 
 log = logging.getLogger("rusty.groq")
 
 URL = "https://api.groq.com/openai/v1"
-KEY_FILE = Path.home() / ".config" / "rusty" / "env"
+KEY_FILE = Path(os.getenv("RUSTY_KEY_FILE", Path.home() / ".config" / "rusty" / "env"))
 SPEECH_MODEL = "whisper-large-v3-turbo"
 VOICE_MODEL = "canopylabs/orpheus-v1-english"
 VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the user chose autumn
@@ -48,7 +49,7 @@ def read_key(path: Path = KEY_FILE) -> str:
             if name.strip() == "GROQ_API_KEY":
                 key = value.strip()
     if not key:
-        raise GroqError(f"no GROQ_API_KEY in {path}", "I don't have a key for my ears and brain yet.")
+        raise GroqError(f"no GROQ_API_KEY in {path}", fixed.NO_KEY)
     return key
 
 
@@ -73,16 +74,6 @@ def pieces(text: str) -> list[str]:
             else:
                 packed.append(part)
     return packed
-
-
-def from_wav(data: bytes) -> tuple[np.ndarray, int]:
-    with wave.open(io.BytesIO(data)) as w:
-        if w.getsampwidth() != 2:
-            raise ValueError(f"{w.getsampwidth() * 8} bits a sample instead of 16")
-        rate, channels = w.getframerate(), w.getnchannels()
-        # A streamed file does not know its length, so read what is there
-        samples = np.frombuffer(w.readframes(len(data)), "<i2")
-    return samples.reshape(-1, channels)[:, 0].astype(np.float32) / 32768, rate
 
 
 class Groq:
@@ -122,7 +113,7 @@ class Groq:
         try:
             return from_wav(response.content)
         except (ValueError, EOFError, wave.Error) as e:
-            raise GroqError(f"the speech is not a sound: {e!r}", "Something went wrong with my voice.") from e
+            raise GroqError(f"the speech is not a sound: {e!r}", fixed.BROKEN) from e
 
     def voice(self, name: str, backup: Synthesize | None = None) -> Synthesize:
         """Like `speech.piper`, but Groq makes the sound. `backup` says the rest when that fails."""
@@ -151,27 +142,24 @@ class Groq:
         try:
             return self._send(path, **request).json()
         except ValueError as e:
-            raise GroqError("the answer is not JSON", "Something went wrong in my brain.") from e
+            raise GroqError("the answer is not JSON", fixed.BROKEN) from e
 
     def _send(self, path: str, **request) -> httpx.Response:
         if self._usage and self._usage.used_up():
-            raise GroqError("the daily budget is used up",
-                            "I have used up my budget for today. Let's talk again tomorrow.")
+            raise GroqError("the daily budget is used up", fixed.NO_BUDGET)
         started = time.monotonic()
         try:
             response = self._http.post(path, **request)
         except httpx.TimeoutException as e:
-            raise GroqError(f"timeout: {e!r}", "My brain is slow right now. Please try again.") from e
+            raise GroqError(f"timeout: {e!r}", fixed.SLOW) from e
         except httpx.TransportError as e:
-            raise GroqError(f"no connection: {e!r}", "I have no internet, so I can't answer.") from e
+            raise GroqError(f"no connection: {e!r}", fixed.NO_INTERNET) from e
         log.info("%s: %d after %.2f s", path, response.status_code, time.monotonic() - started)
         if response.status_code == 401:
-            raise GroqError("the key was refused", "My key was refused. Please check it.")
+            raise GroqError("the key was refused", fixed.BAD_KEY)
         if response.status_code == 429:
             raise GroqError(
-                f"limit reached, retry after {response.headers.get('retry-after', '?')} s",
-                "I have used up my free questions for now. Please try again later.")
+                f"limit reached, retry after {response.headers.get('retry-after', '?')} s", fixed.NO_REQUESTS)
         if response.is_error:
-            raise GroqError(f"error {response.status_code}: {response.text[:300]}",
-                            "Something went wrong in my brain. Please try again.")
+            raise GroqError(f"error {response.status_code}: {response.text[:300]}", fixed.BROKEN)
         return response

@@ -30,6 +30,20 @@ engineering/deploy/deploy.sh --local
 
 Expect `"status":"ok"` and the version you deployed.
 
+## Keys and passwords
+
+Looks for keys in all files and in the history of git, and shows only where they are:
+
+```bash
+engineering/qa/check-secrets.sh
+```
+
+With `install`, it checks every commit on this machine. See [the Groq key](../deploy/deploy.md#the-groq-key).
+
+## The voice program on the Pi
+
+[Speed tests](pi-voice-speed/README.md) show whether the Pi hears and speaks in time. The automatic tests of the voice are in [its README](../dev/voice/README.md#use).
+
 ## Load tests on the Pi
 
 Checks voltage, speed and temperature while the Pi works hard. It takes about 13 minutes:

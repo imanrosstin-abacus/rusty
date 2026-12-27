@@ -1,0 +1,78 @@
+"""Talks on the Pi, day and night: python -m rusty_voice.service
+
+Without a microphone, a loudspeaker or a key it waits, and looks again. The words of a conversation are never logged.
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import fixed, sound
+from .groq import Groq, GroqError, read_key
+from .microphone import MicrophoneError
+from .speech import Synthesize, loudspeaker, with_fixed
+from .talk import VOICE, run
+from .usage import Usage
+
+log = logging.getLogger("rusty.service")
+
+AGAIN_S = 10
+ALIVE = Path("/tmp/alive")
+ALIVE_EVERY_S = 5
+
+
+class Alive:
+    """Touches a file now and then, so that compose.yaml sees when the program hangs. A long answer takes less than its 2 minutes."""
+
+    def __init__(self, file: Path = ALIVE):
+        self._file = file
+        self._next = 0.0
+
+    def __call__(self) -> None:
+        if time.monotonic() >= self._next:
+            self._file.touch()
+            self._next = time.monotonic() + ALIVE_EVERY_S
+
+
+def voice(groq: Groq) -> Synthesize:
+    """When Groq can't speak, a fixed sentence says so, because the Pi is too slow to make a voice itself."""
+    folder = fixed.FOLDER / VOICE
+    nothing: Synthesize = lambda text: [(np.zeros(1, np.float32), 24_000)]
+    only_fixed = with_fixed(nothing, folder)
+    return with_fixed(groq.voice(VOICE, backup=lambda text: only_fixed(fixed.NO_VOICE)), folder)
+
+
+def talk(alive: Alive) -> None:
+    """Returns never. Raises when something is missing."""
+    microphone, speaker = sound.use_best()
+    if not microphone or not speaker:
+        raise MicrophoneError(f"microphone: {microphone or 'missing'}, loudspeaker: {speaker or 'missing'}")
+    groq = Groq(read_key(), usage=Usage())
+    log.info("microphone: %s, loudspeaker: %s", microphone, speaker)
+    run(groq, voice(groq), alive=alive)
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s: %(message)s")
+    logging.getLogger("rusty").setLevel(logging.INFO)
+    log.info("version %s", os.getenv("APP_VERSION", "dev"))
+    alive, before = Alive(), ""
+    while True:
+        alive()
+        try:
+            talk(alive)
+        except (MicrophoneError, GroqError, OSError) as e:
+            if str(e) != before:
+                log.warning("waiting: %s", e)
+                before = str(e)
+        loudspeaker.close()
+        time.sleep(AGAIN_S)
+
+
+if __name__ == "__main__":
+    main()

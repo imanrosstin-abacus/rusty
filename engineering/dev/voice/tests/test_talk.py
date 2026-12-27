@@ -6,7 +6,8 @@ import pytest
 from rusty_voice import talk
 from rusty_voice.groq import GroqError
 from rusty_voice.speech import Speaker
-from rusty_voice.talk import BYE, Conversation, is_goodbye, without_wake_word
+from rusty_voice.fixed import BYE
+from rusty_voice.talk import Conversation, is_goodbye, without_wake_word
 from rusty_voice.wake import WakeWord
 
 

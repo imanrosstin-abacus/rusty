@@ -1,6 +1,6 @@
 # Voice
 
-Lets you talk to Rusty. For now it runs on the Mac, with the Mac's microphone and speakers. See the [mission](../../../missions/voice-prototype/mission.md) and the [design](../../../design/phase-2-talk.md).
+Lets you talk to Rusty. It runs on the Mac, with the Mac's microphone and speakers, and is being moved to the Pi. See the [mission](../../../missions/voice-prototype/mission.md) and the [design](../../../design/phase-2-talk.md).
 
 **Status:** it can speak, and turn what you say into text. You can talk with it after "Hey Rusty". It is a prototype and still being tested.
 
@@ -12,7 +12,7 @@ Run this once. It needs any Python 3. Everything stays in this folder: Python 3.
 engineering/dev/voice/setup.sh
 ```
 
-The Groq key belongs in `~/.config/rusty/env`, outside the project. See [how to create it](../../../missions/voice-prototype/tasks/01-groq-key.md).
+The Groq key belongs in `~/.config/rusty/env`, outside the project. See [how to add or replace it](../../deploy/deploy.md#the-groq-key).
 
 ## Use
 
@@ -39,6 +39,15 @@ The first time, macOS asks whether the app, such as Terminal, may use the microp
 
 Recordings stay in memory. They are sent to Groq to be turned into text, and never saved.
 
+## On the Pi
+
+`engineering/deploy/deploy.sh voice` builds it as a container of its own and ships it to Rusty. See [how to deploy](../../deploy/deploy.md). It needs the fixed sentences first: `.venv/bin/python -m rusty_voice.fixed` makes them once with Groq's voice.
+
+- It starts with the Pi, and waits until there is a microphone, a loudspeaker and a key. Its log says what is missing.
+- A USB microphone or loudspeaker wins over what is built in.
+- The words of a conversation are never in its log.
+- Piper is not there, because the Pi is too slow for it. Without internet, Rusty says only the fixed sentences.
+
 ## How a conversation goes
 
 - A high tone means that Rusty listens, a low tone that it stopped. Before "Hey Rusty", nothing leaves this computer.
@@ -63,6 +72,10 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/senses.py`: asks rusty-pi what Rusty senses
 - `rusty_voice/chat.py`: answers typed questions
 - `rusty_voice/hear.py`: shows what you say as text
+- `rusty_voice/fixed.py`: the sentences that never change, and makes their sound once
+- `rusty_voice/service.py`: runs the conversation on the Pi, and waits for what is missing
+- `rusty_voice/sound.py`: chooses the microphone and the loudspeaker on the Pi
+- `Dockerfile`, `compose.yaml`, `requirements-pi.txt`: the container for the Pi
 - `training/wake_word.ipynb`: trains "Hey Rusty" and "Wait wait wait" on Google Colab, in 1 to 2 hours each
 - `wake-words`: the trained models
 - `setup.sh`, `requirements.txt`: what it needs. This Mac has an Intel chip, so `onnxruntime` stays at 1.23.2
