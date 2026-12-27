@@ -5,8 +5,11 @@ from __future__ import annotations
 import io
 import logging
 import os
+import re
+import textwrap
 import time
 import wave
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import httpx
@@ -19,6 +22,9 @@ log = logging.getLogger("rusty.groq")
 URL = "https://api.groq.com/openai/v1"
 KEY_FILE = Path.home() / ".config" / "rusty" / "env"
 SPEECH_MODEL = "whisper-large-v3-turbo"
+VOICE_MODEL = "canopylabs/orpheus-v1-english"
+VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the first three are female
+MAX_CHARACTERS = 200  # of one request for speech
 NAMES = "A conversation with Rusty."  # so that Whisper spells the name right
 NO_SPEECH = 0.6  # Whisper invents text for noise. Above this, there was probably no speech
 
@@ -53,6 +59,22 @@ def as_wav(samples: np.ndarray, rate: int) -> bytes:
     return file.getvalue()
 
 
+def sentences(text: str) -> list[str]:
+    """Pieces that are short enough for one request each. Only a sentence that is too long is cut between words."""
+    return [piece for sentence in re.split(r"(?<=[.!?])\s+", text.strip())
+            for piece in textwrap.wrap(sentence, MAX_CHARACTERS)]
+
+
+def from_wav(data: bytes) -> tuple[np.ndarray, int]:
+    with wave.open(io.BytesIO(data)) as w:
+        if w.getsampwidth() != 2:
+            raise ValueError(f"{w.getsampwidth() * 8} bits a sample instead of 16")
+        rate, channels = w.getframerate(), w.getnchannels()
+        # A streamed file does not know its length, so read what is there
+        samples = np.frombuffer(w.readframes(len(data)), "<i2")
+    return samples.reshape(-1, channels)[:, 0].astype(np.float32) / 32768, rate
+
+
 class Groq:
     def __init__(self, key: str, transport: httpx.BaseTransport | None = None,
                  usage: Usage | None = None):
@@ -81,7 +103,28 @@ class Groq:
             self._usage.add_tokens(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0))
         return answer
 
+    def speak(self, text: str, voice: str) -> tuple[np.ndarray, int]:
+        """Returns the samples of at most MAX_CHARACTERS of text, and how many there are in a second."""
+        response = self._send("/audio/speech", json={
+            "model": VOICE_MODEL, "voice": voice, "input": text, "response_format": "wav"})
+        if self._usage:
+            self._usage.add_voice(len(text))
+        try:
+            return from_wav(response.content)
+        except (ValueError, EOFError, wave.Error) as e:
+            raise GroqError(f"the speech is not a sound: {e!r}", "Something went wrong with my voice.") from e
+
+    def voice(self, name: str) -> Callable[[str], Iterator[tuple[np.ndarray, int]]]:
+        """Like `speech.piper`, but Groq makes the sound."""
+        return lambda text: (self.speak(sentence, name) for sentence in sentences(text))
+
     def post(self, path: str, **request) -> dict:
+        try:
+            return self._send(path, **request).json()
+        except ValueError as e:
+            raise GroqError("the answer is not JSON", "Something went wrong in my brain.") from e
+
+    def _send(self, path: str, **request) -> httpx.Response:
         if self._usage and self._usage.used_up():
             raise GroqError("the daily budget is used up",
                             "I have used up my budget for today. Let's talk again tomorrow.")
@@ -102,7 +145,4 @@ class Groq:
         if response.is_error:
             raise GroqError(f"error {response.status_code}: {response.text[:300]}",
                             "Something went wrong in my brain. Please try again.")
-        try:
-            return response.json()
-        except ValueError as e:
-            raise GroqError("the answer is not JSON", "Something went wrong in my brain.") from e
+        return response

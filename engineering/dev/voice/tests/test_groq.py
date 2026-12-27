@@ -1,11 +1,12 @@
 import io
+import json
 import wave
 
 import httpx
 import numpy as np
 import pytest
 
-from rusty_voice.groq import Groq, GroqError, as_wav, read_key
+from rusty_voice.groq import Groq, GroqError, as_wav, read_key, sentences
 
 SOUND = np.arange(16000, dtype=np.int16)
 
@@ -31,6 +32,36 @@ def test_wav():
     with wave.open(io.BytesIO(as_wav(SOUND, 16000))) as w:
         assert (w.getframerate(), w.getnchannels(), w.getnframes()) == (16000, 1, 16000)
         assert np.array_equal(np.frombuffer(w.readframes(16000), "<i2"), SOUND)
+
+
+@pytest.mark.parametrize("length", [None, b"\xff\xff\xff\xff"])  # a streamed file does not know its length
+def test_voice(length):
+    asked = []
+
+    def answer(request):
+        asked.append(json.loads(request.read()))
+        file = as_wav(SOUND, 24000)
+        return httpx.Response(200, content=file if length is None else file[:40] + length + file[44:])
+
+    spoken = list(groq(answer).voice("hannah")("It is dark. Good night!"))
+    assert [a["input"] for a in asked] == ["It is dark.", "Good night!"]
+    assert asked[0]["voice"] == "hannah"
+    samples, rate = spoken[0]
+    assert (len(samples), rate, samples.dtype) == (16000, 24000, np.float32)
+    assert np.allclose(samples * 32768, SOUND)
+
+
+def test_a_voice_that_is_not_a_sound():
+    with pytest.raises(GroqError, match="not a sound"):
+        groq(lambda r: httpx.Response(200, text="oops")).speak("Hello.", "hannah")
+
+
+def test_sentences_fit_in_one_request():
+    long = "word " * 90
+    pieces = sentences(f"It is 21.5 degrees. {long}")
+    assert pieces[0] == "It is 21.5 degrees."
+    assert all(len(p) <= 200 for p in pieces) and " ".join(pieces[1:]) == long.strip()
+    assert sentences(" ") == []
 
 
 def fail(error):

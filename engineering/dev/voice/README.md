@@ -25,6 +25,7 @@ From this folder:
 | Test interrupting Rusty, 5 times, without internet | `.venv/bin/python -m rusty_voice.interrupt --times 5` |
 | Say something | `.venv/bin/python -m rusty_voice.say "Hello, I am Rusty."` |
 | With another voice | `.venv/bin/python -m rusty_voice.say --voice en_US-lessac-medium "Hello, I am Rusty."` |
+| With a voice of Groq (autumn, diana or hannah). The text goes to Groq | `.venv/bin/python -m rusty_voice.say --voice hannah "Hello, I am Rusty."` |
 | See what you say as text, 5 times | `.venv/bin/python -m rusty_voice.hear --times 5` |
 | Ask something by typing | `.venv/bin/python -m rusty_voice.chat --speak` |
 | Check the answers of the real model, after a change of the prompt | `.venv/bin/python -m tests.live_check` |
