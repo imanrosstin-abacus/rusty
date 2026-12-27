@@ -103,3 +103,13 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 - `deploy.sh`: runs on the development machine
 - `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.
+
+## While the power supply is weak
+
+On the Amazon supply, the voltage dropped while an image was copied at full speed (2026-12-27). At half speed it held. Until the PiShop supply is in use, slow the Pi down first, and check that it did:
+
+```bash
+ssh iman@rusty 'echo 600000 | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq; vcgencmd measure_clock arm'
+```
+
+After the deployment, do the same with `1200000`. A restart undoes it too. If `dmesg` shows a new `Undervoltage detected` during the copy, stop.

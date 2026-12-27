@@ -36,3 +36,4 @@ The background still shows whether Rusty is awake, and nothing else.
 - The new rusty-pi is installed: Rusty blinks. **Work: 1.0 % of one core while blinking, 8.1 % while looking around**, and 0.9 % without drawing. While looking around, the whole Pi works about 21 % of one core more, probably because Linux sends the picture.
 - **The new voice program is not installed yet**, so Rusty doesn't look around. The voltage dropped for 4 s while it was copied at 12:47:02, and again at 12:47:18, after the copy was stopped. No damage found. These are the first drops while the Pi was simply running.
 - With the processor at 600 MHz, 60 s of work and writing 50 MB caused no drop. The user decides whether to copy that way or to wait for the PiShop supply.
+- The user chose to copy it. **Installed at 600 MHz, without a new drop.** Next: the user looks whether the eyes move while Rusty thinks, and closes them in the dark.
