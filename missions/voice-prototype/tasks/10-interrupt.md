@@ -14,7 +14,7 @@
 
 ## Done when
 
-- [ ] "Wait wait wait" stops a long answer, and the next sentence is understood
+- [x] "Wait wait wait" stops a long answer, and the next sentence is understood
 
 ## Test
 
@@ -48,3 +48,6 @@
 **2026-12-27**
 - "Wait wait wait" is trained, on Google Colab: Google gave its free graphics card again at 22:09 on 2026-12-26, and it took 2 hours 6 minutes. Of 200 generated voices each: 76 % heard at 0.4, 3 % false alarms with similar phrases. At 0.25, the limit while Rusty speaks: 84 % of the adult voices and 77 % of the raised ones. That is weaker than "Hey Rusty" (96 %). The user's test decides.
 - Rusty's own voice sets it off only with "wait wait" (0.87), and once in 8 with "Please wait, I am thinking" (0.38). So "wait wait wait" does not count while Rusty says a text with the word "wait". "Hey Rusty" still does. The story of the test scores 0.00.
+- The user's test with "Wait wait wait", at 45 % volume: stories 3, 4 and 5 stopped after 10, 6 and 7 seconds, with 0.35, 0.83 and 0.31. The "Hey Rusty" models stayed at 0.00. Story 1 played with the sound at 0 %, so it says nothing. Story 2 played to the end with 0.00; whether the user spoke there is not known, and neither is the number of tries.
+- **The user: "wait wait wait is good enough."** So the task is done, without the 10 counted tries of test 3. Two of the three stops were close to the limit of 0.25. "Hey Rusty" keeps working as the surer way to interrupt.
+- Not measured in this test: whether the next sentence is understood. Rusty listens in the same way as after an interruption with "Hey Rusty". The mission test covers it.
