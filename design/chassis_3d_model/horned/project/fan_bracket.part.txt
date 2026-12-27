@@ -1,0 +1,23 @@
+partdown 3
+part "Fan bracket" {
+  material "PETG"
+  color "#4b2f45"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: slots let it move 5 mm down or 3 mm up, because the height of the heat sink is not measured yet
+  let c = [34 mm, -16.5 mm]
+  // The fan lies on this plate and blows down through it
+  sketch plate_plan on xy(110 mm) { p = rect(34 mm, 34 mm, center: c, corner: 3 mm) - circle(d: 27.5 mm, center: c) }
+  plate = extrude(plate_plan, 3 mm)
+  // rough: takes holes 24 to 25 mm apart, for M3 screws
+  sketch holes_plan on plate.top { h = slot(from: [45.9 mm, -4.6 mm], to: [46.6 mm, -3.9 mm], width: 3.3 mm) + slot(from: [22.1 mm, -4.6 mm], to: [21.4 mm, -3.9 mm], width: 3.3 mm) + slot(from: [45.9 mm, -28.4 mm], to: [46.6 mm, -29.1 mm], width: 3.3 mm) + slot(from: [22.1 mm, -28.4 mm], to: [21.4 mm, -29.1 mm], width: 3.3 mm) }
+  fan_holes = cut(holes_plan, depth: 3 mm)
+  // This tab is screwed to the lidar mast
+  sketch tab_plan on xz(1 mm) { t = rect(14 mm, 20.7 mm, center: [22 mm, 120.35 mm], corner: [0, 0, 2 mm, 2 mm]) - slot(from: [18.5 mm, 119 mm], to: [18.5 mm, 127 mm], width: 3.4 mm) - slot(from: [25.5 mm, 119 mm], to: [25.5 mm, 127 mm], width: 3.4 mm) }
+  tab = extrude(tab_plan, 3 mm, down: true)
+  sketch foot_plan on xy(110 mm) { f = rect(17 mm, 5 mm, center: [25.5 mm, -0.5 mm]) + rect(14 mm, 3 mm, center: [22 mm, 0.5 mm]) }
+  foot = extrude(foot_plan, 3 mm)
+  frame print_bed = place(origin: [34 mm, -16.5 mm, 110 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

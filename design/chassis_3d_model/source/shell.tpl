@@ -76,7 +76,8 @@ part "Body shell" {
   sketch gill_plan on yz { g = slot(from: [48 mm, 64 mm], to: [55 mm, 80 mm], width: gill_w) + slot(from: [57 mm, 64 mm], to: [64 mm, 80 mm], width: gill_w) }
   gills = cut(gill_plan)
   // Warm air from the Pi leaves here
-  sketch vent_plan on xz(-92 mm) { v = slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
+  // why: about 800 mm2 in all, more than the 30 mm fan's own opening. Each slot is 4 mm, so that a small finger is meant to stay out
+  sketch vent_plan on xz(-92 mm) { v = slot(from: [12 mm, 93 mm], to: [43 mm, 93 mm], width: gill_w) + slot(from: [-12 mm, 93 mm], to: [-43 mm, 93 mm], width: gill_w) + slot(from: [13 mm, 102 mm], to: [37 mm, 102 mm], width: gill_w) + slot(from: [-13 mm, 102 mm], to: [-37 mm, 102 mm], width: gill_w) + slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
   vents = cut(vent_plan, depth: 60 mm, both: true)
   // Speaker grille at the back
   sketch grille_plan on xz(-100 mm) { g = repeat(circle(d: 3.4 mm), at: spread(rect(62 mm, 26 mm, center: [0, 71 mm], corner: 12 mm), step: 5.6 mm, margin: 2 mm, stagger: true)) }
