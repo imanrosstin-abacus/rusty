@@ -23,4 +23,8 @@ Both plug into the Pi's USB ports.
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- Tried early with the user's own fifine USB microphone, and headphones in its jack. It is only for testing: the user finds it too big for Rusty to power. The ordered microphone and speaker still have to be tested.
+- First conversation on Rusty: 5 wake-ups, answers 0.9 to 1.9 seconds after the end of speaking was noticed, one stop by "wait wait wait" and one by "Hey Rusty". At most 59 °C. The user: "Looks good!"
+- Found and fixed: Rusty listened 9 times to sounds without words, each a request to Groq. Now it stops after 3. The user muted the microphone, and the program took that for a fault and started again. Now it waits.
+- Open: the echo seemed to come before the sound, which can't be. The clock of the microphone is now followed for every frame. Check it with a real loudspeaker, since headphones give hardly any echo.
