@@ -32,7 +32,7 @@ Pi 3B with heat sinks on both hot chips, GeeekPi 5 V 3.6 A supply with its USB-C
 | Planned load | 10 min | 10 min | 1 min, then bursts for 10 min |
 | Ended | Stopped at 2 min 56 s, 84 °C limit | Stopped at 6 min 20 s, 84 °C limit | Ran to the end |
 | Temperature at start | 46.7 °C | 49.9 °C | 49.9 °C |
-| Reached 80 °C | About 1 min | 67 s | Not in the first 7 min |
+| Reached 80 °C | About 1 min | 67 s | By about 9 min, in the saved readings |
 | Highest | 84.4 °C | 84.4 °C | 81.1 °C |
 | Lowest speed under load, normal is 1200 MHz | 818 MHz | 765 MHz | 1087 MHz |
 | About 1 minute after | 62.8 °C | 62.8 °C | 61.2 °C |
