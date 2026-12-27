@@ -1,6 +1,6 @@
 # Wiring for the display
 
-The [2.4-inch display](../../logistics/inventory.md) connects straight to the Pi. It is not connected yet, so nothing here has been tried.
+The [2.4-inch display](../../logistics/inventory.md) connects straight to the Pi. Connected on 2026-12-27 with [7 wires](#with-only-7-wires), and it works.
 
 ## Before you start
 
@@ -48,7 +48,9 @@ dtoverlay=fbtft,spi0-0,ili9341,bgr,reset_pin=24,dc_pin=25,led_pin=18,rotate=90
 
 In `/boot/firmware/cmdline.txt`, on the same line as the rest: `fbcon=map:1`. Without it, Linux writes its own text on the display.
 
-- **`ili9341` is a guess.** The board doesn't name its chip, and this is the usual one for it. If the picture stays white or is garbled, try `st7789v`.
+- `ili9341` is the right chip for our display, although the board doesn't name it.
 - If red and blue are swapped, remove `bgr`. If the picture is upside down, use `rotate=270`.
+- The files from before are next to them, ending in `.before-display-2026-12-27`.
+- After power-on, the screen is lit but empty for about a minute, until rusty-pi has started.
 
 Sources: [parameters of the driver](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/overlays/README), [text on displays](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/Documentation/fb/fbcon.rst).

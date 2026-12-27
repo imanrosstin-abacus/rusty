@@ -20,7 +20,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
 | Notice being picked up, and a fast temperature drop | Done. The sentence goes to the log until there is a speaker |
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
-| Show on the display when Rusty is awake | Written and tested without the display, which is [not connected yet](../../../design/wiring/display.md) |
+| Show on the display when Rusty is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
 

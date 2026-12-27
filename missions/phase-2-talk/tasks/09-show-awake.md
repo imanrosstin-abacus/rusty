@@ -33,3 +33,6 @@ The voice program tells rusty-pi, and rusty-pi draws. If the voice program dies,
 - Step 1 is done, with a file in place of the display. Not installed on the Pi yet: that would restart the voice program while the user counts mistaken wake-ups.
 - The user has 7 female to female wires, so the light gets its 3.3 V from the breadboard.
 - The user asked whether a voltage drop at the start should block this. It should not: the drops were short, without file errors, and the Pi runs cleanly after the start.
+- **Connected, and it works.** The user saw the eyes, and green during a test signal ("It's green now. Wow."). In a real conversation of 7 answers, rusty-pi drew green from the wake word to the goodbye, 52 s. The answers started as fast as before, after 1.2 s on average.
+- The voltage dropped once, for 4 s, 16 s after power-on. Not since. So the last part of test 3 fails until the PiShop supply is here.
+- Open: test 2, and the user's word that the screen was green during the conversation.
