@@ -47,3 +47,4 @@
 
 **2026-12-27**
 - "Wait wait wait" is trained, on Google Colab: Google gave its free graphics card again at 22:09 on 2026-12-26, and it took 2 hours 6 minutes. Of 200 generated voices each: 76 % heard at 0.4, 3 % false alarms with similar phrases. At 0.25, the limit while Rusty speaks: 84 % of the adult voices and 77 % of the raised ones. That is weaker than "Hey Rusty" (96 %). The user's test decides.
+- Rusty's own voice sets it off only with "wait wait" (0.87), and once in 8 with "Please wait, I am thinking" (0.38). So "wait wait wait" does not count while Rusty says a text with "wait". "Hey Rusty" still does. The story of the test scores 0.00.

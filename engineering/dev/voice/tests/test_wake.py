@@ -73,6 +73,9 @@ def test_rusty_can_say_its_own_name(monkeypatch):
     assert stop("It is warm.").heard((0.9, 0.0))
     assert not stop("Hello! I'm Rusty.").heard((0.9, 0.0))
     assert stop("Hello! I'm Rusty.").heard((0.0, 0.9))
+    assert not stop("Please wait, I'm thinking.").heard((0.0, 0.9))
+    assert stop("Please wait, I'm thinking.").heard((0.9, 0.0))
+    assert not stop("Rusty waits.").heard((0.9, 0.9))
     assert RUSTY.stem == "hey_rusty"
 
 

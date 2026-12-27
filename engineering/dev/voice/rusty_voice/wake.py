@@ -66,12 +66,12 @@ def wake_name() -> str:
 def interruption() -> Callable[[str], WakeWord]:
     """What stops Rusty while it says this text: the wake word, and "wait wait wait".
 
-    "I'm Rusty" in its own voice sounds like "Hey Rusty". So the wake word does not count when Rusty says its name.
+    "I'm Rusty" in its own voice sounds like "Hey Rusty". So a word does not count while Rusty says it itself.
     """
     model = _model(*_wake_models(), *([str(WAIT)] if WAIT.exists() else []))
-    any_word = _best_of(model, WHILE_SPEAKING)
-    without_name = _best_of(model, WHILE_SPEAKING, but_not=RUSTY.stem)
-    return lambda text: without_name if "rusty" in text.lower() else any_word
+    own_words = {"rusty": RUSTY.stem, "wait": WAIT.stem}
+    return lambda text: _best_of(model, WHILE_SPEAKING, but_not=tuple(
+        name for word, name in own_words.items() if word in text.lower()))
 
 
 def wake_word() -> WakeWord:
@@ -82,14 +82,14 @@ def _wake_models() -> list[str]:
     return [str(path) for path in (RUSTY, HIGH) if path.exists()] if RUSTY.exists() else [JARVIS]
 
 
-def _best_of(model, threshold: float, but_not: str | None = None) -> WakeWord:
-    """Listens with all words of the model, except those whose name begins with `but_not`."""
+def _best_of(model, threshold: float, but_not: tuple[str, ...] = ()) -> WakeWord:
+    """Listens with all words of the model, except those whose name begins with one of `but_not`."""
     scores: dict[str, float] = {}
 
     def score(frame: np.ndarray) -> float:
         scores.clear()
         scores.update((name, float(value)) for name, value in model.predict(frame).items()
-                      if but_not is None or not name.startswith(but_not))
+                      if not name.startswith(but_not))
         return max(scores.values(), default=0.0)
 
     return WakeWord(score, model.reset, threshold,
