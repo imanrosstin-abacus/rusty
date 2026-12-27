@@ -1,0 +1,54 @@
+# Phase 2: Talk
+
+**Goal:** you can call Rusty itself, not the Mac, and hold a conversation with it.
+
+**Based on:** [plan, phase 2](../../plan/plan.md#phase-2-talk), [design](../../design/phase-2-talk.md)
+
+## Description
+
+The [voice prototype](../voice-prototype/mission.md) works on the Mac. This mission moves it into Rusty. Tests on the Pi showed on 2026-12-27 that it hears the wake word and interruptions in time when Groq makes the voice. See the [results](../../engineering/qa/pi-voice-speed/README.md).
+
+Tasks 01 to 05 need no new parts, so they come before the microphone and the speaker.
+
+**Not included**
+- Moving. Rusty answers "I can't drive yet" until phase 3.
+- Speaking on its own when something happens, and showing on a display that it listens. Both can follow when talking works.
+- The 4-microphone array. Task 07 shows whether we need it.
+
+## Needed before we start
+
+- The voice prototype. Done, except for its mission test.
+- Before task 06: the USB microphone and the USB speaker, [ordered](../../logistics/ordered.md) at PiShop.ca, which is closed for the holidays.
+- For answers with real sensors: the ESP32 connected to the Pi, [phase 1, task 10](../phase-1-sense/tasks/10-connect-to-pi.md). Without it, Rusty says that it doesn't know.
+- The fan is not needed for this: the highest temperature with this way of talking was 59 °C.
+
+## Task queue
+
+Tasks run one at a time, from top to bottom. This table is the only place that holds a task's status. See the [rules](../README.md#running-the-queue).
+
+| Task | Who | Status |
+| --- | --- | --- |
+| [01 Make listening lighter](tasks/01-lighter-listening.md) | agent | todo |
+| [02 Pack the voice program for the Pi](tasks/02-pack-for-pi.md) | agent | todo |
+| [03 Put the Groq key on the Pi](tasks/03-key-on-pi.md) | user | todo |
+| [04 Keep fixed sentences as sound](tasks/04-fixed-sentences.md) | agent | todo |
+| [05 Hold a conversation with recorded questions](tasks/05-recorded-questions.md) | agent | todo |
+| [06 Connect the microphone and the speaker](tasks/06-connect-sound.md) | user | todo |
+| [07 Measure it in the room](tasks/07-measure.md) | user | todo |
+| [08 Start by itself](tasks/08-starts-by-itself.md) | agent | todo |
+
+## Mission test
+
+Run this on Rusty when every task is done.
+
+**Done when:** Rusty answers when called, holds a conversation of several turns, and uses no tokens while idle.
+
+1. Say "Hey Rusty, is it dark in here?" from 1.5 metres: the answer is right, and starts within 3 seconds.
+2. Ask a second question that only makes sense after the first: Rusty understands it.
+3. Interrupt a long answer with "wait wait wait": Rusty stops and listens.
+4. Turn off the internet and ask something: Rusty says that it has none.
+5. Leave it idle for a day: no requests to Groq, except after a false wake-up, which the log shows.
+
+## Open questions
+
+1. **Free plan of Groq:** its voice allows 100 requests a day, and 3,600 tokens. That is roughly 50 to 100 answers. If that is too few, a paid plan costs about $0.003 an answer. Decide after task 07.

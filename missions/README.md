@@ -12,6 +12,7 @@ Missions are worked on from top to bottom. This table is the only place that hol
 | --- | --- | --- |
 | [Phase 1: Sense](phase-1-sense/mission.md) | Know the conditions around Rusty, and sum them up for a chat agent | blocked |
 | [Voice prototype](voice-prototype/mission.md) | Talk to Rusty on the Mac, with answers from its real sensors | in progress |
+| [Phase 2: Talk](phase-2-talk/mission.md) | Talk to Rusty itself, not to the Mac | planning |
 
 ## Structure
 

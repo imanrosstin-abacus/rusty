@@ -9,7 +9,7 @@ engineering/qa/pi-voice-speed/speed-test.sh           # also copies it to the Pi
 
 `speed-test.sh speaking` is the second test: does the Pi hear "Hey Rusty" and "wait wait wait" in time while it speaks with Groq's voice? It computes what a microphone would hear in a room. The first time, Groq makes the story in Rusty's voice.
 
-Both tests need no microphone or loudspeaker. On the Pi, they have no internet. rusty-pi keeps running. The test ends early at 78 °C, or when less than 80 MB of memory is free. Each run on the Pi needs Iman's own yes.
+Both tests need no microphone or loudspeaker. On the Pi, they have no internet. rusty-pi keeps running. The test ends early at 78 °C, or when less than 80 MB of memory is free. Iman said on 2026-12-27 that tests on the Pi need no question first.
 
 ## Results, 2026-12-27
 
@@ -35,4 +35,20 @@ Pi 3B, rusty-pi running, no fan. Whether the lid was on is not noted. The Mac is
 
 - **Hearing "Hey Rusty" on the Pi works.**
 - **Piper on this Pi is too slow**, also for long answers: speech takes longer to prepare than to say, so it would have gaps.
-- Interrupting takes about 62 of every 80 ms by itself. Next to Piper it falls behind. Without Piper it should keep up, but that is not measured yet.
+- Interrupting takes about 62 of every 80 ms by itself, so next to Piper it falls behind. The second test shows that it keeps up without Piper.
+
+## Results of the second test, 2026-12-27: Rusty speaks with Groq's voice
+
+A story of 36 s in the voice "autumn", in a computed room. Four computer voices say "Hey Rusty" and "Wait, wait, wait", as loud as Rusty.
+
+| | Pi | Mac |
+| --- | --- | --- |
+| **Interruptions heard** | **8 of 8** | 8 of 8 |
+| When it stops | 0.02 to 0.38 s before the end of the clip | 0.13 to 0.58 s before |
+| Stopped without a reason | never, highest score 0.00 when nobody speaks | the same |
+| How late it listens | usually 0.09 s, at most 0.74 s | usually 0.01 s, at most 0.04 s |
+| Work | 89 % of one core | 10 % |
+
+- Highest temperature 59.1 °C. At least 347 MB of memory stayed free. No low voltage.
+- **Groq makes the voice, and the Pi listens: that works.** One core has little room left for playing the sound at the same time, which is not tested yet.
+- Real voices, a real room and the USB microphone are harder than this test.
