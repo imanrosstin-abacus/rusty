@@ -24,7 +24,7 @@ GeeekPi 5 V 3.6 A supply with its USB-C to micro USB adapter. The Pi has heat si
 
 No new voltage drops in any load test, and no SD card errors. So power is a problem only at startup, and heat is a second problem: the Pi slows down from 80 °C, which also sets the flags. Not passed yet.
 
-![Temperature during the three load tests](phase-0-temperature.png)
+Method, chart and readings: [load tests on the Pi](../engineering/qa/pi-load-tests/README.md).
 
 ## Calculations
 
@@ -56,7 +56,7 @@ We replace both parts at once. That fixes the Pi soonest, but we won't learn whi
 
 ## Tests
 
-1. After a restart, `vcgencmd get_throttled` still returns `0x0` after 24 hours, including the [load test](../engineering/qa/qa.md#load-test-on-the-pi): 1 minute of full load on 4 cores, 30 seconds of rest, then 10 minutes of 5 seconds on, 5 seconds off. Changed on 2026-12-26 from 10 minutes of full load without a break, which Rusty will hardly ever ask of the Pi.
+1. After a restart, `vcgencmd get_throttled` still returns `0x0` after 24 hours, including the [load test](../engineering/qa/pi-load-tests/README.md): 1 minute of full load on 4 cores, 30 seconds of rest, then 10 minutes of 5 seconds on, 5 seconds off. Changed on 2026-12-26 from 10 minutes of full load without a break, which Rusty will hardly ever ask of the Pi.
 2. `dmesg | grep EXT4-fs` shows no errors.
 3. `engineering/deploy/deploy.sh` succeeds, and `/health` answers after a restart.
 

@@ -30,15 +30,15 @@ engineering/deploy/deploy.sh --local
 
 Expect `"status":"ok"` and the version you deployed.
 
-## Load test on the Pi
+## Load tests on the Pi
 
-From the project root. It takes about 13 minutes, heats the Pi, and stops early on low voltage, an SD card error or 84 °C:
+Checks voltage, speed and temperature while the Pi works hard. It takes about 13 minutes:
 
 ```bash
-engineering/qa/pi-load-test.sh
+engineering/qa/pi-load-tests/load-test.sh
 ```
 
-It passes if it runs to the end with `live_flags_seen=0x0`: no low voltage and no slowdown. The results so far are in the [phase 0 design](../../design/phase-0-healthy-pi.md).
+The method and all results are in [load tests on the Pi](pi-load-tests/README.md). Last result, 2026-12-26: a narrow fail because of heat.
 
 ## Deploy pipeline test results
 
