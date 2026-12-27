@@ -57,7 +57,7 @@ wall ─ 12.6 V charger ─ socket ─ 3 A fuse ─ switch pressed by Rusty ─ 
 
 ### Sketch
 
-![Contacts on Rusty and on the station](charging_station/contact-sketch.png)
+![Contacts on Rusty and on the station](mechanical/charging/contact-sketch.png)
 
 A first idea, drawn on the hornless body. The positions are not tested, and the marker's pattern is a placeholder.
 
@@ -68,7 +68,7 @@ A first idea, drawn on the hornless body. The positions are not tested, and the 
 
 ### Proposal for the contacts on Rusty
 
-Not decided yet: [how the contacts could be built into both bodies](charging_station/contacts-on-rusty/README.md), with a picture.
+Not decided yet: [how the contacts could be built into both bodies](mechanical/charging/contacts-on-rusty/README.md), with a picture.
 
 ## Finding the station
 
@@ -86,7 +86,7 @@ Rusty goes to charge when asked ("go charge"), or by itself at 30%. It does not 
 - Two raised pads at the front with flat contacts, as in the [sketch](#sketch). The front is the first choice, because the camera looks forward. Check that the pads don't block the drop sensors or the screws behind them.
 - The cable socket stays where the models have it, high at the back, clear of the station.
 - A way for two wires to the battery module, and room for a fuse holder and the diode, which gets warm (about 0.9 W).
-- **Decide this before printing.** The [body](chassis_3d_model/README.md) has no place for contacts yet.
+- **Decide this before printing.** The [body](mechanical/bodies/README.md) has no place for contacts yet.
 
 ## Safety
 

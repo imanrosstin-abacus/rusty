@@ -141,6 +141,8 @@ A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi)
 
 ## Chassis
 
+The models, screws, cooling and printing are in the [mechanical design](mechanical/README.md).
+
 - 3D-printed in PETG, about 18 × 18 cm, two decks. **Fits a common 22 cm printer bed in one piece.**
 - Battery low and between the driven wheels, so that about 70% of the weight is on them. Less means less grip.
 - Lidar on top with a free view all around.

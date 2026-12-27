@@ -1,6 +1,6 @@
 # Proposal: metal contacts on Rusty
 
-**Status: proposal, not decided.** The user asked on 2026-12-26 to save it here and will decide later. The plan and the [body models](../../chassis_3d_model/README.md) are unchanged. It is one way to give the body the contacts that [phase 7](../../phase-7-charge-itself.md) needs.
+**Status: proposal, not decided.** The user asked on 2026-12-26 to save it here and will decide later. The plan and the [body models](../../bodies/README.md) are unchanged. It is one way to give the body the contacts that [phase 7](../../../phase-7-charge-itself.md) needs.
 
 ![Contacts on both bodies](contacts-on-rusty.png)
 
@@ -17,8 +17,8 @@ No parts bump into each other on either body, the shell lifts off, and the drop 
 1. Build the design files with the contacts:
 
    ```
-   design/chassis_3d_model/source/build.sh horned design/chassis_3d_model/horned/project contacts
-   design/chassis_3d_model/source/build.sh hornless design/chassis_3d_model/hornless/project contacts
+   design/mechanical/bodies/source/build.sh horned design/mechanical/bodies/horned/project contacts
+   design/mechanical/bodies/source/build.sh hornless design/mechanical/bodies/hornless/project contacts
    ```
 
 2. Add mounts for the fuse holder and the diode. Measure the fuse holder first: its size is a guess. Keep the warm diode away from printed parts.

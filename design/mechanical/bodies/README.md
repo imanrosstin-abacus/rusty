@@ -1,0 +1,26 @@
+# Body models
+
+Two looks on the same chassis. Everything inside, the wheels and the face are identical, so either body fits the same parts.
+
+| | [Horned](horned/) | [Hornless](hornless/) |
+| --- | --- | --- |
+| Picture | ![Horned](horned/horned.png) | ![Hornless](hornless/hornless.png) |
+| 3D model | [Open](https://claude.ai/artifact/DKKEKtpFcTTuLdCnmfS3WH) | [Open](https://claude.ai/artifact/YPQX5z1Kpoec8fjwXbZvqY) |
+| Microphone | In the ear at the foot of a horn | Flat in the right ear pod |
+| Rear | Devil tail | Ducktail spoiler over the air vents |
+| Widest part | The horns, 19 cm | The body, 18 cm |
+
+The model links are private to their owner.
+
+Back to the [mechanical design](../README.md): screws, cooling, charging, printing and what to measure first.
+
+## Files
+
+- `horned/project`, `hornless/project`: the design files. They are in Partdown, the format of the 3D model page.
+- `source`: the scripts that write them. Change the scripts, not the design files. They need Python with numpy and scipy:
+
+```
+source/build.sh hornless hornless/project
+```
+
+The scripts write the parts and the assembly. The tests, saved views and drive simulation in `project` are edited by hand.

@@ -13,6 +13,8 @@ One design doc per phase of the [plan](../plan/plan.md). Each lists the specs, t
 | [6. Remember people](phase-6-remember-people.md) | Privacy | Ask first, keep face data at home |
 | [7. Charge itself](phase-7-charge-itself.md) | Enough power without a cable, and parking precisely | A station with metal contacts, found by camera |
 
+The body and everything that holds it together are in the [mechanical design](mechanical/README.md).
+
 ## Whole-system numbers
 
 Run `python3 design/calculations.py` from the project root to get every number again. Inputs marked ASSUMED there are estimates: replace them with measurements as parts arrive.
