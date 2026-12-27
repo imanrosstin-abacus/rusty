@@ -1,8 +1,9 @@
 # rusty-pi
 
-A FastAPI server that runs on Rusty's Raspberry Pi 3. It has two jobs:
+A FastAPI server that runs on Rusty's Raspberry Pi 3. It has three jobs:
 - Provide telemetry to the development machine in real time.
 - Tell the [voice program](../voice/README.md) what Rusty senses. That program runs next to it, and calls Groq to understand, answer and speak.
+- Draw the display.
 
 ## Tech stack
 
@@ -19,6 +20,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
 | Notice being picked up, and a fast temperature drop | Done. The sentence goes to the log until there is a speaker |
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
+| Show on the display when Rusty is awake | Written and tested without the display, which is [not connected yet](../../../design/wiring/display.md) |
 | Control page for driving, with a PIN | Planned |
 | Profiles, with conversations logged per profile | Planned |
 
@@ -29,10 +31,12 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 `GET /health` returns:
 
 ```json
-{"status": "ok", "service": "rusty-pi", "version": "20261224-001707", "uptime_seconds": 5.1, "esp32": "connected", "storage": "ok"}
+{"status": "ok", "service": "rusty-pi", "version": "20261224-001707", "uptime_seconds": 5.1, "esp32": "connected", "display": "connected", "storage": "ok"}
 ```
 
-`version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
+`version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `display` is one of the first three. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
+
+`PUT /talking` with `{"awake": true}` turns the background of the display green, and `false` turns it dark blue. The voice program repeats `true` every 3 seconds, because it is forgotten after 10.
 
 `GET /surroundings` returns the summary that the chat agent will get with every message:
 
@@ -92,6 +96,7 @@ Environment variables:
 | --- | --- |
 | `ESP32_PORT` | The ESP32's serial port, or a pattern such as `/dev/ttyUSB*`. Without it, there are no readings. `compose.yaml` sets it to the USB ports of the Pi |
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
+| `DISPLAY_DEVICE` | The display, or a pattern such as `/dev/fb*`. Without it, nothing is drawn. Monitors are never used |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
 | `DARK_ABOVE` | The light value above which it is `dark`. 2500 until it is [calibrated](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
 | `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
@@ -103,6 +108,7 @@ Environment variables:
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
+- `app/display.py`: draws the display. The background shows whether Rusty is awake
 - `app/events.py`: notices events, and chooses a sentence. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32

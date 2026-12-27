@@ -1,4 +1,4 @@
-"""Rusty-PI server: health, and the readings of the ESP32's sensors."""
+"""Rusty-PI server: health, the readings of the ESP32's sensors, and the display."""
 
 from __future__ import annotations
 
@@ -14,8 +14,9 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import AwareDatetime
+from pydantic import AwareDatetime, BaseModel
 
+from .display import Awake, Display
 from .events import Events
 from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
@@ -29,6 +30,11 @@ MAX_READINGS = 10_000
 logging.basicConfig(format="%(levelname)s: %(name)s: %(message)s")
 logging.getLogger("rusty").setLevel(os.getenv("LOG_LEVEL", "INFO").upper())
 log = logging.getLogger("rusty")
+
+
+class Talking(BaseModel):
+    awake: bool
+
 
 Sensor = Enum("Sensor", {name: name for name in SENSORS}, type=str)
 
@@ -71,11 +77,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
     app.state.surroundings = surroundings
+    awake, screens = Awake(), os.getenv("DISPLAY_DEVICE", "")
+    display = Display(screens, awake) if screens else None
+    app.state.awake, app.state.display = awake, display
     store.start()
     surroundings.load()
     if reader:
         reader.start()
+    if display:
+        display.start()
     yield
+    if display:
+        display.stop()
     if reader:
         reader.stop()
     store.stop()
@@ -92,6 +105,12 @@ def esp32_state() -> str:
     return "connected" if app.state.reader.connected else "disconnected"
 
 
+def display_state() -> str:
+    if app.state.display is None:
+        return "not set up"
+    return "connected" if app.state.display.connected else "disconnected"
+
+
 @app.get("/health")
 async def health() -> dict:
     return {
@@ -100,8 +119,15 @@ async def health() -> dict:
         "version": VERSION,
         "uptime_seconds": round(time.monotonic() - STARTED, 1),
         "esp32": esp32_state(),
+        "display": display_state(),
         "storage": "ok" if app.state.store.working else "failing",
     }
+
+
+@app.put("/talking", status_code=204, response_model=None)
+async def talking(now: Talking) -> None:
+    """The voice program tells when it wakes up, repeats it while it is awake, and tells when it stops."""
+    app.state.awake.set(now.awake)
 
 
 @app.get("/surroundings")

@@ -12,7 +12,7 @@ Tasks 01 to 05 need no new parts, so they come before the microphone and the spe
 
 **Not included**
 - Moving. Rusty answers "I can't drive yet" until phase 3.
-- Speaking on its own when something happens, and showing on a display that it listens. Both can follow when talking works.
+- Speaking on its own when something happens. It can follow when talking works.
 - The 4-microphone array. Task 07 shows whether we need it.
 
 ## Needed before we start
@@ -36,6 +36,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [06 Connect the microphone and the speaker](tasks/06-connect-sound.md) | user | todo |
 | [07 Measure it in the room](tasks/07-measure.md) | user | todo |
 | [08 Start by itself](tasks/08-starts-by-itself.md) | agent | todo |
+| [09 Show on the display when Rusty is awake](tasks/09-show-awake.md) | user | todo |
 
 ## Mission test
 

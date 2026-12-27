@@ -16,6 +16,7 @@ from collections.abc import Callable
 import numpy as np
 
 from . import fixed
+from .awake import Awake
 from .brain import Brain
 from .echo import EchoCanceller
 from .groq import Groq, GroqError, read_key
@@ -158,11 +159,13 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
             lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
             lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text), echo),
             show=show)
+        awake = Awake()
         print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
         while word.wait(microphone.frames()):
             chime(wait=False)  # a question in the same breath is still heard
             print("(listening)", flush=True)
-            log.info("conversation ended: %s", conversation.hold())
+            with awake:
+                log.info("conversation ended: %s", conversation.hold())
             chime(low=True)
             microphone.clear()
             print("(idle)", flush=True)
