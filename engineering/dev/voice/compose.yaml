@@ -19,6 +19,7 @@ services:
     device_cgroup_rules: ["c 116:* rmw"] # sound devices
     oom_score_adj: 500 # if memory runs out, rusty-pi stays
     environment:
+      RUSTY_VOLUME: ${RUSTY_VOLUME:-40} # percent
       TZ: America/Toronto # for the times in answers
     healthcheck:
       test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/alive') > 120)"]

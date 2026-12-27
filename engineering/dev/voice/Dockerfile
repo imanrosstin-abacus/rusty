@@ -22,7 +22,7 @@ ADD --chmod=644 --checksum=sha256:a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea338
 
 FROM python:3.12-slim
 # The only step that is emulated when building for the Pi. It takes about a minute
-RUN apt-get update && apt-get install -y --no-install-recommends libportaudio2 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends libportaudio2 alsa-utils && rm -rf /var/lib/apt/lists/*
 # It writes only to /tmp and /data
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/deps HOME=/tmp RUSTY_USAGE=/data/usage.json RUSTY_KEY_FILE=/key/env
 WORKDIR /srv

@@ -6,11 +6,17 @@ the tone and the voice play at the same time.
 
 from __future__ import annotations
 
+import logging
+import os
 import re
+import subprocess
 from pathlib import Path
+
+log = logging.getLogger("rusty.sound")
 
 CARDS = Path("/proc/asound")
 CONFIG = Path.home() / ".asoundrc"
+VOLUME = os.getenv("RUSTY_VOLUME", "40")  # percent
 
 
 def cards(folder: Path = CARDS) -> list[tuple[str, bool, bool, bool]]:
@@ -43,6 +49,17 @@ def config(microphone: str | None, speaker: str | None) -> str:
     if microphone:
         sides.append(f'  capture.pcm "plughw:CARD={microphone}"')
     return "pcm.!default {\n  type asym\n" + "\n".join(sides) + "\n}\n"
+
+
+def set_levels(microphone: str, speaker: str) -> None:
+    """A new device can start silent. Its microphone must not be played on its own headphones."""
+    wanted = [(speaker, name, f"{VOLUME}%", "unmute") for name in ("Speaker", "Headphone", "PCM")]
+    wanted.append((microphone, "Mic", "0%", "mute"))
+    for card, name, level, switch in wanted:
+        done = subprocess.run(["amixer", "-q", "-c", card, "sset", name, "playback", level, switch],
+                              capture_output=True, text=True)
+        if not done.returncode:  # most devices have only one of these
+            log.info("%s of %s: %s", name, card, level)
 
 
 def use_best() -> tuple[str | None, str | None]:

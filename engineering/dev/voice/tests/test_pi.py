@@ -1,11 +1,12 @@
 """What only the Pi uses: choosing the sound devices, fixed sentences, and waiting for what is missing."""
 
 import logging
+import subprocess
 
 import numpy as np
 import pytest
 
-from rusty_voice import fixed, service
+from rusty_voice import fixed, service, sound
 from rusty_voice.groq import Groq, as_wav
 from rusty_voice.microphone import MicrophoneError
 from rusty_voice.sound import cards, choose, config
@@ -41,19 +42,34 @@ def test_usb_devices_win(proc):
     assert text.count("{") == text.count("}")
 
 
+def test_levels(monkeypatch, caplog):
+    caplog.set_level(logging.INFO)
+    asked = []
+
+    def run(command, **_):
+        asked.append(command[3:])
+        return subprocess.CompletedProcess(command, "PCM" in command or "Headphone" in command)
+
+    monkeypatch.setattr(sound.subprocess, "run", run)
+    sound.set_levels("Microphone", "Microphone")
+    assert ["Microphone", "sset", "Speaker", "playback", "40%", "unmute"] in asked
+    assert ["Microphone", "sset", "Mic", "playback", "0%", "mute"] in asked
+    assert "Speaker of Microphone: 40%" in caplog.text and "PCM" not in caplog.text
+
+
 def test_without_usb_devices(tmp_path):
     assert choose([HDMI, HEADPHONES]) == (None, "Headphones")
     assert choose(cards(tmp_path)) == (None, None)
 
 
 def test_fixed_sentences_come_from_files(tmp_path, caplog):
-    sound = np.arange(100, dtype=np.int16)
-    fixed.path(fixed.NO_INTERNET, tmp_path).write_bytes(as_wav(sound, 24_000))
+    samples = np.arange(100, dtype=np.int16)
+    fixed.path(fixed.NO_INTERNET, tmp_path).write_bytes(as_wav(samples, 24_000))
     asked = []
     speak = with_fixed(lambda text: asked.append(text) or [], tmp_path)
     assert "have no sound yet" in caplog.text
-    [(samples, rate)] = speak(fixed.NO_INTERNET)
-    assert rate == 24_000 and np.allclose(samples * 32768, sound) and not asked
+    [(spoken, rate)] = speak(fixed.NO_INTERNET)
+    assert rate == 24_000 and np.allclose(spoken * 32768, samples) and not asked
     speak("Something else.")
     assert asked == ["Something else."]
 

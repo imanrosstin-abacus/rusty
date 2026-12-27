@@ -54,6 +54,7 @@ def talk(alive: Alive) -> None:
         raise MicrophoneError(f"microphone: {microphone or 'missing'}, loudspeaker: {speaker or 'missing'}")
     groq = Groq(read_key(), usage=Usage())
     log.info("microphone: %s, loudspeaker: %s", microphone, speaker)
+    sound.set_levels(microphone, speaker)
     run(groq, voice(groq), alive=alive)
 
 
