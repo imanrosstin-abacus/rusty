@@ -44,7 +44,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [09 Detect events](tasks/09-events.md) | agent | done |
 | [10 Connect the ESP32 to Rusty](tasks/10-connect-to-pi.md) | agent | in progress |
 | [12 Test vision on the Pi](tasks/12-vision-test.md) | agent, photos by the user | todo |
-| [11 Calibrate temperature and light](tasks/11-calibrate.md) | user | todo |
+| [11 Calibrate temperature and light](tasks/11-calibrate.md) | user | done |
 
 ## Mission test
 
