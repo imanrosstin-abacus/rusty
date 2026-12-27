@@ -14,8 +14,8 @@ The voice program on the Pi needs the key. It never goes through the chat, the p
 
 ## Done when
 
-- [ ] The Pi has the key in a file that only its owner can read
-- [ ] No key is in git, and a commit with a key is refused
+- [x] The Pi has the key in a file that only its owner can read
+- [x] No key is in git, and a commit with a key is refused
 
 ## Test
 
@@ -25,4 +25,8 @@ The voice program on the Pi needs the key. It never goes through the chat, the p
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- The user asked the agent to bring the key to the Pi, to keep it out of GitHub, and to make it easy to replace.
+- Tests 1 to 3: pass. Groq accepts the key from the Pi, only `iman` can read the file, and there is no key in the files or in the history. Every commit on the Mac is checked now.
+- A review found that the first version of the check missed a key in a very large commit and in binary files, and that a wrong new key replaced the old one before Groq had checked it. Both are fixed and tested with invented keys.
+- The key was never opened or shown.
