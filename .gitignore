@@ -25,3 +25,6 @@ __pycache__/
 
 # ESP32 build output
 .pio/
+
+# Packed for a test on the Pi
+engineering/qa/pi-voice-speed/build/

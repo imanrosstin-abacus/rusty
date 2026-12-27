@@ -44,3 +44,6 @@
 - Open: "Wait wait wait". A child at 4 meters is not heard over Rusty's voice. That is worth testing again with the microphone Rusty will use, since the Mac's own is made for someone sitting in front of it.
 - Google refused the free graphics card again at 15:32. Without one, its free computer makes 0.8 voices per second, about 38 hours for all 110,000. Kaggle is the free alternative, and the notebook now saves its result there too. Not tried yet.
 - On Kaggle, a new account must wait a few hours before it can run anything. The first run made all 110,000 voices, and then Kaggle canceled it after 1 hour 57 minutes ("Canceled by backend", exit code 137), without a reason. Nothing of a canceled run is kept. So `training/kaggle.py` now makes two runs of it: the first only makes the voices and saves them, the second trains.
+
+**2026-12-27**
+- "Wait wait wait" is trained, on Google Colab: Google gave its free graphics card again at 22:09 on 2026-12-26, and it took 2 hours 6 minutes. Of 200 generated voices each: 76 % heard at 0.4, 3 % false alarms with similar phrases. At 0.25, the limit while Rusty speaks: 84 % of the adult voices and 77 % of the raised ones. That is weaker than "Hey Rusty" (96 %). The user's test decides.
