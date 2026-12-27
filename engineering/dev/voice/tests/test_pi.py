@@ -12,34 +12,34 @@ from rusty_voice.microphone import MicrophoneError
 from rusty_voice.sound import cards, choose, config
 from rusty_voice.speech import with_fixed
 
-# As the Pi shows them, with a microphone and a loudspeaker on USB
-CARDS = """\
- 0 [Headphones     ]: bcm2835_headpho - bcm2835 Headphones
-                      bcm2835 Headphones
- 1 [vc4hdmi        ]: vc4-hdmi - vc4-hdmi
-                      vc4-hdmi
- 2 [Device         ]: USB-Audio - USB PnP Sound Device
-                      C-Media USB PnP Sound Device at usb-3f980000.usb-1.2, full speed
- 3 [UACDemoV10     ]: USB-Audio - UACDemoV1.0
-                      Jieli Technology UACDemoV1.0 at usb-3f980000.usb-1.3, full speed
-"""
 HEADPHONES, HDMI = ("Headphones", False, False, True), ("vc4hdmi", False, False, True)
 
 
 @pytest.fixture
-def proc(tmp_path):
-    (tmp_path / "cards").write_text(CARDS)
-    for name in ("card0/pcm0p", "card1/pcm0p", "card2/pcm0c", "card3/pcm0p"):
-        (tmp_path / name).mkdir(parents=True)
-    return tmp_path
+def devices(tmp_path):
+    """As on the Pi, with a microphone and a loudspeaker on USB. The cards are links to where the hardware is."""
+    folder = tmp_path / "class" / "sound"
+    folder.mkdir(parents=True)
+    for number, (name, bus) in enumerate((("vc4hdmi", "soc"), ("Headphones", "soc"), ("Device", "usb1"), ("UACDemoV10", "usb1"))):
+        real = tmp_path / "devices" / bus / "sound" / f"card{number}"
+        real.mkdir(parents=True)
+        (real / "id").write_text(f"{name}\n")
+        (folder / f"card{number}").symlink_to(real)
+    for name in ("pcmC0D0p", "pcmC1D0p", "pcmC2D0c", "pcmC3D0p", "controlC2", "timer"):
+        (folder / name).touch()
+    return folder
 
 
-def test_usb_devices_win(proc):
-    assert cards(proc)[0] == HEADPHONES and cards(proc)[2] == ("Device", True, True, False)
-    assert choose(cards(proc)) == ("Device", "UACDemoV10")
+def test_usb_devices_win(devices):
+    assert cards(devices) == [HDMI, HEADPHONES, ("Device", True, True, False), ("UACDemoV10", True, False, True)]
+    assert choose(cards(devices)) == ("Device", "UACDemoV10")
     text = config("Device", "UACDemoV10")
     assert 'capture.pcm "plughw:CARD=Device"' in text and "hw:CARD=UACDemoV10" in text
     assert text.count("{") == text.count("}")
+
+
+def test_one_device_for_both():
+    assert choose([HDMI, HEADPHONES, ("Microphone", True, True, True)]) == ("Microphone", "Microphone")
 
 
 def test_levels(monkeypatch, caplog):

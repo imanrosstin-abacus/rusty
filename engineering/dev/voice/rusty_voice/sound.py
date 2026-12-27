@@ -8,23 +8,24 @@ from __future__ import annotations
 
 import logging
 import os
-import re
 import subprocess
 from pathlib import Path
 
 log = logging.getLogger("rusty.sound")
 
-CARDS = Path("/proc/asound")
+CARDS = Path("/sys/class/sound")  # Docker hides /proc/asound from containers
 CONFIG = Path.home() / ".asoundrc"
 VOLUME = os.getenv("RUSTY_VOLUME", "40")  # percent
 
 
 def cards(folder: Path = CARDS) -> list[tuple[str, bool, bool, bool]]:
     """Name, whether it is a USB device, whether it records, and whether it plays."""
-    file = folder / "cards"
-    found = re.findall(r"^\s*(\d+) \[(\S+)\s*\]: (\S+)", file.read_text(), re.M) if file.exists() else []
-    return [(name, kind == "USB-Audio", any(folder.glob(f"card{number}/pcm*c")), any(folder.glob(f"card{number}/pcm*p")))
-            for number, name, kind in found]
+    found = []
+    for card in sorted(folder.glob("card[0-9]*")):
+        number = card.name.removeprefix("card")
+        found.append(((card / "id").read_text().strip(), "/usb" in str(card.resolve()),
+                      any(folder.glob(f"pcmC{number}D*c")), any(folder.glob(f"pcmC{number}D*p"))))
+    return found
 
 
 def choose(found: list[tuple[str, bool, bool, bool]]) -> tuple[str | None, str | None]:
