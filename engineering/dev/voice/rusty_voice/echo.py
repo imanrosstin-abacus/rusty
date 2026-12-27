@@ -119,6 +119,7 @@ class EchoCanceller:
         self._filter = Filter()
         self._stretch = self._next = None
         self._delay: int | None = None
+        self._maybe: int | None = None  # found once. Noise gives another delay each time, so it must be found twice
         self._recent: deque[np.ndarray] = deque(maxlen=round(LISTEN_S * RATE / FRAME))
         self._until_search = 0
         self.loud = self.left = 0.0  # energy of the microphone before and after
@@ -130,7 +131,7 @@ class EchoCanceller:
     def clean(self, frame: np.ndarray, position: int, microphone_started: float) -> np.ndarray:
         if self._stretch != self._played.stretch:
             self._stretch, self._delay = self._played.stretch, None
-            self._next = None
+            self._next = self._maybe = None
         if position != self._next:
             self._recent.clear()
             self._filter.pause()
@@ -160,7 +161,7 @@ class EchoCanceller:
         heard = np.concatenate(self._recent)
         # Both count from their own start. The rest is the time in the buffers and in the air, up to 1.5 s
         guess = int((self._played.started - microphone_started) * RATE)
-        first, most = guess - RATE // 4, guess + 3 * RATE // 2
+        first, most = guess - RATE // 20, guess + 3 * RATE // 2
         start = end - len(heard)
         played = self._played.get(start - most, end - first)
         if not played.any():
@@ -172,9 +173,14 @@ class EchoCanceller:
         fit = np.abs(irfft(cross / (np.abs(cross) + 1e-12), size)[:most - first + 1])
         best = int(fit.argmax())
         if fit[best] < CLEAR * np.sqrt(np.mean(fit ** 2)):
+            self._maybe = None
             return  # for example because the sound is off
         delay = most - best
         if self._delay is not None and abs(delay - self._delay) < EARLY:
+            return
+        if self._maybe is None or abs(delay - self._maybe) >= EARLY:
+            self._maybe = delay
+            self._until_search = AGAIN_S * RATE
             return
         log.info("the echo comes after %.0f ms", (delay - guess) / RATE * 1000)
         self._delay = delay
