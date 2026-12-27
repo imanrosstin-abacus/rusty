@@ -1,4 +1,4 @@
-"""Measures on this computer how fast the parts of the voice program are, and how warm it gets.
+"""Measures on this computer how fast the parts of the voice program are, and how warm it gets, and how much memory they take.
 
 It needs no microphone, loudspeaker or internet. speed-test.sh runs it on Rusty.
 """
@@ -20,6 +20,7 @@ from rusty_voice.wake import interruption, wake_word
 TEN_WORDS = "It is warm and quiet here, and nobody moved today."
 STOP_C = 78  # the Pi slows itself down from 80 °C
 COOL_C = 60  # each heavy part starts below this
+STOP_MB = 80  # less free memory than this could harm rusty-pi
 HEAT = Path("/sys/class/thermal/thermal_zone0/temp")
 
 
@@ -27,10 +28,22 @@ def temperature() -> float:
     return int(HEAT.read_text()) / 1000 if HEAT.exists() else 0.0
 
 
-def watch_heat() -> None:
-    while (now := temperature()) < STOP_C:
-        time.sleep(0.5)
-    print(f"STOPPED: {now:.1f} °C", flush=True)
+def megabytes(file: str, name: str) -> float:
+    """One value from a file of Linux, such as MemAvailable. Not a number where that file is missing, as on a Mac."""
+    if not Path(file).exists():
+        return float("nan")
+    return next(int(line.split()[1]) / 1024 for line in Path(file).read_text().splitlines() if line.startswith(name))
+
+
+def free() -> float:
+    return megabytes("/proc/meminfo", "MemAvailable:")
+
+
+def watch() -> None:
+    """Ends the test before the Pi gets too hot or runs out of memory."""
+    while not (temperature() >= STOP_C or free() < STOP_MB):
+        time.sleep(0.2)
+    print(f"STOPPED: {temperature():.1f} °C, {free():.0f} MB free", flush=True)
     os._exit(1)
 
 
@@ -41,7 +54,8 @@ def cool_down() -> None:
 
 
 def show(name: str, value: str) -> None:
-    print(f"{name:<42} {value:<38} {temperature():.1f} °C", flush=True)
+    print(f"{name:<42} {value:<38} {temperature():.1f} °C, "
+          f"uses {megabytes('/proc/self/status', 'VmRSS:'):.0f} MB, {free():.0f} MB free", flush=True)
 
 
 def per_frame(name: str, work: Callable[[np.ndarray], object], frames: list[np.ndarray]) -> None:
@@ -70,7 +84,7 @@ def listen(seconds: float, work: Callable[[np.ndarray], object], frames: list[np
 
 
 def main() -> None:
-    threading.Thread(target=watch_heat, daemon=True).start()
+    threading.Thread(target=watch, daemon=True).start()
     show("Start", "")
     started = time.perf_counter()
     synthesize = piper()
@@ -84,7 +98,11 @@ def main() -> None:
 
     noise = (np.random.default_rng(0).normal(size=100 * FRAME) * 300).astype(np.int16)
     frames = list(noise.reshape(-1, FRAME))
-    wake, stop_word, is_speech = wake_word(), interruption()(STORY), speech_detector()
+    wake = wake_word()
+    show("Wake word loaded", "")
+    stop_word = interruption()(STORY)
+    show("Words that interrupt loaded", "")
+    is_speech = speech_detector()
     for model in (wake, stop_word):
         model.heard(frames[0])
     per_frame("Wake word", wake.heard, frames)
