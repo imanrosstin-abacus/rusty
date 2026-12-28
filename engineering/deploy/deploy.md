@@ -102,6 +102,7 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 ## Files
 
 - `install-docker.sh`: runs on Rusty, once per fresh OS
+- `gentle-start.sh`: runs on Rusty, once. Half speed for the first 3 minutes, and no desktop or first-time setup. `off` undoes it
 - `deploy-esp32.sh`: runs on the development machine, for the ESP32
 - `deploy.sh`: runs on the development machine
 - `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it

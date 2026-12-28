@@ -44,7 +44,7 @@ Method, chart and readings: [load tests on the Pi](../engineering/qa/pi-load-tes
 
 ## Design
 
-- 64-bit Raspberry Pi OS Lite, SSH with keys only, Docker with the compose plugin.
+- 64-bit Raspberry Pi OS, SSH with keys only, Docker with the compose plugin. The Lite version was planned, but the card has the version with a desktop (found 2026-12-27). It costs about 77 MB of memory and can be switched off, so there is no need to install again. A new card should get Lite.
 - Batch SQLite writes, and keep Docker logs limited to 10 MB (already set in `compose.yaml`).
 - rusty-pi reports undervoltage and temperature as telemetry, so that we notice a problem early.
 
