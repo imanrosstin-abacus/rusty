@@ -2,7 +2,7 @@
 
 The program for Rusty's ESP32. It reads the sensors and sends the readings over USB to [rusty-pi](../rusti-pi/README.md), which works out what they mean. It also turns the two wheels, as rusty-pi tells it. See the designs of [phase 1](../../../design/phase-1-sense.md) and [phase 3](../../../design/phase-3-drive.md).
 
-**Status:** firmware 0.4.0 also follows driving commands. It is not on Rusty yet: Rusty has 0.3.0, which reads the four sensors.
+**Status:** firmware 0.4.0 also follows driving commands. It passed its tests on the spare board. It is not on Rusty yet: Rusty has 0.3.0, which reads the four sensors.
 
 ## Deploy
 

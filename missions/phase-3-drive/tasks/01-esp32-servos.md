@@ -15,7 +15,7 @@ The firmware gets commands from the Pi over the same USB cable that carries the 
 
 ## Done when
 
-- [ ] The ESP32 follows commands, and stops by itself without them
+- [x] The ESP32 follows commands, and stops by itself without them
 
 ## Test
 
@@ -30,4 +30,6 @@ The firmware gets commands from the Pi over the same USB cable that carries the 
 - The user said yes to the start.
 - Steps 1 to 4 are written, as firmware 0.4.0. It compiles without warnings and uses 24 % of the program memory. The test of the command line passes.
 - A timer of the chip stops the wheels, not the main program, so that they stop even if the program hangs.
-- Next: the tests, on the user's spare ESP32 at the Mac. The one on Rusty stays where it is.
+- **All tests pass on the user's spare ESP32**, connected to the Mac with nothing on its pins: 113 changes of speed in a minute without a mistake, and a stop 211 ms after the last command. Broken lines and too large numbers stop the wheels. Run them again with [esp32-drive-test.py](../../../engineering/qa/esp32-drive-test.py).
+- Only the reports were checked, not the signal on the pins. Task 06 does that with the servos.
+- The spare now has firmware 0.4.0 and the one on Rusty still has 0.3.0.

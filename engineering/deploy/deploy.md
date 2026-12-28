@@ -110,6 +110,14 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 
 ## While the power supply is weak
 
+**At startup** the voltage dropped in all three starts with USB devices on 2026-12-27, 14 to 20 seconds after the kernel's start, while sound, Wi-Fi, Bluetooth, the display and `cloud-init` were being set up. Since that evening the Pi has a gentler start:
+
+```bash
+ssh iman@rusty 'sudo bash -s -- on' < engineering/deploy/gentle-start.sh
+```
+
+It turns off `cloud-init` (the first-time setup of the OS) and the desktop, and keeps the processor at half speed for 3 minutes. `off` instead of `on` undoes it. The first start with it had no drop, and took 39 instead of 49 seconds. The firmware still held full speed in the first minute then, so `cloud-init` was the likely cause. Since then `initial_turbo=0` in `config.txt` prevents that; it has not been through a restart yet.
+
 On the Amazon supply, the voltage dropped while an image was copied at full speed (2026-12-27). At half speed it held. So `deploy.sh` slows the Pi down by itself. Before other heavy work, or a restart of a container by hand, do it yourself:
 
 ```bash

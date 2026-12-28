@@ -40,6 +40,7 @@ UNIT
 Description=Full speed after the start
 [Timer]
 OnBootSec=$SLOW_S
+AccuracySec=1s
 [Install]
 WantedBy=timers.target
 UNIT
