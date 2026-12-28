@@ -30,7 +30,7 @@ STANDING = "I'm standing still."
 CANT_DRIVE = "I can't drive yet."
 CANT_COME = "I can't see where you are, so please come to me."
 CANT_FIND = "I can't find my way there yet. I only take small steps."
-KEEPS = "I keep what we say as text, but never the sound. I can't look it up myself."
+KEEPS = "Once you say Hey Rusty, I keep what we say as text, but never the sound. I can't look it up or delete it myself."
 NO_WHEELS = "My wheels don't answer."
 BUSY = "Someone else is driving me right now."
 

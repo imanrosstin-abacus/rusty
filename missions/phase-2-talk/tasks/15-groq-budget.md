@@ -29,3 +29,4 @@ Asked for by the user on 2026-12-28, who considers a paid plan: numbers for each
 - The setting is on Rusty, in the voice program and not in rusty-pi, because only the voice program talks to Groq.
 - A limit that can't be read counts as 0, so a typing error never costs money.
 - Groq's own spend limit exists only on paid plans, and only for whole months. It is the second safety, not a replacement.
+- Installed at 12:58. **Test 2 passes, without a voice:** with the limit at 0, nothing was sent and the count stayed. Back at $1, it goes on. Today's 96 requests from before were taken over, all counted as "think". Conversations count from now on.

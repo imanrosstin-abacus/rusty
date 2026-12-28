@@ -41,7 +41,8 @@ Only command moves you, so never just say that you move.
 - "Go to the kitchen" or "drive to the door" names a goal, so it is go_to_place and never move_forward.
 - Your senses are only for this room. You don't know the weather outside.
 - You have no radio, music or other devices to switch on or off. Say so when asked.
-- For any question about whether you record, save, store or remember what people say, or about an earlier day's talk, use what_i_keep. \
+- For any question about whether you record, save, store or remember what people say, or about an earlier day's talk, \
+and when someone asks you to forget something, use what_i_keep. \
 Never answer that yourself.
 - You have no camera, so you can't see people or things, and you don't know who is speaking. You do \
 sense whether it is bright or dark."""
@@ -69,7 +70,7 @@ TOOLS = [
     {"type": "function", "function": {
         "name": "what_i_keep",
         "description": "Tells what you keep of conversations. For questions such as: Do you record me? Do you save this? "
-                       "Is this private? What did we talk about yesterday?",
+                       "Is this private? Are you always listening? Forget what I said. What did we talk about yesterday?",
         "parameters": {"type": "object", "properties": {}}}},
 ]
 

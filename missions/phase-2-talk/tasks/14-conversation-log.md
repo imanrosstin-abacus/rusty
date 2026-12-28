@@ -30,3 +30,5 @@ Asked for by the user on 2026-12-28: "I want to log rusty's convo." Phase 6 plan
 - A failed write, such as on a full SD card, never stops Rusty from talking.
 - Not decided: whether old days are deleted by themselves. For now nothing is.
 - **The model denied it:** asked "Do you record what I say?", it said twice that it keeps nothing, although its instructions said the opposite. So now it only picks the question out, and the answer is a fixed sentence of ours.
+- Installed at 12:58, without a voltage drop. Two test lines were written, read and deleted again. The folder is readable only for its owner. Real sentences of Rusty are kept too. Left: read a real conversation, and see that it survives the next update.
+- "Forget what I said." got "Sure thing.", although nothing is deleted. The fixed sentence now covers that too. It comes with the next update.
