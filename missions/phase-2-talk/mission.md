@@ -38,6 +38,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [09 Show on the display when Rusty is awake](tasks/09-show-awake.md) | user | done |
 | [10 Give Rusty a living face](tasks/10-living-face.md) | agent | done |
 | [11 Speak first when something happens](tasks/11-speak-first.md) | agent | done |
+| [12 Give the eyes expressions](tasks/12-expressive-eyes.md) | agent | in progress |
 
 ## Mission test
 

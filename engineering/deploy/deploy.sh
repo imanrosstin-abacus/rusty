@@ -43,6 +43,7 @@ build() { # platform
 }
 
 deploy_local() {
+  draw_eyes
   build "$(local_docker version --format '{{.Server.Os}}/{{.Server.Arch}}')"
   say "Starting on this machine"
   RUSTY_TAG="$TAG" RUSTY_IMAGE="$PACKAGES" local_docker compose -f "$APP_DIR/compose.yaml" up -d --wait --wait-timeout 120
@@ -81,7 +82,17 @@ ship_image() { # platform
   local_docker save "$IMAGE" | gzip | on_pi 'gunzip | docker load'
 }
 
+# The pictures of the eyes are made here, because git doesn't keep them
+draw_eyes() {
+  [ "$APP" = rusty-pi ] || return 0
+  local first="$APP_DIR/app/eyes/idle.eyes"
+  if [ -f "$first" ] && [ -z "$(find "$APP_DIR/eyes" -name '*.py' -newer "$first")" ]; then return 0; fi
+  say "Drawing Rusty's eyes"
+  "$APP_DIR/.venv/bin/python" "$APP_DIR/eyes/build.py" || die "the eyes could not be drawn. Run engineering/qa/test.sh first, which installs what they need"
+}
+
 deploy_pi() {
+  draw_eyes
   say "Checking $HOST"
   on_pi true || die "cannot reach $HOST over ssh. Is Rusty on and on this network?"
   on_pi 'docker compose version' || die "Docker with the compose plugin is not usable on $HOST"

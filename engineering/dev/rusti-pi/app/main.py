@@ -18,7 +18,7 @@ from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocket
 from fastapi.responses import FileResponse
 from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
-from .display import Awake, Display
+from .display import Display, Feelings
 from .drive import Driver, Pin, Wheels
 from .events import Events, Latest
 from .sensors import SENSORS, Reading, SensorReader, open_serial
@@ -37,7 +37,8 @@ log = logging.getLogger("rusty")
 
 class Talking(BaseModel):
     awake: bool
-    thinking: bool = False
+    face: Optional[str] = None  # one of the expressions in ../eyes, such as "thinking". Unknown ones look as if idle
+    thinking: bool = False  # from before 2026-12-28
 
 
 Sensor = Enum("Sensor", {name: name for name in SENSORS}, type=str)
@@ -65,12 +66,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     ))
 
     app.state.latest = Latest()
+    feelings = app.state.feelings = Feelings(surroundings.dark_and_quiet)
 
     def tell(event: str) -> None:
         if event == "picked up" or not surroundings.dark_and_quiet():  # a cold room is no reason to wake anyone
             app.state.latest.put(event)
 
-    events = Events(store, tell)
+    def feel(event: str) -> None:
+        feelings.react({"picked up": "flying", "temperature drop": "cold"}[event])
+
+    events = Events(store, tell, feel)
 
     def on_reading(reading: Reading) -> None:
         surroundings.add(reading)
@@ -89,9 +94,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.wheels, app.state.pin = wheels, Pin(os.getenv("DRIVE_PIN", ""))
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
     app.state.surroundings = surroundings
-    awake, screens = Awake(), os.getenv("DISPLAY_DEVICE", "")
-    display = Display(screens, awake, surroundings.dark_and_quiet) if screens else None
-    app.state.awake, app.state.display = awake, display
+    screens = os.getenv("DISPLAY_DEVICE", "")
+    display = app.state.display = Display(screens, feelings) if screens else None
     store.start()
     surroundings.load()
     if reader:
@@ -141,7 +145,7 @@ async def health() -> dict:
 @app.put("/talking", status_code=204, response_model=None)
 async def talking(now: Talking) -> None:
     """The voice program tells when it wakes up, thinks and stops, and repeats it while it is awake."""
-    app.state.awake.set(now.awake, now.thinking)
+    app.state.feelings.talk(now.awake, now.face or ("thinking" if now.thinking else "listening"))
 
 
 @app.get("/event")

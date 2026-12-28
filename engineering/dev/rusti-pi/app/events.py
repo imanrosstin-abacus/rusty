@@ -41,9 +41,12 @@ class Latest:
 
 
 class Events:
-    def __init__(self, store: Store, tell: Callable[[str], None]):
+    def __init__(self, store: Store, tell: Callable[[str], None],
+                 feel: Callable[[str], None] = lambda event: None):
+        """`feel` hears of every event, and `tell` at most of one in `QUIET_S`."""
         self._store = store
         self._tell = tell
+        self._feel = feel
         self._spoke: float | None = None
         self._tilt: Reading | None = None
         self._temperatures: deque[float] = deque(maxlen=COLD_READINGS)
@@ -79,6 +82,7 @@ class Events:
             self._dropped = False
 
     def _happened(self, event: str) -> None:
+        self._feel(event)
         now = time.monotonic()
         if self._spoke is not None and now - self._spoke < QUIET_S:
             log.info("%s, but Rusty spoke less than %d minutes ago", event, QUIET_S // 60)

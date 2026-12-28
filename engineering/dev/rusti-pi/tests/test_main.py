@@ -127,7 +127,7 @@ def test_event_is_answered_as_soon_as_it_happens(client):
 
 def test_a_cold_room_is_no_reason_to_wake_anyone(settings, monkeypatch):
     tell = []
-    monkeypatch.setattr(main, "Events", lambda store, said: tell.append(said))
+    monkeypatch.setattr(main, "Events", lambda store, said, felt: tell.append(said))
     for asleep, event, told in ((True, "temperature drop", None), (True, "picked up", "picked up"),
                                 (False, "temperature drop", "temperature drop")):
         monkeypatch.setattr(main.Surroundings, "dark_and_quiet", lambda self, asleep=asleep: asleep)

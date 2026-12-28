@@ -20,7 +20,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
 | Notice being picked up, and a fast temperature drop | Done: `GET /event`. The voice program says a sentence about it |
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
-| Show Rusty's eyes, and whether it is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
+| Show Rusty's eyes, with an expression for what happens | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
 | Decide who drives, with a PIN, and stop without a fresh command | Done: [Driving](#driving) |
 | Control page for driving | Done: `/drive`, for the phone and the Mac |
 | Profiles, with conversations logged per profile | Planned |
@@ -37,7 +37,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 
 `version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `display` is one of the first three. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
 
-`PUT /talking` with `{"awake": true}` turns the background of the display green, and `false` turns it dark blue. With `"thinking": true` as well, the eyes look around. The voice program repeats it every 3 seconds, because it is forgotten after 10.
+`PUT /talking` with `{"awake": true, "face": "thinking"}` tells what Rusty does in a conversation, and the eyes show it. The voice program repeats it every 3 seconds, because it is forgotten after 10. `{"awake": false}` ends it.
 
 `GET /event` returns `{"event": "picked up"}` or `{"event": "temperature drop"}` as soon as it happens, and `{"event": null}` after 30 seconds without one. The voice program asks again and again. Each event is given once, within 10 seconds, and at most one every 10 minutes. While the eyes are closed, a temperature drop is not told, so that Rusty wakes nobody.
 
@@ -88,6 +88,23 @@ The page, `app/drive.html`, connects to the WebSocket `/drive/control`. All mess
 
 The PIN keeps others on the same network from driving by accident or for fun. It travels unencrypted, so don't use one that protects something else.
 
+## The eyes
+
+| Expression | When |
+| --- | --- |
+| `idle`, `glance` | Rusty waits for "Hey Rusty". It blinks, and looks around now and then |
+| `listening`, **green** | A conversation is on, so what Rusty hears goes to Groq |
+| `thinking`, `talking`, `interrupted`, **green** | In a conversation |
+| `in-love`, `dazzled` | Rusty answers someone who thanks or praises it. The words are in `mood` in the voice program |
+| `happy`, `sad` | Goodbye, and an error such as no internet |
+| `flying` | Picked up, every time, for 5 seconds |
+| `cold` | The temperature dropped fast, for 8 seconds |
+| `sleeping` | Dark, and nothing has moved for 5 minutes |
+
+**Only expressions of a conversation are green**, so that everyone can see when sound leaves Rusty. The others that occur in a conversation are shown only while Rusty speaks, and it sends nothing then.
+
+To change them, edit `eyes/draw.py` and run `.venv/bin/python eyes/build.py`. The Pi only shows the pictures, 15 a second at most, because sending one to the display takes 80 ms.
+
 ## Run it
 
 On this machine, from the project root:
@@ -134,8 +151,9 @@ Environment variables:
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
 - `app/drive.py`: decides whether the wheels turn, and who may turn them
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
-- `app/face.py`: what the eyes do, and the picture. The background shows whether Rusty is awake
-- `app/display.py`: finds the display and shows the picture
+- `app/face.py`: which picture of the eyes comes next, and when they blink
+- `app/display.py`: decides what the eyes should show, finds the display and shows the pictures
+- `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 2 MB, which git does not keep. The deploy script runs it when a drawing has changed
 - `app/events.py`: notices events, and keeps the last one for the voice program. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32

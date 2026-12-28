@@ -21,7 +21,8 @@ def world(tmp_path, monkeypatch):
             self.said = []
             self.store = Store(tmp_path / "x.db")
             self.store.write()
-            self.events = Events(self.store, self.said.append)
+            self.felt = []
+            self.events = Events(self.store, self.said.append, self.felt.append)
 
         def tilt(self, *values, step=1):
             for value in values:
@@ -63,7 +64,7 @@ def test_one_sentence_in_ten_minutes_across_events(world):
     world.half_an_hour_ago(22)
     world.tilt(1, 0, 1, 0, 1, 0)
     world.temperature(18, 18, 18)
-    assert len(world.said) == 1
+    assert len(world.said) == 1 and world.felt == ["picked up"] * 3 + ["temperature drop"]
     world.clock += 600
     world.tilt(1, 0)
     assert len(world.said) == 2

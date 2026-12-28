@@ -70,7 +70,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/groq.py`: sends requests to Groq, also for Rusty's voice. Every failure has a sentence that Rusty can say
 - `rusty_voice/brain.py`: asks the language model for an answer. It holds the list of commands, and checks each one
 - `rusty_voice/senses.py`: asks rusty-pi what Rusty senses
-- `rusty_voice/awake.py`: tells rusty-pi when Rusty is awake and when it thinks, for the display
+- `rusty_voice/awake.py`: tells rusty-pi what Rusty does in a conversation, for its eyes
 - `rusty_voice/chat.py`: answers typed questions
 - `rusty_voice/hear.py`: shows what you say as text
 - `rusty_voice/news.py`: hears from rusty-pi when something happens, so that Rusty speaks first

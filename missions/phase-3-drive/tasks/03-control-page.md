@@ -29,4 +29,4 @@ A page at `/drive` for the phone and the Mac.
 - The page remembers the PIN on that phone or computer.
 - **Test 1: pass.** 29 checks in a browser as an iPhone and as a Mac, with the simulated ESP32: all buttons, two at once, arrow keys, and every way of letting go, such as a finger that slides off, another window in front, a closed page and the stop button of someone else.
 - Next: the user tries it on the phone.
-
+- The user got a link to a pretend Rusty on the Mac, and answered with a thumbs up and a rocket. No details on how it feels yet.

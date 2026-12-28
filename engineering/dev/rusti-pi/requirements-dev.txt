@@ -1,2 +1,5 @@
 -r requirements.txt
 pytest==8.4.2
+# To draw the eyes. The newest that each Python has
+pillow>=11
+numpy>=2
