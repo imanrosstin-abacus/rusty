@@ -27,3 +27,7 @@ Asked for by the user on 2026-12-28, so that the display doesn't wear out: it sw
 - Step 1 is written, and tested without the pin.
 - No new wire is needed: `RESET` only has to be high, so it takes over the wire from the red rail, and `LED` gets a pin of the Pi.
 - **False movements hold it up.** Since 22:07 on 2026-12-27, the SR501 reports a movement at an exact rhythm, always at second 45 and always a multiple of 2 minutes apart. Each one opens the eyes, and the 20 minutes start again. The signal really comes from the sensor, and lasts 1.22 s like every other one. None of our regular jobs fits. The cause is still open.
+- Installed at 00:58, without a voltage drop. GPIO 18 is high while the eyes are shown. **Switching off is not tested on Rusty yet:** until 01:50, false movements opened the eyes after 17 minutes at most.
+- **What the false movements are not:** the rhythm kept its phase when rusty-pi started again, so our program doesn't make them. In a recording of 20 minutes, one of them came without Wi-Fi traffic, processor load or writing to the card. The rhythm comes 152 ms earlier every hour, while the clocks of the Pi and the ESP32 go the other way. So a source outside is likely, but not proven.
+- To decide it: cover the SR501 for a night. If the rhythm stays, it is electrical or radio, otherwise heat or light.
+- Proposed: only two signals within 30 seconds count as movement. All false ones were at least 2 minutes apart. The user decides.
