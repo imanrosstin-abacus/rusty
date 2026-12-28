@@ -26,4 +26,8 @@ The firmware gets commands from the Pi over the same USB cable that carries the 
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- The user said yes to the start.
+- Steps 1 to 4 are written, as firmware 0.4.0. It compiles without warnings and uses 24 % of the program memory. The test of the command line passes.
+- A timer of the chip stops the wheels, not the main program, so that they stop even if the program hangs.
+- Next: the tests, on the user's spare ESP32 at the Mac. The one on Rusty stays where it is.

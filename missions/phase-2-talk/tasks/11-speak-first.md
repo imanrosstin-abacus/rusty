@@ -35,4 +35,5 @@ Rusty notices since [phase 1, task 09](../../phase-1-sense/tasks/09-detect-event
 - The user asked where this was. It was planned for phase 2, but had no task.
 - A real case from the log of that day: at 19:13 the temperature fell from 22 to 19 °C within a minute, and the humidity from 36 to 29 %, and both recovered slowly. That looks like cold air from outside, not like a wrong reading. "Did someone open a window?" was chosen about 2 minutes after it began.
 - Steps 1 and 2 are written. All tests pass. The two programs also ran together on the agent's computer, with the simulated ESP32 and a pretend microphone and loudspeaker: when it was "tipped", the voice program said "Hey, where are we going?".
+- Step 3 is done, with 5 requests to Groq. The files begin with 0.3 to 0.9 s of silence, and one is quieter than the others. The voice program now cuts the silence and makes quiet ones louder, for all fixed sentences.
 - The sentences aren't tried on Rusty yet, because installing makes the voltage drop on the Amazon supply.

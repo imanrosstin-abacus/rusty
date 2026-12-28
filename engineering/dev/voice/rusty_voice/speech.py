@@ -52,12 +52,29 @@ def as_samples(sound: np.ndarray) -> np.ndarray:
     return (np.clip(sound, -1, 1) * 32767).astype(np.int16)
 
 
+def without_silence(samples: np.ndarray, rate: int) -> np.ndarray:
+    """Groq leaves up to a second of silence before a sentence, and some sentences are quiet. Both are repaired."""
+    loud = np.flatnonzero(np.abs(samples) > 0.01)
+    if not len(loud):
+        return samples
+    around = rate // 20
+    kept = samples[max(0, loud[0] - around):loud[-1] + around]
+    return kept * max(1.0, 0.5 / np.abs(kept).max())
+
+
 def with_fixed(synthesize: Synthesize, folder: Path) -> Synthesize:
     """Plays the sentences of `fixed` from their files, and leaves the others to `synthesize`."""
     known = {text: file for text in fixed.ALL if (file := fixed.path(text, folder)).exists()}
     if len(known) < len(fixed.ALL):
         log.warning("%d fixed sentences have no sound yet. Run python -m rusty_voice.fixed", len(fixed.ALL) - len(known))
-    return lambda text: [from_wav(known[text].read_bytes())] if text in known else synthesize(text)
+
+    def fixed_or_new(text: str) -> Iterable[tuple[np.ndarray, int]]:
+        if text not in known:
+            return synthesize(text)
+        samples, rate = from_wav(known[text].read_bytes())
+        return [(without_silence(samples, rate), rate)]
+
+    return fixed_or_new
 
 
 PAUSE_S = 0.1  # between two sentences
