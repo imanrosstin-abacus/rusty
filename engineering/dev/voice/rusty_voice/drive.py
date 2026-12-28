@@ -24,7 +24,9 @@ MOVES = {
     "turn_left": fixed.LEFT,
     "turn_right": fixed.RIGHT,
 }
-COMMANDS = ("stop", *MOVES, "come_closer")  # the only ones that exist
+# Rusty can't do these. They are on the list so that the model doesn't choose "move_forward" for them
+IMPOSSIBLE = {"come_closer": fixed.CANT_COME, "go_to_place": fixed.CANT_FIND}
+COMMANDS = ("stop", *MOVES, *IMPOSSIBLE)  # the only ones that exist
 REFUSED = {"no pin": fixed.CANT_DRIVE, "busy": fixed.BUSY, "stopped": fixed.STANDING}  # otherwise NO_WHEELS
 TRIES = 3
 
@@ -37,8 +39,8 @@ class Drive:
 
     def carry_out(self, name: str) -> str:
         """Does one of COMMANDS, and returns what Rusty says about it. Never raises."""
-        if name == "come_closer":
-            return fixed.CANT_COME
+        if name in IMPOSSIBLE:
+            return IMPOSSIBLE[name]
         if name == "stop":
             return fixed.STANDING if self._stop() else fixed.NO_WHEELS
         try:

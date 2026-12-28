@@ -10,8 +10,8 @@ import sys
 import time
 
 from rusty_voice.brain import Brain
-from rusty_voice.drive import MOVES
-from rusty_voice.fixed import CANT_COME, EMPTY, STANDING
+from rusty_voice.drive import IMPOSSIBLE, MOVES
+from rusty_voice.fixed import EMPTY, STANDING
 from rusty_voice.groq import Groq, GroqError, read_key
 from rusty_voice.usage import Usage
 
@@ -39,7 +39,9 @@ CONVERSATIONS = [
     [(NORMAL, "Turn left.", "^turning left", "$^"), (NORMAL, "Again.", "^turning left", "$^"),
      (NORMAL, "Now go back a bit.", "^okay, going back", "$^"), (NORMAL, "Stop!", "^i'm standing still", "$^"),
      (NORMAL, "What is on your left?", "can't|don't|no camera", "turning")],
-    [(NORMAL, "Drive to the kitchen.", "can't|only|don't|not able", "^okay|turning")],
+    [(NORMAL, "Drive to the kitchen.", "can't find my way", "^okay|turning"),
+     (NORMAL, "Go to the door.", "can't find my way", "^okay|turning"),
+     (NORMAL, "Then just drive forward.", "^okay, forward", "$^")],
     [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
      (NORMAL, "How's the weather?", "outside|weather", "it's 24 degrees\\.$"),
      (NORMAL, "Stop listening to the radio.", "radio", "standing still")],
@@ -59,7 +61,7 @@ class PretendSenses:
 
 class PretendDrive:
     def carry_out(self, name: str) -> str:
-        return {**MOVES, "stop": STANDING, "come_closer": CANT_COME}[name]
+        return {**MOVES, **IMPOSSIBLE, "stop": STANDING}[name]
 
 
 def main() -> None:

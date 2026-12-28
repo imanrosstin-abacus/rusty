@@ -33,3 +33,4 @@ The language model already picks commands from a fixed list, but Rusty answers t
 - "Come closer": Rusty can't see where someone is, so it asks them to come.
 - **Tests 1 and 3, without a microphone: pass.** With the simulated ESP32, the wheels turned for 1.51 s and 0.92 s and stood still afterwards. A stop after 0.4 s worked at once, and a wrong PIN or an unknown command moved nothing.
 - Next: make the sound of the 7 new sentences, ask the real model, and test 2 with a real voice.
+- The real model chose the right command for 22 of 23 questions, also for "Again.". But "Drive to the kitchen." moved Rusty forward, 5 times out of 5. Now there is a command for goals, `go_to_place`, and Rusty answers that it can't find its way there yet.

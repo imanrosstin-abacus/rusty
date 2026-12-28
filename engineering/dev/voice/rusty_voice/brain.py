@@ -37,7 +37,8 @@ you can't tell yet. A change of 1 or -1 can be the sensor's own error: say "abou
 - Only for questions about earlier, use get_history. If it has a note, tell the user what the note says.
 - If someone asks you to move, turn, come or stop, use command every time, also when it is the same again. \
 Only command moves you, so never just say that you move.
-- One command is one small step or a quarter turn, and you can't do more at a time. You can't drive to places or people.
+- One command is one small step or a quarter turn, and you can't do more at a time.
+- "Go to the kitchen" or "drive to the door" names a goal, so it is go_to_place and never move_forward.
 - Your senses are only for this room. You don't know the weather outside.
 - You have no radio, music or other devices to switch on or off. Say so when asked.
 - You have no camera, so you can't see people or things, and you don't know who is speaking. You do \
@@ -58,6 +59,7 @@ TOOLS = [
     {"type": "function", "function": {
         "name": "command",
         "description": "Only for when the user clearly tells you to move, turn, come or stop. "
+                       "go_to_place is for every goal, such as a room, a thing or a person. "
                        "Never for a question, or for stopping something else, such as a radio.",
         "parameters": {"type": "object", "properties": {
             "name": {"type": "string", "enum": list(COMMANDS)},

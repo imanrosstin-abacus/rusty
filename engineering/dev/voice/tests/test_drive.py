@@ -63,5 +63,6 @@ def test_without_a_clear_answer_it_stops(make, answer, caplog):
 def test_stop_and_come(make):
     drive, asked = make(state("ok"))
     assert drive.carry_out("stop") == fixed.STANDING and asked == [("/drive/stop", None)]
-    assert drive.carry_out("come_closer") == fixed.CANT_COME and len(asked) == 1
+    assert drive.carry_out("come_closer") == fixed.CANT_COME
+    assert drive.carry_out("go_to_place") == fixed.CANT_FIND and len(asked) == 1
     assert make(httpx.ConnectError("x"))[0].carry_out("stop") == fixed.NO_WHEELS
