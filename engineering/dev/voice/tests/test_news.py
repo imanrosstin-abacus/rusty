@@ -56,7 +56,7 @@ def test_is_forgotten_during_a_conversation(rusty):
 def test_errors_are_told_once(rusty, caplog):
     caplog.set_level("INFO")
     heard = rusty(httpx.Response(404), httpx.Response(200, text="?"), httpx.Response(500), happened("picked up"))
-    wait_for(heard.waiting)
+    wait_for(lambda: heard.waiting() and "hears again" in caplog.text)
     assert caplog.text.count("can't hear") == 1 and caplog.text.count("hears again") == 1
 
 
