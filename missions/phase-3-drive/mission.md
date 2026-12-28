@@ -29,7 +29,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [02 Let rusty-pi decide who drives](tasks/02-drive-rules.md) | agent | done |
 | [03 Build the control page](tasks/03-control-page.md) | agent | done |
 | [04 Move by voice](tasks/04-voice-commands.md) | agent | in progress |
-| [05 Write the wiring guide](tasks/05-wiring-guide.md) | agent | todo |
+| [05 Write the wiring guide](tasks/05-wiring-guide.md) | agent | in progress |
 | [06 Test the servos on the desk](tasks/06-servos-on-desk.md) | user | todo |
 | [07 Measure the thresholds and get the missing parts](tasks/07-measure-and-buy.md) | user | todo |
 | [08 Run Rusty on battery](tasks/08-battery.md) | user | todo |

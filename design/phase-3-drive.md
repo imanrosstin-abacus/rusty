@@ -133,9 +133,11 @@ Phase 7 adds a [station](phase-7-charge-itself.md). The cable keeps working.
 
 ### Wiring the module to the Pi
 
+Every wire is in the [wiring guide](wiring/drive.md).
+
 A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi) for the Pi, so the module connects straight to the Pi's pin header, without a USB cable.
 
-- **Short, thick wires**, on two 5 V pins (2 and 4) and two ground pins (such as 6 and 9). No thin jumper wires. At the 3.4 A peak, everything between the module and the Pi may have at most about 110 mΩ before the Pi reports undervoltage.
+- **Short, thick wires**, on two 5 V pins (2 and 4) and two ground pins (6 and 9). No thin jumper wires. At the 3.4 A peak, everything between the module and the Pi may have at most about 110 mΩ before the Pi reports undervoltage.
 - **Check plus and minus with care before the first power-on.** These pins bypass the Pi's input fuse, so a mistake can destroy it.
 - **One supply at a time.** Take the module's 5 V wires off the Pi before plugging in the wall supply.
 

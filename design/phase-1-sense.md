@@ -65,7 +65,7 @@ To connect the sensors, follow the [wiring guide](wiring/phase-1-sense.md).
 | 27 | Free. Was planned for the [touch sensor](#the-touch-sensor-found-again) |
 | 14 | Tilt switch |
 | 35 | SR501 movement sensor. Its supply is the `5V` pin |
-| 23 | Senses the motor stop switch |
+| 23 | Senses the motor stop switch, through a divider ([wiring](wiring/drive.md#sensing-the-switch)). The firmware does not read it yet |
 
 - This uses 13 pins and avoids the ones that affect how the ESP32 starts. The second ESP32 is a spare.
 - **HC-SR04 echo is 5 V, and the ESP32 accepts 3.3 V.** Use a divider of 1 kΩ and 2 kΩ.

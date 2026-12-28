@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 645" width="1040" height="645" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Schematic for driving">
+<rect width="1040" height="645" fill="#fff"/>
+<text x="520" y="40" font-size="20" font-weight="bold" text-anchor="middle" fill="#111">Power and signals for driving</text>
+<text x="520" y="66" font-size="14" text-anchor="middle" fill="#444">Numbers are the wires in the table. A dot is a joint; lines that cross without a dot do not touch</text>
+<polyline points="220,150 580,150" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="220,215 580,215" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="710,150 890,150" fill="none" stroke="#d6249f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="780,150 780,290 890,290" fill="none" stroke="#d6249f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="710,215 830,215" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="830,180 830,320" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="830,180 890,180" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="830,320 890,320" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="830,320 830,560 340,560 340,520" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="890,210 860,210 860,440 460,440" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="890,350 890,350 875,350 875,470 460,470" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="780,290 780,400 680,400" fill="none" stroke="#d6249f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="620,400 460,400" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="550,400 550,500" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="550,530 550,560" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90,250 90,390" fill="none" stroke="#d6249f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170,250 170,390" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200,450 290,450" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="50" y="115" width="170" height="135" rx="8" fill="#eef2f7" stroke="#333"/>
+<text x="135.0" y="180.5" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Battery module</text>
+<text x="135.0" y="199.5" font-size="13" text-anchor="middle" fill="#444">9 to 12.6 V</text>
+<rect x="290" y="125" width="90" height="50" rx="8" fill="#fff7ed" stroke="#333"/>
+<text x="335.0" y="148.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Fuse</text>
+<text x="335.0" y="167.0" font-size="13" text-anchor="middle" fill="#444">2 A</text>
+<rect x="440" y="125" width="90" height="50" rx="8" fill="#fff7ed" stroke="#333"/>
+<text x="485.0" y="148.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Switch</text>
+<text x="485.0" y="167.0" font-size="13" text-anchor="middle" fill="#444">motor stop</text>
+<rect x="580" y="115" width="130" height="135" rx="8" fill="#eef2f7" stroke="#333"/>
+<text x="645.0" y="180.5" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Regulator</text>
+<text x="645.0" y="199.5" font-size="13" text-anchor="middle" fill="#444">5 V, 3 A</text>
+<rect x="890" y="115" width="120" height="110" rx="8" fill="#eef2f7" stroke="#333"/>
+<text x="950.0" y="176.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Left servo</text>
+<rect x="890" y="260" width="120" height="110" rx="8" fill="#eef2f7" stroke="#333"/>
+<text x="950.0" y="321.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Right servo</text>
+<rect x="50" y="390" width="150" height="110" rx="8" fill="#eef2f7" stroke="#333"/>
+<text x="125.0" y="443.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">Raspberry Pi</text>
+<text x="125.0" y="462.0" font-size="13" text-anchor="middle" fill="#444">pins 2, 4, 6, 9</text>
+<rect x="290" y="380" width="170" height="140" rx="8" fill="#eef2f7" stroke="#333"/>
+<text x="375.0" y="456.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111">ESP32</text>
+<text x="452" y="405" font-size="13" text-anchor="end" fill="#111">23</text>
+<text x="452" y="445" font-size="13" text-anchor="end" fill="#111">25</text>
+<text x="452" y="475" font-size="13" text-anchor="end" fill="#111">26</text>
+<text x="340" y="512" font-size="13" text-anchor="middle" fill="#111">GND</text>
+<rect x="620" y="385" width="60" height="30" fill="#fff" stroke="#333"/><text x="650.0" y="405.0" font-size="13" text-anchor="middle">1 kΩ</text>
+<rect x="522" y="497" width="56" height="34" fill="#fff" stroke="#333"/><text x="550.0" y="519.0" font-size="13" text-anchor="middle">2 kΩ</text>
+<circle cx="780" cy="150" r="7" fill="#d6249f"/>
+<circle cx="780" cy="290" r="7" fill="#d6249f"/>
+<circle cx="830" cy="215" r="7" fill="#222"/>
+<circle cx="830" cy="320" r="7" fill="#222"/>
+<circle cx="550" cy="400" r="7" fill="#d97706"/>
+<circle cx="550" cy="560" r="7" fill="#222"/>
+<circle cx="255" cy="150" r="11" fill="#fff" stroke="#333"/><text x="255" y="155" font-size="13" text-anchor="middle" fill="#111">1</text>
+<circle cx="410" cy="150" r="11" fill="#fff" stroke="#333"/><text x="410" y="155" font-size="13" text-anchor="middle" fill="#111">2</text>
+<circle cx="556" cy="150" r="11" fill="#fff" stroke="#333"/><text x="556" y="155" font-size="13" text-anchor="middle" fill="#111">3</text>
+<circle cx="400" cy="215" r="11" fill="#fff" stroke="#333"/><text x="400" y="220" font-size="13" text-anchor="middle" fill="#111">4</text>
+<circle cx="745" cy="150" r="11" fill="#fff" stroke="#333"/><text x="745" y="155" font-size="13" text-anchor="middle" fill="#111">5</text>
+<circle cx="745" cy="215" r="11" fill="#fff" stroke="#333"/><text x="745" y="220" font-size="13" text-anchor="middle" fill="#111">6</text>
+<circle cx="660" cy="440" r="11" fill="#fff" stroke="#333"/><text x="660" y="445" font-size="13" text-anchor="middle" fill="#111">7</text>
+<circle cx="720" cy="470" r="11" fill="#fff" stroke="#333"/><text x="720" y="475" font-size="13" text-anchor="middle" fill="#111">8</text>
+<circle cx="700" cy="560" r="11" fill="#fff" stroke="#333"/><text x="700" y="565" font-size="13" text-anchor="middle" fill="#111">9</text>
+<circle cx="730" cy="400" r="11" fill="#fff" stroke="#333"/><text x="730" y="405" font-size="13" text-anchor="middle" fill="#111">10</text>
+<circle cx="90" cy="320" r="11" fill="#fff" stroke="#333"/><text x="90" y="325" font-size="13" text-anchor="middle" fill="#111">11</text>
+<circle cx="170" cy="320" r="11" fill="#fff" stroke="#333"/><text x="170" y="325" font-size="13" text-anchor="middle" fill="#111">12</text>
+<text x="245" y="441" font-size="13" text-anchor="middle" fill="#2563eb">USB</text>
+<polyline points="60,615 95,615" fill="none" stroke="#d11a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="105" y="620" font-size="14" fill="#111">Battery voltage</text>
+<polyline points="250,615 285,615" fill="none" stroke="#d6249f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="295" y="620" font-size="14" fill="#111">5 V</text>
+<polyline points="440,615 475,615" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="485" y="620" font-size="14" fill="#111">Ground</text>
+<polyline points="630,615 665,615" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="620" font-size="14" fill="#111">Signal</text>
+<polyline points="820,615 855,615" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="865" y="620" font-size="14" fill="#111">USB cable</text>
+</svg>

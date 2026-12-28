@@ -32,7 +32,9 @@ Everything is [ordered](./ordered.md).
 | LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
 | Swivel caster, 1-1/2 in (38 mm) rubber wheel | 1 | $4.79 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/shepherd-hardware-light-duty-rubber-single-swivel-caster-40-lb-capacity-black-1-1-2-in-0460676p.html) |
 | PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
-| Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
+| Hook-up wire, 5 ft, red and black, stranded, 22 AWG or thicker | 2 | $1.60 | Local maker store, in person |
+| Lever connectors, [WAGO 221 kit](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273). We need 4 with two holes and 2 with five. For the [servo power](../design/wiring/drive.md) | 1 | Not checked | Home Depot, in person |
+| Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
 | M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
 | M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |

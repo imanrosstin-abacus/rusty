@@ -1,0 +1,113 @@
+# Wiring for phase 3: Drive
+
+How the battery feeds the Pi and the two servos in Rusty itself. For one servo on the desk, use the [desk test](servo-desk-test.md) instead.
+
+**Status: not built.** The battery module and the regulator haven't arrived. What we don't know about them yet is under [Measure first](#measure-first).
+
+![Schematic: the battery module feeds both servos through a fuse, a switch and a regulator, and the Pi directly. The ESP32 sends the signals](drive-schematic.svg)
+
+## The rules
+
+- **The servos never get their power from the Pi or the ESP32.**
+- **One supply for the Pi at a time.** Take wires 11 and 12 off the Pi before you plug in the wall supply.
+- **Battery voltage, up to 12.6 V, stays in wires 1 to 4.** It destroys the Pi, the ESP32 and the servos.
+- **Every ground is connected**, or the servos don't understand the signal.
+
+## What you need
+
+| Part | For |
+| --- | --- |
+| Battery cable with an XH2.54 plug at both ends, about 15 cm. [Comes with the module](https://www.waveshare.com/ups-module-3s.htm?sku=23884) | Cut it in half. One half is the start of wires 1 and 4 |
+| Lever connectors for 24 to 12 AWG, such as [WAGO 221](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273): 4 with two holes, 2 with five holes | They join thick and thin wires without solder. The leads of our fuse holder are 12 AWG, much thicker than the others |
+| Stranded wire, 22 AWG or thicker, red and black | Wires 2, 3, 9 and 10, and any that is too short |
+| 4 wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black | Wires 11 and 12. Ordinary jumper wires are too thin |
+| 4 jumper wires with a pin and a socket | Wires 7 and 8, and pin 23 |
+| Toggle switch, and 3 resistors of 1 kΩ | Motor stop, and the wire that senses it |
+
+After the desk test, cut only the **red and brown** wires of each servo, about 3 cm behind the plug, and strip the ends. The orange wire stays in the plug.
+
+## Wires
+
+Trust the labels, not the colours, on the module and the regulator.
+
+| # | From | To | Colour, thickness |
+| --- | --- | --- | --- |
+| 1 | Module, battery plus | Fuse holder with a **2 A** fuse, in a lever connector | Red, as supplied |
+| 2 | Fuse holder, other end | Motor stop switch, in a lever connector | Red, 22 AWG |
+| 3 | Switch, other contact | Regulator **input** plus | Red, 22 AWG |
+| 4 | Module, battery minus | Regulator **input** minus, in a lever connector | Black, as supplied |
+| 5 | Regulator **output** plus | **5 V joint**, five holes: both servos' red wires, and wire 10 | Red, as supplied |
+| 6 | Regulator **output** minus | **Ground joint**, five holes: both servos' brown wires, and wire 9 | Black, as supplied |
+| 7 | Left servo, orange, in its plug | ESP32 `25` | Jumper wire |
+| 8 | Right servo, orange, in its plug | ESP32 `26` | Jumper wire |
+| 9 | Ground joint | Blue `-` rail of the breadboard, which already goes to the ESP32's `GND` | Black, 22 AWG |
+| 10 | 5 V joint | Row 30 of the breadboard, see [below](#sensing-the-switch) | Red, 22 AWG |
+| 11 | Module, 5 V, two wires | Pi pins 2 and 4 | Red, 22 AWG |
+| 12 | Module, ground, two wires | Pi pins 6 and 9 | Black, 22 AWG |
+
+- **The regulator's input wires are the shorter, thicker ones**, says its [shop page](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/). The output wires are longer and thinner. If ours are labelled, go by the labels.
+- **The fuse sits as close to the module as it can.** It protects everything behind it.
+- **Wire 4 must hold well.** If it comes loose, the servos' current finds its way back through the breadboard and the Pi. Pull on it gently after closing the lever.
+- **The Pi's fan** shares pin 4: its red wire joins one of the red wires of 11 in a small lever connector. Its black wire goes on pin 14.
+
+### Sensing the switch
+
+This tells Rusty that you have stopped the motors. **It can wait:** the firmware doesn't read pin 23 yet, and the switch works without it.
+
+The three resistors turn 5 V into about 3.3 V, all that the ESP32 accepts:
+
+1. Wire 10 goes into row 30.
+2. The first resistor goes from row 30 to row 28.
+3. The second goes from row 28 to row 27, and the third from row 27 to the `-` rail.
+4. A jumper wire goes from row 28 to ESP32 `23`, 2nd from the top on the right.
+
+**Row 30 carries 5 V.** Nothing else goes there, and it never touches the red rail.
+
+### Where the pins are
+
+| ESP32 pin | Side | From the top |
+| --- | --- | --- |
+| `25` | Left | 9 |
+| `26` | Left | 10 |
+| `23` | Right | 2. Check the label |
+
+## Sensors and display in the body
+
+The connections stay as they are: [sensors](phase-1-sense.md#the-wires), [display](display.md#wires). Only the lengths change, and we measure those when the body is chosen.
+
+- **Light sensor:** its suggested place is on the shell, and the shell lifts off. So its three wires get a plug inside, and enough slack to lift the shell and unplug it.
+- **Display:** its wires stay as short as possible, since they carry fast signals. It stands on the deck, so lifting the shell doesn't pull on them.
+- Keep all signal wires away from the wheels and from wires 1 to 6.
+
+## Measure first
+
+With a multimeter, the cells in, and **nothing else connected**. Waveshare doesn't document these.
+
+1. **Which wire of the battery cable is plus?** It should read 9 to 12.6 V. Mark it. The two ends of the cable may be wired differently, so measure the half you will use.
+2. **Does the module's own switch turn off the battery output too?** If it doesn't, the servo side stays live when Rusty is off, and the motor stop switch must be off as well.
+3. **Which pins of the header are 5 V and ground?** 5 V should read 4.9 to 5.3 V.
+4. **Is battery minus the same as the header's ground?** Module off: the multimeter should beep between them. If it doesn't, stop and tell the agent.
+
+## Check, then power on
+
+Do it in this order. Each step adds one part.
+
+1. **All off:** module off, motor stop switch off, fuse out. Tick off every wire in the table. Put tape on bare ends.
+2. **Test for shorts:** no beep between plus and minus at the regulator's input, at its output, and between Pi pins 2 and 6.
+3. **The regulator alone:** servos, wires 9 and 10 off the joints. Fuse in, module on, motor stop switch on. The output must read 4.75 to 5.25 V, plus on the red wire. Switch off again.
+4. **The servos:** connect them, and wires 9 and 10. Wheels in the air. The ESP32 gets its power from the Mac or the Pi first, then switch the motors on. They should stand still, or creep slowly.
+5. **If you built the sensing:** before pin 23 is connected, row 28 must read at most 3.5 V.
+6. **The Pi last:** shut it down and unplug its wall supply. Measure once more that the red wires carry plus. **These pins have no fuse, so swapped wires can destroy the Pi.** Module off, connect 11 and 12, module on.
+7. The agent watches the voltage while you drive.
+
+**Stop:** the motor stop switch cuts both servos, and the Pi stays on. If something smells or gets hot, switch off the module too.
+
+## No pin is used twice
+
+- **ESP32:** 25, 26 and 23 are new. The sensors use 34, 14, 4 and 35, and phase 4 uses 18, 19, 21, 22, 32 and 33.
+- **Pi:** 2, 4, 6 and 9 for the module, 14 for the fan. The display uses 12, 17 to 20 and 22 to 24.
+
+## Still open
+
+- **A place in the body** for the regulator, the fuse and the lever connectors. The fuse must be reachable.
+- **The charger.** Waveshare lists it as optional. Check that one is in the box.

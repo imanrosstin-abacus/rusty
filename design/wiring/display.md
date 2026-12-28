@@ -24,7 +24,7 @@ Pin 1 of the Pi is at the corner of the board, next to the SD card. Odd numbers 
 | 7 | `SCK` | 23 | GPIO 11, the clock |
 | 8 | `LED` | 12 | GPIO 18, [switches the light](#the-light) |
 
-- **Never use pin 2 or 4.** They carry 5 V. Pins 4 and 6 are for the fan.
+- **Never use pin 2 or 4.** They carry 5 V. They and pins 6 and 9 are for the [battery module](drive.md#wires).
 - `SDO(MISO)` and the five `T_` pins (touch) stay empty.
 - The light stays off until rusty-pi shows the eyes.
 
