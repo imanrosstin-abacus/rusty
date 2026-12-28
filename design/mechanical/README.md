@@ -24,5 +24,14 @@ From the floor up. Both bodies share all of it.
 - **Do not print yet.** Several holes are guesses until the parts arrive: see [what to measure](printing.md#measure-first).
 - **Which body,** and whether it gets the metal contacts. Both must be decided before printing.
 - **No screws or clips drawn yet** for the display, camera, distance sensor, motion sensor and drop sensors.
-- **No place yet** for the DHT11, the light sensor, the tilt switch, the servo regulator and the servo fuse.
+- **No place yet** for the DHT11, the light sensor ([suggestion](#where-the-light-sensor-goes)), the tilt switch, the servo regulator and the servo fuse.
 - Have someone qualified check the design before it is used.
+
+## Where the light sensor goes
+
+A suggestion, not yet agreed with the user: **on top of the shell, towards the back, facing up**, in an open hole or behind clear plastic.
+
+- There it sees the light of the room, not the shadow of whoever stands next to Rusty.
+- The display is at the front, so its light hardly reaches the sensor.
+- It must stay below the lidar's beam and out of the lidar's shadow.
+- "Dark" must be [calibrated again](../../missions/phase-3-drive/tasks/11-calibrate-in-body.md) once the sensor is in its place.
