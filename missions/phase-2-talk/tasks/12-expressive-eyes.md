@@ -33,3 +33,5 @@ The list of expressions is in the [README of rusty-pi](../../../engineering/dev/
 - Not GIF: it has only 256 colors, and the Pi would need another program to read it. The pictures are packed as the display wants them.
 - Measured on the Pi: sending a picture takes 80 ms, however little of it changed. 15 pictures a second are safe, 25 are too many. Unpacking one takes 1.5 ms.
 - Steps 1 to 3 are done, and all tests pass.
+- **Step 4 is done, at 21:50, without a voltage drop:** rusty-pi in 42 s, voice in 59 s, both with only code. All eight expressions of a conversation were shown on the display and moved. rusty-pi uses 3.6 % of one core while Rusty listens or thinks (before: 8.1 % for thinking), and 1.5 % at rest. The whole Pi works 5 to 14 % of a core more while the eyes move.
+- Next: the user holds a conversation and picks Rusty up.

@@ -95,7 +95,7 @@ def _ball(width: int, height: int, colors: tuple, start: float = 0.0, dark_edge:
     far = np.clip((np.hypot(x, y - 0.1) - start) / (1 - start), 0, 1)[..., None] ** (1 + start)
     color = np.array(colors[0]) * (1 - far) + np.array(colors[1]) * far
     color *= 1 - dark_edge * np.clip((far - 0.82) / 0.18, 0, 1)
-    return Image.fromarray(color.astype(np.uint8), "RGB")
+    return Image.fromarray(color.astype(np.uint8))
 
 
 def _disc(size: int) -> Image.Image:
