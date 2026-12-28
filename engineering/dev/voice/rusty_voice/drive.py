@@ -10,12 +10,10 @@ from pathlib import Path
 import httpx
 
 from . import fixed
-from .groq import KEY_FILE, read_setting
 from .senses import URL
+from .settings import PIN_FILE, read_setting
 
 log = logging.getLogger("rusty.drive")
-
-PIN_FILE = KEY_FILE.with_name("drive.env")  # engineering/deploy/set-drive-pin.sh writes it
 
 # What Rusty says when it moves. How far it goes is decided in rusti-pi/app/drive.py
 MOVES = {

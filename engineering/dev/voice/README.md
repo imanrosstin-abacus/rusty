@@ -57,13 +57,14 @@ The sound stays in memory. It is sent to Groq to be turned into text, and never 
 - **Rusty moves when you ask it to:** forward, back, left or right, one short step for each request. "Hey Rusty" always stops the wheels, whoever drives. "Wait wait wait" does so during a conversation. Both work without internet. They are not heard in the second or two in which Rusty thinks.
 - "Hey Rusty" is `wake-words/hey_rusty.onnx`, and `hey_rusty_high.onnx` for children, trained with `training/wake_word.ipynb`. Without it, "Hey Jarvis" is used. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
 - Rusty itself forgets the conversation when it ends. On the Mac, the words are shown in the terminal and not kept. On the Pi, they are kept for you to read, but Rusty doesn't look at them again.
-- A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. The count is in `usage.json`.
+- A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. You can [change the limit and see the numbers](../../deploy/deploy.md#what-groq-costs-and-its-limit) of each day. The count is in `usage.json`.
 
 ## Files
 
 - `rusty_voice/talk.py`: the conversation, which joins all other parts
 - `rusty_voice/wake.py`: waits for the wake word, on this computer
-- `rusty_voice/usage.py`: counts the cost of today
+- `rusty_voice/usage.py`: counts conversations, requests and cost for each day, and stops at the limit
+- `rusty_voice/settings.py`: reads the settings and secrets in `~/.config/rusty`
 - `rusty_voice/echo.py`: removes Rusty's own voice from the sound of the microphone while it speaks
 - `rusty_voice/speech.py`: plays the sound, and holds the backup voice, Piper
 - `rusty_voice/say.py`: says one sentence

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import io
 import logging
-import os
 import re
 import textwrap
 import time
@@ -16,18 +15,19 @@ import httpx
 import numpy as np
 
 from . import fixed
+from .settings import KEY_FILE, read_setting
 from .speech import Synthesize, from_wav
 from .usage import Usage
 
 log = logging.getLogger("rusty.groq")
 
 URL = "https://api.groq.com/openai/v1"
-KEY_FILE = Path(os.getenv("RUSTY_KEY_FILE", Path.home() / ".config" / "rusty" / "env"))
 SPEECH_MODEL = "whisper-large-v3-turbo"
 VOICE_MODEL = "canopylabs/orpheus-v1-english"
 VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the user chose autumn
 MAX_CHARACTERS = 200  # of one request for speech
 FIRST_CHARACTERS = 100  # a short sentence took about 0.8 s, and 190 took 2 to 2.7 s. So Rusty starts with a short piece
+KINDS = {"/audio/transcriptions": "hear", "/chat/completions": "think", "/audio/speech": "speak"}
 NAMES = "A conversation with Rusty."  # so that Whisper spells the name right
 VOICE_REST_S = 30  # after a failure, the backup speaks at once instead of after another long wait
 NO_SPEECH = 0.6  # Whisper invents text for noise. Above this, there was probably no speech
@@ -39,17 +39,6 @@ class GroqError(Exception):
     def __init__(self, message: str, spoken: str):
         super().__init__(message)
         self.spoken = spoken
-
-
-def read_setting(name: str, path: Path) -> str:
-    """From the environment, or from a file with lines such as NAME=value. Empty when it is in neither."""
-    value = os.getenv(name, "")
-    if not value and path.exists():
-        for line in path.read_text().splitlines():
-            key, _, text = line.partition("=")
-            if key.strip() == name:
-                value = text.strip()
-    return value
 
 
 def read_key(path: Path = KEY_FILE) -> str:
@@ -85,7 +74,7 @@ def pieces(text: str) -> list[str]:
 class Groq:
     def __init__(self, key: str, transport: httpx.BaseTransport | None = None,
                  usage: Usage | None = None):
-        self._usage = usage
+        self.usage = usage
         self._http = httpx.Client(
             base_url=URL, headers={"Authorization": f"Bearer {key}"},
             timeout=httpx.Timeout(15, connect=5), transport=transport)
@@ -97,25 +86,25 @@ class Groq:
             files={"file": ("speech.wav", as_wav(samples, rate), "audio/wav")},
             data={"model": SPEECH_MODEL, "language": "en", "prompt": NAMES, "temperature": "0",
                   "response_format": "verbose_json"})
-        if self._usage:
-            self._usage.add_speech(len(samples) / rate)
+        if self.usage:
+            self.usage.add_speech(len(samples) / rate)
         return "".join(
             s["text"] for s in answer.get("segments", []) if s.get("no_speech_prob", 0) < NO_SPEECH
         ).strip()
 
     def chat(self, **request) -> dict:
         answer = self.post("/chat/completions", json=request)
-        if self._usage:
+        if self.usage:
             tokens = answer.get("usage") or {}
-            self._usage.add_tokens(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0))
+            self.usage.add_tokens(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0))
         return answer
 
     def speak(self, text: str, voice: str) -> tuple[np.ndarray, int]:
         """Returns the samples of at most MAX_CHARACTERS of text, and how many there are in a second."""
         response = self._send("/audio/speech", json={
             "model": VOICE_MODEL, "voice": voice, "input": text, "response_format": "wav"})
-        if self._usage:
-            self._usage.add_voice(len(text))
+        if self.usage:
+            self.usage.add_voice(len(text))
         try:
             return from_wav(response.content)
         except (ValueError, EOFError, wave.Error) as e:
@@ -151,8 +140,10 @@ class Groq:
             raise GroqError("the answer is not JSON", fixed.BROKEN) from e
 
     def _send(self, path: str, **request) -> httpx.Response:
-        if self._usage and self._usage.used_up():
-            raise GroqError("the daily budget is used up", fixed.NO_BUDGET)
+        if self.usage and self.usage.used_up():
+            raise GroqError("today's limit for Groq is reached", fixed.NO_BUDGET)
+        if self.usage:
+            self.usage.add_request(KINDS[path])
         started = time.monotonic()
         try:
             response = self._http.post(path, **request)
@@ -166,6 +157,8 @@ class Groq:
         if response.status_code == 429:
             raise GroqError(
                 f"limit reached, retry after {response.headers.get('retry-after', '?')} s", fixed.NO_REQUESTS)
+        if response.is_error and _code(response) == "blocked_api_access":
+            raise GroqError("the spend limit at Groq is reached", fixed.NO_BUDGET)
         if response.is_error:
             raise GroqError(f"error {response.status_code} {_code(response)}", fixed.BROKEN)
         return response

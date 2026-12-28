@@ -41,6 +41,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [12 Give the eyes expressions](tasks/12-expressive-eyes.md) | agent | in progress |
 | [13 Switch the screen off at night](tasks/13-screen-off.md) | agent, wire by the user | in progress |
 | [14 Keep the conversations](tasks/14-conversation-log.md) | agent | in progress |
+| [15 Count and limit what Groq costs](tasks/15-groq-budget.md) | agent | in progress |
 
 ## Mission test
 

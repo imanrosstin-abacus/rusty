@@ -238,6 +238,8 @@ def run(groq: Groq, voice: Synthesize, note: Callable[[str, str], None] = lambda
             elif not speak_first():
                 continue
             print("(listening)", flush=True)
+            if groq.usage:
+                groq.usage.new_conversation()
             with awake:
                 log.info("conversation ended: %s", conversation.hold())
             chime(low=True)
