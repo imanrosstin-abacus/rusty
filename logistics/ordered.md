@@ -35,14 +35,6 @@ Total: $85.69, plus $2.00 shipping and $11.38 tax = $99.07.
 
 Total: $73.45, plus $11.13 shipping and tax = $84.58. That includes the GeeekPi power supply ($18.99), which arrived on 2026-12-26 and is in the [inventory](./inventory.md).
 
-### Amazon.ca, 2026-12-26, second order
-
-| Item | Qty | Each | For | Arrives |
-| --- | --- | --- | --- | --- |
-| [M3 screw and nut kit](https://www.amazon.ca/dp/B0B51BFSWZ), KADRICK, socket head, black. 200 screws (40 each of 6 and 8 mm, 30 each of 10, 12, 16 and 20 mm), 200 nuts and a hex key, no washers. Counts are from [another shop's listing](https://everymarket.com/products/kadrick-small-metric-screws-suitable-for-3d-printer-diy-400-pcs-m3-screw-and-nut-assortment-hex-socket-head-cap-129-grade-alloy-steelblack-zinc-plated), so check them on arrival | 1 | $17.74 | Phase 3 | 2026-12-30 |
-
-Total: $17.74. The email lists no extra shipping or tax.
-
 ### PiShop.ca, 2026-12-26
 
 No delivery date yet.
@@ -52,14 +44,6 @@ No delivery date yet.
 | Short micro USB to USB-A cable, 15 cm, black, USB 2.0 data. Connects the ESP32 to the Pi, in place of the long white one | 1 | $2.45 | Phase 1 | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/) |
 
 Total: $2.45, plus $2.00 shipping and $0.58 tax = $5.03.
-
-### Amazon.ca, 2026-12-26, third order
-
-| Item | Qty | Each | For | Arrives |
-| --- | --- | --- | --- | --- |
-| [MG996R servos, 360° continuous](https://www.amazon.ca/dp/B08743N181), Treedix, metal gears, 3.0 to 7.2 V, pack of 2. **Before mounting, test that both spin non-stop in both directions**: a 180° version can be sent by mistake | 1 | $21.61 | Phase 3 | 2026-12-30 |
-
-Total: $21.61. The email lists no extra shipping or tax.
 
 ### Rotor Village, 2026-12-26
 
