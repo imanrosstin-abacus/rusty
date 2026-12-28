@@ -53,6 +53,8 @@ deploy_local() {
 # The power supply is weak: the voltage dropped when the Pi worked at full speed.
 MAX_FREQ=/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
 slow_down() {
+  # At the end of its start, the Pi goes to full speed by itself (gentle-start.sh). Not in the middle of a copy
+  on_pi 'while [ "$(cut -d . -f 1 /proc/uptime)" -lt 190 ]; do sleep 5; done'
   trap full_speed EXIT
   on_pi "echo 600000 | sudo -n tee $MAX_FREQ > /dev/null" || echo "WARNING: could not slow the Pi down" >&2
 }
