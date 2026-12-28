@@ -18,13 +18,14 @@ services:
       - ${RUSTY_CODE:-.}/voices/fixed:/srv/voices/fixed:ro
       - /dev/snd:/dev/snd
       - ${HOME}/.config/rusty:/key:ro # the Groq key
-      - data:/data # what Groq cost today
+      - data:/data # what Groq cost today, and the conversations. It stays when a new release is deployed
     device_cgroup_rules: ["c 116:* rmw"] # sound devices
     oom_score_adj: 500 # if memory runs out, rusty-pi stays
     environment:
       APP_VERSION: ${RUSTY_TAG:-dev}
       RUSTY_VOLUME: ${RUSTY_VOLUME:-} # percent. Empty: what suits the device, see sound.py
-      TZ: America/Toronto # for the times in answers
+      TZ: America/Toronto # for the times in answers and in the conversations
+      RUSTY_CONVERSATIONS: /data/conversations
     healthcheck:
       test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/alive') > 120)"]
       interval: 30s

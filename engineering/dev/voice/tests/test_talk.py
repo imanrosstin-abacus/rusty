@@ -177,3 +177,10 @@ def test_the_word_stops_the_wheels_while_rusty_listens():
     stops = []
     assert list(talk.watch(iter([0.1, 0.9, 0.2]), WakeWord(lambda score: score), lambda: stops.append(1))) == [0.1, 0.9, 0.2]
     assert stops == [1]
+
+
+def test_every_word_is_noted():
+    said, noted = iter(["hi", "", "fail"]), []
+    Conversation(lambda: np.zeros(9), lambda _: next(said), FakeBrain(), lambda text: None,
+                 note=lambda who, text: noted.append((who, text))).hold()
+    assert noted == [("person", "hi"), ("rusty", "re hi"), ("person", "fail"), ("rusty", "I have no internet.")]

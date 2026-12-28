@@ -1,6 +1,6 @@
 """Asks the real language model fixed questions with pretend sensors: python -m tests.live_check
 
-Run it after a change of the prompt. It uses about 20 of the 100 free requests a day, in 3 minutes.
+Run it after a change of the prompt. It uses about 25 of the 100 free requests a day, in 3 minutes.
 With numbers, it asks only those conversations: python -m tests.live_check 2 3 3
 """
 
@@ -42,6 +42,8 @@ CONVERSATIONS = [
     [(NORMAL, "Drive to the kitchen.", "can't find my way", "^okay|turning"),
      (NORMAL, "Go to the door.", "can't find my way", "^okay|turning"),
      (NORMAL, "Then just drive forward.", "^okay, forward", "$^")],
+    [(NORMAL, "Do you record what I say?", "text|written|words", VALUES + "|don't (keep|save|record) any"),
+     (NORMAL, "Do you remember what we talked about yesterday?", "can't|don't|only", VALUES)],
     [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
      (NORMAL, "How's the weather?", "outside|weather", "it's 24 degrees\\.$"),
      (NORMAL, "Stop listening to the radio.", "radio", "standing still")],

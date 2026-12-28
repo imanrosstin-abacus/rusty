@@ -37,7 +37,7 @@ Answers use [rusty-pi](../rusti-pi/README.md#run-it), which must run on this com
 
 The first time, macOS asks whether the app, such as Terminal, may use the microphone. Without permission it sends only silence, and the program says so.
 
-Recordings stay in memory. They are sent to Groq to be turned into text, and never saved.
+The sound stays in memory. It is sent to Groq to be turned into text, and never saved.
 
 ## On the Pi
 
@@ -45,7 +45,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 
 - It starts with the Pi, and waits until there is a microphone, a loudspeaker and a key. Its log says what is missing.
 - A USB microphone or loudspeaker wins over what is built in.
-- The words of a conversation are never in its log.
+- **It keeps the words of every conversation**, with times, in one file a day on Rusty. [Read or delete them](../../deploy/deploy.md#the-conversations) from this computer. They are never in its normal log.
 - Piper is not there, because the Pi is too slow for it. Without internet, Rusty says only the fixed sentences.
 
 ## How a conversation goes
@@ -56,7 +56,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - While Rusty speaks, it hears only the wake word and "wait wait wait". Both make it stop and listen to you. It ignores everything else then, because it would hear itself.
 - **Rusty moves when you ask it to:** forward, back, left or right, one short step for each request. "Hey Rusty" always stops the wheels, whoever drives. "Wait wait wait" does so during a conversation. Both work without internet. They are not heard in the second or two in which Rusty thinks.
 - "Hey Rusty" is `wake-words/hey_rusty.onnx`, and `hey_rusty_high.onnx` for children, trained with `training/wake_word.ipynb`. Without it, "Hey Jarvis" is used. "Wait wait wait" needs `wake-words/wait_wait_wait.onnx`.
-- It forgets the conversation when it ends. The words are shown in the terminal, and not saved.
+- Rusty itself forgets the conversation when it ends. On the Mac, the words are shown in the terminal and not kept. On the Pi, they are kept for you to read, but Rusty doesn't look at them again.
 - A conversation ends after 20 turns or 5 minutes. After US$1 of use in a day, Rusty stops until the next day. The count is in `usage.json`.
 
 ## Files
@@ -76,6 +76,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/chat.py`: answers typed questions
 - `rusty_voice/hear.py`: shows what you say as text
 - `rusty_voice/news.py`: hears from rusty-pi when something happens, so that Rusty speaks first
+- `rusty_voice/conversation_log.py`: keeps the words of the conversations, and shows or deletes them
 - `rusty_voice/fixed.py`: the sentences that never change, and makes their sound once
 - `rusty_voice/service.py`: runs the conversation on the Pi, and waits for what is missing
 - `rusty_voice/sound.py`: chooses the microphone and the loudspeaker on the Pi

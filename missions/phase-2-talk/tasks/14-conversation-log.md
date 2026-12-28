@@ -1,0 +1,31 @@
+# 14 Keep the conversations
+
+**Mission:** [Phase 2: Talk](../mission.md)
+
+## Description
+
+Asked for by the user on 2026-12-28: "I want to log rusty's convo." Phase 6 plans a log for each person. This one comes first, and doesn't know who speaks.
+
+## Steps
+
+1. Save what people say and what Rusty answers, as text with times, where a new version doesn't delete it.
+2. A command to read and to delete it.
+3. Rusty says that it keeps the words when someone asks.
+
+## Done when
+
+- [ ] A conversation with Rusty can be read afterwards, and is still there after an update
+
+## Test
+
+1. Talk with Rusty, then run `engineering/deploy/conversations.sh`: every sentence is there, with its time.
+2. Install a new version: the conversation is still there.
+3. Ask Rusty whether it records you: the answer is true.
+
+## Diary
+
+**2026-12-28**
+- We read "log the convo" as the text, not the sound. The user was told so.
+- One file a day in the data volume of the voice, readable only for its owner. No page shows them, because anyone on the Wi-Fi could open it.
+- A failed write, such as on a full SD card, never stops Rusty from talking.
+- Not decided: whether old days are deleted by themselves. For now nothing is.

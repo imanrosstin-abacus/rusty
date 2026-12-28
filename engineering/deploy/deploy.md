@@ -76,6 +76,22 @@ engineering/deploy/set-drive-pin.sh
 
 It is saved in `~/.config/rusty/drive.env` on Rusty, where only the owner can read it, and nowhere else. rusty-pi starts again with it.
 
+## The conversations
+
+Rusty keeps what people say to it and what it answers, as text with times. It never keeps sound. They stay when a new version is installed.
+
+| What | Command |
+| --- | --- |
+| Read the last day with conversations | `engineering/deploy/conversations.sh` |
+| Read the last 7 of these days | `engineering/deploy/conversations.sh --days 7` |
+| Delete a day | `engineering/deploy/conversations.sh --delete 2026-12-28` |
+| Delete all of them | `engineering/deploy/conversations.sh --delete all` |
+
+- Only someone who can log in to Rusty can read them. They aren't on any page or in git. **Never copy them into the project folder.**
+- Nothing deletes them by itself. A day of a lot of talking takes less than 100 KB.
+- Rusty doesn't know who speaks, so it only says "Person". It also keeps words that weren't meant for it, when it wakes up by mistake.
+- Tell the people around Rusty that it keeps their words. When someone asks, Rusty says so.
+
 ## When it fails
 
 | Message | What to do |
@@ -117,6 +133,7 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 - `deploy.sh`: runs on the development machine
 - `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it
 - `set-drive-pin.sh`: sets the PIN for driving
+- `conversations.sh`: shows or deletes the conversations that Rusty keeps
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.
 
 ## While the power supply is weak

@@ -40,6 +40,7 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [11 Speak first when something happens](tasks/11-speak-first.md) | agent | done |
 | [12 Give the eyes expressions](tasks/12-expressive-eyes.md) | agent | in progress |
 | [13 Switch the screen off at night](tasks/13-screen-off.md) | agent, wire by the user | in progress |
+| [14 Keep the conversations](tasks/14-conversation-log.md) | agent | in progress |
 
 ## Mission test
 

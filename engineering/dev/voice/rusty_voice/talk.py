@@ -19,6 +19,7 @@ import numpy as np
 from . import fixed
 from .awake import Awake
 from .brain import Brain
+from .conversation_log import PERSON, RUSTY
 from .drive import Drive
 from .echo import EchoCanceller
 from .groq import Groq, GroqError, read_key
@@ -73,17 +74,17 @@ def without_wake_word(text: str) -> str:
 
 
 class Conversation:
-    """`listen` returns the samples of one sentence, or None after a silence."""
+    """`listen` returns the samples of one sentence, or None after a silence. `note` gets who said what."""
 
     def __init__(self, listen: Callable, transcribe: Callable, brain, say: Callable,
-                 clock: Callable[[], float] = time.monotonic, show: Callable[[str], None] = lambda line: None,
+                 clock: Callable[[], float] = time.monotonic, note: Callable[[str, str], None] = lambda who, text: None,
                  face: Callable[..., None] = lambda face, then=None: None):
         self._listen = listen
         self._transcribe = transcribe
         self._brain = brain
         self._say = say
         self._clock = clock
-        self._show = show
+        self._note = note
         self._face = face
 
     def hold(self) -> str:
@@ -108,26 +109,27 @@ class Conversation:
                         return "no words"
                     continue
                 unclear = 0
-                self._show(f"You:   {text}")
+                self._note(PERSON, text)
                 if is_goodbye(text):
-                    self._show(f"Rusty: {fixed.BYE}")
+                    self._note(RUSTY, fixed.BYE)
                     self._face("happy")
                     self._say(fixed.BYE)
                     return "goodbye"
                 understood = self._clock()
                 reply = self._brain.answer(text)
                 thought = self._clock()
-                self._show(f"Rusty: {reply}")
+                self._note(RUSTY, reply)
                 self._face("thinking", then=mood(text))
                 sound = self._say(reply) or 0.0
                 log.info("delay: text %.2f s, answer %.2f s, voice %.2f s",
                          understood - heard, thought - understood, sound)
+            self._note(RUSTY, fixed.BREAK)
             self._face("happy")
             self._say(fixed.BREAK)
             return "limit"
         except GroqError as e:
             log.warning("%s", e)
-            self._show(f"Rusty: {e.spoken}")
+            self._note(RUSTY, e.spoken)
             self._face("sad")
             self._say(e.spoken)
             return "error"
@@ -189,9 +191,9 @@ def watch(frames: Iterator[np.ndarray], word: WakeWord, stop: Callable[[], None]
         yield frame
 
 
-def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line: None,
+def run(groq: Groq, voice: Synthesize, note: Callable[[str, str], None] = lambda who, text: None,
         alive: Callable[[], None] = lambda: None, can_mute: bool = False) -> None:
-    """Never returns. `show` gets the words of the conversation. Raises MicrophoneError when the microphone is missing or stops."""
+    """Never returns. `note` gets who said what. Raises MicrophoneError when the microphone is missing or stops."""
     word, stop_word = wake_word(), interruption()
     awake, news, drive = Awake(), News(), Drive()
 
@@ -216,7 +218,7 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
             if not (texts := fixed.EVENTS.get(news.take())):
                 return False
             text = random.choice(texts)
-            show(f"Rusty: {text}")
+            note(RUSTY, text)
             stop = stop_word(text)
             try:
                 say_unless_interrupted(text, speaker, microphone, stop, echo, drive.stop)
@@ -227,7 +229,7 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
         conversation = Conversation(
             lambda: record_sentence(watch(microphone.frames(), stop_word(""), drive.stop), score),
             lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses(), drive), say,
-            show=show, face=awake.show)
+            note=note, face=awake.show)
         print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
         while True:
             if word.wait(until(news.waiting, microphone.frames())):
@@ -250,7 +252,7 @@ def main() -> None:
     try:
         groq = Groq(read_key(), usage=Usage())
         run(groq, with_fixed(groq.voice(VOICE, backup=piper()), fixed.FOLDER / VOICE),
-            show=lambda line: print(line, flush=True))
+            note=lambda who, text: print(f"{who}: {text}", flush=True))
     except (MicrophoneError, GroqError) as e:
         raise SystemExit(f"ERROR: {e}") from e
     except KeyboardInterrupt:
