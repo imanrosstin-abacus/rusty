@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
 from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
 from .display import Awake, Display
@@ -166,6 +167,11 @@ class Speeds(BaseModel):
 
     left: int = Field(ge=-100, le=100, strict=True)
     right: int = Field(ge=-100, le=100, strict=True)
+
+
+@app.get("/drive")
+async def drive_page() -> FileResponse:
+    return FileResponse(Path(__file__).with_name("drive.html"), headers={"Cache-Control": "no-cache"})
 
 
 @app.post("/drive/stop", status_code=204, response_model=None)

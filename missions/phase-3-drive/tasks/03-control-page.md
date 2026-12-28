@@ -23,4 +23,10 @@ A page at `/drive` for the phone and the Mac.
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- The page is built: four large buttons, a red stop button, and Rusty's eyes, which look where it drives. The background is dark blue while Rusty stands and green while it moves, like the display.
+- "Moving" is what the ESP32 reports, not what the page asked for.
+- The page remembers the PIN on that phone or computer.
+- **Test 1: pass.** 29 checks in a browser as an iPhone and as a Mac, with the simulated ESP32: all buttons, two at once, arrow keys, and every way of letting go, such as a finger that slides off, another window in front, a closed page and the stop button of someone else.
+- Next: the user tries it on the phone.
+

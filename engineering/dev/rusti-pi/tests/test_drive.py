@@ -227,3 +227,8 @@ def test_the_simulated_esp32_stops_like_the_real_one():
     port.write(b'{"type":"drive","left":101,"right":50}\n')
     hear(0.05)
     assert [b"start" in heard[0], b"50" in heard[1], b"no command" in heard[2], b"50" in heard[3], b"broken line" in heard[4]] == [True] * 5
+
+
+def test_the_page(client):
+    page = client.get("/drive")
+    assert page.headers["content-type"].startswith("text/html") and "/drive/control" in page.text

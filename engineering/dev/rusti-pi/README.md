@@ -22,7 +22,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
 | Show Rusty's eyes, and whether it is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
 | Decide who drives, with a PIN, and stop without a fresh command | Done: [Driving](#driving) |
-| Control page for driving | Planned |
+| Control page for driving | Done: `/drive`, for the phone and the Mac |
 | Profiles, with conversations logged per profile | Planned |
 
 **Voice requirement:** a conversation must start with a voice activation command. Otherwise Rusty burns through tokens by listening to ambient sound.
@@ -69,7 +69,9 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 
 ## Driving
 
-A page connects to the WebSocket `/drive/control`. All messages are JSON, and each gets an answer with a `state`.
+Open `/drive` in a browser, such as `http://rusty:8000/drive`. Hold a button or an arrow key to drive, and let go to stop. Two buttons together make a curve. The stop button, the space bar and Escape always stop. The page also stops when it is hidden or another window is in front.
+
+The page, `app/drive.html`, connects to the WebSocket `/drive/control`. All messages are JSON, and each gets an answer with a `state`.
 
 1. It sends `{"pin": "..."}` until the state is `ok`. The others are `wrong pin`, `wait` (after 5 wrong ones, for a minute), and `no pin` (Rusty has none, so nobody can drive).
 2. It sends the speeds of the wheels in percent, such as `{"left": 50, "right": -50}`: 10 times a second while a button is held, and zeros once a second otherwise. The answer also has `wheels`, which is what the ESP32 says that it does.
