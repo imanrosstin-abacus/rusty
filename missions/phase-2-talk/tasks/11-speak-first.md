@@ -21,7 +21,7 @@ Rusty notices since [phase 1, task 09](../../phase-1-sense/tasks/09-detect-event
 
 ## Done when
 
-- [ ] Rusty says something when the user picks it up
+- [x] Rusty says something when the user picks it up
 
 ## Test
 
@@ -40,4 +40,4 @@ Rusty notices since [phase 1, task 09](../../phase-1-sense/tasks/09-detect-event
 - **Installed on Rusty in the evening, without a voltage drop.** With the packages, which were needed once: rusty-pi 99 s, voice 251 s and 186 MB. An update of rusty-pi with only code then took 45 s and 0.2 MB, instead of about 58 MB. Before, Docker's sign-in helper on the Mac hung for minutes and had to be tried again.
 - The work at idle is as before: rusty-pi 1.5 % of one core, voice 50 %.
 - The new version set the EarPods to 40 %, which is much quieter than the 61 % they had. The code now keeps 61 % for them; it goes on Rusty with the next update.
-- Next: the user tips Rusty and listens.
+- **Tests 1 and 2: pass, by the user and the log.** At 21:04:41 rusty-pi noticed it, and the sentence began 0.16 s later. A second signal right after it stayed silent. Test 3, during a conversation, was not done on Rusty.
