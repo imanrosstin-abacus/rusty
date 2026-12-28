@@ -3,7 +3,8 @@ import json
 import httpx
 import pytest
 
-from rusty_voice.brain import COMMANDS, Brain, clean
+from rusty_voice.brain import MEMORY, Brain, clean
+from rusty_voice.drive import COMMANDS
 from rusty_voice.fixed import EMPTY
 from rusty_voice.groq import Groq, GroqError
 
@@ -17,6 +18,15 @@ class FakeSenses:
     def history(self, sensor, hours):
         self.asked = (sensor, hours)
         return {"lowest": 17}
+
+
+class FakeDrive:
+    def __init__(self):
+        self.done = []
+
+    def carry_out(self, name):
+        self.done.append(name)
+        return f"Doing {len(name)}."  # some sentence
 
 
 def text(content):
@@ -39,7 +49,7 @@ def make():
             return httpx.Response(200, json=answer) if isinstance(answer, dict) else answer
 
         senses = FakeSenses()
-        return Brain(Groq("k", httpx.MockTransport(handle)), senses), requests, senses
+        return Brain(Groq("k", httpx.MockTransport(handle)), senses, FakeDrive()), requests, senses
     return brain
 
 
@@ -72,10 +82,28 @@ def test_history(make):
 
 
 @pytest.mark.parametrize("name", COMMANDS)
-def test_command_gets_its_fixed_sentence(make, name):
-    brain, requests, _ = make(tool("command", json.dumps({"name": name})))
-    assert brain.answer("go") == COMMANDS[name]
+def test_command_is_carried_out(make, name):
+    brain, requests, _ = make(tool("command", json.dumps({"name": name})), text("Hi."))
+    assert brain.answer("go") == f"Doing {len(name)}." and brain._drive.done == [name]
     assert len(requests) == 1
+    brain.answer("next")
+    assert [m["role"] for m in requests[1]["messages"]] == ["system", "user", "assistant", "tool", "assistant", "user"]
+
+
+def test_two_commands_at_once_are_one_movement(make):
+    both = tool("command", '{"name": "turn_left"}')
+    both["choices"][0]["message"]["tool_calls"] *= 2
+    brain, _, _ = make(both)
+    brain.answer("left, left")
+    assert brain._drive.done == ["turn_left"]
+
+
+def test_an_old_command_is_forgotten_as_a_whole(make):
+    brain, requests, _ = make(tool("command", '{"name": "stop"}'))
+    for _ in range(MEMORY + 3):
+        brain.answer("stop")
+    assert [m["role"] for m in requests[-1]["messages"][:2]] == ["system", "user"]
+    assert len(requests[-1]["messages"]) == 1 + 4 * MEMORY + 1
 
 
 @pytest.mark.parametrize("name, arguments", [
@@ -87,7 +115,7 @@ def test_what_is_not_on_the_list_is_refused(make, name, arguments):
     brain, requests, senses = make(tool(name, arguments), text("I can't do that."))
     assert brain.answer("x") == "I can't do that."
     assert "problem" in requests[1]["messages"][-1]["content"]
-    assert senses.asked is None
+    assert senses.asked is None and brain._drive.done == []
 
 
 def test_endless_tools_end(make):

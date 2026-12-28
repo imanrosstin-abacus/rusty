@@ -12,14 +12,14 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
 from .display import Display, Feelings
-from .drive import Driver, Pin, Wheels
+from .drive import MOVES, Driver, Pin, Wheels
 from .events import Events, Latest
 from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
@@ -92,6 +92,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     wheels = Wheels(reader.drive if reader else lambda left, right: False)
     app.state.wheels, app.state.pin = wheels, Pin(os.getenv("DRIVE_PIN", ""))
+    app.state.voice = Driver()
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
     app.state.surroundings = surroundings
     screens = os.getenv("DISPLAY_DEVICE", "")
@@ -166,6 +167,10 @@ class PinMessage(BaseModel):
     pin: str
 
 
+class Move(PinMessage):
+    name: Literal[tuple(MOVES)]
+
+
 class Speeds(BaseModel):
     """Of the wheels, in percent. Backward is negative."""
 
@@ -182,6 +187,24 @@ async def drive_page() -> FileResponse:
 async def stop() -> None:
     """For everyone, without the PIN."""
     app.state.wheels.stop()
+
+
+def not_ready() -> str | None:
+    """Why the wheels can't turn, or None when they can."""
+    reader = app.state.reader
+    if reader is None or not reader.connected:
+        return "no esp32"
+    return "not ready" if reader.wheels is None else None
+
+
+@app.post("/drive/move")
+async def move(wish: Move, request: Request) -> dict:
+    """One short movement that ends by itself, for the voice."""
+    state = app.state.pin.check(wish.pin, request.client.host if request.client else "")
+    if state == "ok":
+        state = not_ready() or app.state.wheels.move(app.state.voice, wish.name)
+    log.info("spoken command %s: %s", wish.name, state)
+    return {"state": state, "seconds": MOVES[wish.name][2] if state == "ok" else 0}
 
 
 @app.websocket("/drive/control")
@@ -207,10 +230,9 @@ async def control(page: WebSocket) -> None:
                 await page.send_json({"state": "not understood"})
                 continue
             reader = app.state.reader
-            if reader is None or not reader.connected or reader.wheels is None:
+            if state := not_ready():
                 wheels.leave(driver)
                 driver = Driver()  # so that it must let go before Rusty moves again
-                state = "no esp32" if reader is None or not reader.connected else "not ready"
             else:
                 state = wheels.drive(driver, speeds.left, speeds.right)
             await page.send_json({"state": state, "wheels": reader and reader.wheels})

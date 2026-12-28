@@ -84,7 +84,9 @@ The page, `app/drive.html`, connects to the WebSocket `/drive/control`. All mess
 | `no esp32`, `not ready` | The ESP32 is not connected, or has not said yet that it can drive. That takes up to 10 seconds, and never happens with firmware before 0.4.0 |
 | `not understood` | A broken message. Rusty stops |
 
-`POST /drive/stop` stops Rusty at once, for everyone and without the PIN. Rusty also stops 300 ms after the last command, and when the page is closed. If this program fails, the [ESP32](../esp32/README.md#driving) stops the wheels itself.
+**By voice:** `POST /drive/move` with `{"name": "turn_left", "pin": "..."}` makes one short movement that ends by itself. The others are `turn_right`, `move_forward` and `move_back`. The answer has a `state` as above, and `seconds`, which is how long it takes. How far they go is in `MOVES` in `app/drive.py`: about 20 cm or a quarter turn, calculated and not yet measured.
+
+`POST /drive/stop` stops Rusty at once, for everyone and without the PIN. Rusty also stops 300 ms after the last command of a page, and when the page is closed. If this program fails, the [ESP32](../esp32/README.md#driving) stops the wheels itself.
 
 The PIN keeps others on the same network from driving by accident or for fun. It travels unencrypted, so don't use one that protects something else.
 

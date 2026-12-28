@@ -41,13 +41,19 @@ class GroqError(Exception):
         self.spoken = spoken
 
 
-def read_key(path: Path = KEY_FILE) -> str:
-    key = os.getenv("GROQ_API_KEY", "")
-    if not key and path.exists():
+def read_setting(name: str, path: Path) -> str:
+    """From the environment, or from a file with lines such as NAME=value. Empty when it is in neither."""
+    value = os.getenv(name, "")
+    if not value and path.exists():
         for line in path.read_text().splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == "GROQ_API_KEY":
-                key = value.strip()
+            key, _, text = line.partition("=")
+            if key.strip() == name:
+                value = text.strip()
+    return value
+
+
+def read_key(path: Path = KEY_FILE) -> str:
+    key = read_setting("GROQ_API_KEY", path)
     if not key:
         raise GroqError(f"no GROQ_API_KEY in {path}", fixed.NO_KEY)
     return key

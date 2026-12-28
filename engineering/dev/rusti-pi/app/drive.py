@@ -19,6 +19,15 @@ SEND_S = 0.05  # well below the 200 ms of the ESP32, so that one late command do
 SETTLE_S = 0.5  # "stand still" is repeated this long
 TURN_S = 3  # after someone's last movement, for this long nobody else can drive
 
+# What one spoken command does: the speeds of the left and the right wheel, and the seconds. Calculated for 0.22 m/s
+# at full speed, and to be measured on the real Rusty: about 20 cm, or a quarter turn
+MOVES = {
+    "move_forward": (60, 60, 1.5),
+    "move_back": (-60, -60, 1.5),
+    "turn_left": (-60, 60, 0.9),
+    "turn_right": (60, -60, 0.9),
+}
+
 MIN_PIN = 6  # digits
 TRIES = 5  # wrong PINs from one address, then it has to wait
 LOCKED_S = 60
@@ -58,8 +67,8 @@ class Wheels:
         self._thread.join(timeout=5)
         self._send(0, 0)
 
-    def drive(self, who: Driver, left: int, right: int) -> str:
-        """Returns "ok", "busy" when someone else drives, or "stopped" until `who` lets go after a stop."""
+    def drive(self, who: Driver, left: int, right: int, seconds: float = FRESH_S) -> str:
+        """For so many seconds, unless a new command comes. Returns "ok", "busy" when someone else drives, or "stopped" until `who` lets go after a stop."""
         with self._lock:
             now = self._clock()
             mine = self._driver is who
@@ -74,10 +83,15 @@ class Wheels:
                 return "ok"
             if who.stops_seen != self._stops:
                 return "stopped"
-            self._driver, self._moved = who, now
-            self._until = now + FRESH_S
+            self._driver, self._moved = who, now + seconds - FRESH_S
+            self._until = now + seconds
             self._set(left, right)
             return "ok"
+
+    def move(self, who: Driver, name: str) -> str:
+        """One of MOVES. It ends by itself. Returns the same as `drive`."""
+        self.drive(who, 0, 0)  # every spoken command is a new wish, so it counts as having let go
+        return self.drive(who, *MOVES[name])
 
     def stop(self) -> None:
         """Always works, for everyone. Whoever drives must let go first, before Rusty moves again."""
@@ -105,7 +119,7 @@ class Wheels:
         with self._lock:
             now = self._clock()
             if self._speeds != (0, 0) and now >= self._until:
-                log.info("no command for %d ms, so Rusty stops", FRESH_S * 1000)
+                log.info("the last command is over, so Rusty stops")
                 self._set(0, 0)
             speeds = self._speeds
             if speeds == (0, 0) and now >= self._settled:

@@ -14,7 +14,7 @@ A page at `/drive` for the phone and the Mac.
 
 ## Done when
 
-- [ ] A simulated Rusty can be driven from the phone and from the Mac
+- [x] A simulated Rusty can be driven from the phone and from the Mac
 
 ## Test
 
@@ -30,3 +30,4 @@ A page at `/drive` for the phone and the Mac.
 - **Test 1: pass.** 29 checks in a browser as an iPhone and as a Mac, with the simulated ESP32: all buttons, two at once, arrow keys, and every way of letting go, such as a finger that slides off, another window in front, a closed page and the stop button of someone else.
 - Next: the user tries it on the phone.
 - The user got a link to a pretend Rusty on the Mac, and answered with a thumbs up and a rocket. No details on how it feels yet.
+- The user asked to go on with task 04, so this one is done. The feeling of the buttons counts again on the floor, in task 12.

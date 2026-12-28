@@ -90,7 +90,7 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 | Everything else | The switch on Rusty cuts the servo power |
 
 - The page asks for a PIN, and only one person can drive at a time. Without that, anyone on your Wi-Fi could drive Rusty.
-- Voice commands such as "move forward" from [phase 2](phase-2-talk.md) go through the same path and the same limits.
+- Voice commands such as "move forward" from [phase 2](phase-2-talk.md) go through the same path and the same limits. Each one moves Rusty about 20 cm or a quarter turn, and then it stops by itself. "Wait wait wait" and "Hey Rusty" stop it earlier.
 
 | Option | For | Against |
 | --- | --- | --- |

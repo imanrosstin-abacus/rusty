@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 
-from app.drive import LOCKED_S, TRIES, TURN_S, Driver, Pin, Wheels
+from app.drive import FRESH_S, LOCKED_S, MOVES, TRIES, TURN_S, Driver, Pin, Wheels
 from app.main import app
 from app.simulator import SimulatedPort
 
@@ -232,3 +232,56 @@ def test_the_simulated_esp32_stops_like_the_real_one():
 def test_the_page(client):
     page = client.get("/drive")
     assert page.headers["content-type"].startswith("text/html") and "/drive/control" in page.text
+
+
+# Spoken commands
+
+@pytest.mark.parametrize("name", MOVES)
+def test_a_spoken_command_ends_by_itself(world, name):
+    *speeds, seconds = MOVES[name]
+    voice = Driver()
+    assert world.wheels.move(voice, name) == "ok"
+    assert world.after(0) == tuple(speeds) and world.after(seconds - 0.01) == tuple(speeds)
+    assert world.after(0.02) == (0, 0) and world.after(5) is None
+
+
+def test_a_new_spoken_command_replaces_the_old_one(world):
+    voice = Driver()
+    world.wheels.move(voice, "move_forward")
+    world.after(1)
+    assert world.wheels.move(voice, "turn_left") == "ok"
+    assert world.after(MOVES["turn_left"][2] - 0.01) == MOVES["turn_left"][:2] and world.after(0.02) == (0, 0)
+
+
+def test_the_voice_and_a_page_take_turns(world):
+    voice = Driver()
+    world.wheels.drive(world.driver, 50, 50)
+    assert world.wheels.move(voice, "move_back") == "busy" and world.after(0) == (50, 50)
+    world.now += TURN_S
+    assert world.wheels.move(voice, "move_back") == "ok"
+    world.now += MOVES["move_back"][2] + TURN_S - FRESH_S - 0.1
+    assert world.wheels.drive(world.driver, 50, 50) == "busy"
+    world.now += 0.2
+    assert world.wheels.drive(world.driver, 50, 50) == "ok"
+
+
+def spoken(client, name, pin=PIN):
+    return client.post("/drive/move", json={"name": name, "pin": pin})
+
+
+def test_a_spoken_command_and_a_stop(client):
+    assert spoken(client, "turn_right").json() == {"state": "ok", "seconds": MOVES["turn_right"][2]}
+    wait_for(lambda: turning() == MOVES["turn_right"][:2], 0.25)
+    client.post("/drive/stop")
+    wait_for(lambda: turning() == (0, 0), 0.25)
+    assert spoken(client, "move_forward").json()["state"] == "ok"  # it doesn't need to let go first
+
+
+def test_what_does_not_move_rusty(client):
+    assert spoken(client, "move_forward", "000000").json() == {"state": "wrong pin", "seconds": 0}
+    assert spoken(client, "explode").status_code == 422
+    assert client.post("/drive/move", json={"name": "move_forward"}).status_code == 422
+    app.state.reader.wheels = None
+    assert spoken(client, "move_forward").json()["state"] == "not ready"
+    time.sleep(0.1)
+    assert app.state.wheels._speeds == (0, 0)

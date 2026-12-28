@@ -27,8 +27,8 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | --- | --- | --- |
 | [01 Let the ESP32 turn the servos](tasks/01-esp32-servos.md) | agent | done |
 | [02 Let rusty-pi decide who drives](tasks/02-drive-rules.md) | agent | done |
-| [03 Build the control page](tasks/03-control-page.md) | agent | in progress |
-| [04 Move by voice](tasks/04-voice-commands.md) | agent | todo |
+| [03 Build the control page](tasks/03-control-page.md) | agent | done |
+| [04 Move by voice](tasks/04-voice-commands.md) | agent | in progress |
 | [05 Write the wiring guide](tasks/05-wiring-guide.md) | agent | todo |
 | [06 Test the servos on the desk](tasks/06-servos-on-desk.md) | user | todo |
 | [07 Measure the thresholds and get the missing parts](tasks/07-measure-and-buy.md) | user | todo |
@@ -52,4 +52,4 @@ Run this when every task is done.
 ## Open questions
 
 1. **Which body gets printed:** horned or hornless? Needed for task 09.
-2. **How far does "move forward" go by voice?** Suggested: about 20 cm at a time, so that Rusty can't run away. Needed for task 04.
+2. **How far does "move forward" go by voice?** Built with about 20 cm, so that Rusty can't run away. Easy to change in `MOVES` in `rusti-pi/app/drive.py`. To be measured in task 12.

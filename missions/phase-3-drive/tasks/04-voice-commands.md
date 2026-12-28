@@ -25,4 +25,11 @@ The language model already picks commands from a fixed list, but Rusty answers t
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- Built. rusty-pi knows four movements, each with a fixed speed and time: 1.5 s forward or back, and 0.9 s for a turn, at 60 %. By calculation that is 20 cm and a quarter turn. Measure it on the floor.
+- The voice needs the PIN as well, otherwise anyone on the Wi-Fi could move Rusty without it. It reads the same file.
+- The model is told to remember its commands, not only the words. Otherwise it could say "Turning left" the next time without turning.
+- "Hey Rusty" stops the wheels at any time, also when someone drives with the page. "Wait wait wait" stops them while Rusty speaks, moves or listens in a conversation.
+- "Come closer": Rusty can't see where someone is, so it asks them to come.
+- **Tests 1 and 3, without a microphone: pass.** With the simulated ESP32, the wheels turned for 1.51 s and 0.92 s and stood still afterwards. A stop after 0.4 s worked at once, and a wrong PIN or an unknown command moved nothing.
+- Next: make the sound of the 7 new sentences, ask the real model, and test 2 with a real voice.

@@ -150,3 +150,30 @@ def test_interruption(monkeypatch, scores, sentences):
     silent.clear()
     speaker.say("d")
     assert started[-1] == "d"  # it can speak again
+
+
+def interrupted_while_moving(monkeypatch, scores, moves_s):
+    """Returns how often the wheels were stopped, and how long it took. The text itself takes no time."""
+    monkeypatch.setattr(talk, "chime", lambda **k: None)
+    monkeypatch.setattr(talk, "ECHO_S", 0)
+    stops, speaker = [], Speaker(lambda text: [(text, 1)], lambda *_: None, lambda: None, lambda: None)
+    started = time.monotonic()
+    talk.say_unless_interrupted("a", speaker, FakeMicrophone(scores), WakeWord(lambda score: score),
+                                stop=lambda: stops.append(1), moves=lambda: moves_s)
+    return len(stops), time.monotonic() - started
+
+
+def test_the_word_stops_a_movement_after_the_sentence(monkeypatch):
+    stops, took = interrupted_while_moving(monkeypatch, [0.1] * 20 + [0.9] * 5, 5)
+    assert stops == 1 and took < 2
+
+
+def test_listens_until_the_movement_is_over(monkeypatch):
+    stops, took = interrupted_while_moving(monkeypatch, [0.1] * 5, 0.3)
+    assert stops == 0 and took >= 0.3
+
+
+def test_the_word_stops_the_wheels_while_rusty_listens():
+    stops = []
+    assert list(talk.watch(iter([0.1, 0.9, 0.2]), WakeWord(lambda score: score), lambda: stops.append(1))) == [0.1, 0.9, 0.2]
+    assert stops == [1]
