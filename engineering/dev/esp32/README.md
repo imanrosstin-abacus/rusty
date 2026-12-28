@@ -1,8 +1,8 @@
 # ESP32 firmware
 
-The program for Rusty's ESP32. It reads the sensors and sends the readings over USB to [rusty-pi](../rusti-pi/README.md), which works out what they mean. See the [phase 1 design](../../../design/phase-1-sense.md).
+The program for Rusty's ESP32. It reads the sensors and sends the readings over USB to [rusty-pi](../rusti-pi/README.md), which works out what they mean. It also turns the two wheels, as rusty-pi tells it. See the designs of [phase 1](../../../design/phase-1-sense.md) and [phase 3](../../../design/phase-3-drive.md).
 
-**Status:** firmware 0.3.0 reads the four sensors of phase 1, and reports a change of light within half a second.
+**Status:** firmware 0.4.0 also follows driving commands. It is not on Rusty yet: Rusty has 0.3.0, which reads the four sensors.
 
 ## Deploy
 
@@ -42,6 +42,7 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 | --- | --- | --- |
 | `start` | Once, after power-on or reset | `{"type":"start","firmware":"0.1.0"}` |
 | `heartbeat` | Every 10 seconds | `{"type":"heartbeat","uptime_ms":10000}` |
+| `drive` | When the wheels change, and every 10 seconds | `{"type":"drive","left":50,"right":-50}` |
 | `reading` | See below | `{"type":"reading","sensor":"temperature","value":21,"unit":"C"}` |
 
 | Sensor | Unit | Value | Sent |
@@ -59,8 +60,27 @@ One JSON object per line, at 115200 baud. Every line has a `type`.
 - **Skip lines that are not JSON.** After a reset the ESP32's boot loader prints a few lines of plain text before the start line.
 - `uptime_ms` starts again at 0 after about 50 days.
 
+## Driving
+
+rusty-pi sends this line again and again while Rusty drives, at least 5 times a second:
+
+```json
+{"type":"drive","left":50,"right":-50}
+```
+
+`left` and `right` are the speeds of the wheels in percent, from -100 to 100. Forward is positive for both: the firmware turns the right servo the other way round. The line must look exactly like this, without spaces.
+
+| The wheels stop | Then the ESP32 reports `left` and `right` as 0, and |
+| --- | --- |
+| 200 ms after the last command | `"stopped":"no command"` |
+| At once after any other line, or a speed outside the limits | `"stopped":"broken line"` |
+| After power-on or a reset, until the first command | `"stopped":"start"` |
+
+A timer of the chip stops the wheels, so they stop even if the rest of the program hangs. The servos are on pin 25 (left) and pin 26 (right). They get a signal of 1.0 to 2.0 ms, 50 times a second, and 1.5 ms means standing still.
+
 ## Files
 
+- `src/command.h`: understands the driving commands. `test/test_command.cpp` tests it without an ESP32, and says how to run it
 - `src/main.cpp`: the firmware. It is C++, the language of the Arduino framework. Raise `FIRMWARE` with every change, because the deploy script checks it
 - `greet_on_motion.py`: an extra for the Mac, not part of the firmware. It says a greeting when the SR501 sees movement. How to run it is at the top of the file
 - `platformio.ini`: board, and the fixed platform and library versions
