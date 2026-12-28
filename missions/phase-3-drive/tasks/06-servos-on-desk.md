@@ -29,3 +29,4 @@ Before anything is printed around them: do both servos spin without end, in both
 **2026-12-28**
 - The servos arrived, with the M3 screws. By the box they fit the design: 9.4 kg·cm at 4.8 V, 3.0 to 7.2 V, "360°", metal gears. The box gives 0.17 s for 60°, which is 0.25 m/s with our wheels and nothing to push. We calculated with 0.22 m/s.
 - The test with power waits for a supply and a few jumper wires. The regulator alone is not enough, because it needs the battery module.
+- **Both servos turn all the way round by hand, without a stop** (the user, 14:20). So they are the 360° version.
