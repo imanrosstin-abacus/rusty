@@ -13,7 +13,8 @@ import zlib
 from collections.abc import Callable
 from pathlib import Path
 
-from .face import IDLE, LISTENING, SLEEPING, Face, load
+from .face import IDLE, IDLE_S, LISTENING, SLEEPING, Face, load
+from .light import Light
 
 log = logging.getLogger("rusty.display")
 
@@ -21,7 +22,8 @@ AWAKE_S = 10  # the voice program repeats it more often than this. If it dies, t
 AGAIN_S = 30  # how often to look for a missing display
 DRIVERS = "fb_"  # the names of the drivers for small displays start with this. Never draw on a monitor
 SYSTEM = Path("/sys/class/graphics")
-
+OFF = "off"  # not an expression: a black picture, and no light
+OFF_AFTER_S = 20 * 60  # with closed eyes
 
 REACTIONS = {"flying": 5.0, "cold": 8.0, "interrupted": 1.6}  # how long they are shown, whatever else happens
 
@@ -36,6 +38,7 @@ class Feelings:
         self._until = 0.0
         self._reaction = IDLE
         self._reaction_until = 0.0
+        self._asleep_since: float | None = None
         self.changed = threading.Event()
 
     def talk(self, awake: bool, face: str = LISTENING) -> None:
@@ -52,6 +55,17 @@ class Feelings:
         self.changed.set()
 
     def now(self) -> str:
+        """An expression, or OFF."""
+        now, feeling = self._clock(), self._feeling()
+        if feeling != SLEEPING:
+            self._asleep_since = None
+        elif self._asleep_since is None:
+            self._asleep_since = now
+        elif now - self._asleep_since >= OFF_AFTER_S:
+            return OFF
+        return feeling
+
+    def _feeling(self) -> str:
         now = self._clock()
         if now < self._reaction_until:
             return self._reaction
@@ -81,9 +95,10 @@ def find(pattern: str, system: Path = SYSTEM) -> tuple[Path, int, int] | None:
 class Display:
     """Draws in a thread of its own, so that a slow or missing display holds up nothing."""
 
-    def __init__(self, pattern: str, feelings: Feelings, system: Path = SYSTEM):
+    def __init__(self, pattern: str, feelings: Feelings, light: Light, system: Path = SYSTEM):
         self._pattern = pattern
         self._feelings = feelings
+        self._light = light
         self._system = system
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, name="display", daemon=True)
@@ -96,6 +111,7 @@ class Display:
         self._stop.set()
         self._feelings.changed.set()
         self._thread.join(timeout=5)
+        self._light.close()
 
     def _run(self) -> None:
         while not self._stop.is_set():
@@ -118,16 +134,22 @@ class Display:
         if sizes != {(width, height)}:
             raise OSError(f"the eyes are drawn for {sizes}")
         face = Face(clips)
-        shown = b""
+        shown, black = b"", zlib.compress(bytes(width * height * 2))
         with file.open("r+b", buffering=0) as display:
             while not self._stop.is_set():
                 started = time.monotonic()
                 self._feelings.changed.clear()
-                picture = face.next(started, self._feelings.now())
+                feeling = self._feelings.now()
+                off = feeling == OFF
+                picture = black if off else face.next(started, feeling)
                 if picture != shown:
                     display.seek(0)
                     display.write(zlib.decompress(picture))  # the driver always sends all of it, which takes 80 ms
                     shown, self.connected = picture, True
+                self._light.switch(not off)  # after the picture, so that nobody sees the old one
+                if off:
+                    self._feelings.changed.wait(IDLE_S)
+                    continue
                 # A change may cut a pause short, but not a movement
                 pause = face.wait - (time.monotonic() - started)
                 if pause > 0:

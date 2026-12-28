@@ -21,6 +21,7 @@ from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 from .display import Display, Feelings
 from .drive import MOVES, Driver, Pin, Wheels
 from .events import Events, Latest
+from .light import Light
 from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
 from .store import Store
@@ -96,7 +97,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
     app.state.surroundings = surroundings
     screens = os.getenv("DISPLAY_DEVICE", "")
-    display = app.state.display = Display(screens, feelings) if screens else None
+    display = app.state.display = Display(screens, feelings, Light(os.getenv("DISPLAY_LIGHT", ""))) if screens else None
     store.start()
     surroundings.load()
     if reader:

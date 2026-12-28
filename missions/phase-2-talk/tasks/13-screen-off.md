@@ -1,0 +1,29 @@
+# 13 Switch the screen off at night
+
+**Mission:** [Phase 2: Talk](../mission.md)
+
+## Description
+
+Asked for by the user on 2026-12-28, so that the display doesn't wear out: it switches off after Rusty's eyes were closed for 20 minutes.
+
+## Steps
+
+1. rusty-pi shows black and switches the light off, and brings both back when the eyes would open.
+2. The user [moves two wires](../../../design/wiring/display.md#with-only-7-wires), because the light is always on now.
+3. Install and test it.
+
+## Done when
+
+- [ ] The screen gives no light after 20 minutes of sleep, and Rusty wakes up with open eyes
+
+## Test
+
+1. Dark and quiet for 25 minutes: 5 until the eyes close, 20 until the screen is off.
+2. Say "Hey Rusty", pick it up, or switch the light on: the eyes are back within a second or two.
+
+## Diary
+
+**2026-12-28**
+- Step 1 is written, and tested without the pin.
+- No new wire is needed: `RESET` only has to be high, so it takes over the wire from the red rail, and `LED` gets a pin of the Pi.
+- **False movements hold it up.** Since 22:07 on 2026-12-27, the SR501 reports a movement at an exact rhythm, always at second 45 and always a multiple of 2 minutes apart. Each one opens the eyes, and the 20 minutes start again. The signal really comes from the sensor, and lasts 1.22 s like every other one. None of our regular jobs fits. The cause is still open.

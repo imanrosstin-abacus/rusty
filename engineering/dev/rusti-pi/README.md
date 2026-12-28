@@ -102,6 +102,7 @@ The PIN keeps others on the same network from driving by accident or for fun. It
 | `flying` | Picked up, every time, for 5 seconds |
 | `cold` | The temperature dropped fast, for 8 seconds |
 | `sleeping` | Dark, and nothing has moved for 5 minutes |
+| Screen off | The eyes have been closed for 20 minutes. It comes back as soon as they would open |
 
 **Only expressions of a conversation are green**, so that everyone can see when sound leaves Rusty. The others that occur in a conversation are shown only while Rusty speaks, and it sends nothing then.
 
@@ -140,6 +141,7 @@ Environment variables:
 | `ESP32_PORT` | The ESP32's serial port, or a pattern such as `/dev/ttyUSB*`. Without it, there are no readings. `compose.yaml` sets it to the USB ports of the Pi |
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
 | `DISPLAY_DEVICE` | The display, or a pattern such as `/dev/fb*`. Without it, nothing is drawn. Monitors are never used |
+| `DISPLAY_LIGHT` | The pins of the Pi, `/dev/gpiochip0`. Without it, or without the [wire](../../../design/wiring/display.md), the screen turns black but keeps glowing |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
 | `DARK_ABOVE` | The light value above which it is `dark`. 2500 by default. `compose.yaml` sets 3250, which was [measured](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
 | `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
@@ -154,6 +156,7 @@ Environment variables:
 - `app/drive.py`: decides whether the wheels turn, and who may turn them
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
 - `app/face.py`: which picture of the eyes comes next, and when they blink
+- `app/light.py`: switches the light of the display, with GPIO 18
 - `app/display.py`: decides what the eyes should show, finds the display and shows the pictures
 - `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 2 MB, which git does not keep. The deploy script runs it when a drawing has changed
 - `app/events.py`: notices events, and keeps the last one for the voice program. At most one every 10 minutes

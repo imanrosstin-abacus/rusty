@@ -6,8 +6,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import display
-from app.display import AWAKE_S, REACTIONS, Feelings, find
+from app.display import AWAKE_S, OFF, OFF_AFTER_S, REACTIONS, Feelings, find
 from app.face import GLANCE, IDLE, Clip, Face, load
+from app.light import Light
 from app.main import app
 
 FPS = 15
@@ -85,7 +86,7 @@ def test_the_eyes_follow_the_voice_and_the_sensors(screen, eyes, monkeypatch, tm
 
 
 def test_the_eyes_must_fit_the_display(screen, eyes):
-    shows = display.Display(str(screen), Feelings(), screen.parent / "system")
+    shows = display.Display(str(screen), Feelings(), Light(""), screen.parent / "system")
     with pytest.raises(OSError, match="drawn for"):
         shows._draw(screen, 240, 320)
 
@@ -123,6 +124,66 @@ def test_feelings():
     assert feelings.now() == "thinking"
     now[0] += AWAKE_S  # the voice program died
     assert feelings.now() == "sleeping"
+
+
+def test_the_screen_is_off_after_a_long_sleep():
+    now, asleep = [100.0], [True]
+    feelings = Feelings(lambda: asleep[0], lambda: now[0])
+
+    def after(seconds):
+        now[0] += seconds
+        return feelings.now()
+
+    assert after(0) == "sleeping" and after(OFF_AFTER_S - 1) == "sleeping" and after(1) == OFF and after(9999) == OFF
+    feelings.react("flying")
+    assert after(0) == "flying"
+    assert after(REACTIONS["flying"]) == "sleeping" and after(OFF_AFTER_S - 1) == "sleeping" and after(1) == OFF
+    asleep[0] = False
+    assert after(1) == "idle"
+    asleep[0] = True
+    assert after(1) == "sleeping"
+
+
+class FakeLight:
+    def __init__(self, screen):
+        self.screen, self.switched = screen, []
+
+    def switch(self, on):
+        """Notes what the screen shows when the light changes."""
+        if not self.switched or self.switched[-1][0] != on:
+            self.switched.append((on, self.screen.read_bytes().strip(b".\0").decode()))
+
+    def close(self):
+        pass
+
+
+def test_the_light_goes_off_on_a_black_picture_and_on_with_the_eyes(screen, eyes):
+    feelings, light = Feelings(), FakeLight(screen)
+    wanted = ["idle"]
+    feelings.now = lambda: wanted[0]
+    shows = display.Display(str(screen), feelings, light, screen.parent / "system")
+    shows.start()
+    try:
+        wait_for(lambda: light.switched == [(True, "idle")])
+        wanted[0] = OFF
+        wait_for(lambda: light.switched[1:] == [(False, "")])
+        wanted[0] = "listening"
+        feelings.changed.set()
+        wait_for(lambda: len(light.switched) == 3)
+        assert light.switched[2][0] and light.switched[2][1] != ""
+        wait_for(lambda: screen.read_bytes().rstrip(b".") == b"listening")
+    finally:
+        shows.stop()
+
+
+def test_a_missing_pin_is_told_once(tmp_path, caplog):
+    for chip in (str(tmp_path / "gpiochip0"), "/dev/null"):
+        caplog.clear()
+        light = Light(chip)
+        light.switch(True)
+        light.switch(False)
+        light.close()
+        assert caplog.text.count("can't switch") == 1
 
 
 # Which picture comes next
