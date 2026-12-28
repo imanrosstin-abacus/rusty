@@ -1,10 +1,10 @@
-"""Notices when something happens, and chooses a fixed sentence for it."""
+"""Notices when something happens, so that Rusty can speak first."""
 
 from __future__ import annotations
 
 import logging
-import random
 import sqlite3
+import threading
 import time
 from collections import deque
 from collections.abc import Callable
@@ -20,21 +20,30 @@ DROP_C = 3  # in 30 minutes. The DHT11 jumps by 1 degree on its own
 REARM_C = 2  # below this drop, a new one counts again
 COLD_READINGS = 3  # the drop must show in this many readings in a row
 
-SENTENCES = {
-    "picked up": ["Whoa, I'm flying!", "Hey, where are we going?", "Careful, I'm fragile!"],
-    "temperature drop": ["Brr, it's getting cold in here.", "Did someone open a window?"],
-}
+FRESH_S = 10  # later, a sentence about it makes no sense
 
 
-def say(sentence: str) -> None:
-    """The only way out for sentences. Phase 2 sends them to the speaker instead."""
-    log.info("SAY: %s", sentence)
+class Latest:
+    """Keeps the last event until the voice program takes it. That program has the sentences."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._event: tuple[str, float] | None = None
+
+    def put(self, event: str) -> None:
+        with self._lock:
+            self._event = event, time.monotonic()
+
+    def take(self) -> str | None:
+        with self._lock:
+            event, self._event = self._event, None
+        return event[0] if event and time.monotonic() - event[1] < FRESH_S else None
 
 
 class Events:
-    def __init__(self, store: Store, say: Callable[[str], None] = say):
+    def __init__(self, store: Store, tell: Callable[[str], None]):
         self._store = store
-        self._say = say
+        self._tell = tell
         self._spoke: float | None = None
         self._tilt: Reading | None = None
         self._temperatures: deque[float] = deque(maxlen=COLD_READINGS)
@@ -76,4 +85,4 @@ class Events:
             return
         self._spoke = now
         log.info(event)
-        self._say(random.choice(SENTENCES[event]))
+        self._tell(event)

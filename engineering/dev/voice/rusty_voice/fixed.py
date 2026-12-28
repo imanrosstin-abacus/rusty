@@ -26,8 +26,14 @@ STANDING = "I'm already standing still."
 CANT_DRIVE = "I can't drive yet."
 CANT_COME = "I can't drive yet, so please come to me."
 
+# When something happens, Rusty speaks first. rusty-pi gives the names
+EVENTS = {
+    "picked up": ("Whoa, I'm flying!", "Hey, where are we going?", "Careful, I'm fragile!"),
+    "temperature drop": ("Brr, it's getting cold in here.", "Did someone open a window?"),
+}
+
 ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
-       STANDING, CANT_DRIVE, CANT_COME)
+       STANDING, CANT_DRIVE, CANT_COME, *(text for texts in EVENTS.values() for text in texts))
 FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
 BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute
 

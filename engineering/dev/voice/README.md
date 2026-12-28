@@ -73,6 +73,7 @@ Recordings stay in memory. They are sent to Groq to be turned into text, and nev
 - `rusty_voice/awake.py`: tells rusty-pi when Rusty is awake and when it thinks, for the display
 - `rusty_voice/chat.py`: answers typed questions
 - `rusty_voice/hear.py`: shows what you say as text
+- `rusty_voice/news.py`: hears from rusty-pi when something happens, so that Rusty speaks first
 - `rusty_voice/fixed.py`: the sentences that never change, and makes their sound once
 - `rusty_voice/service.py`: runs the conversation on the Pi, and waits for what is missing
 - `rusty_voice/sound.py`: chooses the microphone and the loudspeaker on the Pi

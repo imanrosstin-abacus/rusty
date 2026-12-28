@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import random
 import re
 import threading
 import time
@@ -21,6 +22,7 @@ from .brain import Brain
 from .echo import EchoCanceller
 from .groq import Groq, GroqError, read_key
 from .microphone import RATE, Microphone, MicrophoneError, record_sentence, speech_detector
+from .news import News, until
 from .senses import Senses
 from .speech import Speaker, Synthesize, chime, loudspeaker, piper, with_fixed
 from .usage import Usage
@@ -154,7 +156,7 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
         alive: Callable[[], None] = lambda: None, can_mute: bool = False) -> None:
     """Never returns. `show` gets the words of the conversation. Raises MicrophoneError when the microphone is missing or stops."""
     word, stop_word = wake_word(), interruption()
-    awake = Awake()
+    awake, news = Awake(), News()
 
     def play(*sound) -> None:
         awake.think(False)
@@ -164,14 +166,33 @@ def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line
     loudspeaker.open()
     with Microphone(alive, can_mute) as microphone:
         echo = EchoCanceller(loudspeaker.played)
+
+        def say(text: str) -> float | None:
+            return say_unless_interrupted(text, speaker, microphone, stop_word(text), echo)
+
+        def speak_first() -> bool:
+            """Says a sentence about what just happened. True if someone interrupted it, and so wants to talk."""
+            if not (texts := fixed.EVENTS.get(news.take())):
+                return False
+            text = random.choice(texts)
+            show(f"Rusty: {text}")
+            stop = stop_word(text)
+            try:
+                say_unless_interrupted(text, speaker, microphone, stop, echo)
+            except GroqError as e:  # its sound was never made
+                log.warning("%s", e)
+            return stop.was_heard
+
         conversation = Conversation(
             lambda: record_sentence(microphone.frames(), score),
-            lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
-            lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text), echo),
+            lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()), say,
             show=show, think=awake.think)
         print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
-        while word.wait(microphone.frames()):
-            chime(wait=False)  # a question in the same breath is still heard
+        while True:
+            if word.wait(until(news.waiting, microphone.frames())):
+                chime(wait=False)  # a question in the same breath is still heard
+            elif not speak_first():
+                continue
             print("(listening)", flush=True)
             with awake:
                 log.info("conversation ended: %s", conversation.hold())

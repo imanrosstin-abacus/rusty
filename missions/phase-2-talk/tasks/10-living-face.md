@@ -20,7 +20,7 @@ The background still shows whether Rusty is awake, and nothing else.
 
 ## Done when
 
-- [ ] The user sees Rusty blink, look around while it thinks, and close its eyes in the dark
+- [x] The user sees Rusty blink, look around while it thinks, and close its eyes in the dark
 
 ## Test
 
@@ -38,4 +38,4 @@ The background still shows whether Rusty is awake, and nothing else.
 - With the processor at 600 MHz, 60 s of work and writing 50 MB caused no drop. The user decides whether to copy that way or to wait for the PiShop supply.
 - The user chose to copy it. **Installed at 600 MHz, without a new drop.** Next: the user looks whether the eyes move while Rusty thinks, and closes them in the dark.
 - **The eyes closed in the dark** after 5 minutes without movement, at 18:50, and opened when a light went on, at 18:52. "Opens on movement" is not tested: the user has turned the motion sensor to the wall, so that it doesn't notice unwanted movement.
-- Open: the user's word that the eyes look around while Rusty thinks.
+- **Done.** The user saw the eyes move while Rusty thinks. Movement opens them in the dark: the user tested that with the light sensor covered, before the motion sensor was turned to the wall.

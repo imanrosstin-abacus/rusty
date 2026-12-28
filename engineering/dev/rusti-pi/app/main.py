@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import sqlite3
@@ -13,11 +14,11 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import AwareDatetime, BaseModel
 
 from .display import Awake, Display
-from .events import Events
+from .events import Events, Latest
 from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
 from .store import Store
@@ -61,7 +62,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             os.getenv("TEMPERATURE_CORRECTION") or Settings.temperature_correction),
     ))
 
-    events = Events(store)
+    app.state.latest = Latest()
+
+    def tell(event: str) -> None:
+        if event == "picked up" or not surroundings.dark_and_quiet():  # a cold room is no reason to wake anyone
+            app.state.latest.put(event)
+
+    events = Events(store, tell)
 
     def on_reading(reading: Reading) -> None:
         surroundings.add(reading)
@@ -129,6 +136,20 @@ async def health() -> dict:
 async def talking(now: Talking) -> None:
     """The voice program tells when it wakes up, thinks and stops, and repeats it while it is awake."""
     app.state.awake.set(now.awake, now.thinking)
+
+
+@app.get("/event")
+async def event(request: Request, wait: float = Query(30, ge=0, le=60)) -> dict:
+    """What just happened, such as "picked up". Answers at once then, and otherwise with null after `wait` seconds."""
+    end = time.monotonic() + wait
+    try:
+        while time.monotonic() < end and not await request.is_disconnected():
+            if happened := app.state.latest.take():
+                return {"event": happened}
+            await asyncio.sleep(0.2)
+    except asyncio.CancelledError:  # the server stops
+        pass
+    return {"event": None}
 
 
 @app.get("/surroundings")
