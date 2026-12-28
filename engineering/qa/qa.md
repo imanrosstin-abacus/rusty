@@ -66,6 +66,7 @@ Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development 
 | --- | --- | --- |
 | First deployment, then a second one | Stand-in | Pass |
 | Broken release rolls back to the previous one | Stand-in | Pass |
+| New way: first deployment, code only, and back from a broken release | Stand-in | Pass, 2026-12-27 |
 | Broken first release is removed | Stand-in | Pass |
 | 32-bit OS is refused | Stand-in | Pass |
 | `--local` | Development machine | Pass |

@@ -1,14 +1,15 @@
-# The image is built on the development machine and shipped by
-# engineering/deploy/deploy.sh, which also writes RUSTY_TAG to .env.
+# engineering/deploy/deploy.sh ships the code and, when the packages change, the image. It also writes .env:
+# RUSTY_TAG is the version, RUSTY_IMAGE the image with the packages, and RUSTY_CODE the folder with the code.
 name: rusty-pi
 services:
   rusty-pi:
-    image: rusty-pi:${RUSTY_TAG:?run engineering/deploy/deploy.sh}
+    image: rusty-pi:${RUSTY_IMAGE:?run engineering/deploy/deploy.sh}
     pull_policy: never
     restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
+      - ${RUSTY_CODE:-.}/app:/srv/app:ro
       - data:/data # stays when a new release is deployed
       # The whole folder, because a single device could not be plugged in later. The rules below allow only USB
       # serial ports and displays from it, and :ro keeps the files as they are
@@ -16,6 +17,7 @@ services:
     device_cgroup_rules: ["c 188:* rmw", "c 29:* rmw"] # ttyUSB, and displays (fb)
     group_add: ["20", "44"] # dialout and video, which may use serial ports and displays on Raspberry Pi OS
     environment:
+      APP_VERSION: ${RUSTY_TAG:-dev}
       TZ: America/Toronto # for the time in /surroundings
       DATABASE: /data/rusty.db
       # Leave it empty with ESP32_SIMULATED=1

@@ -8,11 +8,11 @@ Deployment is one command that both the user and agents can run, from the projec
 engineering/deploy/deploy.sh
 ```
 
-It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. All the code to deploy lives in [../dev](../dev).
+It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. **A normal update sends only our own code**, less than 4 MB. Python and the packages, several hundred MB, stay on Rusty until they change. All the code to deploy lives in [../dev](../dev).
 
 ## Requirements
 
-- **Development machine:** Docker Desktop running, and key-based SSH access to `iman@rusty`.
+- **Development machine:** key-based SSH access to `iman@rusty`. Docker Desktop must run only when the packages have changed, or for `--local`.
 - **Rusty:** 64-bit Raspberry Pi OS, and Docker with the compose plugin, usable by `iman` without `sudo`.
 
 ### Setting up a fresh OS
@@ -32,11 +32,12 @@ A new OS also has new SSH keys, so SSH warns that the host identification has ch
 ## What it does
 
 1. Checks that Rusty is reachable, runs a 64-bit OS and has Docker. It stops if the kernel log shows file system errors, and warns about undervoltage.
-2. Builds the image on the development machine, because the Pi 3B has only 1 GB of memory. The tag is the build time, such as `20261224-003721`.
-3. Sends the image and `compose.yaml` to Rusty over SSH. They go to Docker and `~/rusty-pi`.
-4. Starts the new release and waits for it to become healthy. If it does not, the script prints its logs and puts the previous release back.
-5. Deletes old images, keeping the current and the previous release.
-6. Calls `/health` from the development machine and checks that the new version answers.
+2. Slows Rusty's processor down to half speed until the end, because the power supply is weak.
+3. If the `Dockerfile` or a `requirements` file has changed: builds the image with the packages on the development machine, because the Pi 3B has only 1 GB of memory, and sends it.
+4. Sends the code to `~/rusty-pi/releases/<version>`, and `compose.yaml` to `~/rusty-pi`. The version is the time, such as `20261224-003721`. If the voltage dropped until here, it stops, and the old version keeps running.
+5. Starts the new release and waits for it to become healthy. If it does not, the script prints its logs and puts the previous release back.
+6. Deletes old code and images, keeping the current and the previous release.
+7. Calls `/health` from the development machine and checks that the new version answers.
 
 The command exits with 0 only if every step worked.
 
@@ -74,6 +75,8 @@ To keep keys out of git:
 | `reports file system errors` | Do not deploy. Repair or replace the SD card. |
 | `does not run a 64-bit OS` | Install 64-bit Raspberry Pi OS. |
 | `did not become healthy` | Read the logs printed below it. The previous release was put back, if there was one. |
+| `the voltage dropped during the copy` | The old version still runs. Try again later, or with a better power supply. |
+| `may still run at half speed` | Restart Rusty, or run the script again. |
 | `port 8000 did not answer correctly from here` | The release runs on Rusty. Check the network between the two machines. |
 
 To see what is running on Rusty:
@@ -106,10 +109,10 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 
 ## While the power supply is weak
 
-On the Amazon supply, the voltage dropped while an image was copied at full speed (2026-12-27). At half speed it held. Until the PiShop supply is in use, slow the Pi down first, and check that it did:
+On the Amazon supply, the voltage dropped while an image was copied at full speed (2026-12-27). At half speed it held. So `deploy.sh` slows the Pi down by itself. Before other heavy work, or a restart of a container by hand, do it yourself:
 
 ```bash
-ssh iman@rusty 'echo 600000 | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq; vcgencmd measure_clock arm'
+ssh iman@rusty 'echo 600000 | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq'
 ```
 
-After the deployment, do the same with `1200000`. A restart undoes it too. If `dmesg` shows a new `Undervoltage detected` during the copy, stop.
+Afterwards, do the same with `1200000`. A restart of the Pi undoes it too.

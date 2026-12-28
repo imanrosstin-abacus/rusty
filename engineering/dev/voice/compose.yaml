@@ -1,9 +1,9 @@
-# The image is built on the development machine and shipped by engineering/deploy/deploy.sh voice,
-# which also writes RUSTY_TAG to .env. Separate from rusty-pi, so that one can fail or change without the other.
+# engineering/deploy/deploy.sh voice ships the code and, when the packages change, the image. It also writes .env:
+# RUSTY_TAG is the version, RUSTY_IMAGE the image with the packages, and RUSTY_CODE the folder with the code. Separate from rusty-pi, so that one can fail or change without the other.
 name: rusty-voice
 services:
   rusty-voice:
-    image: rusty-voice:${RUSTY_TAG:?run engineering/deploy/deploy.sh voice}
+    image: rusty-voice:${RUSTY_IMAGE:?run engineering/deploy/deploy.sh voice}
     pull_policy: never
     restart: unless-stopped
     network_mode: host # reaches rusty-pi on port 8000. It opens no port itself
@@ -13,12 +13,16 @@ services:
     group_add: ["${AUDIO_GROUP:-29}"] # audio, on Raspberry Pi OS
     # The folder and not each device, so that a microphone can be plugged in later
     volumes:
+      - ${RUSTY_CODE:-.}/rusty_voice:/srv/rusty_voice:ro
+      - ${RUSTY_CODE:-.}/wake-words:/srv/wake-words:ro
+      - ${RUSTY_CODE:-.}/voices/fixed:/srv/voices/fixed:ro
       - /dev/snd:/dev/snd
       - ${HOME}/.config/rusty:/key:ro # the Groq key
       - data:/data # what Groq cost today
     device_cgroup_rules: ["c 116:* rmw"] # sound devices
     oom_score_adj: 500 # if memory runs out, rusty-pi stays
     environment:
+      APP_VERSION: ${RUSTY_TAG:-dev}
       RUSTY_VOLUME: ${RUSTY_VOLUME:-40} # percent
       TZ: America/Toronto # for the times in answers
     healthcheck:
