@@ -1,6 +1,6 @@
 # Printing
 
-A printing service makes the parts (the user's choice). **Do not print yet.**
+The parts are printed at home on a Bambu Lab P1S with AMS ([ordered 2026-12-28](../../logistics/ordered.md)). **Do not print yet.**
 
 ## Measure first
 
@@ -18,7 +18,9 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 
 ## Settings
 
-PETG on a filament printer, or PA12 nylon by SLS or MJF, which needs no supports. Together about 410 g of PETG, without supports.
+PETG. Either body takes about 410 g without supports. With supports and waste, expect 500 to 600 g (a guess), so one 1 kg roll is enough for one body.
+
+Every part fits the P1S in one piece. The largest is the shell, about 181 × 212 × 120 mm, and the printer takes 256 mm each way.
 
 | Part | Count | Walls | Infill | Which way up on a filament printer |
 | --- | --- | --- | --- | --- |
@@ -34,4 +36,4 @@ PETG on a filament printer, or PA12 nylon by SLS or MJF, which needs no supports
 | Hornless: ear pod | 2, mirrored | 3 | 20% | Needs supports |
 | Hornless: spoiler | 1 | 3 | 20% | Needs some supports |
 
-**Print the wheel adapters in nylon if you can.** In a simulated jam of a wheel, a good PETG print held about twice the load, but a poor print could break at 0.7 times it.
+**The wheel adapters are the weak spot.** A printing service can make just these two in PA12 nylon. In a simulated jam of a wheel, a good PETG print held about twice the load, but a poor print could break at 0.7 times it.
