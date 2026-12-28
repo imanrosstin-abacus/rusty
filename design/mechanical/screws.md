@@ -2,7 +2,7 @@
 
 Counted from the 3D models on 2026-12-27. Both bodies use the same number. The lengths are worked out from the models, not tried.
 
-**M3, 37 in all.** The lengths are ones from the [ordered kit](../../logistics/ordered.md).
+**M3, 37 in all.** The lengths are ones from the [kit we have](../../logistics/inventory.md).
 
 | Where | Count | Length | Held by |
 | --- | --- | --- | --- |
