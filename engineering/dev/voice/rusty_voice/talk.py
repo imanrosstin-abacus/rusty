@@ -13,6 +13,7 @@ import re
 import threading
 import time
 from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, nullcontext
 
 import numpy as np
 
@@ -192,8 +193,9 @@ def watch(frames: Iterator[np.ndarray], word: WakeWord, stop: Callable[[], None]
 
 
 def run(groq: Groq, voice: Synthesize, note: Callable[[str, str], None] = lambda who, text: None,
-        alive: Callable[[], None] = lambda: None, can_mute: bool = False) -> None:
-    """Never returns. `note` gets who said what. Raises MicrophoneError when the microphone is missing or stops."""
+        session: AbstractContextManager = nullcontext(), alive: Callable[[], None] = lambda: None,
+        can_mute: bool = False) -> None:
+    """Never returns. `note` gets who said what, and `session` is entered for each conversation. Raises MicrophoneError when the microphone is missing or stops."""
     word, stop_word = wake_word(), interruption()
     awake, news, drive = Awake(), News(), Drive()
 
@@ -240,7 +242,7 @@ def run(groq: Groq, voice: Synthesize, note: Callable[[str, str], None] = lambda
             print("(listening)", flush=True)
             if groq.usage:
                 groq.usage.new_conversation()
-            with awake:
+            with awake, session:
                 log.info("conversation ended: %s", conversation.hold())
             chime(low=True)
             microphone.clear()

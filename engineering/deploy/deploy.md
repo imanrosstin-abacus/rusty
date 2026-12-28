@@ -95,18 +95,23 @@ Rusty counts its conversations and what it sends to Groq, for each day. At the l
 
 ## The conversations
 
-Rusty keeps what people say to it and what it answers, as text with times. It never keeps sound. They stay when a new version is installed.
+Rusty keeps what people say to it and what it answers, as text with times. It never keeps sound. They stay when a new version is installed. Every conversation is a session with its own number, from the wake word to the goodbye.
 
 | What | Command |
 | --- | --- |
 | Read the last day with conversations | `engineering/deploy/conversations.sh` |
 | Read the last 7 of these days | `engineering/deploy/conversations.sh --days 7` |
+| List the sessions of the last 30 days, with their numbers | `engineering/deploy/conversations.sh --list` |
+| Read one session | `engineering/deploy/conversations.sh --session 12` |
+| Delete one session. It is shown first, and you confirm | `engineering/deploy/conversations.sh --delete 12` |
 | Delete a day | `engineering/deploy/conversations.sh --delete 2026-12-28` |
 | Delete all of them | `engineering/deploy/conversations.sh --delete all` |
 
 - Only someone who can log in to Rusty can read them. They aren't on any page or in git. **Never copy them into the project folder.**
 - Nothing deletes them by itself. A day of a lot of talking takes less than 100 KB.
-- Rusty doesn't know who speaks, so it only says "Person". It also keeps words that weren't meant for it, when it wakes up by mistake.
+- What Rusty says by itself, such as when it is picked up, belongs to no session. It goes only with its day.
+- A number is never used twice, so a missing one was deleted.
+- Rusty doesn't know who speaks, so it only says "Person". [Phase 6](../../design/phase-6-remember-people.md#sessions) links sessions to people. It also keeps words that weren't meant for it, when it wakes up by mistake.
 - Tell the people around Rusty that it keeps their words. When someone asks, Rusty says so.
 
 ## When it fails

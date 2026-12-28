@@ -107,6 +107,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 ### Phase 6: Remember people
 [Design](../design/phase-6-remember-people.md)
 - Recognize people and start conversations, with a profile and conversation log for each person.
+- Link every [conversation session](../design/phase-6-remember-people.md#sessions) to the person who spoke, new or already met.
 - Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still.
 
 Before storing faces or conversations, decide who has to agree to it, where the data is kept and how to delete it.

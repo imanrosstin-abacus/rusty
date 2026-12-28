@@ -57,7 +57,8 @@ def talk(alive: Alive) -> None:
     groq = Groq(read_key(), usage=Usage())
     log.info("microphone: %s, loudspeaker: %s", microphone, speaker)
     sound.set_levels(microphone, speaker)
-    run(groq, voice(groq), note=ConversationLog().add, alive=alive, can_mute=True)
+    conversations = ConversationLog()
+    run(groq, voice(groq), note=conversations.add, session=conversations, alive=alive, can_mute=True)
 
 
 def main() -> None:
