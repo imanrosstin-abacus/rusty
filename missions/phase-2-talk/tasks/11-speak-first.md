@@ -37,4 +37,7 @@ Rusty notices since [phase 1, task 09](../../phase-1-sense/tasks/09-detect-event
 - Steps 1 and 2 are written. All tests pass. The two programs also ran together on the agent's computer, with the simulated ESP32 and a pretend microphone and loudspeaker: when it was "tipped", the voice program said "Hey, where are we going?".
 - Step 3 is done, with 5 requests to Groq. The files begin with 0.3 to 0.9 s of silence, and one is quieter than the others. The voice program now cuts the silence and makes quiet ones louder, for all fixed sentences.
 - The user asked for gentler updates, because of the weak power supply. `deploy.sh` now sends only our own code, unless the packages have changed, and slows the Pi down by itself. See [deploy.md](../../../engineering/deploy/deploy.md). Tried on the agent's computer with a pretend Pi: the first deployment, an update with only code (6 seconds), and going back from a broken version.
-- The sentences aren't tried on Rusty yet, because installing makes the voltage drop on the Amazon supply.
+- **Installed on Rusty in the evening, without a voltage drop.** With the packages, which were needed once: rusty-pi 99 s, voice 251 s and 186 MB. An update of rusty-pi with only code then took 45 s and 0.2 MB, instead of about 58 MB. Before, Docker's sign-in helper on the Mac hung for minutes and had to be tried again.
+- The work at idle is as before: rusty-pi 1.5 % of one core, voice 50 %.
+- The new version set the EarPods to 40 %, which is much quieter than the 61 % they had. The code now keeps 61 % for them; it goes on Rusty with the next update.
+- Next: the user tips Rusty and listens.

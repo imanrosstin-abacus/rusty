@@ -45,6 +45,8 @@ class News:
                 if event := response.json()["event"]:
                     log.info(event)
                     self._latest = event, self._clock()
+                if not reached:
+                    log.info("hears again what happens")
                 reached = True
             except (httpx.HTTPError, ValueError, KeyError, TypeError) as e:
                 if reached:  # not every 10 seconds the same
