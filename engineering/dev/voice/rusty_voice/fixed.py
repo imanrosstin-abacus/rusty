@@ -30,6 +30,7 @@ STANDING = "I'm standing still."
 CANT_DRIVE = "I can't drive yet."
 CANT_COME = "I can't see where you are, so please come to me."
 CANT_FIND = "I can't find my way there yet. I only take small steps."
+KEEPS = "I keep what we say as text, but never the sound. I can't look it up myself."
 NO_WHEELS = "My wheels don't answer."
 BUSY = "Someone else is driving me right now."
 
@@ -40,7 +41,7 @@ EVENTS = {
 }
 
 ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
-       FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, NO_WHEELS, BUSY,
+       FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, KEEPS, NO_WHEELS, BUSY,
        *(text for texts in EVENTS.values() for text in texts))
 FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
 BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute

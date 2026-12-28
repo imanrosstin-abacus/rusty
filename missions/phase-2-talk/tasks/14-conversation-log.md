@@ -29,3 +29,4 @@ Asked for by the user on 2026-12-28: "I want to log rusty's convo." Phase 6 plan
 - One file a day in the data volume of the voice, readable only for its owner. No page shows them, because anyone on the Wi-Fi could open it.
 - A failed write, such as on a full SD card, never stops Rusty from talking.
 - Not decided: whether old days are deleted by themselves. For now nothing is.
+- **The model denied it:** asked "Do you record what I say?", it said twice that it keeps nothing, although its instructions said the opposite. So now it only picks the question out, and the answer is a fixed sentence of ours.

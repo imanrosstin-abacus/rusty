@@ -5,7 +5,7 @@ import pytest
 
 from rusty_voice.brain import MEMORY, Brain, clean
 from rusty_voice.drive import COMMANDS
-from rusty_voice.fixed import EMPTY
+from rusty_voice.fixed import EMPTY, KEEPS
 from rusty_voice.groq import Groq, GroqError
 
 
@@ -147,3 +147,8 @@ def test_empty_answer_is_tried_again(make):
 def test_clean():
     assert clean("**24 °C** and 36% 😀\n- ok_") == "24 degrees and 36 percent - ok"
     assert clean("It is dark. [light: dark]") == clean("It is dark. [light") == "It is dark."
+
+
+def test_says_what_it_keeps_in_our_own_words(make):
+    brain, requests, _ = make(tool("what_i_keep", "{}"))
+    assert brain.answer("Do you record me?") == KEEPS and len(requests) == 1 and brain._drive.done == []

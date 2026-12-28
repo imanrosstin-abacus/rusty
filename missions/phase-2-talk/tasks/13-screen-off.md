@@ -31,3 +31,4 @@ Asked for by the user on 2026-12-28, so that the display doesn't wear out: it sw
 - **What the false movements are not:** the rhythm kept its phase when rusty-pi started again, so our program doesn't make them. In a recording of 20 minutes, one of them came without Wi-Fi traffic, processor load or writing to the card. The rhythm comes 152 ms earlier every hour, while the clocks of the Pi and the ESP32 go the other way. So a source outside is likely, but not proven.
 - To decide it: cover the SR501 for a night. If the rhythm stays, it is electrical or radio, otherwise heat or light.
 - Proposed: only two signals within 30 seconds count as movement. All false ones were at least 2 minutes apart. The user decides.
+- **It works at night:** by the log, the light went off four times, at 4:30, 5:46, 6:24 and 8:56, for 1 to 11 minutes. False movements ended three of them. Nobody has looked at the screen then.
