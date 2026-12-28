@@ -60,4 +60,4 @@ Shop, price and delivery date are not known yet.
 
 | Item | Qty | Each | For | Where |
 | --- | --- | --- | --- | --- |
-| Bambu Lab P1S AMS Combo, a 3D printer with a changer for four spools. Prints [Rusty's body](../design/mechanical/printing.md), and things for the family | 1 | – | Phase 3 | – |
+| Bambu Lab P1S AMS Combo, a 3D printer with a changer for four spools. Prints [Rusty's body](../design/mechanical/printing.md) | 1 | – | Phase 3 | – |
