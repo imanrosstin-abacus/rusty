@@ -143,6 +143,8 @@ def overview(chosen: list[Entry]) -> str:
     for entry in chosen:
         if entry.session:
             sessions.setdefault(entry.session, []).append(entry)
+    if not sessions:
+        return "There are no sessions in this time."
     lines = ["Session  Start             Minutes  Sentences  Begins with"]
     for number, said in sessions.items():
         minutes = (said[-1].time - said[0].time).total_seconds() / 60

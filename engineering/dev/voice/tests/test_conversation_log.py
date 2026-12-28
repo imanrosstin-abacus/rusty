@@ -119,5 +119,7 @@ def test_the_command(run, two, tmp_path):
     with pytest.raises(SystemExit, match="no session 7"):
         run(two, "--session", "7")
     assert "session 2 with 2 sentences" in run(two, "--delete", "2") and "no session 2" in run(two, "--delete", "2")
+    run(two, "--delete", "1")
+    assert "no sessions" in run(two, "--list", "--days", "9")
     assert "nothing" in run(two, "--delete", "../other")
     assert "2026-12-28" in run(two, "--delete", "2026-12-28") and days(two) == []
