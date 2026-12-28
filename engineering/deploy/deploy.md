@@ -66,6 +66,16 @@ To keep keys out of git:
 - `engineering/qa/check-secrets.sh` looks for keys in all files and in the history.
 - `engineering/qa/check-secrets.sh install` checks every commit on this machine, and refuses one with a key. Run it once per machine.
 
+## The PIN for driving
+
+Rusty drives only for someone who knows the PIN. Run this to set it or to change it, and type 6 to 12 digits:
+
+```bash
+engineering/deploy/set-drive-pin.sh
+```
+
+It is saved in `~/.config/rusty/drive.env` on Rusty, where only the owner can read it, and nowhere else. rusty-pi starts again with it.
+
 ## When it fails
 
 | Message | What to do |
@@ -106,6 +116,7 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 - `deploy-esp32.sh`: runs on the development machine, for the ESP32
 - `deploy.sh`: runs on the development machine
 - `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it
+- `set-drive-pin.sh`: sets the PIN for driving
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.
 
 ## While the power supply is weak

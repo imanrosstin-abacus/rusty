@@ -16,6 +16,9 @@ services:
       - /dev:/hostdev:ro
     device_cgroup_rules: ["c 188:* rmw", "c 29:* rmw"] # ttyUSB, and displays (fb)
     group_add: ["20", "44"] # dialout and video, which may use serial ports and displays on Raspberry Pi OS
+    env_file:
+      - path: ${HOME}/.config/rusty/drive.env # DRIVE_PIN, set by engineering/deploy/set-drive-pin.sh
+        required: false # without it, nobody can drive
     environment:
       APP_VERSION: ${RUSTY_TAG:-dev}
       TZ: America/Toronto # for the time in /surroundings

@@ -21,7 +21,8 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Notice being picked up, and a fast temperature drop | Done: `GET /event`. The voice program says a sentence about it |
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
 | Show Rusty's eyes, and whether it is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
-| Control page for driving, with a PIN | Planned |
+| Decide who drives, with a PIN, and stop without a fresh command | Done: [Driving](#driving) |
+| Control page for driving | Planned |
 | Profiles, with conversations logged per profile | Planned |
 
 **Voice requirement:** a conversation must start with a voice activation command. Otherwise Rusty burns through tokens by listening to ambient sound.
@@ -66,6 +67,25 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 - The newest readings can be missing for up to a minute, because they are written once a minute.
 - A wrong question gets a 422 error that says what is wrong.
 
+## Driving
+
+A page connects to the WebSocket `/drive/control`. All messages are JSON, and each gets an answer with a `state`.
+
+1. It sends `{"pin": "..."}` until the state is `ok`. The others are `wrong pin`, `wait` (after 5 wrong ones, for a minute), and `no pin` (Rusty has none, so nobody can drive).
+2. It sends the speeds of the wheels in percent, such as `{"left": 50, "right": -50}`: 10 times a second while a button is held, and zeros once a second otherwise. The answer also has `wheels`, which is what the ESP32 says that it does.
+
+| `state` | Meaning |
+| --- | --- |
+| `ok` | Rusty follows |
+| `busy` | Someone else drives, or did in the last 3 seconds |
+| `stopped` | Someone pressed stop, or the page has just opened. Send zeros first, so let go of the buttons |
+| `no esp32`, `not ready` | The ESP32 is not connected, or has not said yet that it can drive. That takes up to 10 seconds, and never happens with firmware before 0.4.0 |
+| `not understood` | A broken message. Rusty stops |
+
+`POST /drive/stop` stops Rusty at once, for everyone and without the PIN. Rusty also stops 300 ms after the last command, and when the page is closed. If this program fails, the [ESP32](../esp32/README.md#driving) stops the wheels itself.
+
+The PIN keeps others on the same network from driving by accident or for fun. It travels unencrypted, so don't use one that protects something else.
+
 ## Run it
 
 On this machine, from the project root:
@@ -102,6 +122,7 @@ Environment variables:
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
 | `DARK_ABOVE` | The light value above which it is `dark`. 2500 by default. `compose.yaml` sets 3250, which was [measured](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
 | `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
+| `DRIVE_PIN` | The PIN for driving, 6 digits or more. Without it, nobody can drive. On Rusty, [set-drive-pin.sh](../../deploy/deploy.md#the-pin-for-driving) sets it |
 | `TZ` | The time zone of `time` in `/surroundings`. `compose.yaml` sets America/Toronto |
 | `LOG_LEVEL` | `INFO` logs only what is new, to spare the SD card. `DEBUG` logs every reading |
 
@@ -109,6 +130,7 @@ Environment variables:
 
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
+- `app/drive.py`: decides whether the wheels turn, and who may turn them
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
 - `app/face.py`: what the eyes do, and the picture. The background shows whether Rusty is awake
 - `app/display.py`: finds the display and shows the picture

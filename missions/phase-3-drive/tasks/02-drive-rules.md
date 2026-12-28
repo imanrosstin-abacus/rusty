@@ -16,7 +16,7 @@ The control page and the voice use one path to the wheels, with the same limits.
 
 ## Done when
 
-- [ ] Nothing moves without a fresh command from someone who may drive
+- [x] Nothing moves without a fresh command from someone who may drive
 
 ## Test
 
@@ -25,4 +25,11 @@ The control page and the voice use one path to the wheels, with the same limits.
 
 ## Diary
 
-Nothing yet.
+**2026-12-27**
+- Everything that drives goes through one place, `app/drive.py`. Commands go to the ESP32 20 times a second instead of 10: it stops after 200 ms, so at 10 one late command would make Rusty stutter.
+- After a stop, everyone must let go of the buttons before Rusty moves again. The same goes for a page that has just opened, and after the ESP32 was unplugged. Otherwise a held button would start Rusty again at once.
+- Someone else can take over 3 seconds after the last movement.
+- The PIN needs 6 digits, and an address waits a minute after 5 wrong ones.
+- **All tests pass** with the simulated ESP32, which now stops after 200 ms like the real one: silence, a wrong PIN, a second driver, a closed page, the stop button and a missing ESP32.
+- Not on Rusty yet, and not tried with the real ESP32. It goes there with the control page.
+

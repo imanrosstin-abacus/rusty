@@ -26,8 +26,8 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | Task | Who | Status |
 | --- | --- | --- |
 | [01 Let the ESP32 turn the servos](tasks/01-esp32-servos.md) | agent | done |
-| [02 Let rusty-pi decide who drives](tasks/02-drive-rules.md) | agent | in progress |
-| [03 Build the control page](tasks/03-control-page.md) | agent | todo |
+| [02 Let rusty-pi decide who drives](tasks/02-drive-rules.md) | agent | done |
+| [03 Build the control page](tasks/03-control-page.md) | agent | in progress |
 | [04 Move by voice](tasks/04-voice-commands.md) | agent | todo |
 | [05 Write the wiring guide](tasks/05-wiring-guide.md) | agent | todo |
 | [06 Test the servos on the desk](tasks/06-servos-on-desk.md) | user | todo |

@@ -14,10 +14,11 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query, Request
-from pydantic import AwareDatetime, BaseModel
+from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
+from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
 from .display import Awake, Display
+from .drive import Driver, Pin, Wheels
 from .events import Events, Latest
 from .sensors import SENSORS, Reading, SensorReader, open_serial
 from .simulator import SimulatedPort
@@ -83,6 +84,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     else:
         log.warning("no ESP32: ESP32_PORT is not set")
 
+    wheels = Wheels(reader.drive if reader else lambda left, right: False)
+    app.state.wheels, app.state.pin = wheels, Pin(os.getenv("DRIVE_PIN", ""))
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
     app.state.surroundings = surroundings
     awake, screens = Awake(), os.getenv("DISPLAY_DEVICE", "")
@@ -92,9 +95,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     surroundings.load()
     if reader:
         reader.start()
+    wheels.start()
     if display:
         display.start()
     yield
+    wheels.end()
     if display:
         display.stop()
     if reader:
@@ -150,6 +155,60 @@ async def event(request: Request, wait: float = Query(30, ge=0, le=60)) -> dict:
     except asyncio.CancelledError:  # the server stops
         pass
     return {"event": None}
+
+
+class PinMessage(BaseModel):
+    pin: str
+
+
+class Speeds(BaseModel):
+    """Of the wheels, in percent. Backward is negative."""
+
+    left: int = Field(ge=-100, le=100, strict=True)
+    right: int = Field(ge=-100, le=100, strict=True)
+
+
+@app.post("/drive/stop", status_code=204, response_model=None)
+async def stop() -> None:
+    """For everyone, without the PIN."""
+    app.state.wheels.stop()
+
+
+@app.websocket("/drive/control")
+async def control(page: WebSocket) -> None:
+    """One control page. First it sends {"pin": "..."}, then {"left": 50, "right": 50} 10 times a second while it drives,
+    and with zeros once a second while it doesn't. Every message gets an answer, see README.md."""
+    await page.accept()
+    wheels, address, driver = app.state.wheels, page.client.host if page.client else "", None
+    try:
+        while True:
+            message = await page.receive_text()
+            try:
+                if driver is None:
+                    state = app.state.pin.check(PinMessage.model_validate_json(message).pin, address)
+                    if state == "ok":
+                        driver = Driver()
+                    await page.send_json({"state": state})
+                    continue
+                speeds = Speeds.model_validate_json(message)
+            except ValidationError:
+                if driver:
+                    wheels.leave(driver)
+                await page.send_json({"state": "not understood"})
+                continue
+            reader = app.state.reader
+            if reader is None or not reader.connected or reader.wheels is None:
+                wheels.leave(driver)
+                driver = Driver()  # so that it must let go before Rusty moves again
+                state = "no esp32" if reader is None or not reader.connected else "not ready"
+            else:
+                state = wheels.drive(driver, speeds.left, speeds.right)
+            await page.send_json({"state": state, "wheels": reader and reader.wheels})
+    except WebSocketDisconnect:
+        pass
+    finally:
+        if driver:
+            wheels.leave(driver)
 
 
 @app.get("/surroundings")
