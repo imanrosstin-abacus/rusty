@@ -27,6 +27,9 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] Fan: screw holes
 - [ ] The Pi's heat sink: height above the board
 - [ ] Servo stop button, once chosen
+- [ ] Speaker: length, width and thickness. The models use the shop's 84 × 43 × 32 mm. It stands on its long edge with its sound holes to the grille in the back, held by a strap, and its cable is coiled in front of it
+- [ ] Microphone: width and thickness of the head. The models use 22 × 18 × 7 mm for the whole thing. Its holes are on one flat side: that side faces forward in the horned body, and out in the hornless one
+- [ ] Microphone cable: USB 2.0 extension, A plug to A socket, 30 cm. The way inside is about 13 cm (horned) or 9 cm (hornless), and the rest lets the shell come off with the microphone still in it. The socket's housing must be measured before the horn or ear pod is printed: there is room for about 8 × 16 mm, and many are thicker
 
 ## Settings
 
@@ -49,6 +52,3 @@ Every part fits the P1S in one piece. The largest is the shell, about 181 × 212
 | Hornless: spoiler | 1 | 3 | 20% | Needs some supports |
 
 **The wheel adapters are the weak spot.** A printing service can make just these two in PA12 nylon. In a simulated jam of a wheel, a good PETG print held about twice the load, but a poor print could break at 0.7 times it.
-- [ ] Speaker: length, width and thickness. The models use the shop's 84 × 43 × 32 mm. It stands on its long edge with its sound holes to the grille in the back, held by a strap, and its cable is coiled in front of it
-- [ ] Microphone: width and thickness of the head. The models use 22 × 18 × 7 mm for the whole thing. Its holes are on one flat side: that side faces forward in the horned body, and out in the hornless one
-- [ ] Microphone cable: USB 2.0 extension, A plug to A socket, 30 cm. The way inside is about 13 cm (horned) or 9 cm (hornless), and the rest lets the shell come off with the microphone still in it. The socket's housing must be measured before the horn or ear pod is printed: there is room for about 8 × 16 mm, and many are thicker
