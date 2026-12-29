@@ -4,6 +4,8 @@ The parts are printed at home on a Bambu Lab P1S with AMS ([ordered 2026-12-28](
 
 ## Measure first
 
+Start with the [fit test](fit-test/README.md), a small plate that tries the servos, display, front sensors and inserts.
+
 Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `rough:` in the design files show each guess.
 
 - [ ] Servos: body, screw holes and the round horn
