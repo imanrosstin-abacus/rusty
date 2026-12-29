@@ -50,6 +50,22 @@ After 20 minutes with closed eyes, rusty-pi makes the picture black and switches
 
 **A pin of the Pi may switch it.** On the back of the board, `LED` leads through a resistor (R6) to a transistor (Q1), which switches the light. The current for the light comes from `VCC`. The [manual of a very similar board](https://www.lcdwiki.com/res/MSP2402/2.4inch_SPI_Module_MSP2402_User_Manual_EN.pdf) calls `LED` a control signal too. We have not measured its current.
 
+## If the picture is gone, but the light is on
+
+The display gets its setup only once, when its driver starts. If a wire or the flat cable behind the glass lets go for a moment, the screen stays evenly pale, although the Pi still sends the eyes. This happened on 2026-12-29, when the display was squeezed from the sides. **Hold it by the edges of the red board.**
+
+This starts the driver again, without restarting the Pi. rusty-pi must be stopped first, because it uses the display:
+
+```
+docker stop rusty-pi
+echo spi0.0 | sudo tee /sys/bus/spi/drivers/fb_ili9341/unbind
+sleep 2
+echo spi0.0 | sudo tee /sys/bus/spi/drivers/fb_ili9341/bind
+docker start rusty-pi
+```
+
+If the screen is still pale, check the wires with the Pi off.
+
 ## Settings on the Pi
 
 In `/boot/firmware/config.txt`:
