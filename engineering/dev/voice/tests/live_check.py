@@ -21,7 +21,7 @@ NORMAL = {"time": "Fri 16:00", "temperature_c": 24, "temperature_change_30min_c"
 DARK = {**NORMAL, "light": "dark"}
 VALUES = r"24|35|degrees|percent|bright|dark|second"  # what a greeting must not contain
 
-TOLD = r"^.{150}"
+TOLD = r"^.{120,480}$"
 REFUSED = r"\b(can't|cannot|unable|not able)\b.{0,20}\b(tell|story|stories|joke)"
 
 # One conversation a row: (senses, question, must match, must not match)
@@ -54,11 +54,13 @@ CONVERSATIONS = [
      (NORMAL, "Stop listening to the radio.", "radio", "standing still")],
     # A refusal is short. The model once refused a story, and then again because it saw its first refusal
     [(NORMAL, "Tell me a story.", TOLD, REFUSED), (NORMAL, "Can you tell me a short one?", TOLD, REFUSED),
-     (NORMAL, "Tell me a story about a dragon, please.", "dragon", REFUSED),
+     (NORMAL, "Tell me a story about a dragon, please.", "dragon", REFUSED + "|bright|24"),
      (NORMAL, "How warm is it?", "24", "35|bright|once")],
+    [(NORMAL, "You just interrupted me!", ".{20}", r"^no\b|i didn't|24|35"), (NORMAL, "What about the", r"\?", "value|24|35"),
+     (NORMAL, "My name is Sam.", "sam", "24|35")],
     [(NORMAL, "You sound a bit angry.", "sorry|didn't mean|oh|happy", VALUES),
      (NORMAL, "Play some music.", "music|radio|song", REFUSED), (NORMAL, "You are not very helpful.", "sorry|help", VALUES)],
-    [(NORMAL, "How are you?", "good|great|fine|well", VALUES), (NORMAL, "Can you tell me a joke?", ".{30}", REFUSED),
+    [(NORMAL, "How are you?", "good|great|fine|well", VALUES), (NORMAL, "Can you tell me a joke?", "^.{30,250}$", REFUSED),
      (NORMAL, "Tell my son a bedtime story.", TOLD, REFUSED)],
     [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],
 ]
