@@ -33,13 +33,19 @@ W['chassis']=HEAD%'Chassis deck'+PR%(PLUM,4,25)+'''
     back = rect(56.2 mm, 11 mm, center: [0, axle_y + 16.1 mm])
   }
   beams = extrude(beams_plan, 20.6 mm, down: true)
-  // rough: standard servo holes, 49.5 x 10 mm. Measure the servos first
+  // why: the wire leaves the servo at this end, and the servo is lifted in from below
+  sketch wire_gap_plan on xy(under) { w = rect(28 mm, 6 mm, center: [0, axle_y + 13.6 mm]) }
+  wire_gap = cut(wire_gap_plan, depth: 20.6 mm)
+  // why: the servos measured 20.6 mm wide, so they need more room under the deck than their usual 19.7 mm
+  sketch servo_room_plan on deck.bottom { r = rect(56.2 mm, 41.6 mm, center: [0, 10.2 mm - axle_y]) + rect(11.9 mm, 58 mm, center: [34.05 mm, 10.2 mm - axle_y]) + rect(11.9 mm, 58 mm, center: [-34.05 mm, 10.2 mm - axle_y]) }
+  servo_room = cut(servo_room_plan, depth: 0.8 mm)
+  // rough: holes 49.5 x 10 mm apart. A photo of the servo gives about 49 x 10 to 10.5 mm, within the play of its open slots
   servo_right = hole(beams.right, at: [[axle_y - 34.9 mm, axle_z - 5 mm], [axle_y - 34.9 mm, axle_z + 5 mm], [axle_y + 14.6 mm, axle_z - 5 mm], [axle_y + 14.6 mm, axle_z + 5 mm]], d: insert_d, depth: 9 mm)
   servo_left = hole(beams.left, at: [[34.9 mm - axle_y, axle_z - 5 mm], [34.9 mm - axle_y, axle_z + 5 mm], [-axle_y - 14.6 mm, axle_z - 5 mm], [-axle_y - 14.6 mm, axle_z + 5 mm]], d: insert_d, depth: 9 mm)
 
   // why: pockets for the solder points under the battery module. Their 1 mm floor keeps metal things away from it from below
   sketch window_plan on deck.top { w = rect(44 mm, 28 mm, center: [0, -24 mm], corner: 4 mm) + rect(44 mm, 22 mm, center: [0, 18 mm], corner: 4 mm) }
-  windows = cut(window_plan, depth: thick - 1 mm)
+  windows = cut(window_plan, depth: thick - 1.8 mm)
   // rough: the module's hole spacing is not published
   battery_holes = hole(deck.top, at: grid(center: [0, -6 mm], count: [2, 2], step: [53 mm, 86 mm]), d: 3.2 mm)
 
@@ -317,11 +323,14 @@ W['servo']=HEAD%'Drive servo'+'''  material "Nylon"  (density: 1150 kg/m3)
   mass 55 g
   bought
   designation "MG996R servo, 360 degree continuous"
-  // rough: standard size from the listing, to measure on arrival
-  sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 19.7 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) }
+  // Measured with a printed caliper, +-0.3 mm: 39.9 x 20.6 mm, 54.2 mm over the ears. The length stays at the published 40.7 mm, to be on the safe side
+  sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.6 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) }
   body = extrude(body_plan, 37 mm)
-  sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 19.7 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [-28.15 mm, 40.8 mm], count: [2, 2], step: [49.5 mm, 10 mm])) }
+  sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [-28.15 mm, 40.8 mm], count: [2, 2], step: [49.5 mm, 10 mm])) }
   flange = extrude(flange_plan, 2.5 mm)
+  // rough: where the wire leaves the case
+  sketch wire_plan on yz(4 mm) { w = rect(4.5 mm, 7 mm, center: [-6.05 mm, 40.8 mm]) }
+  wire_exit = extrude(wire_plan, 6 mm)
   sketch boss_plan on yz(38.5 mm) { b = circle(d: 13 mm, center: [-18 mm, 40.8 mm]) }
   boss = extrude(boss_plan, 1.8 mm)
   sketch horn_plan on yz(41 mm) { b = circle(d: 21 mm, center: [-18 mm, 40.8 mm]) + circle(d: 9 mm, center: [-18 mm, 40.8 mm]) }

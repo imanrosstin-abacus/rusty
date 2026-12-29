@@ -8,7 +8,8 @@ Start with the [fit test](fit-test/README.md), a small plate that tries the serv
 
 Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `rough:` in the design files show each guess.
 
-- [ ] Servos: body, screw holes and the round horn
+- [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them
+- [ ] Servos: the round horn, and how far the wire sticks out of the case
 - [ ] Battery module: hole spacing and height
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height

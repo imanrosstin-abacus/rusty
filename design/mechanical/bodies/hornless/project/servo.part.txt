@@ -5,11 +5,14 @@ part "Drive servo" {
   mass 55 g
   bought
   designation "MG996R servo, 360 degree continuous"
-  // rough: standard size from the listing, to measure on arrival
-  sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 19.7 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) }
+  // Measured with a printed caliper, +-0.3 mm: 39.9 x 20.6 mm, 54.2 mm over the ears. The length stays at the published 40.7 mm, to be on the safe side
+  sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.6 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) }
   body = extrude(body_plan, 37 mm)
-  sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 19.7 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [-28.15 mm, 40.8 mm], count: [2, 2], step: [49.5 mm, 10 mm])) }
+  sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [-28.15 mm, 40.8 mm], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [-28.15 mm, 40.8 mm], count: [2, 2], step: [49.5 mm, 10 mm])) }
   flange = extrude(flange_plan, 2.5 mm)
+  // rough: where the wire leaves the case
+  sketch wire_plan on yz(4 mm) { w = rect(4.5 mm, 7 mm, center: [-6.05 mm, 40.8 mm]) }
+  wire_exit = extrude(wire_plan, 6 mm)
   sketch boss_plan on yz(38.5 mm) { b = circle(d: 13 mm, center: [-18 mm, 40.8 mm]) }
   boss = extrude(boss_plan, 4 mm)
   sketch horn_plan on yz(41 mm) { b = circle(d: 21 mm, center: [-18 mm, 40.8 mm]) + circle(d: 9 mm, center: [-18 mm, 40.8 mm]) }

@@ -14,4 +14,4 @@ Print file: [rusty-fit-test.3mf](rusty-fit-test.3mf), for the Bambu Lab P1S. It 
 | Display | 50 × 37.6 mm, with a groove for the board's edge | The board matches the groove and the opening shows the whole picture |
 | Inserts | 3.8, 4.0, 4.2 and 4.4 mm, 5 mm deep | To try with a soldering iron once the inserts arrive |
 
-The servo opening has a notch for the wire. The deck of the body has none yet: if the wire needs it here, the deck needs one too.
+The plate is from before the servos were measured. The measured width, 20.6 mm, is exactly the width of its servo opening, so the servo may be tight here. In the deck, the servos have more room and a gap for the wire since 2026-12-29.
