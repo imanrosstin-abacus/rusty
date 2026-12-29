@@ -28,7 +28,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] The Pi's heat sink: height above the board
 - [ ] Servo stop button, once chosen
 - [x] Speaker: 43 mm high, measured on 2026-12-29. The back is a dome. It stands on its long edge with its sound holes to the grille in the back, held by a strap, and its cable is coiled in front of it
-- [x] Speaker: about 84.5 mm long, measured on 2026-12-29. The depth of 36 mm is read from a photo (the shop says 32). The models use 84 × 36 mm, with 3 mm to spare to the shell
+- [x] Speaker: about 84.5 mm long and 32.4 mm deep, measured on 2026-12-29. The models use 84 × 36 mm, so there is some spare room. The cable leaves through the rounded back near one side, where it has more than 20 mm to bend, below the tray
 - [x] Microphone: the head is a half disc, 18.9 mm wide and about 9.8 mm long, and the whole thing is about 22 mm long. The pocket is 20 mm wide. Its holes are on one flat side: that side faces forward in the horned body, and out in the hornless one
 - [ ] Microphone: thickness of the head. The models use 7 mm, in a pocket of 8.4 mm (horned)
 - [ ] Microphone cable: USB 2.0 extension, A plug to A socket, 30 cm. The way inside is about 13 cm (horned) or 9 cm (hornless), and the rest lets the shell come off with the microphone still in it. The socket's housing must be measured before the horn or ear pod is printed: there is room for about 8 × 16 mm, and many are thicker
