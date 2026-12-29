@@ -21,7 +21,7 @@ Total: $73.45, plus $11.13 shipping and tax = $84.58. That includes the GeeekPi 
 
 ### Rotor Village, 2026-12-26
 
-No delivery date yet. The shop is closed until January 1, so expect it to ship from January 4.
+Shipped, as Iman said on 2026-12-29. No delivery date yet.
 
 | Item | Qty | Each | For | Where |
 | --- | --- | --- | --- | --- |
