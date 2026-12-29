@@ -4,10 +4,11 @@ part "USB speaker" {
   color "#33343a"
   mass 74 g
   bought
-  designation "Mini USB stereo speaker, 84 x 43 x 32 mm"
+  designation "Mini USB stereo speaker, about 84 x 43 x 36 mm"
   // why: it stands on its long edge, because its sound holes are on the large flat face and must look at the grille in the back
-  // rough: the shop's sizes, not measured yet
-  sketch plan on xz(-61 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
-  box = extrude(plan, 32 mm, down: true)
+  // Measured 43 mm high. rough: 84 mm long is the shop's size, and 36 mm deep is read from a photo
+  sketch plan on xz(-57 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
+  box = extrude(plan, 36 mm, down: true)
+  back = fillet(edges(box.start), 12 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

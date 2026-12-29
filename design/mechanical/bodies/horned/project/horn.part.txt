@@ -15,8 +15,8 @@ part "Horn with ear" {
   // Flat foot that sits on the body
   sketch foot_plan on seat { s = rect(80 mm, 80 mm) }
   foot = cut(foot_plan, depth: 50 mm, from: -50 mm)
-  // The USB microphone, 22 x 18 x 7 mm, slides in here
-  sketch mic_plan on seat { s = rect(8.4 mm, 19.4 mm, corner: 1 mm) }
+  // The USB microphone, 22 x 19 x 7 mm, slides in here
+  sketch mic_plan on seat { s = rect(8.4 mm, 20 mm, corner: 1 mm) }
   mic = cut(mic_plan, depth: 16 mm)
   // Sound holes from the ear to the microphone
   frame ear_front = place(origin: [72.513 mm, -49.279 mm, 132.056 mm], z: [-0.12836, -0.98580, -0.10831])

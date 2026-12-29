@@ -119,9 +119,9 @@ part "Body shell" {
   sketch pad_l on horn_left { d = circle(d: 36 mm) }
   horn_pad_left = extrude(pad_l, 9.5 mm, from: -7 mm)
   // The microphone slides up into the ear through this slot
-  sketch mic_r on horn_right { s = rect(9 mm, 20 mm, corner: 2 mm) }
+  sketch mic_r on horn_right { s = rect(9 mm, 21 mm, corner: 2 mm) }
   mic_slot = cut(mic_r, depth: 60 mm, both: true)
-  sketch mic_l on horn_left { s = rect(9 mm, 20 mm, corner: 2 mm) }
+  sketch mic_l on horn_left { s = rect(9 mm, 21 mm, corner: 2 mm) }
   mic_slot_left = cut(mic_l, depth: 60 mm, both: true)
   // Two screws hold each horn from inside
   horn_screws = hole(horn_right, at: [[12 mm, 0], [-12 mm, 0]], d: 3.4 mm)

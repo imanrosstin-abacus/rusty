@@ -4,9 +4,9 @@ part "USB microphone" {
   color "#26272a"
   mass 12 g
   bought
-  designation "Mini USB microphone, 22 x 18 x 7 mm, and a short USB extension lead"
+  designation "Mini USB microphone, 22 x 19 x 7 mm, and a short USB extension lead"
   frame flat = place(origin: [72.828 mm, -30.000 mm, 113.000 mm], z: [0.79987, -0.11294, 0.58944], x: [0.06631, 0.99275, 0.10024])
-  sketch body_plan on flat { s = rect(22.2 mm, 18.3 mm, corner: 2 mm) }
+  sketch body_plan on flat { s = rect(22.2 mm, 18.9 mm, corner: 2 mm) }
   body = extrude(body_plan, 7 mm, from: 0.8 mm)
   // rough: a common size for the socket of an extension lead, none is chosen yet
   frame lead = place(origin: [76.296 mm, -19.166 mm, 116.137 mm], z: [0.72587, 0.39856, 0.56059], x: [-0.34251, 0.91622, -0.20791])

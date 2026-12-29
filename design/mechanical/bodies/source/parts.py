@@ -187,8 +187,8 @@ W['horn']=HEAD%'Horn with ear'+PR%(IV,3,20)+f'''
   // Flat foot that sits on the body
   sketch foot_plan on seat {{ s = rect(80 mm, 80 mm) }}
   foot = cut(foot_plan, depth: 50 mm, from: -50 mm)
-  // The USB microphone, 22 x 18 x 7 mm, slides in here
-  sketch mic_plan on seat {{ s = rect(8.4 mm, 19.4 mm, corner: 1 mm) }}
+  // The USB microphone, 22 x 19 x 7 mm, slides in here
+  sketch mic_plan on seat {{ s = rect(8.4 mm, 20 mm, corner: 1 mm) }}
   mic = cut(mic_plan, depth: 16 mm)
   // Sound holes from the ear to the microphone
   frame ear_front = place(origin: {v(ear-f*7)}, z: {d(f)})
@@ -227,9 +227,9 @@ W['earpod']=HEAD%'Ear pod'+PR%(IV,3,20)+f'''
   // why: the foot has the body's own curve, so there is no step at the edge
   let body_rings = {rings}
   foot = cut(sew: [body_rings])
-  // The USB microphone, 22 x 18 x 7 mm, lies flat in here
+  // The USB microphone, 22 x 19 x 7 mm, lies flat in here
   frame mic_place = place(origin: {v(m)}, z: {d(mn)}, x: {d(mx)})
-  sketch mic_plan on mic_place {{ s = rect(23 mm, 19 mm, corner: 1 mm) }}
+  sketch mic_plan on mic_place {{ s = rect(23 mm, 20 mm, corner: 1 mm) }}
   mic = cut(mic_plan, depth: 20.2 mm, from: -8.2 mm)
   // Room for the socket of the extension lead, which dives into the body behind the microphone
   frame lead = place(origin: {v(p0)}, z: {d(pz)}, x: {d(px)})
@@ -248,9 +248,9 @@ W['mic']=HEAD%'USB microphone'+'''  material "ABS"
   color "#26272a"
   mass 12 g
   bought
-  designation "Mini USB microphone, 22 x 18 x 7 mm, and a short USB extension lead"
+  designation "Mini USB microphone, 22 x 19 x 7 mm, and a short USB extension lead"
 '''+f'''  frame flat = place(origin: {v(m)}, z: {d(mn)}, x: {d(mx)})
-  sketch body_plan on flat {{ s = rect(22.2 mm, 18.3 mm, corner: 2 mm) }}
+  sketch body_plan on flat {{ s = rect(22.2 mm, 18.9 mm, corner: 2 mm) }}
   body = extrude(body_plan, 7 mm, from: 0.8 mm)
   // rough: a common size for the socket of an extension lead, none is chosen yet
   frame lead = place(origin: {v(p0)}, z: {d(pz)}, x: {d(px)})
@@ -435,11 +435,12 @@ W['speaker']=HEAD%'USB speaker'+'''  material "ABS"
   color "#33343a"
   mass 74 g
   bought
-  designation "Mini USB stereo speaker, 84 x 43 x 32 mm"
+  designation "Mini USB stereo speaker, about 84 x 43 x 36 mm"
   // why: it stands on its long edge, because its sound holes are on the large flat face and must look at the grille in the back
-  // rough: the shop's sizes, not measured yet
-  sketch plan on xz(-61 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
-  box = extrude(plan, 32 mm, down: true)
+  // Measured 43 mm high. rough: 84 mm long is the shop's size, and 36 mm deep is read from a photo
+  sketch plan on xz(-57 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
+  box = extrude(plan, 36 mm, down: true)
+  back = fillet(edges(box.start), 12 mm)
 '''+O
 W['display']=HEAD%'2.4 inch display'+'''  material "FR4" (density: 1850 kg/m3)
   color "#17181c"
