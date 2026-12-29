@@ -13,7 +13,8 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
 - [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
-- [ ] Battery module: hole spacing and height
+- [x] Battery module: the board is 60 × 93 mm, and its 3.0 mm holes are about 46 × 86 mm apart, from a photo on 2026-12-29 (± 0.5 mm). The deck still has 53 × 86 mm
+- [ ] Battery module: total height, and how far the parts stick out under the board. The charging jack, the USB-C socket and the switch aren't on the battery side, so they are probably underneath. The model has the board nearly flat on the deck, which then doesn't fit
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
