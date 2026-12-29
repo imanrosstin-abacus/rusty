@@ -52,7 +52,7 @@ Pi 3B with heat sinks on both hot chips, GeeekPi 5 V 3.6 A supply with its USB-C
 
 ## Startups and USB devices
 
-All on the GeeekPi supply. The kernel log and the flags count from each startup. Times are from Toronto.
+On the GeeekPi supply, except where the table says otherwise. The kernel log and the flags count from each startup. Times are from Toronto.
 
 | When | Connected over USB | Voltage drops | Flags |
 | --- | --- | --- | --- |
@@ -71,12 +71,15 @@ All on the GeeekPi supply. The kernel log and the flags count from each startup.
 | Restart of one container at full speed, 18:48 | The same | 1 | |
 | Startup, 2026-12-27 21:23, with `cloud-init` and the desktop turned off | The same | 0 | `0x0` |
 | **26 hours of running from that startup**, read 2026-12-28 23:40 | The same | **0** | **`0x0`** |
+| **PiShop.ca supply:** startup, 2026-12-29 18:22 | ESP32 on the 15 cm cable, display | 0 | `0x0` |
+| The same supply, plugging in the USB speaker and microphone while the Pi runs, melodies at up to 100 % volume, and a conversation. Read at 18:56 | ESP32, display, USB speaker, USB microphone | 0 | `0x0` |
 
 - With nothing connected, the last two of the three startups were clean. A loose adapter probably caused the first two drops, but that isn't proven.
 - With USB devices the supply has little to spare. We can't tell the ESP32 and the microphone's light apart as the cause of the drop at 11:15.
 - With the display too, the voltage also dropped while the Pi was running. No file system or SD card errors followed, but low voltage during writing is a risk for the card. At 600 MHz the same copy caused no drop.
 - **The full day passed on 2026-12-28:** 26 hours 17 minutes without a restart, no voltage drops and no SD card errors, at 58 °C when read. The deployments that day ran at 600 MHz, and the full load test was not part of it.
-- The gentler start probably helped, but it is one startup only. We repeat the day on the PiShop.ca supply when it arrives. Until then: plug USB devices in only while the Pi is off, and keep the microphone's light off.
+- The gentler start probably helped, but it is one startup only. On the GeeekPi supply, still plug USB devices in only while the Pi is off.
+- **The PiShop.ca supply is better:** plugging in the speaker and the microphone caused no drop in 34 minutes of checks. A startup with both of them connected is not tested yet. The user dropped the second full day on 2026-12-29, because the first one passed and Rusty will run on its battery. The battery has [its own power test](../../../design/phase-3-drive.md#tests).
 
 ## About the data
 
