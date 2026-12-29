@@ -66,11 +66,17 @@ All on the GeeekPi supply. The kernel log and the flags count from each startup.
 | Copying and unpacking a new version, 12:47:02 | The same | 1, for 4 s | |
 | Almost no load, just after that copy was stopped, 12:47:18 | The same | 1, for 4 s. Cause unknown | |
 | The same copy with the processor at 600 MHz, 12:57 to 12:59 | The same, light off | 0 | No live flag |
+| Normal use, 15:11 and 16:45 | The same | 2, while idle | |
+| Startup, 2026-12-27 18:33 | EarPods instead of the fifine, ESP32, display | 1, after 16 s | |
+| Restart of one container at full speed, 18:48 | The same | 1 | |
+| Startup, 2026-12-27 21:23, with `cloud-init` and the desktop turned off | The same | 0 | `0x0` |
+| **26 hours of running from that startup**, read 2026-12-28 23:40 | The same | **0** | **`0x0`** |
 
-- With nothing connected, the last two startups were clean. A loose adapter probably caused the first two drops, but that isn't proven.
-- With USB devices the supply has little to spare. We can't tell the ESP32 and the microphone's light apart as the cause of the last drop.
+- With nothing connected, the last two of the three startups were clean. A loose adapter probably caused the first two drops, but that isn't proven.
+- With USB devices the supply has little to spare. We can't tell the ESP32 and the microphone's light apart as the cause of the drop at 11:15.
 - With the display too, the voltage also dropped while the Pi was running. No file system or SD card errors followed, but low voltage during writing is a risk for the card. At 600 MHz the same copy caused no drop.
-- **So the full day without drops waits for the PiShop.ca supply.** Until then: plug USB devices in only while the Pi is off, and keep the microphone's light off.
+- **The full day passed on 2026-12-28:** 26 hours 17 minutes without a restart, no voltage drops and no SD card errors, at 58 °C when read. The deployments that day ran at 600 MHz, and the full load test was not part of it.
+- The gentler start probably helped, but it is one startup only. We repeat the day on the PiShop.ca supply when it arrives. Until then: plug USB devices in only while the Pi is off, and keep the microphone's light off.
 
 ## About the data
 

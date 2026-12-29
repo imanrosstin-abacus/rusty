@@ -56,7 +56,7 @@ Checks voltage, speed and temperature while the Pi works hard. It takes about 13
 engineering/qa/pi-load-tests/load-test.sh
 ```
 
-The method and all results are in [load tests on the Pi](pi-load-tests/README.md). Last result, 2026-12-26: a narrow fail because of heat.
+The method and all results are in [load tests on the Pi](pi-load-tests/README.md). Last load test, 2026-12-26: a narrow fail because of heat. A full day of running passed on 2026-12-28, without voltage drops.
 
 ## Deploy pipeline test results
 
