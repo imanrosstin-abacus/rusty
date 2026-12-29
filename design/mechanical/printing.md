@@ -10,7 +10,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 
 - [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them
 - [ ] Servos: the round horn, and how far the wire sticks out of the case
-- [ ] Servos: the screw holes in the fit test weren't quite right (Iman, 2026-12-29). Wait for a photo of the servo in the plate before changing the deck
+- [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
 - [ ] Motion sensor: try the dome in the fit test's 23.6 mm hole
 - [ ] Battery module: hole spacing and height
