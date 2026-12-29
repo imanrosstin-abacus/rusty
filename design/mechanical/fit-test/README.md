@@ -15,3 +15,12 @@ Print file: [rusty-fit-test.3mf](rusty-fit-test.3mf), for the Bambu Lab P1S. It 
 | Inserts | 3.8, 4.0, 4.2 and 4.4 mm, 5 mm deep | To try with a soldering iron once the inserts arrive |
 
 The plate is from before the servos were measured. The measured width, 20.6 mm, is exactly the width of its servo opening, so the servo may be tight here. In the deck, the servos have more room and a gap for the wire since 2026-12-29.
+
+## Results, 2026-12-29
+
+Iman printed the plate in red PETG.
+
+- Distance sensor: fits.
+- Servo: goes in, but the screw holes aren't quite right. Which way they are off is still open.
+- Display: nothing goes into the plate here. The board lies face down on the grooved side, and only the picture shows through the opening. The groove was drawn before we knew that the picture sits about 5.6 mm off the middle of the board, so a board placed exactly in the groove hides part of the picture. Ignore the groove, and slide the board until the opening shows the whole lit picture.
+- Motion sensor and inserts: not tried yet.
