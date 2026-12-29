@@ -56,7 +56,7 @@ def test_levels(monkeypatch, caplog):
     assert ["Microphone", "sset", "Mic", "playback", "0%", "mute"] in asked
     assert "Speaker of Microphone: 40%" in caplog.text and "PCM" not in caplog.text
     sound.set_levels("Device", "UACDemoV10")
-    assert ["UACDemoV10", "sset", "PCM", "playback", "65%", "unmute"] in asked
+    assert ["UACDemoV10", "sset", "PCM", "playback", "75%", "unmute"] in asked
 
 
 def test_without_usb_devices(tmp_path):

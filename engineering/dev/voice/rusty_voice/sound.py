@@ -17,7 +17,7 @@ CARDS = Path("/sys/class/sound")  # Docker hides /proc/asound from containers
 CONFIG = Path.home() / ".asoundrc"
 VOLUME = os.getenv("RUSTY_VOLUME")  # percent. Without it, these
 VOLUMES = {"Speaker": "40", "Headphone": "40", "PCM": "40", "Headset": "61"}  # Headset: Apple's EarPods, quiet at 40
-CHOSEN = {"UACDemoV10": "65"}  # for one device, by its name in ALSA. This is the USB speaker in Rusty, chosen by the user
+CHOSEN = {"UACDemoV10": "75"}  # for one device, by its name in ALSA. This is the USB speaker in Rusty, chosen by the user
 
 
 def cards(folder: Path = CARDS) -> list[tuple[str, bool, bool, bool]]:
