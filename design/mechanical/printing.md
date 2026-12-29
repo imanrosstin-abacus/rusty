@@ -1,6 +1,6 @@
 # Printing
 
-The parts are printed at home on a Bambu Lab P1S with AMS ([ordered 2026-12-28](../../logistics/ordered.md)). **Do not print yet.**
+The parts are printed at home on a Bambu Lab P1S with AMS ([in use since 2026-12-28](../../logistics/inventory.md)). **Do not print yet.**
 
 ## Measure first
 

@@ -53,11 +53,3 @@ No delivery date yet. The shop is closed until January 1, so expect it to ship f
 | Samsung 30Q 18650 cells, 3000 mAh, flat top, 65 mm, pack of 2. We need 3 cells, so one is spare. They have no protection of their own: use them only in the battery module, and keep loose cells in a plastic case | 2 | $15.99 | Phase 3 | [Rotor Village](https://rotorvillage.ca/samsung-30q-18650-3000mah-15a-li-ion-2pc/) |
 
 Total: $31.98, plus $15.73 shipping and $6.20 tax = $53.91.
-
-### 3D printer, 2026-12-28
-
-Shop, price and delivery date are not known yet.
-
-| Item | Qty | Each | For | Where |
-| --- | --- | --- | --- | --- |
-| Bambu Lab P1S AMS Combo, a 3D printer with a changer for four spools. Prints [Rusty's body](../design/mechanical/printing.md) | 1 | – | Phase 3 | – |
