@@ -5,8 +5,9 @@ part "USB speaker" {
   mass 74 g
   bought
   designation "Mini USB stereo speaker, 84 x 43 x 32 mm"
-  sketch plan on xy(55 mm) { s = rect(84 mm, 43 mm, center: [0, 73.5 mm], corner: 18 mm) }
-  box = extrude(plan, 32 mm)
-  rim = fillet(edges(box.top, box.sides), 3 mm)
+  // why: it stands on its long edge, because its sound holes are on the large flat face and must look at the grille in the back
+  // rough: the shop's sizes, not measured yet
+  sketch plan on xz(-61 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
+  box = extrude(plan, 32 mm, down: true)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

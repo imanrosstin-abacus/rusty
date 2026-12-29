@@ -52,7 +52,7 @@ part "Chassis deck" {
   face_screws = hole(deck.top, at: [[29 mm, -76 mm], [-29 mm, -76 mm]], d: 3.4 mm)
 
   // Ways through for the servo and sensor wires, and for a strap round the speaker
-  sketch wires_plan on deck.top { w = slot(from: [35 mm, -38 mm], to: [35 mm, -16 mm], width: 5.5 mm) + slot(from: [-35 mm, -38 mm], to: [-35 mm, -16 mm], width: 5.5 mm) + slot(from: [-6 mm, -70 mm], to: [6 mm, -70 mm], width: 7 mm) + rect(3 mm, 16 mm, center: [47 mm, 64 mm], corner: 1 mm) + rect(3 mm, 16 mm, center: [-47 mm, 64 mm], corner: 1 mm) }
+  sketch wires_plan on deck.top { w = slot(from: [35 mm, -38 mm], to: [35 mm, -16 mm], width: 5.5 mm) + slot(from: [-35 mm, -38 mm], to: [-35 mm, -16 mm], width: 5.5 mm) + slot(from: [-6 mm, -70 mm], to: [6 mm, -70 mm], width: 7 mm) + rect(3 mm, 16 mm, center: [47 mm, 75 mm], corner: 1 mm) + rect(3 mm, 16 mm, center: [-47 mm, 75 mm], corner: 1 mm) }
   wires = cut(wires_plan, depth: thick)
 
   // why: wedges aim the two drop sensors 30 degrees forward of straight down

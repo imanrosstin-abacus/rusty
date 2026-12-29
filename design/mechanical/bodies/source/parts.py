@@ -59,7 +59,7 @@ W['chassis']=HEAD%'Chassis deck'+PR%(PLUM,4,25)+'''
   face_screws = hole(deck.top, at: [[29 mm, -76 mm], [-29 mm, -76 mm]], d: 3.4 mm)
 
   // Ways through for the servo and sensor wires, and for a strap round the speaker
-  sketch wires_plan on deck.top { w = slot(from: [35 mm, -38 mm], to: [35 mm, -16 mm], width: 5.5 mm) + slot(from: [-35 mm, -38 mm], to: [-35 mm, -16 mm], width: 5.5 mm) + slot(from: [-6 mm, -70 mm], to: [6 mm, -70 mm], width: 7 mm) + rect(3 mm, 16 mm, center: [47 mm, 64 mm], corner: 1 mm) + rect(3 mm, 16 mm, center: [-47 mm, 64 mm], corner: 1 mm) }
+  sketch wires_plan on deck.top { w = slot(from: [35 mm, -38 mm], to: [35 mm, -16 mm], width: 5.5 mm) + slot(from: [-35 mm, -38 mm], to: [-35 mm, -16 mm], width: 5.5 mm) + slot(from: [-6 mm, -70 mm], to: [6 mm, -70 mm], width: 7 mm) + rect(3 mm, 16 mm, center: [47 mm, 75 mm], corner: 1 mm) + rect(3 mm, 16 mm, center: [-47 mm, 75 mm], corner: 1 mm) }
   wires = cut(wires_plan, depth: thick)
 
   // why: wedges aim the two drop sensors 30 degrees forward of straight down
@@ -436,9 +436,10 @@ W['speaker']=HEAD%'USB speaker'+'''  material "ABS"
   mass 74 g
   bought
   designation "Mini USB stereo speaker, 84 x 43 x 32 mm"
-  sketch plan on xy(55 mm) { s = rect(84 mm, 43 mm, center: [0, 73.5 mm], corner: 18 mm) }
-  box = extrude(plan, 32 mm)
-  rim = fillet(edges(box.top, box.sides), 3 mm)
+  // why: it stands on its long edge, because its sound holes are on the large flat face and must look at the grille in the back
+  // rough: the shop's sizes, not measured yet
+  sketch plan on xz(-61 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
+  box = extrude(plan, 32 mm, down: true)
 '''+O
 W['display']=HEAD%'2.4 inch display'+'''  material "FR4" (density: 1850 kg/m3)
   color "#17181c"
