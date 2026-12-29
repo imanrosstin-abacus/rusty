@@ -25,3 +25,9 @@ Iman printed the plate in red PETG.
 - Display: the board fits the marked outline, so its size is right. Nothing goes into the plate here. The board lies face down on the grooved side, and only the picture shows through the opening. The groove was drawn before we knew that the picture sits about 5.6 mm off the middle of the board, so a board placed exactly in the groove hides part of the picture. Ignore the groove, and slide the board until the opening shows the whole lit picture.
 - Motion sensor: fits. The dome shows and its square base stays behind.
 - Inserts: not here yet.
+
+## Display test
+
+![The display test from four sides](display/display-test.png)
+
+A second small plate, 86 × 50 mm, about 8 g, no supports: [rusty-display-test.3mf](display/rusty-display-test.3mf). It has the same opening and the same four posts as the new face frame, with pegs in place of the screws. The board goes face down on the pegs, with its row of pins on the side marked PINS. It fits if the whole lit picture shows, with no black strip. Not opened in Bambu Studio before it was saved here.

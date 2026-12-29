@@ -18,7 +18,8 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] Caster: holes and height
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
-- [ ] Display: where the picture sits. By the drawing and our photos, its middle is about 5.6 mm from the middle of the board, away from the row of pins. The models now assume this. A photo of the lit screen settles it. The face frame still has no screws for the display
+- [x] Display: the middle of the picture is 4.85 mm from the middle of the board, away from the row of pins. That is from the numbers on the drawing (9.26 mm from the edge without pins to the picture). A photo gives about 4.7 mm, and Iman saw a black strip in the old opening both ways round. The face frame now holds the board with four posts, pins on the side of the Pi
+- [ ] Display: try the [display test](fit-test/display/rusty-display-test.3mf) before printing the face frame. If the picture is upside down in Rusty, change `rotate` as in [display.md](../wiring/display.md)
 - [ ] M3 inserts: diameter
 - [ ] Fan: screw holes
 - [ ] The Pi's heat sink: height above the board

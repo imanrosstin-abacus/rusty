@@ -1,0 +1,29 @@
+partdown 3
+part "Display test" {
+  material "PETG"
+  color "#c8201f"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param peg_d = 2.8 mm in 2.4..3.1 mm "Pegs for the board's holes"
+
+  // The front of Rusty's face, seen from behind: the same opening and the same four posts as in the face frame
+  sketch plan on xy { p = rect(86 mm, 50 mm, center: [0, 0], corner: 5 mm) }
+  plate = extrude(plan, 3 mm)
+  sketch screen_plan on plate.top { s = rect(50 mm, 37.6 mm, corner: 1.5 mm) }
+  screen = cut(screen_plan, depth: 3 mm)
+
+  // why: 4.85 mm to the side, because the picture isn't in the middle of the board
+  let places = [[36.52 mm, 18.36 mm], [36.52 mm, -18.36 mm], [-30.74 mm, 18.36 mm], [-30.74 mm, -18.36 mm]]
+  sketch posts_plan on plate.top { p = repeat(circle(d: 5.8 mm), at: places) }
+  posts = extrude(posts_plan, 4.8 mm)
+  // Pegs in place of the screws, so that the board clicks into its place without tools
+  sketch pegs_plan on xy(7.6 mm) { p = repeat(circle(d: peg_d), at: places) }
+  pegs = extrude(pegs_plan, 2 mm)
+
+  // The row of pins goes on this side
+  sketch name_plan on plate.top { t = text("PINS", height: 4 mm, font: bold, at: [34 mm, -2 mm], align: center) }
+  name = cut(name_plan, depth: 0.6 mm)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

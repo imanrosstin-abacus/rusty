@@ -6,16 +6,18 @@ part "2.4 inch display" {
   bought
   designation "2.4 inch SPI touch display, owned"
   // Measured: 76.8 x 42.7 mm, 6.3 mm thick, 9.2 mm with the card slot. The rest follows the drawing of the MSP2402
-  // rough: the picture's place on the board (5.6 mm off the middle), the side of the pins, the slot's outline and the length of the plugs
+  // rough: the picture's place on the board (4.85 mm off the middle), the slot's outline and the length of the plugs
   frame back = place(origin: [0, -77.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
-  sketch glass_plan on back { g = rect(60.3 mm, 42.7 mm, center: [3.7 mm, -3.5 mm]) }
+  sketch glass_plan on back { g = rect(60.3 mm, 42.7 mm, center: [2.9 mm, -3.5 mm]) }
   glass = extrude(glass_plan, 4.7 mm, down: true)
-  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [5.6 mm, -3.5 mm]) }
+  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [4.85 mm, -3.5 mm]) }
   board = extrude(board_plan, 1.6 mm, from: -6.3 mm)
+  sketch holes_plan on back { h = circle(d: 3.2 mm, center: [36.52 mm, 14.86 mm]) + circle(d: 3.2 mm, center: [36.52 mm, -21.86 mm]) + circle(d: 3.2 mm, center: [-30.74 mm, 14.86 mm]) + circle(d: 3.2 mm, center: [-30.74 mm, -21.86 mm]) }
+  screw_holes = cut(holes_plan, depth: 30 mm, both: true)
   sketch slot_plan on back { s = rect(28 mm, 28 mm, center: [-10 mm, -3.5 mm]) }
   card_slot = extrude(slot_plan, 2.9 mm, from: -9.2 mm)
   // The black plugs, 17 mm, and 8 mm for the wires to bend
-  sketch plugs_plan on back { p = rect(2.6 mm, 33 mm, center: [42.6 mm, -3.5 mm]) }
+  sketch plugs_plan on back { p = rect(2.6 mm, 33 mm, center: [41.85 mm, -3.5 mm]) }
   plugs = extrude(plugs_plan, 25 mm, from: -31.3 mm)
   color board "#a43b32"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

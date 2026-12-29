@@ -2,7 +2,7 @@
 
 Counted from the 3D models on 2026-12-27. Both bodies use the same number. The lengths are worked out from the models, not tried.
 
-**M3, 37 in all.** The lengths are ones from the [kit we have](../../logistics/inventory.md).
+**M3, 41 in all.** The lengths are ones from the [kit we have](../../logistics/inventory.md).
 
 | Where | Count | Length | Held by |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Counted from the 3D models on 2026-12-27. Both bodies use the same number. The l
 | Horned: 2 for each horn, from inside | 4 | 12 mm | Insert |
 | Horned: tail, from inside | 2 | 10 mm | Insert |
 | Hornless: 2 for each ear pod and 2 for the spoiler, from inside | 6 | 6 mm | Insert |
+| Display to the face frame, from behind | 4 | 6 mm | Cuts its own thread in a 2.6 mm hole |
 | Battery module to the deck | 4 | 10 mm | Nut |
 | Caster to the deck | 4 | 10 mm | Nut and washer |
 

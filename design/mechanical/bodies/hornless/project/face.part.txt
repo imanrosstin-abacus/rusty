@@ -23,9 +23,18 @@ part "Face frame" {
   feet = extrude(feet_plan, 7 mm)
   feet_inserts = hole(feet.bottom, at: [[29 mm, 76 mm], [-29 mm, 76 mm]], d: insert_d, depth: 5 mm)
 
-  // rough: position of the picture on the display board is not measured
+  // The picture is 48.96 x 36.72 mm, so it shows with 0.4 to 0.5 mm to spare on every side
   sketch screen_plan on lean { s = rect(50 mm, 37.6 mm, center: [0, -3.5 mm], corner: 1.5 mm) }
   screen = cut(screen_plan, depth: 20 mm, both: true)
+  // Four posts hold the display's board from behind, with M3 x 6 mm screws that cut their own thread
+  // why: they sit 4.85 mm to the side of the opening, because the picture isn't in the middle of the board. The row of pins is on the side of the Pi
+  // rough: the 4.85 mm comes from the drawing of the MSP2402, and a photo gives about 4.7 mm
+  frame lean_back = place(origin: [0, -79.928 mm, 104.176 mm], z: [0, 0.8575, -0.5145], x: [1, 0, 0])
+  let post_places = [[36.52 mm, 21.86 mm], [36.52 mm, -14.86 mm], [-30.74 mm, 21.86 mm], [-30.74 mm, -14.86 mm]]
+  sketch posts_plan on lean_back { p = repeat(circle(d: 5.8 mm), at: post_places) }
+  posts = extrude(posts_plan, 5.3 mm, from: 2.5 mm)
+  sketch post_holes_plan on lean_back { p = repeat(circle(d: 2.6 mm), at: post_places) }
+  post_holes = cut(post_holes_plan, depth: 5.8 mm, from: -7.8 mm)
   sketch lens_plan on lean { c = circle(d: 9 mm, center: [0, 29 mm]) }
   lens = cut(lens_plan, depth: 20 mm, both: true)
 

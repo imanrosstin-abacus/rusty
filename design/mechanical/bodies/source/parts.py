@@ -145,9 +145,18 @@ W['face']=HEAD%'Face frame'+PR%(PLUM,3,20)+'''
   feet = extrude(feet_plan, 7 mm)
   feet_inserts = hole(feet.bottom, at: [[29 mm, 76 mm], [-29 mm, 76 mm]], d: insert_d, depth: 5 mm)
 
-  // rough: position of the picture on the display board is not measured
+  // The picture is 48.96 x 36.72 mm, so it shows with 0.4 to 0.5 mm to spare on every side
   sketch screen_plan on lean { s = rect(50 mm, 37.6 mm, center: [0, -3.5 mm], corner: 1.5 mm) }
   screen = cut(screen_plan, depth: 20 mm, both: true)
+  // Four posts hold the display's board from behind, with M3 x 6 mm screws that cut their own thread
+  // why: they sit 4.85 mm to the side of the opening, because the picture isn't in the middle of the board. The row of pins is on the side of the Pi
+  // rough: the 4.85 mm comes from the drawing of the MSP2402, and a photo gives about 4.7 mm
+  frame lean_back = place(origin: [0, -79.928 mm, 104.176 mm], z: [0, 0.8575, -0.5145], x: [1, 0, 0])
+  let post_places = [[36.52 mm, 21.86 mm], [36.52 mm, -14.86 mm], [-30.74 mm, 21.86 mm], [-30.74 mm, -14.86 mm]]
+  sketch posts_plan on lean_back { p = repeat(circle(d: 5.8 mm), at: post_places) }
+  posts = extrude(posts_plan, 5.3 mm, from: 2.5 mm)
+  sketch post_holes_plan on lean_back { p = repeat(circle(d: 2.6 mm), at: post_places) }
+  post_holes = cut(post_holes_plan, depth: 5.8 mm, from: -7.8 mm)
   sketch lens_plan on lean { c = circle(d: 9 mm, center: [0, 29 mm]) }
   lens = cut(lens_plan, depth: 20 mm, both: true)
 
@@ -421,16 +430,18 @@ W['display']=HEAD%'2.4 inch display'+'''  material "FR4" (density: 1850 kg/m3)
   bought
   designation "2.4 inch SPI touch display, owned"
   // Measured: 76.8 x 42.7 mm, 6.3 mm thick, 9.2 mm with the card slot. The rest follows the drawing of the MSP2402
-  // rough: the picture's place on the board (5.6 mm off the middle), the side of the pins, the slot's outline and the length of the plugs
+  // rough: the picture's place on the board (4.85 mm off the middle), the slot's outline and the length of the plugs
   frame back = place(origin: [0, -77.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
-  sketch glass_plan on back { g = rect(60.3 mm, 42.7 mm, center: [3.7 mm, -3.5 mm]) }
+  sketch glass_plan on back { g = rect(60.3 mm, 42.7 mm, center: [2.9 mm, -3.5 mm]) }
   glass = extrude(glass_plan, 4.7 mm, down: true)
-  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [5.6 mm, -3.5 mm]) }
+  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [4.85 mm, -3.5 mm]) }
   board = extrude(board_plan, 1.6 mm, from: -6.3 mm)
+  sketch holes_plan on back { h = circle(d: 3.2 mm, center: [36.52 mm, 14.86 mm]) + circle(d: 3.2 mm, center: [36.52 mm, -21.86 mm]) + circle(d: 3.2 mm, center: [-30.74 mm, 14.86 mm]) + circle(d: 3.2 mm, center: [-30.74 mm, -21.86 mm]) }
+  screw_holes = cut(holes_plan, depth: 30 mm, both: true)
   sketch slot_plan on back { s = rect(28 mm, 28 mm, center: [-10 mm, -3.5 mm]) }
   card_slot = extrude(slot_plan, 2.9 mm, from: -9.2 mm)
   // The black plugs, 17 mm, and 8 mm for the wires to bend
-  sketch plugs_plan on back { p = rect(2.6 mm, 33 mm, center: [42.6 mm, -3.5 mm]) }
+  sketch plugs_plan on back { p = rect(2.6 mm, 33 mm, center: [41.85 mm, -3.5 mm]) }
   plugs = extrude(plugs_plan, 25 mm, from: -31.3 mm)
   color board "#a43b32"
 '''+O
