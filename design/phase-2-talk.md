@@ -67,7 +67,7 @@ Groq bills at least 10 seconds of audio per request. Even though Groq is cheap, 
 | Come closer | Phase 5 | Stops 0.8 m from the person |
 | What is around you? | Phase 5 | None |
 
-- Until phase 3 Rusty can't move, so it answers movement commands with "I can't drive yet".
+- Until phase 3 Rusty can't move, so it answers movement commands kindly that it can't drive yet.
 - **The model only suggests.** It never controls the motors, and the stop rules on the ESP32 always win.
 - If the text or the command is unclear, Rusty asks. It does not guess a movement.
 - Fixed replies such as "Backing up" or "I have no internet" are made once with Groq's voice and stored, so they play at once and without internet.

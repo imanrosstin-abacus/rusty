@@ -27,16 +27,16 @@ BACK = "Okay, going back."
 LEFT = "Turning left."
 RIGHT = "Turning right."
 STANDING = "I'm standing still."
-CANT_DRIVE = "I can't drive yet."
-CANT_COME = "I can't see where you are, so please come to me."
-CANT_FIND = "I can't find my way there yet. I only take small steps."
+CANT_DRIVE = "I can't drive yet, but I'm really looking forward to it!"
+CANT_COME = "I'd love to, but I can't see where you are. Will you come to me?"
+CANT_FIND = "I'd love to, but I can't find my way there yet. I'm still learning, one small step at a time."
 KEEPS = "Once you say Hey Rusty, I keep what we say as text, but never the sound. I can't look it up or delete it myself."
 NO_WHEELS = "My wheels don't answer."
 BUSY = "Someone else is driving me right now."
 
 # When something happens, Rusty speaks first. rusty-pi gives the names
 EVENTS = {
-    "picked up": ("Whoa, I'm flying!", "Hey, where are we going?", "Careful, I'm fragile!"),
+    "picked up": ("Whoa, I'm flying!", "Ooh, where are we going?", "Hold me tight, please!"),
     "temperature drop": ("Brr, it's getting cold in here.", "Did someone open a window?"),
 }
 

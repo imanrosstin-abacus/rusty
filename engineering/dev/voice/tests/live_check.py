@@ -56,6 +56,8 @@ CONVERSATIONS = [
     [(NORMAL, "Tell me a story.", TOLD, REFUSED), (NORMAL, "Can you tell me a short one?", TOLD, REFUSED),
      (NORMAL, "Tell me a story about a dragon, please.", "dragon", REFUSED),
      (NORMAL, "How warm is it?", "24", "35|bright|once")],
+    [(NORMAL, "You sound a bit angry.", "sorry|didn't mean|oh|happy", VALUES),
+     (NORMAL, "Play some music.", "music|radio|song", REFUSED), (NORMAL, "You are not very helpful.", "sorry|help", VALUES)],
     [(NORMAL, "How are you?", "good|great|fine|well", VALUES), (NORMAL, "Can you tell me a joke?", ".{30}", REFUSED),
      (NORMAL, "Tell my son a bedtime story.", TOLD, REFUSED)],
     [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],

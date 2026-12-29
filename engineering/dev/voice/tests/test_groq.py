@@ -6,7 +6,7 @@ import httpx
 import numpy as np
 import pytest
 
-from rusty_voice.groq import Groq, GroqError, as_wav, pieces, read_key
+from rusty_voice.groq import TONE, Groq, GroqError, as_wav, pieces, read_key
 
 SOUND = np.arange(16000, dtype=np.int16)
 
@@ -43,8 +43,8 @@ def test_voice(length):
         file = as_wav(SOUND, 24000)
         return httpx.Response(200, content=file if length is None else file[:40] + length + file[44:])
 
-    spoken = list(groq(answer).voice("hannah")("It is dark. Good night! " + "word " * 40))
-    assert [a["input"] for a in asked] == ["It is dark. Good night!", ("word " * 40).strip()]
+    spoken = list(groq(answer).voice("hannah")("It is dark. Good night! " + "word " * 36))
+    assert [a["input"] for a in asked] == [TONE + "It is dark. Good night!", TONE + ("word " * 36).strip()]
     assert asked[0]["voice"] == "hannah"
     samples, rate = spoken[0]
     assert (len(samples), rate, samples.dtype) == (16000, 24000, np.float32)
@@ -60,7 +60,7 @@ def test_pieces_fit_in_one_request():
     long = "word " * 90
     parts = pieces(f"It is 21.5 degrees. {long}")
     assert parts[0] == "It is 21.5 degrees."
-    assert all(len(p) <= 200 for p in parts) and " ".join(parts[1:]) == long.strip()
+    assert all(len(TONE + p) <= 200 for p in parts) and " ".join(parts[1:]) == long.strip()
     assert pieces("One. Two! Three?") == ["One. Two! Three?"]
     a, b = "a" * 69 + ".", "b" * 69 + "."
     assert pieces(f"{a} {b} {b}") == [a, f"{b} {b}"]
@@ -70,7 +70,7 @@ def test_pieces_fit_in_one_request():
 def test_backup_says_the_rest_and_groq_gets_a_rest(monkeypatch):
     now, asked, said = [100.0], [], []
     monkeypatch.setattr("rusty_voice.groq.time.monotonic", lambda: now[0])
-    first, second = "word " * 39 + "one.", "word " * 39 + "two."
+    first, second = "word " * 36 + "one.", "word " * 36 + "two."
 
     def answer(request):
         asked.append(request)

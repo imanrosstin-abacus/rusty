@@ -25,7 +25,8 @@ URL = "https://api.groq.com/openai/v1"
 SPEECH_MODEL = "whisper-large-v3-turbo"
 VOICE_MODEL = "canopylabs/orpheus-v1-english"
 VOICES = ("autumn", "diana", "hannah", "austin", "daniel", "troy")  # the user chose autumn
-MAX_CHARACTERS = 200  # of one request for speech
+TONE = "[cheerful] "  # tells the voice how to speak, and is not spoken: console.groq.com/docs/text-to-speech/orpheus
+MAX_CHARACTERS = 200 - len(TONE)  # of the text in one request for speech
 FIRST_CHARACTERS = 100  # a short sentence took about 0.8 s, and 190 took 2 to 2.7 s. So Rusty starts with a short piece
 KINDS = {"/audio/transcriptions": "hear", "/chat/completions": "think", "/audio/speech": "speak"}
 NAMES = "A conversation with Rusty."  # so that Whisper spells the name right
@@ -102,9 +103,9 @@ class Groq:
     def speak(self, text: str, voice: str) -> tuple[np.ndarray, int]:
         """Returns the samples of at most MAX_CHARACTERS of text, and how many there are in a second."""
         response = self._send("/audio/speech", json={
-            "model": VOICE_MODEL, "voice": voice, "input": text, "response_format": "wav"})
+            "model": VOICE_MODEL, "voice": voice, "input": TONE + text, "response_format": "wav"})
         if self.usage:
-            self.usage.add_voice(len(text))
+            self.usage.add_voice(len(TONE + text))
         try:
             return from_wav(response.content)
         except (ValueError, EOFError, wave.Error) as e:
