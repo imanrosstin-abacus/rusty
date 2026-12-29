@@ -2,6 +2,8 @@
 
 import logging
 import subprocess
+import threading
+from contextlib import nullcontext
 
 import numpy as np
 import pytest
@@ -57,6 +59,15 @@ def test_levels(monkeypatch, caplog):
     assert "Speaker of Microphone: 40%" in caplog.text and "PCM" not in caplog.text
     sound.set_levels("Device", "UACDemoV10")
     assert ["UACDemoV10", "sset", "PCM", "playback", "75%", "unmute"] in asked
+
+
+def test_volume_is_set_again_for_each_conversation():
+    done = threading.Semaphore(0)
+    session = service.Session(nullcontext(), done.release)
+    for _ in range(2):
+        with session:
+            assert done.acquire(timeout=2)
+    assert not done.acquire(blocking=False)
 
 
 def test_without_usb_devices(tmp_path):

@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 import time
+from collections.abc import Callable
+from contextlib import AbstractContextManager
 from pathlib import Path
 
 import numpy as np
@@ -49,6 +52,24 @@ def voice(groq: Groq) -> Synthesize:
     return with_fixed(groq.voice(VOICE, backup=lambda text: only_fixed(fixed.NO_VOICE)), folder)
 
 
+class Session:
+    """Sets the volume again for each conversation. A short fault on USB resets the loudspeaker, and nobody is told.
+
+    It does so on the side, so that the conversation doesn't wait.
+    """
+
+    def __init__(self, conversations: AbstractContextManager, set_levels: Callable[[], None]):
+        self._conversations = conversations
+        self._set_levels = set_levels
+
+    def __enter__(self) -> None:
+        threading.Thread(target=self._set_levels, name="levels", daemon=True).start()
+        self._conversations.__enter__()
+
+    def __exit__(self, *error) -> None:
+        self._conversations.__exit__(*error)
+
+
 def talk(alive: Alive) -> None:
     """Returns never. Raises when something is missing."""
     microphone, speaker = sound.use_best()
@@ -58,7 +79,8 @@ def talk(alive: Alive) -> None:
     log.info("microphone: %s, loudspeaker: %s", microphone, speaker)
     sound.set_levels(microphone, speaker)
     conversations = ConversationLog()
-    run(groq, voice(groq), note=conversations.add, session=conversations, alive=alive, can_mute=True)
+    session = Session(conversations, lambda: sound.set_levels(microphone, speaker))
+    run(groq, voice(groq), note=conversations.add, session=session, alive=alive, can_mute=True)
 
 
 def main() -> None:
