@@ -2,7 +2,7 @@
 
 How the battery feeds the Pi and the two servos in Rusty itself. For one servo on the desk, use the [desk test](servo-desk-test.md) instead.
 
-**Status: not built.** The battery module and the regulator haven't arrived. What we don't know about them yet is under [Measure first](#measure-first).
+**Status: not built.** The battery module and the regulator are here since 2026-12-29, the battery cells are not. What we don't know about them yet is under [Measure first](#measure-first).
 
 ![Schematic: the battery module feeds both servos through a fuse, a switch and a regulator, and the Pi directly. The ESP32 sends the signals](drive-schematic.svg)
 
