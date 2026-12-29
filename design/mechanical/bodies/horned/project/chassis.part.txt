@@ -46,7 +46,7 @@ part "Chassis deck" {
   caster_holes = hole(deck.top, at: grid(center: [0, 70 mm], count: [2, 2], step: [25 mm, 32 mm]), d: 3.4 mm)
 
   tray_screws = hole(deck.top, at: [[34 mm, -60 mm], [-34 mm, -60 mm], [34 mm, 46 mm], [-34 mm, 46 mm]], d: 3.4 mm)
-  shell_screws = hole(deck.top, at: [[49 mm, -76 mm], [-49 mm, -76 mm], [52 mm, 77 mm], [-52 mm, 77 mm]], d: 3.4 mm)
+  shell_screws = hole(deck.top, at: [[50.5 mm, -76 mm], [-50.5 mm, -76 mm], [52 mm, 77 mm], [-52 mm, 77 mm]], d: 3.4 mm)
   face_screws = hole(deck.top, at: [[29 mm, -76 mm], [-29 mm, -76 mm]], d: 3.4 mm)
 
   // Ways through for the servo and sensor wires, and for a strap round the speaker

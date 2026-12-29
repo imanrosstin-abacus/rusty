@@ -53,7 +53,7 @@ W['chassis']=HEAD%'Chassis deck'+PR%(PLUM,4,25)+'''
   caster_holes = hole(deck.top, at: grid(center: [0, 70 mm], count: [2, 2], step: [25 mm, 32 mm]), d: 3.4 mm)
 
   tray_screws = hole(deck.top, at: [[34 mm, -60 mm], [-34 mm, -60 mm], [34 mm, 46 mm], [-34 mm, 46 mm]], d: 3.4 mm)
-  shell_screws = hole(deck.top, at: [[49 mm, -76 mm], [-49 mm, -76 mm], [52 mm, 77 mm], [-52 mm, 77 mm]], d: 3.4 mm)
+  shell_screws = hole(deck.top, at: [[50.5 mm, -76 mm], [-50.5 mm, -76 mm], [52 mm, 77 mm], [-52 mm, 77 mm]], d: 3.4 mm)
   face_screws = hole(deck.top, at: [[29 mm, -76 mm], [-29 mm, -76 mm]], d: 3.4 mm)
 
   // Ways through for the servo and sensor wires, and for a strap round the speaker
@@ -85,7 +85,7 @@ W['tray']=HEAD%'Computer tray'+PR%(PLUM,3,20)+'''
   leg_inserts = hole(legs.bottom, at: [[34 mm, 60 mm], [-34 mm, 60 mm], [34 mm, -46 mm], [-34 mm, -46 mm]], d: insert_d, depth: 9 mm)
 
   // why: side skirts keep hair and fingers in the wheels away from the wiring. They hang here, so that the shell can lift straight off
-  sketch skirt_plan on xy(56 mm) { s = rect(2 mm, 88 mm, center: [45 mm, -18 mm]) + rect(2 mm, 88 mm, center: [-45 mm, -18 mm]) }
+  sketch skirt_plan on xy(56 mm) { s = rect(2 mm, 88 mm, center: [47 mm, -18 mm]) + rect(2 mm, 88 mm, center: [-47 mm, -18 mm]) }
   skirts = extrude(skirt_plan, 36 mm)
 
   // why: the Pi lies flat, so its underside and SD card need this opening
@@ -97,6 +97,9 @@ W['tray']=HEAD%'Computer tray'+PR%(PLUM,3,20)+'''
   // Cables pass at the front and between the boards
   sketch pass_plan on tray.top { w = slot(from: [-12 mm, -57 mm], to: [12 mm, -57 mm], width: 9 mm) + slot(from: [0, -28 mm], to: [0, 24 mm], width: 7 mm) }
   passes = cut(pass_plan, depth: thick)
+  // The display's plugs stick out backwards through one of these. Both sides have one, so that the display fits either way round
+  sketch plug_plan on tray.top { w = rect(6 mm, 30 mm, center: [42.5 mm, -59 mm]) + rect(6 mm, 30 mm, center: [-42.5 mm, -59 mm]) }
+  plug_room = cut(plug_plan, depth: thick)
 
   frame print_bed = place(tray.top, at: [0, 0])
 '''+O
@@ -417,14 +420,20 @@ W['display']=HEAD%'2.4 inch display'+'''  material "FR4" (density: 1850 kg/m3)
   mass 25 g
   bought
   designation "2.4 inch SPI touch display, owned"
-  // rough: common board size, 77 x 43 mm, not measured
+  // Measured: 76.8 x 42.7 mm, 6.3 mm thick, 9.2 mm with the card slot. The rest follows the drawing of the MSP2402
+  // rough: the picture's place on the board (5.6 mm off the middle), the side of the pins, the slot's outline and the length of the plugs
   frame back = place(origin: [0, -77.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
-  sketch glass_plan on back { g = rect(60 mm, 42.7 mm, center: [0, -3.5 mm]) }
-  glass = extrude(glass_plan, 3.2 mm, down: true)
-  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [0, -3.5 mm]) }
-  board = extrude(board_plan, 1.6 mm, down: true, from: -4.7 mm)
+  sketch glass_plan on back { g = rect(60.3 mm, 42.7 mm, center: [3.7 mm, -3.5 mm]) }
+  glass = extrude(glass_plan, 4.7 mm, down: true)
+  sketch board_plan on back { b = rect(77.2 mm, 42.7 mm, center: [5.6 mm, -3.5 mm]) }
+  board = extrude(board_plan, 1.6 mm, from: -6.3 mm)
+  sketch slot_plan on back { s = rect(28 mm, 28 mm, center: [-10 mm, -3.5 mm]) }
+  card_slot = extrude(slot_plan, 2.9 mm, from: -9.2 mm)
+  // The black plugs, 17 mm, and 8 mm for the wires to bend
+  sketch plugs_plan on back { p = rect(2.6 mm, 33 mm, center: [42.6 mm, -3.5 mm]) }
+  plugs = extrude(plugs_plan, 25 mm, from: -31.3 mm)
   color board "#a43b32"
-'''.replace('down: true, from: -4.7 mm','from: -4.7 mm')+O
+'''+O
 W['eyes']=HEAD%'Eyes on the display'+'''  material "Light" (density: 1 kg/m3)
   color "#ffb52e"
   bought

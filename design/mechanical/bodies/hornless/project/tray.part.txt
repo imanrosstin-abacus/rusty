@@ -22,7 +22,7 @@ part "Computer tray" {
   leg_inserts = hole(legs.bottom, at: [[34 mm, 60 mm], [-34 mm, 60 mm], [34 mm, -46 mm], [-34 mm, -46 mm]], d: insert_d, depth: 9 mm)
 
   // why: side skirts keep hair and fingers in the wheels away from the wiring. They hang here, so that the shell can lift straight off
-  sketch skirt_plan on xy(56 mm) { s = rect(2 mm, 88 mm, center: [45 mm, -18 mm]) + rect(2 mm, 88 mm, center: [-45 mm, -18 mm]) }
+  sketch skirt_plan on xy(56 mm) { s = rect(2 mm, 88 mm, center: [47 mm, -18 mm]) + rect(2 mm, 88 mm, center: [-47 mm, -18 mm]) }
   skirts = extrude(skirt_plan, 36 mm)
 
   // why: the Pi lies flat, so its underside and SD card need this opening
@@ -34,6 +34,9 @@ part "Computer tray" {
   // Cables pass at the front and between the boards
   sketch pass_plan on tray.top { w = slot(from: [-12 mm, -57 mm], to: [12 mm, -57 mm], width: 9 mm) + slot(from: [0, -28 mm], to: [0, 24 mm], width: 7 mm) }
   passes = cut(pass_plan, depth: thick)
+  // The display's plugs stick out backwards through one of these. Both sides have one, so that the display fits either way round
+  sketch plug_plan on tray.top { w = rect(6 mm, 30 mm, center: [42.5 mm, -59 mm]) + rect(6 mm, 30 mm, center: [-42.5 mm, -59 mm]) }
+  plug_room = cut(plug_plan, depth: thick)
 
   frame print_bed = place(tray.top, at: [0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
