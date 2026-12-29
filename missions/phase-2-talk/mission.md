@@ -17,7 +17,7 @@ Tasks 01 to 05 need no new parts, so they come before the microphone and the spe
 ## Needed before we start
 
 - The voice prototype. Done, except for its mission test.
-- Before task 06: the USB microphone and the USB speaker, [ordered](../../logistics/ordered.md) at PiShop.ca, which is closed for the holidays.
+- Before task 06: the USB microphone and the USB speaker, [here](../../logistics/inventory.md) since 2026-12-29.
 - For answers with real sensors: the ESP32 connected to the Pi, [phase 1, task 10](../phase-1-sense/tasks/10-connect-to-pi.md). Without it, Rusty says that it doesn't know.
 - The fan is not needed for this: the highest temperature with this way of talking was 59 °C.
 

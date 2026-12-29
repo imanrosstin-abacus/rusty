@@ -18,11 +18,11 @@ Prices and stock were checked on 2026-12-24, before tax and shipping. **est** ma
 
 ### Phase 1: Sense
 
-Everything is [ordered](./ordered.md).
+Nothing to buy. More jumper wires are [on their way](./ordered.md).
 
 ### Phase 2: Talk
 
-Everything is [ordered](./ordered.md).
+Nothing to buy: everything is in the [inventory](./inventory.md).
 
 ### Phase 3: Drive
 

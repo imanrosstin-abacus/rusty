@@ -16,7 +16,7 @@ First the software, because it needs no new parts and can be tested with a simul
 
 - Tasks 01 to 05: nothing new.
 - Task 06: the two 360° servos, [here](../../logistics/inventory.md) since 2026-12-28.
-- Tasks 08 to 12: the battery module, its cells and the servo regulator, which are ordered at shops that are closed for the holidays, and the parts from task 07.
+- Tasks 08 to 12: the battery module and the servo regulator, [here](../../logistics/inventory.md) since 2026-12-29, their battery cells, [on their way](../../logistics/ordered.md), and the parts from task 07.
 - New versions go on Rusty only with a [good power supply](../../engineering/deploy/deploy.md#while-the-power-supply-is-weak), because installing makes the voltage drop now.
 
 ## Task queue

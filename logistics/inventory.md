@@ -12,9 +12,11 @@ Parts that project Rusty owns and can use.
 | --- | --- | --- | --- | --- |
 | Raspberry Pi 3B V1.2 | Rusty's main computer. | 1 | 1 | – |
 | 32 GB microSD card | In the Pi. | 1 | 1 | – |
-| GeeekPi power supply, 5 V 3.6 A | Powers the Pi at the desk, through its USB-C to micro USB adapter. [Tested 2026-12-26](../design/phase-0-healthy-pi.md): little to spare with USB devices, but it passed a full day on 2026-12-28. | 1 | 1 | – |
+| GeeekPi power supply, 5 V 3.6 A | Powers the Pi at the desk, through its USB-C to micro USB adapter. [Tested 2026-12-26](../design/phase-0-healthy-pi.md): little to spare with USB devices, but it passed a full day on 2026-12-28. The spare, once the PiShop.ca supply below is tested. | 1 | 0 | – |
+| Micro USB power supply, 5.1 V 2.5 A | [PiShop.ca](https://www.pishop.ca/product/micro-usb-power-supply-5-1v-2-5a-ul-listed-new-design/), $9.95. Has its own micro USB cable, so no adapter. Meant to replace the GeeekPi supply. Picked up 2026-12-29, not tested yet. | 1 | 1 | – |
 | ESP32-DevKitC board, model ESP-32U | Reads the sensors and controls the motors. One goes into Rusty, the other is a spare. Both are tested. They came without accessories. The Wi-Fi antenna is external, and we have none. | 2 | 1 | ![ESP32 board with the black USB cable](./raw/photos/esp32.jpg) |
-| Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac. Too long for inside Rusty, so a short one is [ordered](./ordered.md). | 1 | 1 | – |
+| Micro USB to USB-A cable, white | Carries data, tested. Connects the ESP32 to the Mac. Too long for inside Rusty: the short one below is for that. | 1 | 1 | – |
+| Micro USB to USB-A cable, black, 15 cm | [PiShop.ca](https://www.pishop.ca/product/usb-2-0-a-male-to-micro-b-male-cable-6-inch/), $2.45. USB 2.0 data. Connects the ESP32 to the Pi inside Rusty. Label it: the untested cable below is black too. Picked up 2026-12-29, not tested yet. | 1 | 1 | – |
 | Micro USB to USB-A cable, black | Not proven to carry data. Probably the cable of the failed first try. Don't use it for the ESP32 until it is tested. | 1 | 0 | ![Black USB cable, plugged into an ESP32](./raw/photos/esp32.jpg) |
 | Breadboard, 30 rows | Phase 1 uses one. | 3 | 1 | ![Three breadboards](./raw/sensors/breadboards.jpg) |
 | DuPont cable (male to female) | Jumper wires. The phase 1 wiring uses 19. From the sensor kit. | 20 | 19 | ![DuPont cable (male to female)](./raw/sensors/dupont-cable.jpg) |
@@ -25,6 +27,11 @@ Parts that project Rusty owns and can use.
 | In-line fuse holders, Riseuvo, with 60 fuses | One goes between the battery module and the servo regulator ([phase 3](../design/phase-3-drive.md#battery)), **with a 2 A fuse**. The [charging station](../design/phase-7-charge-itself.md) needs two more, with 3 A fuses. 12-gauge leads, for ATO blade fuses. The set has fuses from 2 A to 50 A, according to the listing: check that it has 2 A and 3 A ones. $14.99. | 5 | 3 | – |
 | Bambu Lab P1S AMS Combo | 3D printer with a changer for four spools. Prints [Rusty's body](../design/mechanical/printing.md). Works: it printed a first Benchy on 2026-12-28. | 1 | 1 | – |
 | PETG filament: red, white and blue | In slots 1, 2 and 3 of the printer's changer. One 1 kg roll is enough for the [body](../design/mechanical/printing.md) (500 to 600 g with supports) and the charging station (about 250 g). The user photographed a 1 kg roll of red Bambu PETG Basic in the shop; the size of the other rolls is not noted. | 3 | 1 | – |
+| 1 kΩ resistors | [PiShop.ca](https://www.pishop.ca/product/resistor-1k-ohm-16-watt-pth-pack-of-25/), $1.95 for 25. They lower 5 V signals to 3.3 V for the ESP32, with three each: the [motor stop switch](../design/wiring/drive.md) (phase 3) and the HC-SR04 (phase 4). Picked up 2026-12-29. | 25 | 6 | – |
+| Mini USB microphone | [PiShop.ca](https://www.pishop.ca/product/mini-usb-microphone/), $8.95. Hears you (phase 2). Picked up 2026-12-29, [not tested yet](../missions/phase-2-talk/tasks/06-connect-sound.md). | 1 | 1 | – |
+| Mini USB speaker | [PiShop.ca](https://www.pishop.ca/product/mini-external-usb-stereo-speaker/), $18.95. Rusty's voice (phase 2). Picked up 2026-12-29, [not tested yet](../missions/phase-2-talk/tasks/06-connect-sound.md). | 1 | 1 | – |
+| Battery module, Waveshare UPS Module 3S | [PiShop.ca](https://www.pishop.ca/product/uninterruptible-power-supply-module-supports-charging-and-power-output-at-the-same-time-3s-5v-5a-output/), $30.95, with charger. 5 V 5 A for the Pi, and battery voltage for the servo regulator ([phase 3](../design/phase-3-drive.md#battery)). Its [cells](./ordered.md) are still on their way. Picked up 2026-12-29, not tested yet. | 1 | 1 | – |
+| 5 V 3 A regulator (UBEC) | [PiShop.ca](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/), $14.94. Feeds the two servos ([wiring](../design/wiring/drive.md)). Picked up 2026-12-29, not tested yet. | 1 | 1 | – |
 | MG995 servo, 180° | 55 g, high speed, metal gears. Backup only: the two 360° servos above drive Rusty. | 4 | 0 | – |
 | DHT11 temperature and humidity sensor | Phase 1. From the sensor kit. | 1 | 1 | ![DHT11 temperature and humidity sensor](./raw/sensors/dht11.jpg) |
 | KY-018 photosensitive sensor | Light sensor for phase 1. The labels `S` and `-` on ours are swapped. From the sensor kit. | 1 | 1 | ![KY-018 photosensitive sensor](./raw/sensors/ky-018-light.jpg) |
@@ -52,11 +59,11 @@ The sensor kit is complete, with all 22 pieces. The [seller's picture](./raw/sen
 
 ## Micro USB cables
 
-**We need two, and have one.** The white one connects the ESP32 to the Mac. A short one, [ordered](./ordered.md) on 2026-12-26, will connect it to the Pi inside Rusty. It is black too, so don't mix it up with the untested black cable. Nothing else needs one from us:
+**We need two, and have both.** The white one connects the ESP32 to the Mac. The short one connects it to the Pi inside Rusty. It is black too, so don't mix it up with the untested black cable. Nothing else needs one from us:
 
 | Part | How it connects |
 | --- | --- |
-| Pi, at the desk | Both power supplies, the GeeekPi one and the [ordered](./ordered.md) PiShop.ca one, have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
+| Pi, at the desk | Both power supplies, the GeeekPi one and the PiShop.ca one, have their own cable. The GeeekPi one is USB-C and needs its micro USB adapter |
 | Pi, on battery | Wires from the battery module to the pin header |
 | USB microphone and speaker | Plug straight into the Pi |
 | Lidar | Comes with its own USB cable. Sellers disagree on whether it is micro USB or USB-C, so check the listing before ordering |
