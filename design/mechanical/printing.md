@@ -12,7 +12,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] Servos: the round horn, and how far the wire sticks out of the case
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
-- [ ] Motion sensor: try the dome in the fit test's 23.6 mm hole
+- [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
 - [ ] Battery module: hole spacing and height
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height

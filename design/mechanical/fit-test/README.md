@@ -23,4 +23,5 @@ Iman printed the plate in red PETG.
 - Distance sensor: fits.
 - Servo: fits, and its screw holes are fine.
 - Display: the board fits the marked outline, so its size is right. Nothing goes into the plate here. The board lies face down on the grooved side, and only the picture shows through the opening. The groove was drawn before we knew that the picture sits about 5.6 mm off the middle of the board, so a board placed exactly in the groove hides part of the picture. Ignore the groove, and slide the board until the opening shows the whole lit picture.
-- Motion sensor and inserts: not tried yet.
+- Motion sensor: fits. The dome shows and its square base stays behind.
+- Inserts: not here yet.
