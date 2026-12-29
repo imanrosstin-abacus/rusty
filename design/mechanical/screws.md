@@ -16,10 +16,10 @@ Counted from the 3D models on 2026-12-27. Both bodies use the same number. The l
 | Horned: tail, from inside | 2 | 10 mm | Insert |
 | Hornless: 2 for each ear pod and 2 for the spoiler, from inside | 6 | 6 mm | Insert |
 | Display to the face frame, from behind | 4 | 6 mm | Cuts its own thread in a 2.6 mm hole |
-| Battery module to the deck | 4 | 10 mm | Nut |
+| Battery module and its 6 mm spacers to the deck, from above | 4 | 12 mm | Insert |
 | Caster to the deck | 4 | 10 mm | Nut and washer |
 
-That is 29 inserts. They are melted into 4 mm holes with a soldering iron. The [contacts proposal](charging/contacts-on-rusty/README.md) would add 2 screws of 6 mm and 2 inserts.
+That is 33 inserts. They are melted into 4 mm holes with a soldering iron. The [contacts proposal](charging/contacts-on-rusty/README.md) would add 2 screws of 6 mm and 2 inserts.
 
 **M2.5, 8 in all,** because M3 doesn't fit these holes:
 
@@ -32,7 +32,6 @@ That is 29 inserts. They are melted into 4 mm holes with a soldering iron. The [
 
 ## To check
 
-- **The two front screws of the battery module** come out at the edge of a servo beam, where a nut doesn't fit. Its hole spacing isn't published, so measure the module first, then move the holes or the beam.
 - The module's holes are 3.0 mm, a tight fit for M3.
 - The holes of the servos and the caster are not measured.
 - A 12 mm screw reaches only about 2.5 mm into a horn's 3 mm insert.

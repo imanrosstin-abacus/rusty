@@ -12,6 +12,8 @@ assembly "Rusty" {
   joint fan_on = fixed(chassis.o, fan.o, same_way: true)
   use battery = part("battery.part")
   joint battery_on = fixed(chassis.o, battery.o, same_way: true)
+  use spacer = part("spacer.part")
+  joint spacer_on = fixed(chassis.o, spacer.o, same_way: true)
   use pi = part("pi.part")
   joint pi_on = fixed(chassis.o, pi.o, same_way: true)
   use breadboard = part("breadboard.part")

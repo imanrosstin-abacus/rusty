@@ -1,18 +1,26 @@
 partdown 3
 part "Battery module" {
   material "FR4" (density: 1850 kg/m3)
-  color "#1f4e8c"
+  color "#1b1c20"
   mass 205 g
   bought
   designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
-  // rough: only the 60 x 93 mm board is published. Heights and holes are guesses
-  sketch board_plan on xy(55 mm) { b = rect(60 mm, 93 mm, center: [0, -6 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -6 mm], count: [2, 2], step: [53 mm, 86 mm])) }
+  // The board is 60 x 93 mm. The holes and the holder's outline are read from photos
+  // rough: the height of the holder and of the parts under the board are not measured
+  sketch board_plan on xy(61 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   board = extrude(board_plan, 1.6 mm)
-  sketch holder_plan on board.top { h = rect(59 mm, 74 mm, center: [0, -2 mm]) }
-  holder = extrude(holder_plan, 8 mm)
-  sketch cells_plan on xz(35 mm) { c = circle(d: 18.4 mm, center: [0, 67.5 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 67.5 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 67.5 mm]) }
+  sketch holder_plan on board.top { h = rect(60 mm, 77 mm, center: [0, -11 mm]) }
+  holder = extrude(holder_plan, 9 mm)
+  sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 74 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 74 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 74 mm]) }
   cells = extrude(cells_plan, 65 mm, down: true)
+  // The tallest part under the board, marked 1R5
+  sketch coil_plan on xy(61 mm) { c = rect(7 mm, 7 mm, center: [17 mm, 2.5 mm]) }
+  coil = extrude(coil_plan, 4 mm, down: true)
+  // Sockets, from left to right: charging input, module switch, battery voltage, 5 V
+  sketch sockets_plan on board.top { s = repeat(rect(7.5 mm, 5.8 mm), at: [[-14 mm, 32.5 mm], [-4.7 mm, 32.5 mm], [4.7 mm, 32.5 mm], [14 mm, 32.5 mm]]) }
+  sockets = extrude(sockets_plan, 7 mm)
   color cells "#4fa36a"
   color holder "#26272a"
+  color sockets "#efeee8"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

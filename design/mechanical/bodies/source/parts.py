@@ -43,11 +43,13 @@ W['chassis']=HEAD%'Chassis deck'+PR%(PLUM,4,25)+'''
   servo_right = hole(beams.right, at: [[axle_y - 34.9 mm, axle_z - 5 mm], [axle_y - 34.9 mm, axle_z + 5 mm], [axle_y + 14.6 mm, axle_z - 5 mm], [axle_y + 14.6 mm, axle_z + 5 mm]], d: insert_d, depth: 9 mm)
   servo_left = hole(beams.left, at: [[34.9 mm - axle_y, axle_z - 5 mm], [34.9 mm - axle_y, axle_z + 5 mm], [-axle_y - 14.6 mm, axle_z - 5 mm], [-axle_y - 14.6 mm, axle_z + 5 mm]], d: insert_d, depth: 9 mm)
 
-  // why: pockets for the solder points under the battery module. Their 1 mm floor keeps metal things away from it from below
-  sketch window_plan on deck.top { w = rect(44 mm, 28 mm, center: [0, -24 mm], corner: 4 mm) + rect(44 mm, 22 mm, center: [0, 18 mm], corner: 4 mm) }
-  windows = cut(window_plan, depth: thick - 1.8 mm)
-  // rough: the module's hole spacing is not published
-  battery_holes = hole(deck.top, at: grid(center: [0, -6 mm], count: [2, 2], step: [53 mm, 86 mm]), d: 3.2 mm)
+  // Bosses under the deck give the rear inserts of the battery module enough depth. The front ones sit in the servo beam
+  sketch battery_boss_plan on xy(under) { b = circle(d: 10 mm, center: [23 mm, 32.5 mm]) + circle(d: 10 mm, center: [-23 mm, 32.5 mm]) }
+  battery_bosses = extrude(battery_boss_plan, 4 mm, down: true)
+  // Holes for M3 inserts, 46 x 86 mm apart as read from photos of the module, within about 0.5 mm
+  // why: only 6.2 mm deep in front, because the servo's screws cross below
+  battery_front = hole(deck.top, at: [[23 mm, -53.5 mm], [-23 mm, -53.5 mm]], d: insert_d, depth: 6.2 mm)
+  battery_rear = hole(deck.top, at: [[23 mm, 32.5 mm], [-23 mm, 32.5 mm]], d: insert_d, depth: 7 mm)
 
   // rough: the caster's holes, about 25 x 32 mm, are not measured
   caster_holes = hole(deck.top, at: grid(center: [0, 70 mm], count: [2, 2], step: [25 mm, 32 mm]), d: 3.4 mm)
@@ -351,19 +353,27 @@ W['servo']=HEAD%'Drive servo'+'''  material "Nylon"  (density: 1150 kg/m3)
   frame hub = place(origin: [48.2 mm, -18 mm, 40.8 mm], z: [1, 0, 0], x: [0, 1, 0])
 '''.replace('extrude(boss_plan, 1.8 mm)','extrude(boss_plan, 4 mm)').replace('6 mm, from: 0.5 mm)','7 mm, from: 0.2 mm)')+O
 W['battery']=HEAD%'Battery module'+'''  material "FR4" (density: 1850 kg/m3)
-  color "#1f4e8c"
+  color "#1b1c20"
   mass 205 g
   bought
   designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
-  // rough: only the 60 x 93 mm board is published. Heights and holes are guesses
-  sketch board_plan on xy(55 mm) { b = rect(60 mm, 93 mm, center: [0, -6 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -6 mm], count: [2, 2], step: [53 mm, 86 mm])) }
+  // The board is 60 x 93 mm. The holes and the holder's outline are read from photos
+  // rough: the height of the holder and of the parts under the board are not measured
+  sketch board_plan on xy(61 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   board = extrude(board_plan, 1.6 mm)
-  sketch holder_plan on board.top { h = rect(59 mm, 74 mm, center: [0, -2 mm]) }
-  holder = extrude(holder_plan, 8 mm)
-  sketch cells_plan on xz(35 mm) { c = circle(d: 18.4 mm, center: [0, 67.5 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 67.5 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 67.5 mm]) }
+  sketch holder_plan on board.top { h = rect(60 mm, 77 mm, center: [0, -11 mm]) }
+  holder = extrude(holder_plan, 9 mm)
+  sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 74 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 74 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 74 mm]) }
   cells = extrude(cells_plan, 65 mm, down: true)
+  // The tallest part under the board, marked 1R5
+  sketch coil_plan on xy(61 mm) { c = rect(7 mm, 7 mm, center: [17 mm, 2.5 mm]) }
+  coil = extrude(coil_plan, 4 mm, down: true)
+  // Sockets, from left to right: charging input, module switch, battery voltage, 5 V
+  sketch sockets_plan on board.top { s = repeat(rect(7.5 mm, 5.8 mm), at: [[-14 mm, 32.5 mm], [-4.7 mm, 32.5 mm], [4.7 mm, 32.5 mm], [14 mm, 32.5 mm]]) }
+  sockets = extrude(sockets_plan, 7 mm)
   color cells "#4fa36a"
   color holder "#26272a"
+  color sockets "#efeee8"
 '''+O
 W['pi']=HEAD%'Raspberry Pi 3B'+'''  material "FR4" (density: 1850 kg/m3)
   color "#2f7d46"
@@ -414,6 +424,12 @@ W['lidar']=HEAD%'RPLIDAR C1'+'''  material "ABS"
   head = extrude(head_plan, 18.2 mm)
   head_edge = fillet(edges(head.top, head.sides), 2 mm)
   screws = hole(base.bottom, at: grid(center: [0, -2 mm], count: [2, 2], step: [43 mm, 43 mm]), d: 2.1 mm, depth: 4 mm)
+'''+O
+W['spacer']=HEAD%'Battery spacers'+PR%(PLUM,3,100)+'''
+  // why: 6 mm of room for the parts under the battery module. Loose, so that the deck still prints flat on its top
+  param tall = 6 mm in 4..8 mm "Room under the battery module"
+  sketch plan on xy(55 mm) { s = repeat(circle(d: 8 mm) - circle(d: 3.4 mm), at: [[23 mm, -53.5 mm], [-23 mm, -53.5 mm], [23 mm, 32.5 mm], [-23 mm, 32.5 mm]]) }
+  spacers = extrude(plan, tall)
 '''+O
 W['speaker']=HEAD%'USB speaker'+'''  material "ABS"
   color "#33343a"
@@ -654,7 +670,7 @@ A='''partdown 3
 assembly "Rusty" {
   use chassis = part("chassis.part")
 '''
-simple=['tray','mast','fan_bracket','fan','battery','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch','charge_socket']+(['charge_fuse','charge_diode','contact_r','contact_l','terminal_r','terminal_l'] if CONTACTS else [])+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
+simple=['tray','mast','fan_bracket','fan','battery','spacer','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch','charge_socket']+(['charge_fuse','charge_diode','contact_r','contact_l','terminal_r','terminal_l'] if CONTACTS else [])+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
 A+='  // Everything is drawn where it sits, so most parts share one origin\n'
 for s in simple:
     fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','contact_r':'part("contact.part")','contact_l':'part("contact.part", mirror: yz)','terminal_r':'part("terminal.part")','terminal_l':'part("terminal.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')
