@@ -22,12 +22,27 @@ EMPTY = "Sorry, I don't know what to say."
 TOO_HARD = "That was too complicated for me."
 BREAK = "We have talked for a while, so I'll take a break. Call me if you need me."
 BYE = "Okay, bye!"
-STANDING = "I'm already standing still."
+FORWARD = "Okay, forward!"
+BACK = "Okay, going back."
+LEFT = "Turning left."
+RIGHT = "Turning right."
+STANDING = "I'm standing still."
 CANT_DRIVE = "I can't drive yet."
-CANT_COME = "I can't drive yet, so please come to me."
+CANT_COME = "I can't see where you are, so please come to me."
+CANT_FIND = "I can't find my way there yet. I only take small steps."
+KEEPS = "Once you say Hey Rusty, I keep what we say as text, but never the sound. I can't look it up or delete it myself."
+NO_WHEELS = "My wheels don't answer."
+BUSY = "Someone else is driving me right now."
+
+# When something happens, Rusty speaks first. rusty-pi gives the names
+EVENTS = {
+    "picked up": ("Whoa, I'm flying!", "Hey, where are we going?", "Careful, I'm fragile!"),
+    "temperature drop": ("Brr, it's getting cold in here.", "Did someone open a window?"),
+}
 
 ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
-       STANDING, CANT_DRIVE, CANT_COME)
+       FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, KEEPS, NO_WHEELS, BUSY,
+       *(text for texts in EVENTS.values() for text in texts))
 FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
 BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute
 

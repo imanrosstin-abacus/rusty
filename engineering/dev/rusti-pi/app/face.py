@@ -1,97 +1,108 @@
-"""Rusty's face: what the eyes do, and the picture of it.
+"""Rusty's face: which picture of its eyes comes next.
 
-The background tells whether Rusty is awake. Everything else is drawn on top of it.
+The pictures are drawn in advance by ../eyes, because the Pi would be too slow for it. Here they are only chosen.
 """
 
 from __future__ import annotations
 
-import math
+import json
 import random
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
-Color = tuple[int, int, int]
+EYES = Path(__file__).parent / "eyes"
 
-ASLEEP: Color = (0, 0, 40)  # only the wake word is listened for, on the Pi itself
-AWAKE: Color = (0, 150, 60)  # what is said now goes to Groq
-EYES: Color = (255, 255, 255)
-
-FRAME_S = 1 / 15  # while something moves. Otherwise nothing is drawn
+IDLE, LISTENING, THINKING, SLEEPING, GLANCE = "idle", "listening", "thinking", "sleeping", "glance"
+SUDDEN = ("flying", "interrupted")  # no blink before these
+BLINKING = (IDLE, LISTENING)
+BLINK_EVERY_S = (2.5, 6.0)
+GLANCE_CHANCE = 0.25  # instead of a blink, while nothing happens
 IDLE_S = 1.0  # how often to look whether it became dark and quiet
-BLINK_S = 0.3
-BLINK_EVERY_S = (3.0, 7.0)
-LOOK_S = 1.6  # to the left and to the right once, while thinking
-LOOK_X, LOOK_Y = 0.08, 0.1  # how far, as a part of the width and of the height
-CLOSED = 0.07  # a closed eye is a thin line
-EASE = 0.45  # a movement covers this part of what is left in each frame
 
 
 @dataclass(frozen=True)
-class Look:
-    awake: bool = False
-    open: float = 1.0
-    x: float = 0.0
-    y: float = 0.0
+class Clip:
+    """One expression."""
+
+    width: int
+    height: int
+    fps: float
+    once: bool
+    frames: tuple[bytes, ...]  # packed
+    closing: tuple[bytes, ...]  # the same eyes, from half closed to closed
+
+
+def load(folder: Path = EYES) -> dict[str, Clip]:
+    """All expressions by name. They take about 2 MB. Raises OSError without them."""
+    clips = {}
+    for file in sorted(folder.glob("*.eyes")):
+        head, data = file.read_bytes().split(b"\n", 1)
+        about, frames = json.loads(head), []
+        for size in about["sizes"]:
+            frames.append(data[:size])
+            data = data[size:]
+        open_ones = len(frames) - about["closing"]
+        clips[file.stem] = Clip(about["width"], about["height"], about["fps"], about["once"],
+                                tuple(frames[:open_ones]), tuple(frames[open_ones:]))
+    if IDLE not in clips:
+        raise OSError(f"no eyes in {folder}. Run python eyes/build.py")
+    return clips
 
 
 class Face:
-    """Call `look` again after `wait` seconds, or as soon as something changes."""
+    """Call `next` again after `wait` seconds, or as soon as something changes."""
 
-    def __init__(self, chance: Callable[[float, float], float] = random.uniform):
+    def __init__(self, clips: dict[str, Clip], chance: Callable[[float, float], float] = random.uniform):
+        self._clips = clips
         self._chance = chance
-        self._open, self._x, self._y = 1.0, 0.0, 0.0
-        self._blink: float | None = None  # when the next one starts
-        self._thinking_since: float | None = None
+        self.name = IDLE
+        self._since: float | None = None  # when this expression started
+        self._between: list[bytes] = []  # frames of a blink, which come first
+        self._blink = 0.0
         self.wait = 0.0
 
-    def look(self, now: float, awake: bool, thinking: bool, sleepy: bool) -> Look:
-        thinking = awake and thinking
-        sleeping = sleepy and not awake
-        if not thinking:
-            self._thinking_since = None
-        elif self._thinking_since is None:
-            self._thinking_since = now
-        x = LOOK_X * math.sin(2 * math.pi * (now - self._thinking_since) / LOOK_S) if thinking else 0.0
-        y = -LOOK_Y if thinking else 0.0
-        to_open = 0.0 if sleeping else 1.0
-        self._open, self._x, self._y = _ease(self._open, to_open), _ease(self._x, x), _ease(self._y, y)
+    def next(self, now: float, wanted: str) -> bytes:
+        """The packed picture for this moment."""
+        if wanted not in self._clips:
+            wanted = IDLE
+        if self._since is None:
+            self._begin(IDLE, now)
+        clip = self._clips[self.name]
+        over = clip.once and now - self._since >= len(clip.frames) / clip.fps
+        if self.name == GLANCE and wanted == IDLE and not over:
+            wanted = GLANCE
+        if wanted != self.name:
+            self._change(wanted, now)
+        elif not self._between and self.name in BLINKING and now >= self._blink:
+            if self.name == IDLE and GLANCE in self._clips and self._chance(0, 1) < GLANCE_CHANCE:
+                self._begin(GLANCE, now)
+            else:
+                self._between = [*clip.closing, *reversed(clip.closing[:-1])]
+                self._plan_blink(now)
 
-        if self._blink is None or sleeping or now >= self._blink + BLINK_S:
-            self._blink = now + self._chance(*BLINK_EVERY_S)
-        blinking = now >= self._blink
-        shut = 1 - abs(1 - 2 * (now - self._blink) / BLINK_S) if blinking else 0.0
+        clip = self._clips[self.name]
+        self.wait = 1 / clip.fps
+        if self._between:
+            self._since = now + 1 / clip.fps  # the expression starts after it
+            return self._between.pop(0)
+        frame = max(0, int((now - self._since) * clip.fps + 0.01))
+        if clip.once:
+            frame = min(frame, len(clip.frames) - 1)
+        elif len(clip.frames) == 1:
+            self.wait = max(0.01, min(IDLE_S, self._blink - now if self.name in BLINKING else IDLE_S))
+        return clip.frames[frame % len(clip.frames)]
 
-        moving = thinking or blinking or (self._open, self._x, self._y) != (to_open, x, y)
-        self.wait = FRAME_S if moving else min(IDLE_S, self._blink - now)
-        return Look(awake, round(self._open * (1 - shut), 2), round(self._x, 3), round(self._y, 3))
+    def _change(self, name: str, now: float) -> None:
+        before, after = self._clips[self.name], self._clips[name]
+        glancing = GLANCE in (self.name, name) and IDLE in (self.name, name)  # these two fit together
+        self._begin(name, now)
+        if name not in SUDDEN and not glancing:
+            self._between = [*before.closing, *reversed(after.closing[:-1])]
 
+    def _begin(self, name: str, now: float) -> None:
+        self.name, self._since, self._between = name, now, []
+        self._plan_blink(now)
 
-def _ease(value: float, target: float) -> float:
-    left = target - value
-    return target if abs(left) < 0.01 else value + left * EASE
-
-
-def _pixel(color: Color) -> bytes:
-    """5 bits of red, 6 of green and 5 of blue."""
-    red, green, blue = color
-    return ((red >> 3) << 11 | (green >> 2) << 5 | blue >> 3).to_bytes(2, "little")
-
-
-def picture(width: int, height: int, look: Look) -> list[bytes]:
-    """The rows from top to bottom."""
-    empty = _pixel(AWAKE if look.awake else ASLEEP) * width
-    rows = [empty] * height
-    across, down = width / 10, height / 4 * max(look.open, CLOSED)  # from the middle of an eye to its edge
-    middle_y = height * (0.5 + look.y)
-    for y in range(max(0, int(middle_y - down)), min(height, int(middle_y + down) + 1)):
-        part = 1 - ((y + 0.5 - middle_y) / down) ** 2
-        if part <= 0:
-            continue
-        half = across * part ** 0.5
-        row = bytearray(empty)
-        for eye in (0.3, 0.7):
-            middle_x = width * (eye + look.x)
-            left, right = round(middle_x - half), round(middle_x + half)
-            row[left * 2:right * 2] = _pixel(EYES) * (right - left)
-        rows[y] = bytes(row)
-    return rows
+    def _plan_blink(self, now: float) -> None:
+        self._blink = now + self._chance(*BLINK_EVERY_S)

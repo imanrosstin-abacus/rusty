@@ -1,4 +1,5 @@
-# The voice program for Rusty. Like rusty-pi, it is built on the development machine.
+# Python and the packages of the voice program. Its own code is not in here: compose.yaml mounts it, so that an
+# update is small. Like rusty-pi, it is built on the development machine.
 # The packages are fetched by a native pip, because pip for ARM under emulation takes very long.
 FROM --platform=$BUILDPLATFORM python:3.12-slim AS deps
 ARG TARGETARCH
@@ -15,6 +16,8 @@ RUN case "$TARGETARCH" in \
       --platform "manylinux2014_$arch" "$@"; } \
  && get -r requirements-pi.txt \
  && get --no-deps openwakeword==0.6.0
+# Compiled here once, otherwise the Pi compiles all of it again at every start. The files don't look at the clock
+RUN python -m compileall -q -j 0 --invalidation-mode unchecked-hash /deps || true
 # The models that its wake words build on, and the one that tells speech from noise
 ADD --chmod=644 --checksum=sha256:70d164290c1d095d1d4ee149bc5e00543250a7316b59f31d056cff7bd3075c1f https://github.com/dscripka/openWakeWord/releases/download/v0.5.1/embedding_model.onnx /models/
 ADD --chmod=644 --checksum=sha256:ba2b0e0f8b7b875369a2c89cb13360ff53bac436f2895cced9f479fa65eb176f https://github.com/dscripka/openWakeWord/releases/download/v0.5.1/melspectrogram.onnx /models/
@@ -28,11 +31,6 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/deps HOME=/tmp RUST
 WORKDIR /srv
 COPY --from=deps /deps /deps
 COPY --from=deps /models /deps/openwakeword/resources/models
-COPY wake-words ./wake-words
-COPY voices/fixed ./voices/fixed
-COPY rusty_voice ./rusty_voice
 COPY --from=deps --chown=1000:1000 /data /data
-ARG APP_VERSION=dev
-ENV APP_VERSION=$APP_VERSION
 USER 1000
 CMD ["python", "-m", "rusty_voice.service"]

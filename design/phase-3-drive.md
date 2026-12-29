@@ -90,7 +90,7 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 | Everything else | The switch on Rusty cuts the servo power |
 
 - The page asks for a PIN, and only one person can drive at a time. Without that, anyone on your Wi-Fi could drive Rusty.
-- Voice commands such as "move forward" from [phase 2](phase-2-talk.md) go through the same path and the same limits.
+- Voice commands such as "move forward" from [phase 2](phase-2-talk.md) go through the same path and the same limits. Each one moves Rusty about 20 cm or a quarter turn, and then it stops by itself. "Wait wait wait" and "Hey Rusty" stop it earlier.
 
 | Option | For | Against |
 | --- | --- | --- |
@@ -133,9 +133,11 @@ Phase 7 adds a [station](phase-7-charge-itself.md). The cable keeps working.
 
 ### Wiring the module to the Pi
 
+Every wire is in the [wiring guide](wiring/drive.md).
+
 A power bank on a USB cable was [not enough](../plan/plan.md#phase-0-healthy-pi) for the Pi, so the module connects straight to the Pi's pin header, without a USB cable.
 
-- **Short, thick wires**, on two 5 V pins (2 and 4) and two ground pins (such as 6 and 9). No thin jumper wires. At the 3.4 A peak, everything between the module and the Pi may have at most about 110 mΩ before the Pi reports undervoltage.
+- **Short, thick wires**, on two 5 V pins (2 and 4) and two ground pins (6 and 9). No thin jumper wires. At the 3.4 A peak, everything between the module and the Pi may have at most about 110 mΩ before the Pi reports undervoltage.
 - **Check plus and minus with care before the first power-on.** These pins bypass the Pi's input fuse, so a mistake can destroy it.
 - **One supply at a time.** Take the module's 5 V wires off the Pi before plugging in the wall supply.
 

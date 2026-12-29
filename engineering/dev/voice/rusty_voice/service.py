@@ -1,6 +1,7 @@
 """Talks on the Pi, day and night: python -m rusty_voice.service
 
-Without a microphone, a loudspeaker or a key it waits, and looks again. The words of a conversation are never logged.
+Without a microphone, a loudspeaker or a key it waits, and looks again. The words of a conversation
+go into files of their own, see conversation_log.py, and never into the log.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from . import fixed, sound
+from .conversation_log import ConversationLog
 from .groq import Groq, GroqError, read_key
 from .microphone import MicrophoneError
 from .speech import Synthesize, loudspeaker, with_fixed
@@ -55,7 +57,8 @@ def talk(alive: Alive) -> None:
     groq = Groq(read_key(), usage=Usage())
     log.info("microphone: %s, loudspeaker: %s", microphone, speaker)
     sound.set_levels(microphone, speaker)
-    run(groq, voice(groq), alive=alive, can_mute=True)
+    conversations = ConversationLog()
+    run(groq, voice(groq), note=conversations.add, session=conversations, alive=alive, can_mute=True)
 
 
 def main() -> None:

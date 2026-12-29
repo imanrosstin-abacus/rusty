@@ -7,6 +7,7 @@ import logging
 import re
 
 from . import fixed
+from .drive import COMMANDS, Drive
 from .groq import Groq, GroqError
 from .senses import MAX_HOURS, Senses
 
@@ -15,7 +16,7 @@ log = logging.getLogger("rusty.brain")
 MODEL = "openai/gpt-oss-20b"
 MAX_ROUNDS = 3  # requests for one answer, when the model uses tools
 MAX_TOKENS = 500  # includes the model's own thinking. The prompt keeps the answer itself short
-MEMORY = 20  # messages of the conversation that are sent along
+MEMORY = 10  # questions, with their answers, that are sent along
 
 PROMPT = """\
 You are Rusty, a small friendly robot on wheels, talking out loud with the people around you.
@@ -34,20 +35,18 @@ Never make up a value.
 - temperature_change_30min_c answers whether it became warmer or colder. If it is "unknown", say that \
 you can't tell yet. A change of 1 or -1 can be the sensor's own error: say "about the same".
 - Only for questions about earlier, use get_history. If it has a note, tell the user what the note says.
-- If someone asks you to move, turn, come or stop, use command.
+- If someone asks you to move, turn, come or stop, use command every time, also when it is the same again. \
+Only command moves you, so never just say that you move.
+- One command is one small step or a quarter turn, and you can't do more at a time.
+- "Go to the kitchen" or "drive to the door" names a goal, so it is go_to_place and never move_forward.
 - Your senses are only for this room. You don't know the weather outside.
 - You have no radio, music or other devices to switch on or off. Say so when asked.
+- For any question about whether you record, save, store or remember what people say, or about an earlier day's talk, \
+and when someone asks you to forget something, use what_i_keep. \
+Never answer that yourself.
 - You have no camera, so you can't see people or things, and you don't know who is speaking. You do \
 sense whether it is bright or dark."""
 
-COMMANDS = {  # the only ones that exist, and what Rusty says. It can't drive before phase 3
-    "stop": fixed.STANDING,
-    "move_forward": fixed.CANT_DRIVE,
-    "move_back": fixed.CANT_DRIVE,
-    "turn_left": fixed.CANT_DRIVE,
-    "turn_right": fixed.CANT_DRIVE,
-    "come_closer": fixed.CANT_COME,
-}
 SENSORS = ["temperature", "humidity", "light", "tilt", "motion"]
 
 TOOLS = [
@@ -63,18 +62,25 @@ TOOLS = [
     {"type": "function", "function": {
         "name": "command",
         "description": "Only for when the user clearly tells you to move, turn, come or stop. "
+                       "go_to_place is for every goal, such as a room, a thing or a person. "
                        "Never for a question, or for stopping something else, such as a radio.",
         "parameters": {"type": "object", "properties": {
             "name": {"type": "string", "enum": list(COMMANDS)},
         }, "required": ["name"]}}},
+    {"type": "function", "function": {
+        "name": "what_i_keep",
+        "description": "Tells what you keep of conversations. For questions such as: Do you record me? Do you save this? "
+                       "Is this private? Are you always listening? Forget what I said. What did we talk about yesterday?",
+        "parameters": {"type": "object", "properties": {}}}},
 ]
 
 
 class Brain:
-    def __init__(self, groq: Groq, senses: Senses):
+    def __init__(self, groq: Groq, senses: Senses, drive: Drive):
         self._groq = groq
         self._senses = senses
-        self._conversation: list[dict] = []
+        self._drive = drive
+        self._conversation: list[list[dict]] = []  # the messages of each question
 
     def forget(self) -> None:
         self._conversation = []
@@ -86,17 +92,22 @@ class Brain:
         question = {"role": "user", "content": f"{text}\n\n[senses now: {json.dumps(self._senses.now())}]"}
         messages = [
             {"role": "system", "content": PROMPT},
-            *self._conversation[-MEMORY:],
+            *(message for turn in self._conversation[-MEMORY:] for message in turn),
             question,
         ]
-        reply = clean(self._think(messages))
+        reply, command = self._think(messages)
+        reply = clean(reply)
         if not reply:  # happens now and then, and a second try usually helps
             log.warning("empty answer, trying again")
-            reply = clean(self._think(messages)) or fixed.EMPTY
-        self._conversation += [question, {"role": "assistant", "content": reply}]
+            reply, command = self._think(messages)
+            reply = clean(reply) or fixed.EMPTY
+        # The command is remembered too. Otherwise the model sees only the words "Turning left", and next
+        # time it says them without turning
+        self._conversation.append([question, *command, {"role": "assistant", "content": reply}])
         return reply
 
-    def _think(self, messages: list[dict]) -> str:
+    def _think(self, messages: list[dict]) -> tuple[str, list[dict]]:
+        """Returns the reply, and the messages of the command if there was one."""
         for _ in range(MAX_ROUNDS):
             answer = self._groq.chat(
                 model=MODEL, messages=messages, tools=TOOLS, reasoning_effort="low",
@@ -108,17 +119,22 @@ class Brain:
                 raise GroqError(f"unexpected answer: {e!r}", fixed.BROKEN) from e
             log.info("tokens: %s", (answer.get("usage") or {}).get("total_tokens"))
             if not calls:
-                return message.get("content") or ""
+                return message.get("content") or "", []
             messages.append({"role": "assistant", "content": message.get("content") or "",
                              "tool_calls": calls})
             for call in calls:
                 name, arguments = _arguments(call)
                 log.info("tool %s %s", name, arguments)
-                if name == "command" and arguments.get("name") in COMMANDS:
-                    return COMMANDS[arguments["name"]]  # a fixed sentence, not the model's words
+                # Fixed sentences, not the model's words: it claimed to keep nothing, although it was told that we do
+                reply = fixed.KEEPS if name == "what_i_keep" else \
+                    self._drive.carry_out(arguments["name"]) if name == "command" and arguments.get("name") in COMMANDS else None
+                if reply:
+                    return reply, [
+                        {"role": "assistant", "content": "", "tool_calls": [call]},
+                        {"role": "tool", "tool_call_id": call.get("id"), "name": name, "content": json.dumps({"said": reply})}]
                 messages.append({"role": "tool", "tool_call_id": call.get("id"), "name": name,
                                  "content": json.dumps(self._use(name, arguments))})
-        return fixed.TOO_HARD
+        return fixed.TOO_HARD, []
 
     def _use(self, name: str, arguments: dict) -> dict:
         if name == "command":

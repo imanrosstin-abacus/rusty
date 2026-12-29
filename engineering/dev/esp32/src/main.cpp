@@ -1,15 +1,20 @@
-// Rusty's ESP32: reads the sensors and sends one JSON line per message over USB.
+// Rusty's ESP32: reads the sensors, sends one JSON line per message over USB, and turns the wheels.
 // Line format: README.md. Wiring: design/wiring/phase-1-sense.md.
 #include <Arduino.h>
 #include <DHT.h>
+#include <esp_timer.h>
 #include <math.h>
 
-static const char FIRMWARE[] = "0.3.0";
+#include "command.h"
+
+static const char FIRMWARE[] = "0.4.0";
 
 static const uint8_t DHT_PIN = 4;
 static const uint8_t LIGHT_PIN = 34;
 static const uint8_t TILT_PIN = 14;
 static const uint8_t MOTION_PIN = 35;
+static const uint8_t LEFT_SERVO_PIN = 25;
+static const uint8_t RIGHT_SERVO_PIN = 26;
 
 static const uint32_t REPORT_MS = 10000;        // heartbeat and every reading
 static const uint32_t LIGHT_MS = 500;           // how often the light is checked for a change
@@ -19,6 +24,12 @@ static const uint32_t DHT_RETRY_MS = 2000;      // the DHT11 can't be read more 
 static const uint8_t DHT_TRIES = 3;
 static const uint32_t MOTION_WARM_UP_MS = 60000;
 static const uint32_t BOUNCE_MS = 50;           // a change must last this long to count
+
+static const uint32_t COMMAND_MS = 200;         // without a new command for this long, the wheels stop
+static const uint8_t LEFT_CHANNEL = 0;          // of the ESP32's signal generator
+static const uint8_t RIGHT_CHANNEL = 1;
+static const uint32_t SERVO_HZ = 50;
+static const uint8_t SERVO_BITS = 16;
 
 static DHT dht(DHT_PIN, DHT11);
 
@@ -58,6 +69,89 @@ static uint32_t lastLightCheck = 0;
 static int lastLight = 0;  // the last one that was sent
 static uint8_t dhtTriesLeft = 0;
 static uint32_t lastDhtTry = 0;
+
+// The wheels
+
+static LineReader fromPi;
+static Command driving = {0, 0};
+static const char *whyStopped = "start";        // nullptr after a command
+static esp_timer_handle_t stopTimer;
+static volatile bool commandMissing = false;
+
+static void turn(uint8_t channel, int speed) {
+  ledcWrite(channel, (uint32_t)pulseUs(speed) * (1UL << SERVO_BITS) / (1000000UL / SERVO_HZ));
+}
+
+static void turnBoth(Command command) {
+  turn(LEFT_CHANNEL, command.left);
+  turn(RIGHT_CHANNEL, -command.right);  // it is mounted the other way round
+}
+
+// The system calls this, not loop(). So the wheels stop even when loop() hangs.
+static void stopWithoutCommand(void *) {
+  turnBoth({0, 0});
+  commandMissing = true;
+}
+
+static void sendDriving() {
+  if (whyStopped) {
+    Serial.printf("{\"type\":\"drive\",\"left\":0,\"right\":0,\"stopped\":\"%s\"}\n", whyStopped);
+  } else {
+    Serial.printf("{\"type\":\"drive\",\"left\":%d,\"right\":%d}\n", driving.left, driving.right);
+  }
+}
+
+static void stopBecause(const char *why) {
+  turnBoth({0, 0});
+  driving = {0, 0};
+  if (whyStopped) return;  // it stands already
+  whyStopped = why;
+  sendDriving();
+}
+
+static void beginDriving() {
+  const uint8_t pins[] = {LEFT_SERVO_PIN, RIGHT_SERVO_PIN};
+  for (uint8_t channel : {LEFT_CHANNEL, RIGHT_CHANNEL}) {
+    ledcSetup(channel, SERVO_HZ, SERVO_BITS);
+    turn(channel, 0);  // before the pin gets the signal
+    ledcAttachPin(pins[channel], channel);
+  }
+  esp_timer_create_args_t timer = {};
+  timer.callback = stopWithoutCommand;
+  timer.name = "stop";
+  ESP_ERROR_CHECK(esp_timer_create(&timer, &stopTimer));
+}
+
+static void follow(Command command) {
+  esp_timer_stop(stopTimer);
+  commandMissing = false;
+  if (esp_timer_start_once(stopTimer, COMMAND_MS * 1000ULL) != ESP_OK) {
+    stopBecause("no timer");
+    return;
+  }
+  turnBoth(command);
+  const bool isNew = whyStopped || command.left != driving.left || command.right != driving.right;
+  driving = command;
+  whyStopped = nullptr;
+  if (isNew) sendDriving();
+}
+
+static void listenToPi() {
+  while (Serial.available()) {
+    if (!fromPi.add(Serial.read())) continue;
+    Command command;
+    if (parseCommand(fromPi.line(), command)) {
+      follow(command);
+    } else {
+      esp_timer_stop(stopTimer);
+      stopBecause("broken line");
+    }
+  }
+  if (commandMissing) {
+    commandMissing = false;
+    stopBecause("no command");
+  }
+}
 
 static void sendReading(const char *sensor, int value, const char *unit) {
   Serial.printf("{\"type\":\"reading\",\"sensor\":\"%s\",\"value\":%d,\"unit\":\"%s\"}\n", sensor, value, unit);
@@ -104,6 +198,7 @@ static void tryDht(uint32_t now) {
 }
 
 void setup() {
+  beginDriving();
   Serial.begin(115200);
   // The boot loader prints plain text first. Start on a line of our own.
   Serial.printf("\n{\"type\":\"start\",\"firmware\":\"%s\"}\n", FIRMWARE);
@@ -115,11 +210,13 @@ void setup() {
 }
 
 void loop() {
+  listenToPi();
   const uint32_t now = millis();
 
   if (now - lastHeartbeat >= REPORT_MS) {
     lastHeartbeat += REPORT_MS;
     Serial.printf("{\"type\":\"heartbeat\",\"uptime_ms\":%lu}\n", (unsigned long)now);
+    sendDriving();
   }
 
   if (tilt.changed(now)) sendReading("tilt", tilt.state, "bool");

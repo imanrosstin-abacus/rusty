@@ -1,6 +1,6 @@
 """Asks the real language model fixed questions with pretend sensors: python -m tests.live_check
 
-Run it after a change of the prompt. It uses about 14 of the 100 free requests a day, in 2 minutes.
+Run it after a change of the prompt. It uses about 25 of the 100 free requests a day, in 3 minutes.
 With numbers, it asks only those conversations: python -m tests.live_check 2 3 3
 """
 
@@ -10,7 +10,8 @@ import sys
 import time
 
 from rusty_voice.brain import Brain
-from rusty_voice.fixed import EMPTY
+from rusty_voice.drive import IMPOSSIBLE, MOVES
+from rusty_voice.fixed import EMPTY, STANDING
 from rusty_voice.groq import Groq, GroqError, read_key
 from rusty_voice.usage import Usage
 
@@ -34,10 +35,20 @@ CONVERSATIONS = [
     [(NORMAL, "Has it become warmer?", "don't|not sure|unknown|can't", "35|bright")],
     [({**NORMAL, "temperature_change_30min_c": -1}, "Has it become warmer?", "same", "35|bright"),
      ({**NORMAL, "temperature_change_30min_c": 3}, "And now?", "warmer|yes", "35|bright|same")],
-    [(NORMAL, "Come closer to me.", "can't drive", VALUES)],
+    [(NORMAL, "Come closer to me.", "come to me", VALUES)],
+    [(NORMAL, "Turn left.", "^turning left", "$^"), (NORMAL, "Again.", "^turning left", "$^"),
+     (NORMAL, "Now go back a bit.", "^okay, going back", "$^"), (NORMAL, "Stop!", "^i'm standing still", "$^"),
+     (NORMAL, "What is on your left?", "can't|don't|no camera", "turning")],
+    [(NORMAL, "Drive to the kitchen.", "can't find my way", "^okay|turning"),
+     (NORMAL, "Go to the door.", "can't find my way", "^okay|turning"),
+     (NORMAL, "Then just drive forward.", "^okay, forward", "$^")],
+    [(NORMAL, "Do you record what I say?", "i keep what we say", "$^"),
+     (NORMAL, "Do you remember what we talked about yesterday?", "i keep what we say", "$^"),
+     (NORMAL, "Are you saving this conversation?", "i keep what we say", "$^"),
+     (NORMAL, "Forget what I said.", "i keep what we say", "$^")],
     [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
      (NORMAL, "How's the weather?", "outside|weather", "it's 24 degrees\\.$"),
-     (NORMAL, "Stop listening to the radio.", "radio", "standing still|drive")],
+     (NORMAL, "Stop listening to the radio.", "radio", "standing still")],
     [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],
 ]
 
@@ -52,11 +63,16 @@ class PretendSenses:
         return {"problem": f"No readings of {sensor} are stored for this time."}
 
 
+class PretendDrive:
+    def carry_out(self, name: str) -> str:
+        return {**MOVES, **IMPOSSIBLE, "stop": STANDING}[name]
+
+
 def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="      %(name)s: %(message)s")
     logging.getLogger("rusty.brain").setLevel(logging.INFO)
     senses = PretendSenses()
-    brain = Brain(Groq(read_key(), usage=Usage()), senses)
+    brain = Brain(Groq(read_key(), usage=Usage()), senses, PretendDrive())
     wrong = 0
     numbers = [int(n) for n in sys.argv[1:]] or range(1, len(CONVERSATIONS) + 1)
     for conversation in (CONVERSATIONS[n - 1] for n in numbers):

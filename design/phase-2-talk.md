@@ -104,8 +104,9 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 - Limits: 20 turns or 5 minutes a conversation, 80 tokens an answer, US$1 a day. Then Rusty says it is tired.
 - "Rusty, stop" is a second wake word that works without internet. **While driving, the servo noise may drown it out**, so the stop button on the control page and the servo switch remain the reliable ways to stop.
 - **The Groq key** lives in a file on the Pi that only its owner can read, never in the image, the project folder or git. [One command](../engineering/deploy/deploy.md#the-groq-key) puts it there or replaces it.
+- **Rusty keeps the words of every conversation**, as text with times, never the sound. Asked for by the user on 2026-12-28. Only someone who can log in to Rusty can read them, see [how](../engineering/deploy/deploy.md#the-conversations). A log for each person comes with phase 6, because Rusty can't tell people apart yet.
 - The voice program is a container of its own, next to rusty-pi. If one fails, the other goes on.
-- **The background of the display is green while Rusty is awake**, from the wake word until the conversation ends, because what you say then goes to Groq. Otherwise it is dark blue. Everything else is drawn on top. See the [wiring](wiring/display.md).
+- **Rusty's eyes are green during a conversation**, from the wake word until it ends, because what you say then goes to Groq. At all other times they are not. The eyes also show what else happens, see [the list](../engineering/dev/rusti-pi/README.md#the-eyes). The background stays dark.
 - **Rusty's face is two eyes.** They blink, look around while Rusty thinks, and close when it is dark and nothing has moved for 5 minutes. Only movements are drawn, so the Pi has almost nothing to do for it.
 
 ## Compromises

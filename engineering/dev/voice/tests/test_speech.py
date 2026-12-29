@@ -132,3 +132,14 @@ def test_unplugged_loudspeaker_is_opened_again(play):
         play(np.zeros(500), 10_000)
     play(np.zeros(500), 10_000)
     assert stream.closed and Stream.opened == 2
+
+
+def test_silence_around_a_sentence_is_cut_and_a_quiet_one_is_louder():
+    from rusty_voice.speech import without_silence
+
+    quiet = np.concatenate([np.full(900, 0.001), np.full(500, 0.2), np.full(900, -0.001)]).astype(np.float32)
+    sound = without_silence(quiet, 1000)
+    assert 590 <= len(sound) <= 600 and sound.max() == pytest.approx(0.5)
+    loud = np.full(100, 0.9, np.float32)
+    assert (without_silence(loud, 1000) == loud).all()
+    assert len(without_silence(np.zeros(5, np.float32), 1000)) == 5

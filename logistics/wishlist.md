@@ -31,8 +31,9 @@ Everything is [ordered](./ordered.md).
 | LEGO [rim 44772](https://www.brickowl.com/catalog/lego-wheel-rim-56-x-34-with-3-holes-44772), 56 x 34 mm | 2 | $5.96 | Will's on Brick Owl, new. Or your own LEGO |
 | LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
 | Swivel caster, 1-1/2 in (38 mm) rubber wheel | 1 | $4.79 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/shepherd-hardware-light-duty-rubber-single-swivel-caster-40-lb-capacity-black-1-1-2-in-0460676p.html) |
-| PETG filament, 300 g, sold by the gram | 1 | $9.00 | Local maker store, in person |
-| Hook-up wire, 5 ft, red and black | 2 | $1.60 | Local maker store, in person |
+| Hook-up wire, 5 ft, red and black, stranded, 22 AWG or thicker | 2 | $1.60 | Local maker store, in person |
+| Lever connectors, [WAGO 221 kit](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273). We need 4 with two holes and 2 with five. For the [servo power](../design/wiring/drive.md) | 1 | Not checked | Home Depot, in person |
+| Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
 | M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
 | M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
@@ -62,7 +63,6 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 | Charger, 12.6 V 2 A, for 3 lithium-ion cells, plug 5.5 x 2.1 mm, with a Canadian safety mark (CSA, cUL or cETL). For the station | 1 | ~$20 est | Not chosen yet |
 | Socket for the charger plug, 5.5 x 2.1 mm, panel mount, for the station | 1 | ~$3 est | Electronics store, in person |
 | The same socket with a built-in switch that carries 2 A, for Rusty. It turns the station off when the cable is plugged in | 1 | ~$3 est | Electronics store, in person |
-| Printed station, PETG, about 250 g | 1 | ~$8 est | Filament only. A printing service costs more |
 
 ### Total
 
@@ -71,11 +71,11 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 | Phase 0: Healthy Pi | 6.95 | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 46.49 | 1.00 |
+| Phase 3: Drive | 37.49 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
-| Phase 7: Charge itself | 2.50 | 45.00 |
-| **All phases** | **227.28** | **46.00** |
+| Phase 7: Charge itself | 2.50 | 37.00 |
+| **All phases** | **218.28** | **38.00** |
 
 ## Online instead of the local maker store
 
@@ -83,7 +83,6 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 
 | Item | Price | Where |
 | --- | --- | --- |
-| PETG filament, 1 kg spool | $12.99 | [3D Printing Canada](https://3dprintingcanada.com/products/black-budget-petg-filament-1-75mm-1kg), Hamilton |
 | Red and black wire pair, 18 AWG, 25 ft | $16.95 | [Sayal](https://secure.sayal.com/STORE4/prodetails.php?SKU=249532), stores around Toronto |
 
 ## Buy only if needed

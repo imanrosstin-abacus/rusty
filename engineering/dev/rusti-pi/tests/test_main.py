@@ -1,9 +1,11 @@
+import threading
 import time
 from datetime import datetime
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app import main
 from app.main import app
 from app.sensors import Reading
 from app.store import Store
@@ -112,3 +114,23 @@ def test_surroundings_without_the_esp32(client):
     summary = client.get("/surroundings").json()
     assert summary.pop("time")
     assert set(summary.values()) == {"unknown"}
+
+
+def test_event_is_answered_as_soon_as_it_happens(client):
+    assert client.get("/event", params={"wait": 0.1}).json() == {"event": None}
+    threading.Timer(0.3, app.state.latest.put, ["picked up"]).start()
+    started = time.monotonic()
+    assert client.get("/event", params={"wait": 20}).json() == {"event": "picked up"}
+    assert time.monotonic() - started < 5
+    assert client.get("/event", params={"wait": 100}).status_code == 422
+
+
+def test_a_cold_room_is_no_reason_to_wake_anyone(settings, monkeypatch):
+    tell = []
+    monkeypatch.setattr(main, "Events", lambda store, said, felt: tell.append(said))
+    for asleep, event, told in ((True, "temperature drop", None), (True, "picked up", "picked up"),
+                                (False, "temperature drop", "temperature drop")):
+        monkeypatch.setattr(main.Surroundings, "dark_and_quiet", lambda self, asleep=asleep: asleep)
+        with TestClient(app) as client:
+            tell[-1](event)
+            assert client.get("/event", params={"wait": 0.1}).json() == {"event": told}

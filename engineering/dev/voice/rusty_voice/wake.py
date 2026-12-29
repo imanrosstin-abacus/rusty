@@ -44,6 +44,11 @@ class WakeWord:
         self.peak = self._almost = 0.0
         self._reset()
 
+    @property
+    def was_heard(self) -> bool:
+        """Since the last reset."""
+        return self.peak >= self._threshold
+
     def heard(self, frame: np.ndarray) -> bool:
         score = self._score(frame)
         self.peak = max(self.peak, score)

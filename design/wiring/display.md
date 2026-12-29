@@ -22,20 +22,33 @@ Pin 1 of the Pi is at the corner of the board, next to the SD card. Odd numbers 
 | 5 | `DC` | 22 | GPIO 25, command or picture |
 | 6 | `SDI(MOSI)` | 19 | GPIO 10, the picture |
 | 7 | `SCK` | 23 | GPIO 11, the clock |
-| 8 | `LED` | 12 | GPIO 18, switches the light on |
+| 8 | `LED` | 12 | GPIO 18, [switches the light](#the-light) |
 
-- **Never use pin 2 or 4.** They carry 5 V. Pins 4 and 6 are for the fan.
+- **Never use pin 2 or 4.** They carry 5 V. They and pins 6 and 9 are for the [battery module](drive.md#wires).
 - `SDO(MISO)` and the five `T_` pins (touch) stay empty.
-- The light stays off until Linux has found the display, so it takes nothing in the first seconds of a start.
+- The light stays off until rusty-pi shows the eyes.
 
 ## With only 7 wires
 
-Use the 7 wires for all but `LED`. For `LED`, use the last wire with a pin at one end: its socket goes on `LED`, its pin into the **red `+` rail** of the ESP32's breadboard.
+The eighth wire has a pin at one end. Its socket goes on **`RESET`** of the display, its pin into the **red `+` rail** of the ESP32's breadboard. The other 7 wires go as in the table.
 
 - The red rail is 3.3 V, and the ESP32's USB cable connects its ground to the Pi's. **Never use the pink 5 V row.**
 - The ESP32 must be connected to the Pi, or the display stays dark.
-- The light is then always on, also during the start. In the settings below, leave out `led_pin=18`.
-- `LED` is the right one to move, because it only has to be on. The other wires carry the picture or its power.
+- `RESET` is the right one to move, because it only has to be high. The driver also resets the display with a command.
+
+**Until 2026-12-28, `LED` had this wire,** so the light was always on. To change it:
+
+1. Shut the Pi down, wait until its green light stops blinking, and **pull its plug.**
+2. On the display, pull the socket off `LED` and the one off `RESET`. The other ends stay where they are, for now.
+3. Push the socket that comes from the red rail on `RESET`.
+4. Push the other one on `LED`, and move its far end on the Pi **from pin 18 to pin 12**. Pin 12 is in the same row, along the edge of the board, three pins closer to the SD card.
+5. Check once more that nothing is on pins 2 and 4, then plug the Pi in. The screen lights up when the eyes appear, after about a minute.
+
+## The light
+
+After 20 minutes with closed eyes, rusty-pi makes the picture black and switches the light off. The picture alone is not enough, because the light behind it glows through black, and it is the part that wears.
+
+**A pin of the Pi may switch it.** On the back of the board, `LED` leads through a resistor (R6) to a transistor (Q1), which switches the light. The current for the light comes from `VCC`. The [manual of a very similar board](https://www.lcdwiki.com/res/MSP2402/2.4inch_SPI_Module_MSP2402_User_Manual_EN.pdf) calls `LED` a control signal too. We have not measured its current.
 
 ## Settings on the Pi
 
@@ -43,7 +56,7 @@ In `/boot/firmware/config.txt`:
 
 ```
 dtparam=spi=on
-dtoverlay=fbtft,spi0-0,ili9341,bgr,reset_pin=24,dc_pin=25,led_pin=18,rotate=90
+dtoverlay=fbtft,spi0-0,ili9341,bgr,reset_pin=24,dc_pin=25,rotate=90
 ```
 
 In `/boot/firmware/cmdline.txt`, on the same line as the rest: `fbcon=map:1`. Without it, Linux writes its own text on the display.
@@ -51,6 +64,6 @@ In `/boot/firmware/cmdline.txt`, on the same line as the rest: `fbcon=map:1`. Wi
 - `ili9341` is the right chip for our display, although the board doesn't name it.
 - If red and blue are swapped, remove `bgr`. If the picture is upside down, use `rotate=270`.
 - The files from before are next to them, ending in `.before-display-2026-12-27`.
-- After power-on, the screen is lit but empty for about a minute, until rusty-pi has started.
+- Leave out `led_pin`, because rusty-pi switches the light itself.
 
 Sources: [parameters of the driver](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/overlays/README), [text on displays](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/Documentation/fb/fbcon.rst).

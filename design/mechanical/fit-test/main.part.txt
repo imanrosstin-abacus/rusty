@@ -1,0 +1,49 @@
+partdown 3
+part "Fit test plate" {
+  material "PETG"
+  color "#c8201f"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 3 mm in 2..5 mm "Plate thickness"
+  param servo_l = 41.6 mm in 40..44 mm "Servo opening, length"
+  param servo_w = 20.6 mm in 19..23 mm "Servo opening, width"
+  param sonar_d = 16.5 mm in 16..18 mm "Distance sensor holes"
+  param dome_d = 23.6 mm in 23..26 mm "Motion sensor hole"
+
+  // One flat plate with every opening of the body that fits a part on the desk
+  sketch plan on xy { p = rect(90 mm, 117 mm, center: [0, 58.5 mm], corner: 5 mm) }
+  plate = extrude(plan, thick)
+
+  // Same gap as between the beams under the deck. The notch lets the servo's wire pass
+  sketch servo_plan on plate.top { s = rect(servo_l, servo_w, center: [-12 mm, 16 mm]) + rect(8 mm, 5 mm, center: [-32.8 mm, 16 mm]) }
+  servo = cut(servo_plan, depth: thick)
+  // The servo's four screws, 49.5 x 10 mm apart as in the deck
+  servo_screws = hole(plate.top, at: grid(center: [-12 mm, 16 mm], count: [2, 2], step: [49.5 mm, 10 mm]), d: 3.4 mm)
+
+  // The two round eyes of the distance sensor and the dome of the motion sensor, as in the face frame
+  sketch sensor_plan on plate.top { c = circle(d: sonar_d, center: [-33 mm, 45 mm]) + circle(d: sonar_d, center: [-7 mm, 45 mm]) + circle(d: dome_d, center: [26 mm, 45 mm]) }
+  sensors = cut(sensor_plan, depth: thick)
+
+  // The picture of the display should fill this opening
+  sketch screen_plan on plate.top { s = rect(50 mm, 37.6 mm, center: [0, 86 mm], corner: 1.5 mm) }
+  screen = cut(screen_plan, depth: thick)
+  // A groove shows where the edge of the display's board should be
+  sketch board_plan on plate.top { b = rect(78.2 mm, 43.7 mm, center: [0, 86 mm]) - rect(77 mm, 42.5 mm, center: [0, 86 mm]) }
+  board_line = cut(board_plan, depth: 0.6 mm)
+
+  // Thicker corner to try the screw inserts in four hole sizes, once they arrive
+  sketch block_plan on plate.top { b = rect(22 mm, 26 mm, center: [31.5 mm, 16 mm], corner: 2 mm) }
+  block = extrude(block_plan, 4 mm)
+  hole_38 = hole(block.top, at: [[26 mm, 7.5 mm]], d: 3.8 mm, depth: 5 mm)
+  hole_40 = hole(block.top, at: [[37 mm, 7.5 mm]], d: 4 mm, depth: 5 mm)
+  hole_42 = hole(block.top, at: [[26 mm, 19.5 mm]], d: 4.2 mm, depth: 5 mm)
+  hole_44 = hole(block.top, at: [[37 mm, 19.5 mm]], d: 4.4 mm, depth: 5 mm)
+  sketch sizes_plan on block.top { t = text("3.8", height: 3.4 mm, font: bold, at: [26 mm, 11.2 mm], align: center) + text("4.0", height: 3.4 mm, font: bold, at: [37 mm, 11.2 mm], align: center) + text("4.2", height: 3.4 mm, font: bold, at: [26 mm, 23.3 mm], align: center) + text("4.4", height: 3.4 mm, font: bold, at: [37 mm, 23.3 mm], align: center) }
+  sizes = cut(sizes_plan, depth: 0.6 mm)
+
+  sketch names_plan on plate.top { t = text("SERVO", height: 4.5 mm, font: bold, at: [-12 mm, 28.6 mm], align: center) + text("DISTANCE", height: 4.5 mm, font: bold, at: [-20 mm, 58.2 mm], align: center) + text("MOTION", height: 4.5 mm, font: bold, at: [26 mm, 58.2 mm], align: center) + text("DISPLAY", height: 4.5 mm, font: bold, at: [0, 109.6 mm], align: center) }
+  names = cut(names_plan, depth: 0.6 mm)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

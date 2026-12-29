@@ -1,4 +1,4 @@
-"""Reads the ESP32's JSON lines and keeps the latest reading of every sensor.
+"""Reads the ESP32's JSON lines, keeps the latest reading of every sensor, and passes on the driving commands.
 
 The line format is described in ../../esp32/README.md.
 """
@@ -45,13 +45,14 @@ class Reading:
 class Port(Protocol):
     # Returns what came within a second: a line, a part of one, or b""
     def readline(self, size: int, /) -> bytes: ...
+    def write(self, data: bytes, /) -> object: ...
     def close(self) -> None: ...
 
 
 def open_serial(name: str) -> Port:
     """The name can be a pattern such as /dev/ttyUSB*, because the number can change when it is plugged in again."""
     name = next(iter(sorted(glob.glob(name))), name)
-    port = serial.Serial(name, 115200, timeout=1, exclusive=True)
+    port = serial.Serial(name, 115200, timeout=1, write_timeout=0.1, exclusive=True)
     try:
         port.rts = False  # RTS before DTR, so that the ESP32 does not restart
         port.dtr = False
@@ -95,6 +96,9 @@ class SensorReader:
     def __init__(self, open_port: Callable[[], Port], on_reading: Callable[[Reading], None]):
         self.latest: dict[str, Reading] = {}
         self.connected = False
+        # What the wheels do, as the ESP32 says. None: it has not said it yet, or its firmware can't drive
+        self.wheels: dict | None = None
+        self._port: Port | None = None
         self._open_port = open_port
         self._on_reading = on_reading
         self._stop = threading.Event()
@@ -106,6 +110,18 @@ class SensorReader:
     def stop(self) -> None:
         self._stop.set()
         self._thread.join(timeout=5)
+
+    def drive(self, left: int, right: int) -> bool:
+        """Sends one command. Returns whether it was sent."""
+        port = self._port
+        if port is None:
+            return False
+        try:
+            port.write(b'{"type":"drive","left":%d,"right":%d}\n' % (left, right))
+            return True
+        except Exception as e:  # the port can disappear at any moment. _run opens it again
+            log.warning("can't send to the ESP32: %s", e)
+            return False
 
     def _run(self) -> None:
         last_problem = None
@@ -119,13 +135,13 @@ class SensorReader:
             else:
                 last_problem = None
                 log.info("ESP32 connected")
-                self.connected = True
+                self._port, self.connected = port, True
                 try:
                     self._read(port)
                 except Exception as e:
                     log.warning("ESP32 lost: %s", e)
                 finally:
-                    self.connected = False
+                    self._port, self.connected, self.wheels = None, False, None
                     try:
                         port.close()
                     except Exception as e:
@@ -169,6 +185,8 @@ class SensorReader:
                 seen.add(message.sensor)
             elif message["type"] == "start":
                 log.info("ESP32 started, firmware %s", message.get("firmware"))
+            elif message["type"] == "drive":
+                self.wheels = {name: message.get(name) for name in ("left", "right", "stopped")}
 
     def _keep(self, reading: Reading, new: bool) -> None:
         before = self.latest.get(reading.sensor)

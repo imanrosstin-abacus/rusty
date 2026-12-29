@@ -30,6 +30,10 @@ engineering/deploy/deploy.sh --local
 
 Expect `"status":"ok"` and the version you deployed.
 
+## The ESP32
+
+[esp32-drive-test.py](esp32-drive-test.py) sends driving commands to a real ESP32 on this machine, and checks that the wheels would stop in time. Nothing may be connected to the board's pins. How to run it is at its top.
+
 ## Keys and passwords
 
 Looks for keys in all files and in the history of git, and shows only where they are:
@@ -62,6 +66,7 @@ Tested on 2026-12-24. "Stand-in" means the Pi's commands ran on the development 
 | --- | --- | --- |
 | First deployment, then a second one | Stand-in | Pass |
 | Broken release rolls back to the previous one | Stand-in | Pass |
+| New way: first deployment, code only, and back from a broken release | Stand-in | Pass, 2026-12-27 |
 | Broken first release is removed | Stand-in | Pass |
 | 32-bit OS is refused | Stand-in | Pass |
 | `--local` | Development machine | Pass |

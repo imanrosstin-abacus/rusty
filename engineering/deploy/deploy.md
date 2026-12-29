@@ -8,11 +8,11 @@ Deployment is one command that both the user and agents can run, from the projec
 engineering/deploy/deploy.sh
 ```
 
-It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. All the code to deploy lives in [../dev](../dev).
+It ships [rusty-pi](../dev/rusti-pi/README.md) as a Docker container run by Docker Compose. **A normal update sends only our own code**, less than 4 MB. Python and the packages, several hundred MB, stay on Rusty until they change. All the code to deploy lives in [../dev](../dev).
 
 ## Requirements
 
-- **Development machine:** Docker Desktop running, and key-based SSH access to `iman@rusty`.
+- **Development machine:** key-based SSH access to `iman@rusty`. Docker Desktop must run only when the packages have changed, or for `--local`.
 - **Rusty:** 64-bit Raspberry Pi OS, and Docker with the compose plugin, usable by `iman` without `sudo`.
 
 ### Setting up a fresh OS
@@ -32,11 +32,12 @@ A new OS also has new SSH keys, so SSH warns that the host identification has ch
 ## What it does
 
 1. Checks that Rusty is reachable, runs a 64-bit OS and has Docker. It stops if the kernel log shows file system errors, and warns about undervoltage.
-2. Builds the image on the development machine, because the Pi 3B has only 1 GB of memory. The tag is the build time, such as `20261224-003721`.
-3. Sends the image and `compose.yaml` to Rusty over SSH. They go to Docker and `~/rusty-pi`.
-4. Starts the new release and waits for it to become healthy. If it does not, the script prints its logs and puts the previous release back.
-5. Deletes old images, keeping the current and the previous release.
-6. Calls `/health` from the development machine and checks that the new version answers.
+2. Slows Rusty's processor down to half speed until the end, because the power supply is weak.
+3. If the `Dockerfile` or a `requirements` file has changed: builds the image with the packages on the development machine, because the Pi 3B has only 1 GB of memory, and sends it.
+4. Sends the code to `~/rusty-pi/releases/<version>`, and `compose.yaml` to `~/rusty-pi`. The version is the time, such as `20261224-003721`. If the voltage dropped until here, it stops, and the old version keeps running.
+5. Starts the new release and waits for it to become healthy. If it does not, the script prints its logs and puts the previous release back.
+6. Deletes old code and images, keeping the current and the previous release.
+7. Calls `/health` from the development machine and checks that the new version answers.
 
 The command exits with 0 only if every step worked.
 
@@ -65,6 +66,54 @@ To keep keys out of git:
 - `engineering/qa/check-secrets.sh` looks for keys in all files and in the history.
 - `engineering/qa/check-secrets.sh install` checks every commit on this machine, and refuses one with a key. Run it once per machine.
 
+## The PIN for driving
+
+Rusty drives only for someone who knows the PIN. Run this to set it or to change it, and type 6 to 12 digits:
+
+```bash
+engineering/deploy/set-drive-pin.sh
+```
+
+It is saved in `~/.config/rusty/drive.env` on Rusty, where only the owner can read it, and nowhere else. rusty-pi starts again with it.
+
+## What Groq costs, and its limit
+
+Rusty counts its conversations and what it sends to Groq, for each day. At the limit it stops until midnight: it still wakes up, but only says that its budget for today is used up. Everything that doesn't need Groq goes on.
+
+| What | Command |
+| --- | --- |
+| See the last 7 days, and the limits | `engineering/deploy/groq-budget.sh` |
+| Allow at most $0.50 a day | `engineering/deploy/groq-budget.sh --dollars 0.50` |
+| Allow at most 300 requests a day | `engineering/deploy/groq-budget.sh --requests 300` |
+| Remove the limit of requests | `engineering/deploy/groq-budget.sh --requests none` |
+
+- **Without a setting, the limit is $1 a day**, and any number of requests. With both limits, the first one that is reached counts.
+- A change works at once, without a restart. It is saved in `~/.config/rusty/groq.env` on Rusty.
+- One answer takes at least 3 requests: to hear, to think and to speak.
+- The dollars are our own calculation from Groq's price list, also on the free plan, where nothing is charged. The last request can go a little over the limit. Tests on the Mac are not included.
+- **On a paid plan, set a [spend limit](https://console.groq.com/docs/spend-limits) at Groq as well.** It covers everything that uses your account, but only counts whole months, and can be 10 to 15 minutes late.
+
+## The conversations
+
+Rusty keeps what people say to it and what it answers, as text with times. It never keeps sound. They stay when a new version is installed. Every conversation is a session with its own number, from the wake word to the goodbye.
+
+| What | Command |
+| --- | --- |
+| Read the last day with conversations | `engineering/deploy/conversations.sh` |
+| Read the last 7 of these days | `engineering/deploy/conversations.sh --days 7` |
+| List the sessions of the last 30 days, with their numbers | `engineering/deploy/conversations.sh --list` |
+| Read one session | `engineering/deploy/conversations.sh --session 12` |
+| Delete one session. It is shown first, and you confirm | `engineering/deploy/conversations.sh --delete 12` |
+| Delete a day | `engineering/deploy/conversations.sh --delete 2026-12-28` |
+| Delete all of them | `engineering/deploy/conversations.sh --delete all` |
+
+- Only someone who can log in to Rusty can read them. They aren't on any page or in git. **Never copy them into the project folder.**
+- Nothing deletes them by itself. A day of a lot of talking takes less than 100 KB.
+- What Rusty says by itself, such as when it is picked up, belongs to no session. It goes only with its day.
+- A number is never used twice, so a missing one was deleted.
+- Rusty doesn't know who speaks, so it only says "Person". [Phase 6](../../design/phase-6-remember-people.md#sessions) links sessions to people. It also keeps words that weren't meant for it, when it wakes up by mistake.
+- Tell the people around Rusty that it keeps their words. When someone asks, Rusty says so.
+
 ## When it fails
 
 | Message | What to do |
@@ -74,6 +123,8 @@ To keep keys out of git:
 | `reports file system errors` | Do not deploy. Repair or replace the SD card. |
 | `does not run a 64-bit OS` | Install 64-bit Raspberry Pi OS. |
 | `did not become healthy` | Read the logs printed below it. The previous release was put back, if there was one. |
+| `the voltage dropped during the copy` | The old version still runs. Try again later, or with a better power supply. |
+| `may still run at half speed` | Restart Rusty, or run the script again. |
 | `port 8000 did not answer correctly from here` | The release runs on Rusty. Check the network between the two machines. |
 
 To see what is running on Rusty:
@@ -99,17 +150,29 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 ## Files
 
 - `install-docker.sh`: runs on Rusty, once per fresh OS
+- `gentle-start.sh`: runs on Rusty, once. Half speed for the first 3 minutes, and no desktop or first-time setup. `off` undoes it
 - `deploy-esp32.sh`: runs on the development machine, for the ESP32
 - `deploy.sh`: runs on the development machine
 - `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it
+- `set-drive-pin.sh`: sets the PIN for driving
+- `groq-budget.sh`: shows what Groq costs each day, and sets the limit
+- `conversations.sh`: shows or deletes the conversations that Rusty keeps
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.
 
 ## While the power supply is weak
 
-On the Amazon supply, the voltage dropped while an image was copied at full speed (2026-12-27). At half speed it held. Until the PiShop supply is in use, slow the Pi down first, and check that it did:
+**At startup** the voltage dropped in all three starts with USB devices on 2026-12-27, 14 to 20 seconds after the kernel's start, while sound, Wi-Fi, Bluetooth, the display and `cloud-init` were being set up. Since that evening the Pi has a gentler start:
 
 ```bash
-ssh iman@rusty 'echo 600000 | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq; vcgencmd measure_clock arm'
+ssh iman@rusty 'sudo bash -s -- on' < engineering/deploy/gentle-start.sh
 ```
 
-After the deployment, do the same with `1200000`. A restart undoes it too. If `dmesg` shows a new `Undervoltage detected` during the copy, stop.
+It turns off `cloud-init` (the first-time setup of the OS) and the desktop, and keeps the processor at half speed for 3 minutes. `off` instead of `on` undoes it. The first start with it had no drop, and took 39 instead of 49 seconds. The firmware still held full speed in the first minute then, so `cloud-init` was the likely cause. Since then `initial_turbo=0` in `config.txt` prevents that; it has not been through a restart yet.
+
+On the Amazon supply, the voltage dropped while an image was copied at full speed (2026-12-27). At half speed it held. So `deploy.sh` slows the Pi down by itself. Before other heavy work, or a restart of a container by hand, do it yourself:
+
+```bash
+ssh iman@rusty 'echo 600000 | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq'
+```
+
+Afterwards, do the same with `1200000`. A restart of the Pi undoes it too.

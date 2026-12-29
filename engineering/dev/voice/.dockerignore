@@ -1,6 +1,2 @@
 *
 !requirements-pi.txt
-!rusty_voice
-!wake-words
-!voices/fixed
-**/__pycache__

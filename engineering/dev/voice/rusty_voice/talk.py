@@ -8,19 +8,24 @@ from __future__ import annotations
 
 import argparse
 import logging
+import random
 import re
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, nullcontext
 
 import numpy as np
 
 from . import fixed
 from .awake import Awake
 from .brain import Brain
+from .conversation_log import PERSON, RUSTY
+from .drive import Drive
 from .echo import EchoCanceller
 from .groq import Groq, GroqError, read_key
 from .microphone import RATE, Microphone, MicrophoneError, record_sentence, speech_detector
+from .news import News, until
 from .senses import Senses
 from .speech import Speaker, Synthesize, chime, loudspeaker, piper, with_fixed
 from .usage import Usage
@@ -44,6 +49,21 @@ GOODBYE = re.compile(
     r"( (rusty|jarvis|thanks|thank you|for now|now|for today|please))*")
 
 
+# What someone says to Rusty, and the eyes that it answers with
+MOODS = {
+    "in-love": re.compile(r"\b((?<!don't )(?<!not )love (you|rusty)|(?<!no )(thanks|thank you)"
+                          r"|you('re| are) (so |very |really |such a )*(sweet|cute|adorable|lovely|sweetheart|my friend))\b"),
+    "dazzled": re.compile(r"\b((good|great|nice|amazing|awesome|excellent|fantastic) (job|work|boy|girl|robot|one)|well done"
+                          r"|(?<!not )(amazing|awesome|incredible|brilliant|fantastic)"
+                          r"|you('re| are) (so |very |really )*(smart|clever|cool|funny|great|the best))\b"),
+}
+
+
+def mood(text: str) -> str:
+    words = text.lower().replace("\u2019", "'")
+    return next((face for face, said in MOODS.items() if said.search(words)), "talking")
+
+
 def is_goodbye(text: str) -> bool:
     words = re.sub(r"[^a-z' ]", " ", text.lower().replace("\u2019", "'"))
     return bool(GOODBYE.fullmatch(" ".join(words.split())))
@@ -55,18 +75,18 @@ def without_wake_word(text: str) -> str:
 
 
 class Conversation:
-    """`listen` returns the samples of one sentence, or None after a silence."""
+    """`listen` returns the samples of one sentence, or None after a silence. `note` gets who said what."""
 
     def __init__(self, listen: Callable, transcribe: Callable, brain, say: Callable,
-                 clock: Callable[[], float] = time.monotonic, show: Callable[[str], None] = lambda line: None,
-                 think: Callable[[bool], None] = lambda thinking: None):
+                 clock: Callable[[], float] = time.monotonic, note: Callable[[str, str], None] = lambda who, text: None,
+                 face: Callable[..., None] = lambda face, then=None: None):
         self._listen = listen
         self._transcribe = transcribe
         self._brain = brain
         self._say = say
         self._clock = clock
-        self._show = show
-        self._think = think
+        self._note = note
+        self._face = face
 
     def hold(self) -> str:
         """Returns why it ended. Afterwards nothing of it is remembered."""
@@ -76,12 +96,12 @@ class Conversation:
             for _ in range(MAX_TURNS):
                 if self._clock() - started >= MAX_S:
                     break
-                self._think(False)
+                self._face("listening")
                 samples = self._listen()
                 if samples is None:
                     return "silence"
                 heard = self._clock()
-                self._think(True)
+                self._face("thinking")
                 text = without_wake_word(self._transcribe(samples))
                 if not text:
                     unclear += 1
@@ -90,23 +110,28 @@ class Conversation:
                         return "no words"
                     continue
                 unclear = 0
-                self._show(f"You:   {text}")
+                self._note(PERSON, text)
                 if is_goodbye(text):
-                    self._show(f"Rusty: {fixed.BYE}")
+                    self._note(RUSTY, fixed.BYE)
+                    self._face("happy")
                     self._say(fixed.BYE)
                     return "goodbye"
                 understood = self._clock()
                 reply = self._brain.answer(text)
                 thought = self._clock()
-                self._show(f"Rusty: {reply}")
+                self._note(RUSTY, reply)
+                self._face("thinking", then=mood(text))
                 sound = self._say(reply) or 0.0
                 log.info("delay: text %.2f s, answer %.2f s, voice %.2f s",
                          understood - heard, thought - understood, sound)
+            self._note(RUSTY, fixed.BREAK)
+            self._face("happy")
             self._say(fixed.BREAK)
             return "limit"
         except GroqError as e:
             log.warning("%s", e)
-            self._show(f"Rusty: {e.spoken}")
+            self._note(RUSTY, e.spoken)
+            self._face("sad")
             self._say(e.spoken)
             return "error"
         finally:
@@ -118,8 +143,13 @@ def _loudness(samples: np.ndarray) -> float:
 
 
 def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWord,
-                           echo: EchoCanceller | None = None) -> float | None:
-    """Speaks, and stops when the word is heard. Afterwards the microphone starts fresh."""
+                           echo: EchoCanceller | None = None, stop: Callable[[], None] = lambda: None,
+                           moves: Callable[[], float] = lambda: 0.0) -> float | None:
+    """Speaks, and stops when the word is heard. Afterwards the microphone starts fresh.
+
+    `stop` is called once when the word is heard. `moves` gives the seconds that Rusty still drives: it listens for
+    the word until then.
+    """
     finished = threading.Event()
     interrupted = threading.Event()
 
@@ -128,8 +158,10 @@ def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWo
             frame = microphone.next(timeout=0.1)
             if frame is not None and echo:
                 frame = echo.clean(frame, microphone.position, microphone.started)
-            if interrupted.is_set() or (frame is not None and word.heard(frame)):
+            if not interrupted.is_set() and frame is not None and word.heard(frame):
                 interrupted.set()
+                stop()
+            if interrupted.is_set():
                 speaker.interrupt()  # again and again, in case the next sentence was just starting
 
     word.reset()
@@ -138,6 +170,7 @@ def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWo
     listener.start()
     try:
         delay = speaker.say(text)
+        interrupted.wait(moves())
     finally:
         finished.set()
         listener.join()
@@ -150,30 +183,66 @@ def say_unless_interrupted(text: str, speaker: Speaker, microphone, word: WakeWo
     return delay
 
 
-def run(groq: Groq, voice: Synthesize, show: Callable[[str], None] = lambda line: None,
-        alive: Callable[[], None] = lambda: None, can_mute: bool = False) -> None:
-    """Never returns. `show` gets the words of the conversation. Raises MicrophoneError when the microphone is missing or stops."""
+def watch(frames: Iterator[np.ndarray], word: WakeWord, stop: Callable[[], None]) -> Iterator[np.ndarray]:
+    """Passes the sound on, and calls `stop` when the word is in it. For the time in which Rusty records a sentence."""
+    word.reset()
+    for frame in frames:
+        if word.heard(frame):
+            stop()
+        yield frame
+
+
+def run(groq: Groq, voice: Synthesize, note: Callable[[str, str], None] = lambda who, text: None,
+        session: AbstractContextManager = nullcontext(), alive: Callable[[], None] = lambda: None,
+        can_mute: bool = False) -> None:
+    """Never returns. `note` gets who said what, and `session` is entered for each conversation. Raises MicrophoneError when the microphone is missing or stops."""
     word, stop_word = wake_word(), interruption()
-    awake = Awake()
+    awake, news, drive = Awake(), News(), Drive()
 
     def play(*sound) -> None:
-        awake.think(False)
+        awake.speaks()
         loudspeaker(*sound)
 
     score, speaker = speech_detector(), Speaker(voice, play)
     loudspeaker.open()
     with Microphone(alive, can_mute) as microphone:
         echo = EchoCanceller(loudspeaker.played)
+
+        def say(text: str) -> float | None:
+            stop = stop_word(text)
+            delay = say_unless_interrupted(text, speaker, microphone, stop, echo, drive.stop, drive.remaining)
+            if stop.was_heard:
+                awake.show("interrupted")
+            return delay
+
+        def speak_first() -> bool:
+            """Says a sentence about what just happened. True if someone interrupted it, and so wants to talk."""
+            if not (texts := fixed.EVENTS.get(news.take())):
+                return False
+            text = random.choice(texts)
+            note(RUSTY, text)
+            stop = stop_word(text)
+            try:
+                say_unless_interrupted(text, speaker, microphone, stop, echo, drive.stop)
+            except GroqError as e:  # its sound was never made
+                log.warning("%s", e)
+            return stop.was_heard
+
         conversation = Conversation(
-            lambda: record_sentence(microphone.frames(), score),
-            lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses()),
-            lambda text: say_unless_interrupted(text, speaker, microphone, stop_word(text), echo),
-            show=show, think=awake.think)
+            lambda: record_sentence(watch(microphone.frames(), stop_word(""), drive.stop), score),
+            lambda samples: groq.transcribe(samples, RATE), Brain(groq, Senses(), drive), say,
+            note=note, face=awake.show)
         print(f'\nSay "{wake_name()}". Stop with Ctrl+C.', flush=True)
-        while word.wait(microphone.frames()):
-            chime(wait=False)  # a question in the same breath is still heard
+        while True:
+            if word.wait(until(news.waiting, microphone.frames())):
+                drive.stop()  # someone may be driving with the control page
+                chime(wait=False)  # a question in the same breath is still heard
+            elif not speak_first():
+                continue
             print("(listening)", flush=True)
-            with awake:
+            if groq.usage:
+                groq.usage.new_conversation()
+            with awake, session:
                 log.info("conversation ended: %s", conversation.hold())
             chime(low=True)
             microphone.clear()
@@ -187,7 +256,7 @@ def main() -> None:
     try:
         groq = Groq(read_key(), usage=Usage())
         run(groq, with_fixed(groq.voice(VOICE, backup=piper()), fixed.FOLDER / VOICE),
-            show=lambda line: print(line, flush=True))
+            note=lambda who, text: print(f"{who}: {text}", flush=True))
     except (MicrophoneError, GroqError) as e:
         raise SystemExit(f"ERROR: {e}") from e
     except KeyboardInterrupt:

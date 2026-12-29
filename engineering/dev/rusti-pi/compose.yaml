@@ -1,26 +1,33 @@
-# The image is built on the development machine and shipped by
-# engineering/deploy/deploy.sh, which also writes RUSTY_TAG to .env.
+# engineering/deploy/deploy.sh ships the code and, when the packages change, the image. It also writes .env:
+# RUSTY_TAG is the version, RUSTY_IMAGE the image with the packages, and RUSTY_CODE the folder with the code.
 name: rusty-pi
 services:
   rusty-pi:
-    image: rusty-pi:${RUSTY_TAG:?run engineering/deploy/deploy.sh}
+    image: rusty-pi:${RUSTY_IMAGE:?run engineering/deploy/deploy.sh}
     pull_policy: never
     restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
+      - ${RUSTY_CODE:-.}/app:/srv/app:ro
       - data:/data # stays when a new release is deployed
       # The whole folder, because a single device could not be plugged in later. The rules below allow only USB
       # serial ports and displays from it, and :ro keeps the files as they are
       - /dev:/hostdev:ro
-    device_cgroup_rules: ["c 188:* rmw", "c 29:* rmw"] # ttyUSB, and displays (fb)
-    group_add: ["20", "44"] # dialout and video, which may use serial ports and displays on Raspberry Pi OS
+    device_cgroup_rules: ["c 188:* rmw", "c 29:* rmw", "c 254:0 rmw"] # ttyUSB, displays (fb), and the pins of the Pi (gpiochip0)
+    group_add: ["20", "44", "${GPIO_GROUP:-986}"] # dialout, video and gpio, which may use serial ports, displays and pins on Raspberry Pi OS
+    env_file:
+      - path: ${HOME}/.config/rusty/drive.env # DRIVE_PIN, set by engineering/deploy/set-drive-pin.sh
+        required: false # without it, nobody can drive
     environment:
+      APP_VERSION: ${RUSTY_TAG:-dev}
       TZ: America/Toronto # for the time in /surroundings
       DATABASE: /data/rusty.db
       # Leave it empty with ESP32_SIMULATED=1
       ESP32_PORT: ${ESP32_PORT-/hostdev/ttyUSB*}
       DISPLAY_DEVICE: /hostdev/fb*
+      DISPLAY_LIGHT: /hostdev/gpiochip0 # switches the display's light, with GPIO 18
+      DARK_ABOVE: 3250 # measured in the room on 2026-12-27: 2425 at most with the ceiling light, 4059 at least without
       # 1 invents readings, for developing without the board. Never use it on Rusty.
       ESP32_SIMULATED: ${ESP32_SIMULATED:-0}
     healthcheck:

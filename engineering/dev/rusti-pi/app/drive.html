@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000028">
+<title>Drive Rusty</title>
+<style>
+  /* The same colors as the display on Rusty: dark blue while it stands, green while it moves */
+  :root { --back: #000028; --key: #1c1c5c; --held: #ffffff; --stop: #d92d20; color-scheme: dark; }
+  body.moving { --back: #00682a; --key: #00893a; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { background: var(--back); color: #fff; font: 18px/1.35 system-ui, sans-serif; transition: background .15s;
+    display: grid; grid-template: auto auto 1fr auto / minmax(0, 1fr); justify-items: center; gap: 2.5dvh;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent; }
+  button, input { font: inherit; color: inherit; border: 0; border-radius: 18px; touch-action: none; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  #eyes { display: flex; gap: 34px; height: 9dvh; min-height: 40px; }
+  #eyes i { width: 6.4dvh; min-width: 28px; height: 100%; border-radius: 50%; background: #fff; position: relative; overflow: hidden; }
+  #eyes i::after { content: ""; position: absolute; width: 50%; height: 50%; left: 25%; top: 25%; border-radius: 50%;
+    background: #000; transform: translate(calc(var(--x, 0) * 45%), calc(var(--y, 0) * 45%)); transition: transform .12s; }
+  #state { min-height: 2.7em; max-width: 26em; text-align: center; text-wrap: balance; }
+
+  #keys { align-self: center; display: grid; gap: 12px; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    width: min(88vw, 50dvh, 420px); aspect-ratio: 1; }
+  #keys button { background: var(--key); display: grid; place-items: center; }
+  #keys button.held { background: var(--held); color: #000028; }
+  #keys svg { width: 42%; fill: currentColor; pointer-events: none; }
+  #forward { grid-area: 1 / 2; } #left { grid-area: 2 / 1; } #right { grid-area: 2 / 3; } #back { grid-area: 3 / 2; }
+  #left svg { transform: rotate(-90deg); } #right svg { transform: rotate(90deg); } #back svg { transform: rotate(180deg); }
+  #keys.off button { opacity: .35; }
+
+  form { align-self: center; display: grid; gap: 12px; width: min(100%, 300px); }
+  input { min-width: 0; background: #fff; color: #000028; padding: 14px; text-align: center; font-size: 24px; letter-spacing: .2em;
+    user-select: text; -webkit-user-select: text; }
+  form button { background: var(--key); padding: 14px; }
+  #stop { background: var(--stop); width: min(100%, 420px); min-height: 84px; font-size: 28px; font-weight: 700; }
+  #stop:active { background: #8f1a10; }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    body { grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
+    #keys, form { grid-area: 1 / 2 / 4 / 3; } #keys { width: min(44vw, 88dvh); }
+    #eyes { grid-area: 1 / 1; height: 16dvh; } #eyes i { width: 11.4dvh; }
+    #state { grid-area: 2 / 1; } #stop { grid-area: 3 / 1; }
+  }
+</style>
+</head>
+<body>
+<div id="eyes" aria-hidden="true"><i></i><i></i></div>
+<p id="state" role="status">Connecting to Rusty…</p>
+<form id="pin" hidden>
+  <label for="digits">PIN for driving</label>
+  <input id="digits" type="password" inputmode="numeric" pattern="[0-9]{6,12}" title="6 to 12 digits" autocomplete="off" required>
+  <button>Drive</button>
+</form>
+<div id="keys" class="off">
+  <button id="forward" aria-label="Forward"><svg viewBox="0 0 10 10"><path d="M5 1 9.5 9h-9z"/></svg></button>
+  <button id="left" aria-label="Turn left"><svg viewBox="0 0 10 10"><path d="M5 1 9.5 9h-9z"/></svg></button>
+  <button id="right" aria-label="Turn right"><svg viewBox="0 0 10 10"><path d="M5 1 9.5 9h-9z"/></svg></button>
+  <button id="back" aria-label="Backward"><svg viewBox="0 0 10 10"><path d="M5 1 9.5 9h-9z"/></svg></button>
+</div>
+<button id="stop">STOP</button>
+
+<script>
+"use strict";
+const DRIVE = 100, TURN = 50;     // percent. Both together make a curve
+const REPEAT_MS = 100, IDLE_MS = 1000;
+const LOST_MS = 1500;             // without an answer for this long, connect again
+const WAITING = 3;                // answers. With more missing, nothing is sent, so that no old commands pile up
+
+const $ = (id) => document.getElementById(id);
+const TEXTS = {
+  "ok": "Hold a button to drive. Let go to stop.",
+  "busy": "Someone else is driving Rusty.",
+  "stopped": "Stopped. Let go of the buttons to drive again.",
+  "no esp32": "Rusty can't move: its ESP32 is not connected.",
+  "not ready": "Rusty's wheels are not ready yet.",
+  "not understood": "Rusty did not understand this page. Load it again.",
+  "wrong pin": "That PIN is wrong.",
+  "wait": "Too many wrong PINs. Wait a minute, then try again.",
+  "no pin": "No PIN is set on Rusty, so nobody can drive.",
+};
+const KEYS = { ArrowUp: "forward", ArrowDown: "back", ArrowLeft: "left", ArrowRight: "right" };
+
+const fingers = new Map();        // pointer or key: the button it holds
+let socket, admitted = false, moving = false, missing = 0, sentAt = 0, answeredAt = 0, askedPin = "";
+
+const held = (name) => [...fingers.values()].includes(name);
+
+function speeds() {
+  const drive = DRIVE * (held("forward") - held("back")), turn = TURN * (held("right") - held("left"));
+  const limit = (speed) => Math.max(-100, Math.min(100, speed));
+  // Backward, the curve goes to the side of the pressed button too
+  const side = drive < 0 ? -turn : turn;
+  return { left: limit(drive + side), right: limit(drive - side) };
+}
+
+function show(text) { if ($("state").textContent !== text) $("state").textContent = text; }
+
+function showKeys() {
+  for (const name of Object.values(KEYS)) $(name).classList.toggle("held", held(name));
+  $("eyes").style.setProperty("--x", held("right") - held("left"));
+  $("eyes").style.setProperty("--y", held("back") - held("forward"));
+}
+
+function send(message) {
+  if (socket?.readyState !== WebSocket.OPEN) return;
+  socket.send(JSON.stringify(message));
+  if (!missing) answeredAt = Date.now();
+  missing++;
+  sentAt = Date.now();
+}
+
+function changed() {
+  showKeys();
+  if (admitted) send(speeds());   // at once, not at the next repetition
+}
+
+function letGo() {
+  if (!fingers.size) return;
+  fingers.clear();
+  changed();
+}
+
+function askForPin(show) {
+  $("pin").hidden = !show;
+  $("keys").hidden = show;
+  if (show) letGo();
+}
+
+function answered({ state, wheels }) {
+  missing = Math.max(0, missing - 1);
+  answeredAt = Date.now();
+  if (!admitted) {
+    if (state === "ok") {
+      admitted = true;
+      localStorage.setItem("pin", askedPin);
+      askForPin(false);
+      send({ left: 0, right: 0 });
+      return;
+    }
+    if (state === "wrong pin") localStorage.removeItem("pin");
+    askForPin(state !== "no pin");
+    show(TEXTS[state] ?? state);
+    return;
+  }
+  moving = Boolean(wheels && (wheels.left || wheels.right));
+  document.body.classList.toggle("moving", moving);
+  $("keys").classList.toggle("off", !["ok", "stopped"].includes(state));
+  show(moving && state === "ok" ? "Rusty is moving." : TEXTS[state] ?? state);
+}
+
+function connect() {
+  const mine = socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/drive/control`);
+  admitted = false;
+  missing = 0;
+  answeredAt = Date.now();
+  mine.onopen = () => {
+    askedPin = localStorage.getItem("pin") ?? "";
+    if (askedPin) return send({ pin: askedPin });
+    askForPin(true);
+    show("Rusty is here. Enter the PIN to drive.");
+  };
+  mine.onmessage = (event) => { if (mine === socket) answered(JSON.parse(event.data)); };
+  mine.onclose = () => { if (mine === socket) lost(); };
+}
+
+function lost() {
+  const old = socket;
+  socket = null;
+  old?.close();
+  admitted = moving = false;
+  letGo();
+  document.body.classList.remove("moving");
+  $("keys").classList.add("off");
+  show("No connection to Rusty. Trying again…");
+  setTimeout(connect, 1000);
+}
+
+setInterval(() => {
+  if (!socket) return;
+  if ((missing || socket.readyState !== WebSocket.OPEN) && Date.now() - answeredAt > LOST_MS) return lost();
+  if (!admitted || missing >= WAITING) return;
+  if (fingers.size || moving || Date.now() - sentAt >= IDLE_MS) send(speeds());
+}, REPEAT_MS);
+
+// Fingers and the mouse. A finger that slides off its button lets go
+$("keys").addEventListener("pointerdown", (event) => {
+  const button = event.target.closest("button");
+  if (!button || event.button) return;
+  event.preventDefault();
+  if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
+  fingers.set(event.pointerId, button.id);
+  changed();
+});
+addEventListener("pointermove", (event) => {
+  const name = fingers.get(event.pointerId);
+  if (name && document.elementFromPoint(event.clientX, event.clientY)?.closest("button")?.id !== name) release(event);
+});
+function release(event) { if (fingers.delete(event.pointerId)) changed(); }
+addEventListener("pointerup", release);
+addEventListener("pointercancel", release);
+
+addEventListener("keydown", (event) => {
+  if (event.target.matches("input") || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === " " || event.key === "Escape") { event.preventDefault(); if (!event.repeat) stop(); return; }
+  const name = KEYS[event.key];
+  if (!name) return;
+  event.preventDefault();
+  if (event.repeat || !$("pin").hidden) return;
+  fingers.set(event.key, name);
+  changed();
+});
+addEventListener("keyup", (event) => { if (fingers.delete(event.key)) changed(); });
+
+// A call, another app or another window: nobody looks at Rusty any more
+addEventListener("blur", letGo);
+addEventListener("pagehide", letGo);
+document.addEventListener("visibilitychange", () => { if (document.hidden) letGo(); });
+addEventListener("contextmenu", (event) => event.preventDefault());
+
+function stop() {
+  letGo();
+  fetch("/drive/stop", { method: "POST", keepalive: true }).then(
+    (response) => { if (!response.ok) throw 0; }).catch(() => show("STOP did not reach Rusty! It stops when the connection is lost."));
+}
+$("stop").addEventListener("pointerdown", stop);
+$("stop").addEventListener("click", (event) => { if (!event.detail) stop(); });  // with the keyboard
+
+$("pin").addEventListener("submit", (event) => {
+  event.preventDefault();
+  askedPin = $("digits").value;
+  $("digits").value = "";
+  $("digits").blur();
+  send({ pin: askedPin });
+});
+
+connect();
+</script>
+</body>
+</html>

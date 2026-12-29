@@ -3,7 +3,7 @@ import time
 import pytest
 
 from app import events as events_module
-from app.events import SENTENCES, Events
+from app.events import FRESH_S, Events, Latest
 from app.sensors import Reading
 from app.store import Store
 
@@ -21,7 +21,8 @@ def world(tmp_path, monkeypatch):
             self.said = []
             self.store = Store(tmp_path / "x.db")
             self.store.write()
-            self.events = Events(self.store, self.said.append)
+            self.felt = []
+            self.events = Events(self.store, self.said.append, self.felt.append)
 
         def tilt(self, *values, step=1):
             for value in values:
@@ -45,7 +46,7 @@ def world(tmp_path, monkeypatch):
 
 def test_picked_up(world):
     world.tilt(1, 1, 0)
-    assert len(world.said) == 1 and world.said[0] in SENTENCES["picked up"]
+    assert world.said == ["picked up"]
 
 
 def test_not_picked_up(world):
@@ -63,7 +64,7 @@ def test_one_sentence_in_ten_minutes_across_events(world):
     world.half_an_hour_ago(22)
     world.tilt(1, 0, 1, 0, 1, 0)
     world.temperature(18, 18, 18)
-    assert len(world.said) == 1
+    assert len(world.said) == 1 and world.felt == ["picked up"] * 3 + ["temperature drop"]
     world.clock += 600
     world.tilt(1, 0)
     assert len(world.said) == 2
@@ -72,7 +73,7 @@ def test_one_sentence_in_ten_minutes_across_events(world):
 def test_temperature_drop_is_said_once(world):
     world.half_an_hour_ago(22)
     world.temperature(*[19] * 10)
-    assert len(world.said) == 1 and world.said[0] in SENTENCES["temperature drop"]
+    assert world.said == ["temperature drop"]
 
 
 @pytest.mark.parametrize("values", [
@@ -103,3 +104,13 @@ def test_failed_readings_and_database_do_not_matter(tmp_path):
     events.add(Reading("tilt", None, "bool", "broken", NOW))
     for _ in range(5):
         events.add(Reading("temperature", 20, "C", None, NOW))
+
+
+def test_an_event_is_given_once_and_only_while_fresh(world):
+    latest = Latest()
+    assert latest.take() is None
+    latest.put("picked up")
+    assert latest.take() == "picked up" and latest.take() is None
+    latest.put("picked up")
+    world.clock += FRESH_S
+    assert latest.take() is None

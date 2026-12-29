@@ -18,10 +18,11 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Store the readings in SQLite | Done |
 | Serve the stored readings | Done: `GET /readings` |
 | Sum up the surroundings for the chat agent | Done: `GET /surroundings` |
-| Notice being picked up, and a fast temperature drop | Done. The sentence goes to the log until there is a speaker |
+| Notice being picked up, and a fast temperature drop | Done: `GET /event`. The voice program says a sentence about it |
 | Voice conversation | In the [voice program](../voice/README.md), a container of its own. Being moved to the Pi |
-| Show Rusty's eyes, and whether it is awake | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
-| Control page for driving, with a PIN | Planned |
+| Show Rusty's eyes, with an expression for what happens | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
+| Decide who drives, with a PIN, and stop without a fresh command | Done: [Driving](#driving) |
+| Control page for driving | Done: `/drive`, for the phone and the Mac |
 | Profiles, with conversations logged per profile | Planned |
 
 **Voice requirement:** a conversation must start with a voice activation command. Otherwise Rusty burns through tokens by listening to ambient sound.
@@ -36,7 +37,9 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 
 `version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `display` is one of the first three. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
 
-`PUT /talking` with `{"awake": true}` turns the background of the display green, and `false` turns it dark blue. With `"thinking": true` as well, the eyes look around. The voice program repeats it every 3 seconds, because it is forgotten after 10.
+`PUT /talking` with `{"awake": true, "face": "thinking"}` tells what Rusty does in a conversation, and the eyes show it. The voice program repeats it every 3 seconds, because it is forgotten after 10. `{"awake": false}` ends it.
+
+`GET /event` returns `{"event": "picked up"}` or `{"event": "temperature drop"}` as soon as it happens, and `{"event": null}` after 30 seconds without one. The voice program asks again and again. Each event is given once, within 10 seconds, and at most one every 10 minutes. While the eyes are closed, a temperature drop is not told, so that Rusty wakes nobody.
 
 `GET /surroundings` returns the summary that the chat agent will get with every message:
 
@@ -63,6 +66,47 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 - A failed reading has `null` as its value, and an `error`.
 - The newest readings can be missing for up to a minute, because they are written once a minute.
 - A wrong question gets a 422 error that says what is wrong.
+
+## Driving
+
+Open `/drive` in a browser, such as `http://rusty:8000/drive`. Hold a button or an arrow key to drive, and let go to stop. Two buttons together make a curve. The stop button, the space bar and Escape always stop. The page also stops when it is hidden or another window is in front.
+
+The page, `app/drive.html`, connects to the WebSocket `/drive/control`. All messages are JSON, and each gets an answer with a `state`.
+
+1. It sends `{"pin": "..."}` until the state is `ok`. The others are `wrong pin`, `wait` (after 5 wrong ones, for a minute), and `no pin` (Rusty has none, so nobody can drive).
+2. It sends the speeds of the wheels in percent, such as `{"left": 50, "right": -50}`: 10 times a second while a button is held, and zeros once a second otherwise. The answer also has `wheels`, which is what the ESP32 says that it does.
+
+| `state` | Meaning |
+| --- | --- |
+| `ok` | Rusty follows |
+| `busy` | Someone else drives, or did in the last 3 seconds |
+| `stopped` | Someone pressed stop, or the page has just opened. Send zeros first, so let go of the buttons |
+| `no esp32`, `not ready` | The ESP32 is not connected, or has not said yet that it can drive. That takes up to 10 seconds, and never happens with firmware before 0.4.0 |
+| `not understood` | A broken message. Rusty stops |
+
+**By voice:** `POST /drive/move` with `{"name": "turn_left", "pin": "..."}` makes one short movement that ends by itself. The others are `turn_right`, `move_forward` and `move_back`. The answer has a `state` as above, and `seconds`, which is how long it takes. How far they go is in `MOVES` in `app/drive.py`: about 20 cm or a quarter turn, calculated and not yet measured.
+
+`POST /drive/stop` stops Rusty at once, for everyone and without the PIN. Rusty also stops 300 ms after the last command of a page, and when the page is closed. If this program fails, the [ESP32](../esp32/README.md#driving) stops the wheels itself.
+
+The PIN keeps others on the same network from driving by accident or for fun. It travels unencrypted, so don't use one that protects something else.
+
+## The eyes
+
+| Expression | When |
+| --- | --- |
+| `idle`, `glance` | Rusty waits for "Hey Rusty". It blinks, and looks around now and then |
+| `listening`, **green** | A conversation is on, so what Rusty hears goes to Groq |
+| `thinking`, `talking`, `interrupted`, **green** | In a conversation |
+| `in-love`, `dazzled` | Rusty answers someone who thanks or praises it. The words are in `mood` in the voice program |
+| `happy`, `sad` | Goodbye, and an error such as no internet |
+| `flying` | Picked up, every time, for 5 seconds |
+| `cold` | The temperature dropped fast, for 8 seconds |
+| `sleeping` | Dark, and nothing has moved for 5 minutes |
+| Screen off | The eyes have been closed for 20 minutes. It comes back as soon as they would open |
+
+**Only expressions of a conversation are green**, so that everyone can see when sound leaves Rusty. The others that occur in a conversation are shown only while Rusty speaks, and it sends nothing then.
+
+To change them, edit `eyes/draw.py` and run `.venv/bin/python eyes/build.py`. The Pi only shows the pictures, 15 a second at most, because sending one to the display takes 80 ms.
 
 ## Run it
 
@@ -97,9 +141,11 @@ Environment variables:
 | `ESP32_PORT` | The ESP32's serial port, or a pattern such as `/dev/ttyUSB*`. Without it, there are no readings. `compose.yaml` sets it to the USB ports of the Pi |
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
 | `DISPLAY_DEVICE` | The display, or a pattern such as `/dev/fb*`. Without it, nothing is drawn. Monitors are never used |
+| `DISPLAY_LIGHT` | The pins of the Pi, `/dev/gpiochip0`. Without it, or without the [wire](../../../design/wiring/display.md), the screen turns black but keeps glowing |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
-| `DARK_ABOVE` | The light value above which it is `dark`. 2500 until it is [calibrated](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
+| `DARK_ABOVE` | The light value above which it is `dark`. 2500 by default. `compose.yaml` sets 3250, which was [measured](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
 | `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
+| `DRIVE_PIN` | The PIN for driving, 6 digits or more. Without it, nobody can drive. On Rusty, [set-drive-pin.sh](../../deploy/deploy.md#the-pin-for-driving) sets it |
 | `TZ` | The time zone of `time` in `/surroundings`. `compose.yaml` sets America/Toronto |
 | `LOG_LEVEL` | `INFO` logs only what is new, to spare the SD card. `DEBUG` logs every reading |
 
@@ -107,10 +153,13 @@ Environment variables:
 
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
+- `app/drive.py`: decides whether the wheels turn, and who may turn them
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
-- `app/face.py`: what the eyes do, and the picture. The background shows whether Rusty is awake
-- `app/display.py`: finds the display and shows the picture
-- `app/events.py`: notices events, and chooses a sentence. At most one every 10 minutes
+- `app/face.py`: which picture of the eyes comes next, and when they blink
+- `app/light.py`: switches the light of the display, with GPIO 18
+- `app/display.py`: decides what the eyes should show, finds the display and shows the pictures
+- `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 2 MB, which git does not keep. The deploy script runs it when a drawing has changed
+- `app/events.py`: notices events, and keeps the last one for the voice program. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32
 - `tests`, `requirements-dev.txt`: the automatic tests, and what they need

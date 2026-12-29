@@ -8,7 +8,7 @@ from rusty_voice import talk
 from rusty_voice.groq import GroqError
 from rusty_voice.speech import Speaker
 from rusty_voice.fixed import BYE
-from rusty_voice.talk import Conversation, is_goodbye, without_wake_word
+from rusty_voice.talk import mood, Conversation, is_goodbye, without_wake_word
 from rusty_voice.wake import WakeWord
 
 
@@ -47,16 +47,26 @@ def run():
     return run
 
 
-def test_thinks_from_the_question_until_it_speaks():
-    did, sentences = [], iter([np.zeros(9), None])
+def test_the_eyes_follow_the_conversation():
+    did, sentences = [], iter([np.zeros(9), np.zeros(9), np.zeros(9)])
+    said = iter(["how are you?", "I love you, Rusty!", "goodbye"])
 
-    def listen():
-        did.append("listen")
-        return next(sentences)
+    def face(name, then=None):
+        did.append(f"{name}, then {then}" if then else name)
 
-    Conversation(listen, lambda _: "hi", FakeBrain(), lambda text: did.append("say"),
-                 think=did.append).hold()
-    assert did == [False, "listen", True, "say", False, "listen"]
+    Conversation(lambda: next(sentences), lambda _: next(said), FakeBrain(), lambda text: did.append("says"), face=face).hold()
+    assert did == ["listening", "thinking", "thinking, then talking", "says",
+                   "listening", "thinking", "thinking, then in-love", "says",
+                   "listening", "thinking", "happy", "says"]
+
+
+@pytest.mark.parametrize("text, face", [
+    ("Thank you so much.", "in-love"), ("You\u2019re so cute!", "in-love"), ("Do you love me?", "talking"),
+    ("No thanks.", "talking"), ("I don't love you.", "talking"), ("Good job, Rusty!", "dazzled"), ("That was amazing.", "dazzled"),
+    ("You're really smart.", "dazzled"), ("That's not amazing.", "talking"), ("What is love?", "talking"), ("Is it dark?", "talking"),
+])
+def test_moods(text, face):
+    assert mood(text) == face
 
 
 def test_several_turns_until_silence(run):
@@ -140,3 +150,37 @@ def test_interruption(monkeypatch, scores, sentences):
     silent.clear()
     speaker.say("d")
     assert started[-1] == "d"  # it can speak again
+
+
+def interrupted_while_moving(monkeypatch, scores, moves_s):
+    """Returns how often the wheels were stopped, and how long it took. The text itself takes no time."""
+    monkeypatch.setattr(talk, "chime", lambda **k: None)
+    monkeypatch.setattr(talk, "ECHO_S", 0)
+    stops, speaker = [], Speaker(lambda text: [(text, 1)], lambda *_: None, lambda: None, lambda: None)
+    started = time.monotonic()
+    talk.say_unless_interrupted("a", speaker, FakeMicrophone(scores), WakeWord(lambda score: score),
+                                stop=lambda: stops.append(1), moves=lambda: moves_s)
+    return len(stops), time.monotonic() - started
+
+
+def test_the_word_stops_a_movement_after_the_sentence(monkeypatch):
+    stops, took = interrupted_while_moving(monkeypatch, [0.1] * 20 + [0.9] * 5, 5)
+    assert stops == 1 and took < 2
+
+
+def test_listens_until_the_movement_is_over(monkeypatch):
+    stops, took = interrupted_while_moving(monkeypatch, [0.1] * 5, 0.3)
+    assert stops == 0 and took >= 0.3
+
+
+def test_the_word_stops_the_wheels_while_rusty_listens():
+    stops = []
+    assert list(talk.watch(iter([0.1, 0.9, 0.2]), WakeWord(lambda score: score), lambda: stops.append(1))) == [0.1, 0.9, 0.2]
+    assert stops == [1]
+
+
+def test_every_word_is_noted():
+    said, noted = iter(["hi", "", "fail"]), []
+    Conversation(lambda: np.zeros(9), lambda _: next(said), FakeBrain(), lambda text: None,
+                 note=lambda who, text: noted.append((who, text))).hold()
+    assert noted == [("person", "hi"), ("rusty", "re hi"), ("person", "fail"), ("rusty", "I have no internet.")]

@@ -107,6 +107,7 @@ The two ESP32 kits turned out to hold only the boards. We own three breadboards,
 ### Phase 6: Remember people
 [Design](../design/phase-6-remember-people.md)
 - Recognize people and start conversations, with a profile and conversation log for each person.
+- Link every [conversation session](../design/phase-6-remember-people.md#sessions) to the person who spoke, new or already met.
 - Detect live animals (optional). The SR501 motion sensor works only while Rusty stands still.
 
 Before storing faces or conversations, decide who has to agree to it, where the data is kept and how to delete it.
@@ -137,8 +138,8 @@ Before storing faces or conversations, decide who has to agree to it, where the 
 - 2026-12-27: Rusty's voice is "autumn" from Groq. Piper on the Pi needed 3.6 s for a short sentence. Without internet, Rusty can only say sentences that are stored on it.
 - 2026-12-26: the charging cable stays when the station comes. Rusty can charge both ways.
 - 2026-12-26: the charging station uses metal contacts, not wireless coils. [The design](../design/phase-7-charge-itself.md#options) says why contacts suit Rusty better.
+- 2026-12-28: print the body at home, on a Bambu Lab P1S. It replaces the printing service.
 
 **Open, for the user**
-1. **3D printer:** do you have one? The chassis now fits a common 22 cm bed in one piece.
-2. **Door thresholds:** how high is the highest one? Above 5 mm, Rusty needs four driven wheels or small ramps.
-3. **Faces and conversations:** the rules proposed for phase 6, before anything is stored.
+1. **Door thresholds:** how high is the highest one? Above 5 mm, Rusty needs four driven wheels or small ramps.
+2. **Faces and conversations:** the rules proposed for phase 6, before anything is stored.
