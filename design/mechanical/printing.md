@@ -13,7 +13,8 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] Battery module: hole spacing and height
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height
-- [ ] Display: board size and where the picture sits
+- [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
+- [ ] Display: where the picture sits. By the drawing and our photos, its middle is about 5.6 mm from the middle of the board, away from the row of pins. The face frame still has it in the middle. A photo of the lit screen settles it
 - [ ] M3 inserts: diameter
 - [ ] Fan: screw holes
 - [ ] The Pi's heat sink: height above the board
