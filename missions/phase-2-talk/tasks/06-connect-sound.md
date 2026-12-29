@@ -30,3 +30,10 @@ Both plug into the Pi's USB ports.
 - Open: the echo seemed to come before the sound, which can't be. The clock of the microphone is now followed for every frame. Check it with a real loudspeaker, since headphones give hardly any echo.
 - In the evening the user replaced the fifine with wired Apple EarPods (USB-C, with an adapter). Rusty chose them by itself for hearing and speaking. Their volume control has another name, `Headset`, so Rusty left it at 61 %. Fixed, but not installed: each installation is a risk on the Amazon supply.
 - The voltage also dropped twice while Rusty was idle with the fifine, at 15:11 and 16:45.
+
+**2026-12-29**
+- The ordered microphone and speaker are connected, on the PiShop supply. Rusty found both by itself. The Pi calls them `Device` and `UACDemoV10`.
+- First conversation with them: "Hey Rusty" heard once with a score of 0.90, two turns, first sound 1.4 and 2.1 seconds after the end of speaking. It did not wake or interrupt itself. Power flags `0x0`, at most 57 °C.
+- The microphone gave 3 USB transfer errors in its first 2 minutes, like the EarPods did. No effect noticed so far.
+- The user chose 75 % for the speaker, after trying 65 %. It is in the code, but not installed yet. Until then the volume goes back to 40 % when the voice restarts.
+- Still to do: a conversation of three turns, and a few steps away from the microphone.
