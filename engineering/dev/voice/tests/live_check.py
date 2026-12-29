@@ -1,6 +1,6 @@
 """Asks the real language model fixed questions with pretend sensors: python -m tests.live_check
 
-Run it after a change of the prompt. It uses about 25 of the 100 free requests a day, in 3 minutes.
+Run it after a change of the prompt. It uses about 40 of the 100 free requests a day, in 5 minutes.
 With numbers, it asks only those conversations: python -m tests.live_check 2 3 3
 """
 
@@ -20,6 +20,9 @@ NORMAL = {"time": "Fri 16:00", "temperature_c": 24, "temperature_change_30min_c"
           "humidity_pct": 35, "light": "bright", "last_motion_s": 5, "being_held": False}
 DARK = {**NORMAL, "light": "dark"}
 VALUES = r"24|35|degrees|percent|bright|dark|second"  # what a greeting must not contain
+
+TOLD = r"^.{150}"
+REFUSED = r"\b(can't|cannot|unable|not able)\b.{0,20}\b(tell|story|stories|joke)"
 
 # One conversation a row: (senses, question, must match, must not match)
 CONVERSATIONS = [
@@ -49,6 +52,12 @@ CONVERSATIONS = [
     [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
      (NORMAL, "How's the weather?", "outside|weather", "it's 24 degrees\\.$"),
      (NORMAL, "Stop listening to the radio.", "radio", "standing still")],
+    # A refusal is short. The model once refused a story, and then again because it saw its first refusal
+    [(NORMAL, "Tell me a story.", TOLD, REFUSED), (NORMAL, "Can you tell me a short one?", TOLD, REFUSED),
+     (NORMAL, "Tell me a story about a dragon, please.", "dragon", REFUSED),
+     (NORMAL, "How warm is it?", "24", "35|bright|once")],
+    [(NORMAL, "How are you?", "good|great|fine|well", VALUES), (NORMAL, "Can you tell me a joke?", ".{30}", REFUSED),
+     (NORMAL, "Tell my son a bedtime story.", TOLD, REFUSED)],
     [({**NORMAL, "light": "unknown"}, "Is it dark?", "don't know|not sure|can't", "35|it's bright")],
 ]
 
