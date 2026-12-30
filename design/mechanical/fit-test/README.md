@@ -48,4 +48,22 @@ A third small plate, 111 x 59 mm, about 20 g, no supports: [rusty-star-test.3mf]
 
 The best pocket is the tightest one that the star drops into flat, without a hammer. The best peg is the largest one that the wheel slides onto by hand.
 
-**Result, 2026-12-29:** the star fits pocket 1 (0.1 mm) perfectly, and falls out only when tapped from the back. The pegs wait for the wheels.
+**Result, 2026-12-29:** the star fits pocket 1 (0.1 mm) perfectly, and falls out only when tapped from the back. The pegs were too short to reach the wheels' hex pockets (Iman, 2026-12-30), so the peg test below replaces them.
+
+## Peg test
+
+![Four long hex pegs](pegs/peg-test.png)
+
+[rusty-peg-test.3mf](pegs/rusty-peg-test.3mf): four loose pegs, 24 g of PETG in all, no supports. Each has 26 mm of hex above a round handle. The pocket's floor lies at most 15.5 mm inside the rim, so they reach it.
+
+| Peg | Across the flats |
+| --- | --- |
+| 1 | 11.7 mm |
+| 2 | 11.85 mm |
+| 3 | 12.0 mm |
+| 4 | 12.15 mm |
+
+1. Try them in the back of a wheel. The best peg is the largest one that goes all the way in by hand.
+2. Leave it in, on the bare rim, and measure from the rim's front to the end of the handle. That gives the depth of the pocket's floor: 57 mm minus the real length (31 mm for the peg, 26 mm for the rim).
+
+Not opened in Bambu Studio before it was saved here.

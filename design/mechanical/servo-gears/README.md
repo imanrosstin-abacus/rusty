@@ -42,6 +42,7 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 - **Axle:** an M4 screw through wheel, hex, gear and two ball bearings, with a lock nut. The bearings sit in a block that is part of the deck, and carry the weight. The servo no longer does.
 - The servos sit about 30 mm behind the wheel axle, with their bodies pointing backwards. The big gear reaches 12 mm above the floor.
 - Play between the teeth is a guess until the test print.
+- **With the real wheels, measured 2026-12-30:** the hex pocket lies deep inside the rim, and the gears must stay behind the wheel. So the hex between wheel and gear gets longer, about 12 to 15 mm instead of the 6 mm in the picture. The rest of the plan stays. The screw adds up to about 58 mm: 15.5 in the wheel, 2 of air, 8 for the gear, 9 of spacer, 17 for the bearing block, about 7 for nut and washers. So 60 mm still fits, with little to spare. Buy it after the [peg test](../fit-test/README.md#peg-test) and once the block is drawn.
 - Still missing: a cover that keeps hair and rug threads out of the gears, a strength check, and the screw's length, which depends on the real wheel.
 
 ## Test print
