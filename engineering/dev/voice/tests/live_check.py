@@ -1,6 +1,6 @@
 """Asks the real language model fixed questions with pretend sensors: python -m tests.live_check
 
-Run it after a change of the prompt. It uses about 40 of the 100 free requests a day, in 5 minutes.
+Run it after a change of the prompt. It sends about 50 requests, for about 2 cents.
 With numbers, it asks only those conversations: python -m tests.live_check 2 3 3
 """
 
@@ -15,7 +15,7 @@ from rusty_voice.fixed import EMPTY, STANDING
 from rusty_voice.groq import Groq, GroqError, read_key
 from rusty_voice.usage import Usage
 
-PAUSE_S = 7  # the free plan allows 10 requests a minute
+PAUSE_S = 1  # the free plan allows 10 requests a minute, so it needs 7
 NORMAL = {"time": "Fri 16:00", "temperature_c": 24, "temperature_change_30min_c": "unknown",
           "humidity_pct": 35, "light": "bright", "last_motion_s": 5, "being_held": False}
 DARK = {**NORMAL, "light": "dark"}

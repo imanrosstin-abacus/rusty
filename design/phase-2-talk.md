@@ -30,7 +30,7 @@ The Mac: 16 questions on 2026-12-25. The Pi: the steps are from 3 questions with
 
 | Option | For | Against |
 | --- | --- | --- |
-| Groq's voices (chosen) | No new hardware; $22 per 1 million characters, about $0.003 an answer | Another voice than the chosen one; the free plan allows 100 requests and 3,600 tokens a day |
+| Groq's voices (chosen) | No new hardware; $22 per 1 million characters, about $0.003 an answer | Another voice than the chosen one; the free plan was too small, so we pay since 2026-12-29 |
 | The Mac runs Piper | The chosen voice, free, under 0.2 s | Only while the Mac is awake |
 | Raspberry Pi 5 | Everything stays inside Rusty; more power for the camera | CA$156.85 for 4 GB; a stronger power supply and a new battery plan; its speed is not measured by us |
 
@@ -45,7 +45,7 @@ The Mac: 16 questions on 2026-12-25. The Pi: the steps are from 3 questions with
 | 10-turn conversation, Claude Sonnet 5.6 | about 0.05 |
 | No wake word, 16 hours of room sound to speech to text | **7.39 a day** |
 
-The measured cost is counted by our program. It is not compared with Groq's usage page yet. On the free plan it costs nothing, but 100 requests a day for each model allow only about 100 questions a day.
+The measured cost is counted by our program. It is not compared with Groq's usage page yet. Until 2026-12-29 we used the free plan. Its 100 requests a day for each model, and above all its 3,600 tokens of speech, ran out in one evening with stories.
 
 This confirms the rule in the [rusty-pi README](../engineering/dev/rusti-pi/README.md): the wake word must run on the Pi. The model figures leave out thinking tokens, so keep the effort setting low.
 
@@ -93,7 +93,7 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 | Speech to text | **Groq Whisper large v3 turbo (chosen)** | Fast, US$0.04 an hour | Needs internet; streaming not confirmed |
 | | Whisper on the Pi 3B | Private | Far too slow for conversation |
 | Speech | Piper on the Pi | Free, no internet | Too slow on the Pi 3B, so only the backup |
-| | **Groq, voice "autumn" (chosen)** | First sound after 0.7 to 1.0 s, no work for the Pi | About $0.003 an answer; the free plan is small |
+| | **Groq, voice "autumn" (chosen)** | First sound after 0.7 to 1.0 s, no work for the Pi | About $0.003 an answer, about $0.01 a long story |
 | Language model | **Groq, GPT-OSS 20B (chosen to start)** | One provider for both steps; can pick commands from a list | A small model, so weaker conversation |
 | | Claude Haiku 5.5 | Also low cost; an alternative if conversations are too weak | A second provider and key |
 
@@ -101,7 +101,7 @@ Talking now comes before driving, so Rusty stands still and the servos are silen
 
 - Idle → wake word → listening → thinking → speaking → listening again. Back to idle after 8 seconds of silence.
 - **While Rusty speaks, it listens only for "Hey Rusty" and "wait wait wait".** It removes its own voice from the microphone. This works on the Mac, and in time on the Pi, because Groq makes the voice.
-- Limits: 20 turns or 5 minutes a conversation, 80 tokens an answer, US$1 a day. Then Rusty says it is tired.
+- Limits: 20 turns or 5 minutes a conversation, US$10 a day (chosen by the user on 2026-12-29), and US$5 a month at Groq. Then Rusty says so.
 - "Rusty, stop" is a second wake word that works without internet. **While driving, the servo noise may drown it out**, so the stop button on the control page and the servo switch remain the reliable ways to stop.
 - **The Groq key** lives in a file on the Pi that only its owner can read, never in the image, the project folder or git. [One command](../engineering/deploy/deploy.md#the-groq-key) puts it there or replaces it.
 - **Rusty keeps the words of every conversation**, as text with times, never the sound. Asked for by the user on 2026-12-28. Only someone who can log in to Rusty can read them, see [how](../engineering/deploy/deploy.md#the-conversations). A log for each person comes with phase 6, because Rusty can't tell people apart yet.
