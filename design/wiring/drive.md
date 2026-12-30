@@ -18,7 +18,7 @@ How the battery feeds the Pi and the two servos in Rusty itself. For one servo o
 | Part | For |
 | --- | --- |
 | Battery cable with an XH2.54 plug at both ends, about 15 cm. [Comes with the module](https://www.waveshare.com/ups-module-3s.htm?sku=23884) | Cut it in half. One half is the start of wires 1 and 4 |
-| Lever connectors for 24 to 12 AWG, such as [WAGO 221](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273): 4 with two holes, 2 with five holes | They join thick and thin wires without solder. The leads of our fuse holder are 12 AWG, much thicker than the others |
+| Lever connectors, or [solder](#soldering-instead-of-lever-connectors) and heat-shrink tubing. For 24 to 12 AWG, such as [WAGO 221](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273): 4 with two holes, 2 with five holes | They join thick and thin wires without solder. The leads of our fuse holder are 12 AWG, much thicker than the others |
 | Stranded wire, 22 AWG or thicker, red and black | Wires 2, 3, 9 and 10, and any that is too short |
 | 4 wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black | Wires 11 and 12. Ordinary jumper wires are too thin |
 | 4 jumper wires with a pin and a socket | Wires 7 and 8, and pin 23 |
@@ -48,6 +48,20 @@ Trust the labels, not the colours, on the module and the regulator.
 | 12 | Module, ground, two wires | Pi pins 6 and 9 | Black, 22 AWG |
 | 13 | Module, `SDA` | Pi pin 3 | Jumper wire. For the [battery level](../phase-3-drive.md#battery-modes) |
 | 14 | Module, `SCL` | Pi pin 5 | Jumper wire |
+
+### Soldering instead of lever connectors
+
+Works for all six joints, and saves buying the connectors. **Only with the cells out of the module and nothing plugged in.**
+
+1. **Four joints of two wires:** module plus to fuse holder, fuse holder to wire 2, wire 3 to regulator input plus, module minus to regulator input minus.
+2. **Measure before the other two.** Do step 3 of [the check](#check-then-power-on) with the regulator alone. Then take the cells out again.
+3. **Two joints of four wires:** the 5 V joint and the ground joint.
+
+- Slide the heat-shrink tubing on **first**, far from the joint. Twist the bare ends together over about 1 cm, heat the wire, and let it draw in the solder. Pull on it when it is cold, then shrink the tubing over all bare metal.
+- The leads of the fuse holder are thick and need a hot iron with a wide tip, and more time. Shorten them first.
+- Never cover the fuse holder itself: the fuse must stay replaceable.
+- To take out a servo later, you have to cut its wires. Leave them a few centimetres longer.
+- **The fan's** red wire can be soldered to one red wire of 11 in the same way.
 
 - **The regulator's input wires are the shorter, thicker ones**, says its [shop page](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/). The output wires are longer and thinner. If ours are labelled, go by the labels.
 - **The fuse sits as close to the module as it can.** It protects everything behind it.

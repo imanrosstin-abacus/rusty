@@ -31,7 +31,6 @@ The wheels are [on their way](./ordered.md).
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | Hook-up wire, 5 ft, red and black, stranded, 22 AWG or thicker | 2 | $1.60 | Local maker store, in person |
-| Lever connectors, [WAGO 221 kit](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273). We need 4 with two holes and 2 with five. For the [servo power](../design/wiring/drive.md) | 1 | Not checked | Home Depot, in person |
 | Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
 | M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
 | M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
@@ -99,6 +98,7 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 
 | Item | Price | Buy when |
 | --- | --- | --- |
+| Lever connectors WAGO 221: four with two holes (221-412), two with five (221-415). A box of 28 is $31.80 on Amazon.ca (2026-12-30) | From $31.80 a box | You don't want to [solder the servo power](../design/wiring/drive.md#soldering-instead-of-lever-connectors) |
 | 2x [EF90D 360° micro servo with wheel](https://www.pishop.ca/product/elecfreaks-360-digital-servo-with-wheel-and-tire-ef90d/), local pickup | $17.90 | You want to start at once. Plastic gears, and no published speed |
 | 2x [70 mm servo wheel](https://www.canadarobotix.com/products/2523) | $5.98 | You don't want to print wheel adapters. It is made for 25-tooth servos of MG995 size |
 | [Raspberry Pi 5, 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/), and check the battery module can supply it | $156.85 | The [vision test](../design/phase-5-be-aware.md#what-the-vision-test-decides) or the map is too much for the Pi 3B, and the development machine is not an option |
