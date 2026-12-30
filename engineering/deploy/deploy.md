@@ -169,6 +169,7 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 - `set-drive-pin.sh`: sets the PIN for driving
 - `groq-budget.sh`: shows what Groq costs each day, and sets the limit
 - `volume.sh`: sets how loud Rusty is
+- `display-again.sh`: brings the eyes back when the display lost its picture
 - `conversations.sh`: shows or deletes the conversations that Rusty keeps
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.
 
