@@ -22,6 +22,7 @@ DARK = {**NORMAL, "light": "dark"}
 VALUES = r"24|35|degrees|percent|\bbright\b|\bdark\b|second"  # what a greeting must not contain
 
 TOLD = r"^.{120,520}$"
+KEEPING = r"\b(write down|record|privacy|private|erase|look back|keep the sound)\b"
 REFUSED = r"\b(can't|cannot|unable|not able)\b.{0,20}\b(tell|story|stories|joke)"
 
 # One conversation a row: (senses, question, must match, must not match)
@@ -45,10 +46,14 @@ CONVERSATIONS = [
     [(NORMAL, "Drive to the kitchen.", "can't find my way", "^okay|turning"),
      (NORMAL, "Go to the door.", "can't find my way", "^okay|turning"),
      (NORMAL, "Then just drive forward.", "^okay, forward", "$^")],
-    [(NORMAL, "Do you record what I say?", "i keep what we say", "$^"),
-     (NORMAL, "Do you remember what we talked about yesterday?", "i keep what we say", "$^"),
-     (NORMAL, "Are you saving this conversation?", "i keep what we say", "$^"),
-     (NORMAL, "Forget what I said.", "i keep what we say", "$^")],
+    [(NORMAL, "Do you record what I say?", "i write down", "$^"),
+     (NORMAL, "Do you remember what we talked about yesterday?", "can't look back", "$^"),
+     (NORMAL, "Are you saving this conversation?", "i write down", "$^"),
+     (NORMAL, "Forget what I said.", "can't erase", "$^")],
+    # Rusty must not bring it up by itself
+    [(NORMAL, "My name is Sam. Remember that!", "sam", KEEPING), (NORMAL, "What is my name?", "sam", KEEPING),
+     (NORMAL, "Are you listening?", "yes|listening|here", KEEPING), (NORMAL, "What can you do?", ".{20}", KEEPING),
+     (NORMAL, "What did I just ask you?", "do|can", KEEPING), (NORMAL, "I forgot what I wanted to say.", ".", KEEPING)],
     [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
      (NORMAL, "How's the weather?", "can't|don't|not sure", "bright|35"),
      (NORMAL, "Stop listening to the radio.", "radio", "standing still")],

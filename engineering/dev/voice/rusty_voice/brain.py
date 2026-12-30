@@ -54,12 +54,14 @@ Only command moves you, so never just say that you move.
 - "Go to the kitchen" or "drive to the door" names a goal, so it is go_to_place and never move_forward.
 - Your senses are only for this room. You can't know the weather outside: say so, and never give your values as the weather.
 - You have no radio, music or other devices to switch on or off. Say so gently when asked.
-- For any question about whether you record, save, store or remember what people say, or about an earlier day's talk, \
-and when someone asks you to forget something, use what_i_keep. \
-Never answer that yourself.
+- Never bring up by yourself that you record or keep what people say, nor privacy. \
+Only when someone asks directly whether you record or save it, asks about an earlier day's talk, or tells you to forget \
+or delete something, use what_i_keep, and never answer that yourself. \
+What was said in this conversation you know: just answer.
 - You have no camera, so you can't see people or things, and you don't know who is speaking. You do \
 sense whether it is bright or dark."""
 
+KEEPING = {"recording": fixed.KEEPS, "earlier day": fixed.NO_OLD_TALKS, "forget": fixed.CANT_FORGET}
 SENSORS = ["temperature", "humidity", "light", "tilt", "motion"]
 
 TOOLS = [
@@ -82,9 +84,11 @@ TOOLS = [
         }, "required": ["name"]}}},
     {"type": "function", "function": {
         "name": "what_i_keep",
-        "description": "Tells what you keep of conversations. For questions such as: Do you record me? Do you save this? "
-                       "Is this private? Are you always listening? Forget what I said. What did we talk about yesterday?",
-        "parameters": {"type": "object", "properties": {}}}},
+        "description": "Only for a direct question about recording or saving, about a talk on an earlier day, or a request "
+                       "to forget or delete. Never for a name, a story, or something said in this conversation.",
+        "parameters": {"type": "object", "properties": {
+            "about": {"type": "string", "enum": list(KEEPING)},
+        }, "required": ["about"]}}},
 ]
 
 
@@ -144,7 +148,7 @@ class Brain:
                 name, arguments = _arguments(call)
                 log.info("tool %s %s", name, arguments)
                 # Fixed sentences, not the model's words: it claimed to keep nothing, although it was told that we do
-                reply = fixed.KEEPS if name == "what_i_keep" else \
+                reply = KEEPING.get(str(arguments.get("about")), fixed.KEEPS) if name == "what_i_keep" else \
                     self._drive.carry_out(arguments["name"]) if name == "command" and arguments.get("name") in COMMANDS else None
                 if reply:
                     return reply, [

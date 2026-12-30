@@ -31,7 +31,10 @@ STANDING = "I'm standing still."
 CANT_DRIVE = "I can't drive yet, but I can't wait to try it!"
 CANT_COME = "I'd love to, but I can't see where you are. Will you come to me?"
 CANT_FIND = "I'd love to, but I can't find my way there yet. I'm still learning, one small step at a time."
-KEEPS = "Once you say Hey Rusty, I keep what we say as text, but never the sound. I can't look it up or delete it myself."
+# Only when someone asks. A sign tells people that Rusty records, so it never says so by itself
+KEEPS = "Yes, I write down what we say, but I don't keep the sound."
+NO_OLD_TALKS = "I can't look back at older talks yet. What shall we talk about now?"
+CANT_FORGET = "I can't erase anything myself, sorry!"
 NO_WHEELS = "My wheels don't answer."
 BUSY = "Someone else is driving me right now."
 LOW_BATTERY = "My battery is low, so I'm staying right here. Can you plug me in?"
@@ -44,7 +47,7 @@ EVENTS = {
 }
 
 ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_MONTH, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
-       FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, KEEPS, NO_WHEELS, BUSY, LOW_BATTERY, CHARGING,
+       FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, KEEPS, NO_OLD_TALKS, CANT_FORGET, NO_WHEELS, BUSY, LOW_BATTERY, CHARGING,
        *(text for texts in EVENTS.values() for text in texts))
 FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
 BETWEEN_S = 1  # between two requests. Groq's free plan would need 7

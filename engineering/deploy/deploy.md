@@ -124,7 +124,7 @@ Rusty keeps what people say to it and what it answers, as text with times. It ne
 - What Rusty says by itself, such as when it is picked up, belongs to no session. It goes only with its day.
 - A number is never used twice, so a missing one was deleted.
 - Rusty doesn't know who speaks, so it only says "Person". [Phase 6](../../design/phase-6-remember-people.md#sessions) links sessions to people. It also keeps words that weren't meant for it, when it wakes up by mistake.
-- Tell the people around Rusty that it keeps their words. When someone asks, Rusty says so.
+- **A sign tells people that Rusty records.** The user puts one up wherever Rusty runs (decided on 2026-12-30). So Rusty never brings it up by itself, and only gives a short, true answer when someone asks.
 
 ## When it fails
 

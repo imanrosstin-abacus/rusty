@@ -5,7 +5,7 @@ import pytest
 
 from rusty_voice.brain import MEMORY, MODEL, SECOND_MODEL, Brain, clean
 from rusty_voice.drive import COMMANDS
-from rusty_voice.fixed import EMPTY, KEEPS
+from rusty_voice.fixed import CANT_FORGET, EMPTY, KEEPS, NO_OLD_TALKS
 from rusty_voice.groq import Groq, GroqError
 
 
@@ -149,9 +149,12 @@ def test_clean():
     assert clean("It is dark. [light: dark]") == clean("It is dark. [light") == "It is dark."
 
 
-def test_says_what_it_keeps_in_our_own_words(make):
-    brain, requests, _ = make(tool("what_i_keep", "{}"))
-    assert brain.answer("Do you record me?") == KEEPS and len(requests) == 1 and brain._drive.done == []
+@pytest.mark.parametrize("arguments, reply", [
+    ('{"about": "recording"}', KEEPS), ('{"about": "earlier day"}', NO_OLD_TALKS), ('{"about": "forget"}', CANT_FORGET),
+    ("{}", KEEPS), ('{"about": ["x"]}', KEEPS)])
+def test_says_what_it_keeps_in_our_own_words(make, arguments, reply):
+    brain, requests, _ = make(tool("what_i_keep", arguments))
+    assert brain.answer("Do you record me?") == reply and len(requests) == 1 and brain._drive.done == []
 
 
 @pytest.mark.parametrize("question, tools", [
