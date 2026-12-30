@@ -135,7 +135,7 @@ class Brain:
                 calls = message.get("tool_calls") or []
             except (KeyError, IndexError, TypeError, AttributeError) as e:
                 raise GroqError(f"unexpected answer: {e!r}", fixed.BROKEN) from e
-            log.info("tokens: %s", (answer.get("usage") or {}).get("total_tokens"))
+            log.info("tokens: %s, %s", (answer.get("usage") or {}).get("total_tokens"), answer.get("model"))
             if not calls:
                 return message.get("content") or "", []
             messages.append({"role": "assistant", "content": message.get("content") or "",

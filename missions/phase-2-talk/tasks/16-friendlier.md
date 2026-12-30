@@ -33,3 +33,5 @@ The user, 2026-12-29: "It talks like it wants to pickup a fight with me", "The t
 - The volume went back to 40 % after such a fault. It is a setting now, `engineering/deploy/volume.sh`, and is applied at the start of each conversation.
 - The agent's live checks used about 80 of the 100 free requests of the day, so Rusty could hardly answer in the evening. Now a second model with its own limit takes over. The live check must stay small on days when the user talks to Rusty.
 - "Tell my son a bedtime story" made the model stop the wheels ("I'm standing still"), whatever the prompt said. Now a request for a story is sent without the tools.
+- Installed at 19:10. In 9 conversations until 20:45: no crash, volume at 75 % each time, first sound after 1 s in the median. The second model took over 3 times. **But Groq's free limit for speech ran out 6 times** from 19:44 on, and Rusty said that it can't say its answer. Stories need much speech, and the free plan has only 100 requests and 3,600 tokens a day.
+- "Hey Rusty" scored 0.41 to 0.92 with the new microphone, sometimes only just enough. To be watched.
