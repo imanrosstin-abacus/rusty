@@ -29,7 +29,7 @@ pad((CL, 20), "unused L"); pad((CR, 20), "unused R")
 PLUGS = {
  "Light":              ((2, 2),  "v", ["3V3", "GND", "34"], "now", ["3V3", "GND", "signal"]),
  "Drop sensor, right": ((2, 6),  "v", ["3V3", "GND", "33", "32"], "later", ["3V3", "GND", "SCL", "SDA"]),
- "Motors":             ((2, 11), "v", [None, "GND", "SENSE5V", None, "25", "26"], "5v", ["empty", "GND", "5 V in", "empty", "left", "right"]),
+ "Motors":             ((2, 11), "v", [None, "GND", "SENSE5V", None, "25", "26"], "5vlater", ["empty", "GND", "5 V in", "empty", "left", "right"]),
  "Movement (SR501)":   ((2, 18), "v", ["GND", "5V", "35", None, None], "5v", ["GND", "5 V", "signal", "empty", "empty"]),
  "Drop sensor, left":  ((17, 2), "v", ["3V3", "GND", "22", "21"], "later", ["3V3", "GND", "SCL", "SDA"]),
  "Motion sensor":      ((17, 7), "v", ["3V3", "GND", "22", "21"], "later", ["3V3", "GND", "SCL", "SDA"]),
@@ -54,7 +54,7 @@ divider("S", 6, "SENSE5V", "23")    # motor switch
 divider("E", 13, "ECHO5V", "18")    # HC-SR04 echo
 
 # wires on the underside: from, to, colour, what. Each goes from pin to pin, at most two on a pin of a plug.
-# NOW: the sensors we have and the motors. LATER: when the parts of phase 4 are here, and the motor switch
+# NOW: the sensors we have. LATER: the parts of phase 4, and the motors, whose kind is not decided
 NOW, LATER = [], []
 E = {(n, s): (c, i + 1) for s, c, l in (("L", CL, LEFT), ("R", CR, RIGHT)) for i, n in enumerate(l) if n != "GND"}
 E["GND", "L"], E["GND", "R"] = (5, 14), (15, 1)
@@ -62,17 +62,15 @@ q = {n: holes(p) for n, p in PLUGS.items()}
 LI, DR, MO, PI, DL, IM, US, TO, TI, TE = (q[n] for n in ("Light", "Drop sensor, right", "Motors", "Movement (SR501)", "Drop sensor, left", "Motion sensor", "Distance (HC-SR04)", "Touch", "Tilt", "Temperature (DHT11)"))
 def chain(lst, col, what, *hs):
     for a, b in zip(hs, hs[1:]): lst.append((a, b, col, what))
-chain(NOW, "black", "ground", E["GND", "R"], LI[1], MO[1], PI[0], TI[1], TE[1])
+chain(NOW, "black", "ground", E["GND", "R"], LI[1], PI[0], TI[1], TE[1])
 chain(NOW, "red", "3.3 V", E["3V3", "L"], LI[0], TI[0], TE[0])
 chain(NOW, "orange", "5 V for movement", E["5V", "L"], PI[1])
 chain(NOW, "yellow", "light", E["34", "L"], LI[2])
 chain(NOW, "yellow", "movement", E["35", "L"], PI[2])
-chain(NOW, "yellow", "left motor", E["25", "L"], MO[4])
-chain(NOW, "yellow", "right motor", E["26", "L"], MO[5])
 chain(NOW, "yellow", "tilt", E["14", "L"], TI[2])
 chain(NOW, "yellow", "temperature", E["4", "R"], TE[2])
 
-chain(LATER, "black", "ground", TE[1], TO[1], US[0], IM[1], DL[1], DR[1], (11, 8), (11, 15))
+chain(LATER, "black", "ground", TE[1], TO[1], US[0], IM[1], DL[1], DR[1], (11, 8), (11, 15), MO[1])
 chain(LATER, "red", "3.3 V", TE[0], TO[0], IM[0], DL[0], DR[0])
 chain(LATER, "orange", "5 V for distance", PI[1], US[1])
 chain(LATER, "yellow", "touch", E["27", "L"], TO[2])
@@ -81,6 +79,8 @@ chain(LATER, "green", "SDA, right drop sensor", E["32", "L"], DR[3])
 chain(LATER, "blue", "SCL, left drop and motion", E["22", "R"], DL[2], IM[2])
 chain(LATER, "green", "SDA, left drop and motion", E["21", "R"], DL[3], IM[3])
 chain(LATER, "yellow", "distance trigger", E["19", "R"], US[3])
+chain(LATER, "yellow", "left motor", E["25", "L"], MO[4])
+chain(LATER, "yellow", "right motor", E["26", "L"], MO[5])
 chain(LATER, "orange", "motor switch, 5 V", MO[2], (7, 6))
 chain(LATER, "bare", "motor switch, joins resistors", (11, 6), (11, 7))
 chain(LATER, "bare", "motor switch, joins resistors", (7, 7), (7, 8))
@@ -91,7 +91,7 @@ chain(LATER, "bare", "echo, joins resistors", (7, 14), (7, 15))
 chain(LATER, "yellow", "echo, 3.3 V", (11, 13), E["18", "R"])
 
 # joints that only hold a part: socket ends, plug ends
-HOLD = [(5, 20), (15, 20), MO[0], PI[4]]
+HOLD = [(5, 20), (15, 20), PI[4]]
 PLUGS_NOW = [n for n, p in PLUGS.items() if p[3] in ("now", "5v")]
 JOINTS = sorted({h for w in NOW for h in w[:2]} | set(HOLD))
 
@@ -140,7 +140,7 @@ def check(stage="all"):
             B = box[b]
             assert A[2] <= B[0] or B[2] <= A[0] or A[3] <= B[1] or B[3] <= A[1], ("overlap", a, b)
     return box
-BEND, TAG, tags = {1: 18, 2: 32, 3: 32, 4: -10, 5: -34, 7: -42, 8: 34}, {1: .4, 7: .72, 11: .82, 12: .3, 13: .3, 4: .6}, []   # how far a drawn wire bows out, and where its number sits
+BEND, TAG, tags = {1: 18, 2: 40, 3: -10, 4: -34, 6: -42, 7: 34}, {1: .4, 3: .6, 6: .72, 10: .3}, []   # how far a drawn wire bows out, and where its number sits
 SCREWS = [(1.8, 2), (48.2, 2), (1.8, 68), (48.2, 68)]
 L = "ABCDEFGHIJKLMNOPQR"
 nm = lambda h: f"{L[h[0]-1]}{h[1]}"

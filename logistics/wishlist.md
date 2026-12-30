@@ -43,7 +43,7 @@ For the [soldered board](../design/wiring/board.md) that replaces the breadboard
 | --- | --- | --- | --- |
 | [Blank board with holes](https://www.pishop.ca/product/5x7cm-diy-prototype-paper-pcb/), 5 x 7 cm, holes 2.54 mm apart. One is for practice. If the shop has it, take one with copper on both sides: it holds better. The page contradicts itself on this | 2 | $0.95 | PiShop.ca, pickup |
 | [Sockets for the ESP32](https://www.pishop.ca/product/female-header-set-for-raspberry-pi-pico/), sold for the Raspberry Pi Pico: two with 20 holes | 1 | $1.95 | PiShop.ca, pickup |
-| JST XH 2.54 mm plug kit, with wires already attached, 22 AWG, such as [this one](https://www.amazon.ca/2-54mm-Connector-Kit-Compatible-Pre-Crimped/dp/B0CM315RFP). It must include the sockets for the board. Needed now: four with 3 pins (one for practice), one with 5 and one with 6. For phase 4: three with 4 pins and one with 5 | 1 | Not checked | Amazon.ca |
+| JST XH 2.54 mm plug kit, with wires already attached, 22 AWG, such as [this one](https://www.amazon.ca/2-54mm-Connector-Kit-Compatible-Pre-Crimped/dp/B0CM315RFP). It must include the sockets for the board. Needed now: four with 3 pins (one for practice) and one with 5. Later: one with 6 for the motors (may change with [faster motors](../design/mechanical/faster-drive.md)), three with 4 and one with 5 | 1 | Not checked | Amazon.ca |
 
 ### Phase 4: Self-drive
 

@@ -11,34 +11,33 @@
 - **The plugs (JST XH type) fit only one way round.** Plugs with 5 V have five or six pins, those with 3.3 V only three or four, so 5 V can't end up on a 3.3 V sensor.
 - The two 5-pin plugs share the places of ground and 5 V. If they are swapped, those sensors give no readings, but nothing breaks.
 - **Motor power stays off this board.** The rest of the motor wiring is in the [drive wiring](drive.md).
-- **Made for a beginner at soldering:** 28 joints now, the others only when their parts are here. The plugs stand three holes away from the ESP32's sockets, and no bare wires are used.
+- **Made for a beginner at soldering:** 22 joints now, the others only when their parts are here. The plugs stand three holes away from the ESP32's sockets, and no bare wires are used.
 - **Why not a ready-made board with screw terminals?** It needs no soldering, but those we found are at least 63 mm wide, and the body has room for 50.
 
 ## Round one: what to solder now
 
-Light, tilt, temperature, movement and the two motor signals.
+Light, tilt, temperature and movement.
 
-![The solder side seen from below: 28 joints and 15 numbered wires](board/solder-side.svg)
+**The motors wait.** The user may choose [faster motors](../mechanical/faster-drive.md), which need more pins and send up to 12.6 V where this layout expects 5 V. So the Motors plug and everything for the motor switch stay off the board until that is decided. If the new motors win, the place for the right drop sensor can move to the touch sensor's, and rows 6 to 16 of column B are then free for a bigger motor plug.
+
+![The solder side seen from below: 22 joints and 12 numbered wires](board/solder-side.svg)
 
 Letters A to R are the columns and 1 to 24 the rows, from above with the USB side at the bottom. **From below, left and right are swapped, as in this picture.** Write the letters and a few row numbers on both sides of the board with a marker.
 
 | # | From | To | Colour | What |
 | --- | --- | --- | --- | --- |
 | 1 | O1 | B3 | black | ground |
-| 2 | B3 | B12 | black | ground |
-| 3 | B12 | B18 | black | ground |
-| 4 | B18 | E24 | black | ground |
-| 5 | E24 | O24 | black | ground |
-| 6 | E1 | B2 | red | 3.3 V |
-| 7 | B2 | D24 | red | 3.3 V |
-| 8 | D24 | N24 | red | 3.3 V |
-| 9 | E19 | B19 | orange | 5 V for movement |
-| 10 | E5 | B4 | yellow | light |
-| 11 | E6 | B20 | yellow | movement |
-| 12 | E9 | B15 | yellow | left motor |
-| 13 | E10 | B16 | yellow | right motor |
-| 14 | E12 | F24 | yellow | tilt |
-| 15 | O13 | P24 | yellow | temperature |
+| 2 | B3 | B18 | black | ground |
+| 3 | B18 | E24 | black | ground |
+| 4 | E24 | O24 | black | ground |
+| 5 | E1 | B2 | red | 3.3 V |
+| 6 | B2 | D24 | red | 3.3 V |
+| 7 | D24 | N24 | red | 3.3 V |
+| 8 | E19 | B19 | orange | 5 V for movement |
+| 9 | E5 | B4 | yellow | light |
+| 10 | E6 | B20 | yellow | movement |
+| 11 | E12 | F24 | yellow | tilt |
+| 12 | O13 | P24 | yellow | temperature |
 
 ### Step 1: practise
 
@@ -56,7 +55,7 @@ On the second board, with parts you can spare:
 2. Take it out, and push the two 20-hole sockets on its pins, so that the free hole of each is at the USB end. Put the legs into columns E and O, rows 1 to 20. The ESP32 is now only a tool that keeps them straight.
 3. Solder **only E20 and O20.** They belong to the free holes, so no ESP32 pin gets hot. Check that the sockets are flat on the board. If one is crooked, melt its joint and press.
 4. Pull the ESP32 out, straight up. It stays out until step 6.
-5. Solder E1, E5, E6, E9, E10, E12, E19, O1 and O13. The other legs stay without solder.
+5. Solder E1, E5, E6, E12, E19, O1 and O13. The other legs stay without solder.
 
 ### Step 3: the plug sockets
 
@@ -65,14 +64,13 @@ One at a time, with all openings the same way round. Tape holds them while the b
 | Plug | Legs in | Solder |
 | --- | --- | --- |
 | Light, 3 pins | B2 to B4 | All |
-| Motors, 6 pins | B11 to B16 | B11, B12, B15, B16 |
 | Movement, 5 pins | B18 to B22 | B18, B19, B20, B22 |
 | Tilt, 3 pins | D24 to F24 | All |
 | Temperature, 3 pins | N24 to P24 | All |
 
 ### Step 4: the wires
 
-Fifteen insulated wires, in the order of the table. After each one, tick it off and test it: a beep from end to end. Cut them only a little longer than the way, and keep them flat, because there are 3 mm of room below.
+Twelve insulated wires, in the order of the table. After each one, tick it off and test it: a beep from end to end. Cut them only a little longer than the way, and keep them flat, because there are 3 mm of room below.
 
 ### Step 5: check without the ESP32
 
@@ -84,7 +82,7 @@ Fifteen insulated wires, in the order of the table. After each one, tick it off 
 | Ground (B3) and 5 V (B19) | Be silent |
 | 3.3 V (B2) and 5 V (B19) | Be silent |
 | Each soldered leg and the soldered legs next to it | Be silent |
-| B3, B12, B18, E24, O24 and O1 | Beep |
+| B3, B18, E24, O24 and O1 | Beep |
 | B2, D24, N24 and E1 | Beep |
 
 If one is wrong, look for a drop of solder between two joints. Send the agent a photo of the solder side before you go on.
@@ -109,7 +107,7 @@ The kit has plugs with wires on one end. The sensors have pins, so each wire nee
 | Tilt | 3V3, GND, signal | `VCC`, `GND`, `DO` |
 | Temperature | 3V3, GND, signal | `+`, `-`, `out` |
 | Movement | GND, 5 V, signal, empty, empty | `GND`, `VCC`, `OUT` |
-| Motors | empty, GND, 5 V in, empty, left, right | Wires 9, 10, 7 and 8 of the [drive wiring](drive.md#wires). Wire 10 comes later |
+| Motors | empty, GND, 5 V in, empty, left, right | Not yet, see above. For the servos: wires 9, 10, 7 and 8 of the [drive wiring](drive.md#wires) |
 | Drop sensors, motion sensor | 3V3, GND, SCL, SDA | Phase 4 |
 | Distance | GND, 5 V, empty, trigger, echo | Phase 4 |
 | Touch | 3V3, GND, signal | Only if the touch sensor comes back |
@@ -118,32 +116,35 @@ Pin 1 is the one with the lowest row number, or the one furthest left for tilt a
 
 ## Later
 
-**Don't solder these yet.** They wait for the sensors of phase 4 and for the motor stop switch. The right drop sensor has pin 32 as SDA and 33 as SCL. The firmware doesn't use them yet.
+**Don't solder these yet.** They wait for the sensors of phase 4 and for the choice of motors. **The motor part is only right for the servos.** The right drop sensor has pin 32 as SDA and 33 as SCL. The firmware doesn't use them yet.
 
 The resistors (1 kΩ) lie on top, under the ESP32: G6 to K6, K7 to G7, G8 to K8 for the motor switch, and G13 to K13, K14 to G14, G15 to K15 for the echo.
 
 | # | From | To | Colour | What |
 | --- | --- | --- | --- | --- |
-| 16 | O24 | Q19 | black | ground |
-| 17 | Q19 | Q12 | black | ground |
-| 18 | Q12 | Q8 | black | ground |
-| 19 | Q8 | Q3 | black | ground |
-| 20 | Q3 | B7 | black | ground |
-| 21 | B7 | K8 | black | ground |
-| 22 | K8 | K15 | black | ground |
-| 23 | N24 | Q18 | red | 3.3 V |
-| 24 | Q18 | Q7 | red | 3.3 V |
-| 25 | Q7 | Q2 | red | 3.3 V |
-| 26 | Q2 | B6 | red | 3.3 V |
-| 27 | B19 | Q13 | orange | 5 V for distance |
-| 28 | E11 | Q20 | yellow | touch |
-| 29 | E8 | B8 | blue | SCL, right drop sensor |
-| 30 | E7 | B9 | green | SDA, right drop sensor |
-| 31 | O3 | Q4 | blue | SCL, left drop and motion |
-| 32 | Q4 | Q9 | blue | SCL, left drop and motion |
-| 33 | O6 | Q5 | green | SDA, left drop and motion |
-| 34 | Q5 | Q10 | green | SDA, left drop and motion |
-| 35 | O8 | Q15 | yellow | distance trigger |
+| 13 | O24 | Q19 | black | ground |
+| 14 | Q19 | Q12 | black | ground |
+| 15 | Q12 | Q8 | black | ground |
+| 16 | Q8 | Q3 | black | ground |
+| 17 | Q3 | B7 | black | ground |
+| 18 | B7 | K8 | black | ground |
+| 19 | K8 | K15 | black | ground |
+| 20 | K15 | B12 | black | ground |
+| 21 | N24 | Q18 | red | 3.3 V |
+| 22 | Q18 | Q7 | red | 3.3 V |
+| 23 | Q7 | Q2 | red | 3.3 V |
+| 24 | Q2 | B6 | red | 3.3 V |
+| 25 | B19 | Q13 | orange | 5 V for distance |
+| 26 | E11 | Q20 | yellow | touch |
+| 27 | E8 | B8 | blue | SCL, right drop sensor |
+| 28 | E7 | B9 | green | SDA, right drop sensor |
+| 29 | O3 | Q4 | blue | SCL, left drop and motion |
+| 30 | Q4 | Q9 | blue | SCL, left drop and motion |
+| 31 | O6 | Q5 | green | SDA, left drop and motion |
+| 32 | Q5 | Q10 | green | SDA, left drop and motion |
+| 33 | O8 | Q15 | yellow | distance trigger |
+| 34 | E9 | B15 | yellow | left motor |
+| 35 | E10 | B16 | yellow | right motor |
 | 36 | B13 | G6 | orange | motor switch, 5 V |
 | 37 | K6 | K7 | bare | motor switch, joins resistors |
 | 38 | G7 | G8 | bare | motor switch, joins resistors |
