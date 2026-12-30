@@ -62,6 +62,35 @@ def without_silence(samples: np.ndarray, rate: int) -> np.ndarray:
     return kept * max(1.0, 0.5 / np.abs(kept).max())
 
 
+VOICE_RMS = 0.22  # of full scale, over the parts with sound. Groq's voice has about 0.1, with single peaks near the top
+MOST_GAIN = 4.0
+CEILING = 0.95
+LIMIT_S = 0.02  # how gently the limiter turns down and up
+
+
+def louder(samples: np.ndarray, rate: int) -> np.ndarray:
+    """Makes a voice as loud as VOICE_RMS. A limiter holds down the few peaks that would not fit, so nothing is cut off."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+
+    samples = np.asarray(samples, np.float32).reshape(-1)
+    frame = rate // 20
+    if len(samples) < frame:
+        return samples
+    power = np.mean(samples[:len(samples) // frame * frame].reshape(-1, frame) ** 2, axis=1)
+    if power.max() < 1e-6:  # silence
+        return samples
+    rms = np.sqrt(power[power > power.max() / 100].mean())  # without the pauses
+    samples = samples * float(np.clip(VOICE_RMS / rms, 1.0, MOST_GAIN))
+    window = int(rate * LIMIT_S) | 1
+    # The lowest gain nearby, then smoothed over the same time. So it is low enough when the peak arrives
+    gain = np.minimum(1.0, CEILING / np.maximum(np.abs(samples), 1e-9))
+    return samples * uniform_filter1d(minimum_filter1d(gain, window), window)
+
+
+def all_louder(synthesize: Synthesize) -> Synthesize:
+    return lambda text: ((louder(samples, rate), rate) for samples, rate in synthesize(text))
+
+
 def with_fixed(synthesize: Synthesize, folder: Path) -> Synthesize:
     """Plays the sentences of `fixed` from their files, and leaves the others to `synthesize`."""
     known = {text: file for text in fixed.ALL if (file := fixed.path(text, folder)).exists()}

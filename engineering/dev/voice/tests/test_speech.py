@@ -154,3 +154,18 @@ def test_silence_around_a_sentence_is_cut_and_a_quiet_one_is_louder():
     loud = np.full(100, 0.9, np.float32)
     assert (without_silence(loud, 1000) == loud).all()
     assert len(without_silence(np.zeros(5, np.float32), 1000)) == 5
+
+
+def test_a_voice_gets_louder_without_being_cut_off():
+    rate = 24_000
+    t = np.arange(rate) / rate
+    quiet = (0.1 * np.sin(2 * np.pi * 200 * t)).astype(np.float32)
+    quiet[rate // 2:] = 0  # a pause doesn't count
+    quiet[6000:6010] = 0.8  # one short peak
+    loud = speech.louder(quiet, rate)
+    assert loud.dtype == np.float32 and len(loud) == rate
+    assert np.abs(loud).max() <= speech.CEILING + 1e-3 and not loud[rate // 2 + 10:].any()
+    assert np.sqrt(np.mean(loud[:5000] ** 2)) == pytest.approx(speech.VOICE_RMS, rel=0.15)
+    assert np.allclose(speech.louder(loud, rate), loud, atol=0.05)  # a loud voice stays as it is
+    assert not speech.louder(np.zeros(rate, np.float32), rate).any()
+    assert len(speech.louder(np.ones(3, np.float32), rate)) == 3

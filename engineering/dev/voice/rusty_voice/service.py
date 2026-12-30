@@ -21,7 +21,7 @@ from . import fixed, sound
 from .conversation_log import ConversationLog
 from .groq import Groq, GroqError, read_key
 from .microphone import MicrophoneError
-from .speech import Synthesize, loudspeaker, with_fixed
+from .speech import Synthesize, all_louder, loudspeaker, with_fixed
 from .talk import VOICE, run
 from .usage import Usage
 
@@ -50,7 +50,7 @@ def voice(groq: Groq) -> Synthesize:
     folder = fixed.FOLDER / VOICE
     nothing: Synthesize = lambda text: [(np.zeros(1, np.float32), 24_000)]
     only_fixed = with_fixed(nothing, folder)
-    return with_fixed(groq.voice(VOICE, backup=lambda text: only_fixed(fixed.NO_VOICE)), folder)
+    return all_louder(with_fixed(groq.voice(VOICE, backup=lambda text: only_fixed(fixed.NO_VOICE)), folder))
 
 
 class Session:
