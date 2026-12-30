@@ -62,7 +62,7 @@ def without_silence(samples: np.ndarray, rate: int) -> np.ndarray:
     return kept * max(1.0, 0.5 / np.abs(kept).max())
 
 
-VOICE_RMS = 0.22  # of full scale, over the parts with sound. Groq's voice has about 0.1, with single peaks near the top
+VOICE_RMS = 0.15  # of full scale, over the parts with sound. Groq's voice has about 0.1, with single peaks near the top
 MOST_GAIN = 4.0
 CEILING = 0.95
 LIMIT_S = 0.02  # how gently the limiter turns down and up
