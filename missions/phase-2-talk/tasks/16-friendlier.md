@@ -37,3 +37,5 @@ The user, 2026-12-29: "It talks like it wants to pickup a fight with me", "The t
 - "Hey Rusty" scored 0.41 to 0.92 with the new microphone, sometimes only just enough. To be watched.
 - The user switched Groq to the paid plan, with a limit of $5 a month and an email at $3. Its limits, read from the answers: 100,000 requests or more a day for each model. Rusty gets its own sentence for the monthly limit; before, it would have said "Let's talk again tomorrow".
 - The user at 21:13: "The playful sound is so much better! thanks!" So the older fixed sentences are recorded again in this tone.
+- 21 fixed sentences recorded again with "playful" and installed at 21:15. Every word is understood. Five stayed flat, so they get livelier words, with an exclamation mark. They go in with the next version.
+- To check: at 21:12:28 a story was stopped by "wait wait wait" with a score of only 0.27. If nobody said it, Rusty's own louder voice did.
