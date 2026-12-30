@@ -112,7 +112,7 @@ The kit has plugs with wires on one end. The sensors have pins, so each wire nee
 | Motors | empty, GND, 5 V in, empty, left, right | Wires 9, 10, 7 and 8 of the [drive wiring](drive.md#wires). Wire 10 comes later |
 | Drop sensors, motion sensor | 3V3, GND, SCL, SDA | Phase 4 |
 | Distance | GND, 5 V, empty, trigger, echo | Phase 4 |
-| Touch | 3V3, GND, signal | Only if the touch sensor comes back |
+| Touch | 3V3, GND, signal | Don't solder it: the user left the touch sensor out on 2026-12-30 |
 
 Pin 1 is the one with the lowest row number, or the one furthest left for tilt and temperature, seen from above.
 
