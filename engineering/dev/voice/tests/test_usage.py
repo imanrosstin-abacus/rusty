@@ -20,7 +20,7 @@ def make(tmp_path):
 
 def test_numbers_survive_a_restart(make):
     make().add_speech(2)  # costs as much as 10 seconds
-    make().add_tokens(1_000_000, 1_000_000)
+    make().add_tokens(1_000_000, 1_000_000, "openai/gpt-oss-20b")
     make().add_request("hear")
     assert make().today() == {"conversations": 0, "hear": 1, "think": 0, "speak": 0,
                               "dollars": pytest.approx(10 * 0.04 / 3600 + 0.53)}
@@ -38,7 +38,7 @@ def test_a_conversation_counts_with_its_first_request(make):
 
 def test_new_day_starts_at_zero_and_the_old_one_stays(make, monkeypatch):
     usage = make(dollars=0.1)
-    usage.add_tokens(1_000_000, 0)
+    usage.add_tokens(1_000_000, 0, "openai/gpt-oss-20b")
     assert usage.used_up()
     monkeypatch.setattr(time, "strftime", lambda f: "2099-01-01")
     assert not usage.used_up()

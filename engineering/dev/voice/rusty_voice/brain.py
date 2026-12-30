@@ -5,15 +5,17 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 
 from . import fixed
 from .drive import COMMANDS, Drive
-from .groq import Groq, GroqError
+from .groq import Groq, GroqError, LimitReached
 from .senses import MAX_HOURS, Senses
 
 log = logging.getLogger("rusty.brain")
 
 MODEL = "openai/gpt-oss-20b"
+SECOND_MODEL = "openai/gpt-oss-120b"  # twice the price. It has a limit of its own, so it answers when the first is used up
 MAX_ROUNDS = 3  # requests for one answer, when the model uses tools
 MAX_TOKENS = 500  # includes the model's own thinking. The prompt keeps the answer itself short
 MEMORY = 10  # questions, with their answers, that are sent along
@@ -86,11 +88,17 @@ TOOLS = [
 ]
 
 
+# For a story there are no tools. Otherwise the model answered "Tell my son a bedtime story" with the command to stop
+STORY = re.compile(r"\b(story|stories|fairy tales?|jokes?|riddles?|rhymes?|poems?)\b", re.I)
+NEEDS_TOOLS = re.compile(r"\b(stop|stand|halt|wait|move|turn|drive|go|come|back|forward|record|save|remember|forget|keep)\b", re.I)
+
+
 class Brain:
     def __init__(self, groq: Groq, senses: Senses, drive: Drive):
         self._groq = groq
         self._senses = senses
         self._drive = drive
+        self._second_until = float("-inf")
         self._conversation: list[list[dict]] = []  # the messages of each question
 
     def forget(self) -> None:
@@ -106,23 +114,22 @@ class Brain:
             *(message for turn in self._conversation[-MEMORY:] for message in turn),
             question,
         ]
-        reply, command = self._think(messages)
+        tools = [] if STORY.search(text) and not NEEDS_TOOLS.search(text) else TOOLS
+        reply, command = self._think(messages, tools)
         reply = clean(reply)
         if not reply:  # happens now and then, and a second try usually helps
             log.warning("empty answer, trying again")
-            reply, command = self._think(messages)
+            reply, command = self._think(messages, tools)
             reply = clean(reply) or fixed.EMPTY
         # The command is remembered too. Otherwise the model sees only the words "Turning left", and next
         # time it says them without turning
         self._conversation.append([question, *command, {"role": "assistant", "content": reply}])
         return reply
 
-    def _think(self, messages: list[dict]) -> tuple[str, list[dict]]:
+    def _think(self, messages: list[dict], tools: list[dict]) -> tuple[str, list[dict]]:
         """Returns the reply, and the messages of the command if there was one."""
         for _ in range(MAX_ROUNDS):
-            answer = self._groq.chat(
-                model=MODEL, messages=messages, tools=TOOLS, reasoning_effort="low",
-                max_completion_tokens=MAX_TOKENS, temperature=0.3)
+            answer = self._ask(messages=messages, **({"tools": tools} if tools else {}))
             try:
                 message = answer["choices"][0]["message"]
                 calls = message.get("tool_calls") or []
@@ -146,6 +153,16 @@ class Brain:
                 messages.append({"role": "tool", "tool_call_id": call.get("id"), "name": name,
                                  "content": json.dumps(self._use(name, arguments))})
         return fixed.TOO_HARD, []
+
+    def _ask(self, **request) -> dict:
+        request |= {"reasoning_effort": "low", "max_completion_tokens": MAX_TOKENS, "temperature": 0.3}
+        if time.monotonic() >= self._second_until:
+            try:
+                return self._groq.chat(model=MODEL, **request)
+            except LimitReached as e:
+                log.warning("%s: %s. The second model answers", MODEL, e)
+                self._second_until = time.monotonic() + e.retry_s
+        return self._groq.chat(model=SECOND_MODEL, **request)
 
     def _use(self, name: str, arguments: dict) -> dict:
         if name == "command":

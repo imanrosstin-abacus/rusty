@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from rusty_voice.brain import MEMORY, Brain, clean
+from rusty_voice.brain import MEMORY, MODEL, SECOND_MODEL, Brain, clean
 from rusty_voice.drive import COMMANDS
 from rusty_voice.fixed import EMPTY, KEEPS
 from rusty_voice.groq import Groq, GroqError
@@ -152,3 +152,28 @@ def test_clean():
 def test_says_what_it_keeps_in_our_own_words(make):
     brain, requests, _ = make(tool("what_i_keep", "{}"))
     assert brain.answer("Do you record me?") == KEEPS and len(requests) == 1 and brain._drive.done == []
+
+
+@pytest.mark.parametrize("question, tools", [
+    ("Tell my son a bedtime story.", False), ("Do you know a joke?", False),
+    ("Stop the story.", True), ("Go back and tell me a joke.", True), ("Do you remember the story?", True),
+    ("Is it dark?", True)])
+def test_no_tools_for_a_story(make, question, tools):
+    brain, requests, _ = make(text("Once upon a time."))
+    brain.answer(question)
+    assert ("tools" in requests[0]) == tools
+
+
+def test_second_model_when_the_first_is_used_up(make, monkeypatch):
+    now = [100.0]
+    monkeypatch.setattr("rusty_voice.brain.time.monotonic", lambda: now[0])
+    used_up = httpx.Response(429, headers={"retry-after": "864"})
+    brain, requests, _ = make(used_up, text("One."), text("Two."), text("Three."), used_up)
+    for reply in ("One.", "Two."):
+        assert brain.answer("Hello?") == reply
+    now[0] += 865
+    assert brain.answer("Hello?") == "Three."
+    assert [r["model"] for r in requests] == [MODEL, SECOND_MODEL, SECOND_MODEL, MODEL]
+    with pytest.raises(GroqError, match="limit reached"):  # both
+        brain.answer("Hello?")
+    assert [r["model"] for r in requests[4:]] == [MODEL, SECOND_MODEL]

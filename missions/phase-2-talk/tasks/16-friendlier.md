@@ -31,3 +31,5 @@ The user, 2026-12-29: "It talks like it wants to pickup a fight with me", "The t
 - "Still sounds low!" (the user, 19:02). By ear it had been louder at a true 75 %, so the speaker had probably fallen back to 40 %. In addition, Groq's voice is quiet by itself and differs from one sentence to the next: about 0.1 of full scale, with single peaks near the top. Quiet sentences are now raised a little, to 0.15, and a limiter holds down the peaks.
 - The voice program crashed at 18:57:50, because the speaker had lost its USB connection for a moment at 18:49. Now it opens the speaker again and repeats the sentence.
 - The volume went back to 40 % after such a fault. It is a setting now, `engineering/deploy/volume.sh`, and is applied at the start of each conversation.
+- The agent's live checks used about 80 of the 100 free requests of the day, so Rusty could hardly answer in the evening. Now a second model with its own limit takes over. The live check must stay small on days when the user talks to Rusty.
+- "Tell my son a bedtime story" made the model stop the wheels ("I'm standing still"), whatever the prompt said. Now a request for a story is sent without the tools.

@@ -89,6 +89,7 @@ Rusty counts its conversations and what it sends to Groq, for each day. At the l
 
 - **Without a setting, the limit is $1 a day**, and any number of requests. With both limits, the first one that is reached counts.
 - A change works at once, without a restart. It is saved in `~/.config/rusty/groq.env` on Rusty.
+- **Groq's free plan has limits of its own:** [100 requests a day](https://console.groq.com/docs/rate-limits) for each model, and only 3,600 tokens of speech. About one request comes back every 14 minutes. When the language model `gpt-oss-20b` is used up, `gpt-oss-120b` answers, with 100 of its own. The live check on the Mac uses the same limits: it once used up a whole day.
 - One answer takes at least 3 requests: to hear, to think and to speak.
 - The dollars are our own calculation from Groq's price list, also on the free plan, where nothing is charged. The last request can go a little over the limit. Tests on the Mac are not included.
 - **On a paid plan, set a [spend limit](https://console.groq.com/docs/spend-limits) at Groq as well.** It covers everything that uses your account, but only counts whole months, and can be 10 to 15 minutes late.

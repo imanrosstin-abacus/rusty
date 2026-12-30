@@ -42,6 +42,14 @@ class GroqError(Exception):
         self.spoken = spoken
 
 
+class LimitReached(GroqError):
+    """Groq's own limit for one model. The others may still answer."""
+
+    def __init__(self, message: str, spoken: str, retry_s: float):
+        super().__init__(message, spoken)
+        self.retry_s = retry_s
+
+
 def read_key(path: Path = KEY_FILE) -> str:
     key = read_setting("GROQ_API_KEY", path)
     if not key:
@@ -97,7 +105,7 @@ class Groq:
         answer = self.post("/chat/completions", json=request)
         if self.usage:
             tokens = answer.get("usage") or {}
-            self.usage.add_tokens(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0))
+            self.usage.add_tokens(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0), request["model"])
         return answer
 
     def speak(self, text: str, voice: str) -> tuple[np.ndarray, int]:
@@ -156,13 +164,20 @@ class Groq:
         if response.status_code == 401:
             raise GroqError("the key was refused", fixed.BAD_KEY)
         if response.status_code == 429:
-            raise GroqError(
-                f"limit reached, retry after {response.headers.get('retry-after', '?')} s", fixed.NO_REQUESTS)
+            wait = response.headers.get("retry-after", "?")
+            raise LimitReached(f"limit reached, retry after {wait} s", fixed.NO_REQUESTS, _seconds(wait))
         if response.is_error and _code(response) == "blocked_api_access":
             raise GroqError("the spend limit at Groq is reached", fixed.NO_BUDGET)
         if response.is_error:
             raise GroqError(f"error {response.status_code} {_code(response)}", fixed.BROKEN)
         return response
+
+
+def _seconds(text: str, normal: float = 60.0) -> float:
+    try:
+        return min(max(float(text), 0.0), 3600.0)
+    except ValueError:
+        return normal
 
 
 def _code(response: httpx.Response) -> str:

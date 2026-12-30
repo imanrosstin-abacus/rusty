@@ -24,8 +24,8 @@ DOLLARS_A_DAY = 1.0  # unless the setting GROQ_DOLLARS_A_DAY says otherwise. GRO
 # US dollars, from groq.com/pricing on 2026-12-25. The free plan costs nothing, but is counted too
 SPEECH_SECOND = 0.04 / 3600
 SPEECH_MIN_S = 10  # shorter sound costs as much as this
-TOKEN_IN = 0.17 / 1e6
-TOKEN_OUT = 0.36 / 1e6
+TOKENS = {"openai/gpt-oss-20b": (0.17 / 1e6, 0.36 / 1e6),  # in, and out
+          "openai/gpt-oss-120b": (0.33 / 1e6, 0.71 / 1e6)}  # from console.groq.com/docs/models on 2026-12-29
 VOICE_CHARACTER = 22 / 1e6  # from console.groq.com on 2026-12-27
 
 KINDS = ("hear", "think", "speak")  # the requests, one after another in every answer
@@ -88,8 +88,9 @@ class Usage:
     def add_speech(self, seconds: float) -> None:
         self._add(dollars=max(seconds, SPEECH_MIN_S) * SPEECH_SECOND)
 
-    def add_tokens(self, tokens_in: int, tokens_out: int) -> None:
-        self._add(dollars=tokens_in * TOKEN_IN + tokens_out * TOKEN_OUT)
+    def add_tokens(self, tokens_in: int, tokens_out: int, model: str) -> None:
+        price_in, price_out = TOKENS.get(model) or max(TOKENS.values())
+        self._add(dollars=tokens_in * price_in + tokens_out * price_out)
 
     def add_voice(self, characters: int) -> None:
         self._add(dollars=characters * VOICE_CHARACTER)
