@@ -21,7 +21,10 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Module switch: 22.1 mm long in all (21.6 read), about 20 mm of it behind the rim. The wires need room to bend behind that
 - [x] Charging socket that comes with the module: 8 mm thread with flat sides about 7.2 mm apart, 12 to 13 mm long, about 8.7 mm of it behind the 10.5 mm rim, from a caliper and photos on 2026-12-29 (± 0.5 mm). Both bodies have an 8.4 mm hole in a wall of 2.6 mm, because only about 6 mm of thread is left for wall and nut
 - [ ] Try the holes of the charging socket and the metal button in the test block for the inserts
-- [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
+- [ ] Wheels: Iman wants a pair from a cheap toy RC car instead of the LEGO ones (2026-12-29). Measure the diameter, the width and the back with its axle hole. The models still show LEGO wheels
+  - Diameter: 75 to 82 mm fits with small changes. The caster sets this: it is listed as 47.6 or 51 mm high, and Rusty stands level when half the wheel plus 10.2 mm equals that. 65 to 90 mm needs another caster or a spacer under it, and new wheel arches
+  - Width: 20 to 36 mm. There is room from 52 to 88 mm to the side of the middle
+  - Back: a flat hub or solid spokes at least 26 mm across, for a printed adapter with screws. Rubber or soft tires, because hard plastic slips
 - [ ] Caster: holes and height
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
@@ -50,7 +53,7 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 | Face frame | Inserts, the display test |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
 | Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
-| Wheel adapters | The servo's round horn, LEGO rims (not bought, or the user's own) |
+| Wheel adapters | The servo's round horn, the toy wheels |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
 
 ## Settings
