@@ -36,6 +36,21 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Microphone: the head is about 7.5 mm thick, measured on 2026-12-29. It fits the 8.4 mm pocket of the horned body, and the pocket of the hornless one is open towards the inside
 - [ ] Microphone cable: USB 2.0 extension, A plug to A socket, 30 cm. The way inside is about 13 cm (horned) or 9 cm (hornless), and the rest lets the shell come off with the microphone still in it. The socket's housing must be measured before the horn or ear pod is printed: there is room for about 8 × 16 mm, and many are thicker
 
+## What still blocks which part
+
+As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuring in peace.
+
+| Part | Waits for |
+| --- | --- |
+| Deck | Inserts, caster (not bought), the servo's wire sleeve, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Tray | Inserts, breadboard with the ESP32 (length, width, height), a place for the DHT11 and the tilt switch |
+| Lidar mast | Inserts. The lidar itself is drawn from its published size |
+| Face frame | Inserts, the display test |
+| Shell | Inserts, charging socket, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
+| Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
+| Wheel adapters | The servo's round horn, LEGO rims (not bought, or the user's own) |
+| Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
+
 ## Settings
 
 PETG. Either body takes about 410 g without supports. With supports and waste, expect 500 to 600 g (a guess), so one 1 kg roll is enough for one body.
