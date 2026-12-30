@@ -9,7 +9,8 @@ Start with the [fit test](fit-test/README.md), a small plate that tries the serv
 Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `rough:` in the design files show each guess.
 
 - [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them
-- [ ] Servos: the round horn, and how far the wire sticks out of the case
+- [ ] Servos: the round horn: width, thickness, places of its holes
+- [x] Servos: the wire's sleeve sticks out 3 to 4 mm by a photo (2026-12-29). The deck leaves about 8 mm there
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
 - [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
@@ -18,7 +19,8 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Battery module, height: 23.9 mm from the board's underside to the top of the empty holder (caliper, 23.4 read, 2026-12-29). In the models it ends at 85.6 mm above the floor, and the tray starts at 91 mm
 - [x] Module switch, the button that comes with the module: its thread is about 12.4 mm wide (11.9 mm read). Both bodies have a 12.7 mm hole for it at the back left, in front of the charging socket. It switches the module, so it isn't the servo stop button
 - [x] Module switch: 22.1 mm long in all (21.6 read), about 20 mm of it behind the rim. The wires need room to bend behind that
-- [ ] Charging socket that comes with the module: 6.7 mm read, about 7.2 mm. That may be across flattened sides, so measure again a quarter turn further. By an earlier photo it is about 8 mm. The bodies still have a hole of 11.2 mm
+- [x] Charging socket that comes with the module: 8 mm thread with flat sides about 7.2 mm apart, 12 to 13 mm long, about 8.7 mm of it behind the 10.5 mm rim, from a caliper and photos on 2026-12-29 (± 0.5 mm). Both bodies have an 8.4 mm hole in a wall of 2.6 mm, because only about 6 mm of thread is left for wall and nut
+- [ ] Try the holes of the charging socket and the metal button in the test block for the inserts
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
@@ -42,11 +44,11 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | Inserts, caster (not bought), the servo's wire sleeve, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Deck | Inserts, caster (not bought), a place for the servo regulator and its fuse, one real drop sensor (January 11) |
 | Tray | Inserts, breadboard with the ESP32 (length, width, height), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts, the display test |
-| Shell | Inserts, charging socket, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
+| Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
 | Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
 | Wheel adapters | The servo's round horn, LEGO rims (not bought, or the user's own) |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |

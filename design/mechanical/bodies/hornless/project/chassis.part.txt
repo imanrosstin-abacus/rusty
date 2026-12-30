@@ -26,8 +26,8 @@ part "Chassis deck" {
     back = rect(56.2 mm, 11 mm, center: [0, axle_y + 16.1 mm])
   }
   beams = extrude(beams_plan, 20.6 mm, down: true)
-  // why: the wire leaves the servo at this end, and the servo is lifted in from below
-  sketch wire_gap_plan on xy(under) { w = rect(28 mm, 6 mm, center: [0, axle_y + 13.6 mm]) }
+  // why: the wire leaves the servo at this end, and the servo is lifted in from below. Its sleeve sticks out 3 to 4 mm, and the wire needs room to bend
+  sketch wire_gap_plan on xy(under) { w = rect(28 mm, 8 mm, center: [0, axle_y + 14.6 mm]) }
   wire_gap = cut(wire_gap_plan, depth: 20.6 mm)
   // why: the servos measured 20.6 mm wide, so they need more room under the deck than their usual 19.7 mm
   sketch servo_room_plan on deck.bottom { r = rect(56.2 mm, 41.6 mm, center: [0, 10.2 mm - axle_y]) + rect(11.9 mm, 58 mm, center: [34.05 mm, 10.2 mm - axle_y]) + rect(11.9 mm, 58 mm, center: [-34.05 mm, 10.2 mm - axle_y]) }
