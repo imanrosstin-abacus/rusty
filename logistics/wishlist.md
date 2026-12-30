@@ -26,16 +26,17 @@ Nothing to buy: everything is in the [inventory](./inventory.md).
 
 ### Phase 3: Drive
 
-The wheels are [on their way](./ordered.md).
+The wheels are in the [inventory](./inventory.md).
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | Hook-up wire, 5 ft, red and black, stranded, 22 AWG or thicker | 2 | $1.60 | Local maker store, in person |
 | Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
-| M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
+| M3 washers, 8. For the caster, whose holes are about 4.5 mm wide | 1 | ~$1 est | Local maker store, in person |
 | M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
 | Ball bearings 624ZZ, 4 x 13 x 5 mm. For the wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 4 | [$1.95](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing), read 2026-12-30, stock not shown | 3D Printing Canada: $10 flat shipping for parts of Ontario, Ottawa not confirmed. Or a [pack of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP) on Amazon.ca, price not checked |
-| Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
+| M4 screws, about 60 mm, with 2 lock nuts and 4 washers. The wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md). **Wait with these:** the length is certain only after the peg test | 2 | ~$5 est in all | Hardware store, in person |
+| Toggle switch for the servo power, 15 A at 12 V. **Wait with this:** the bodies are drawn for a 16 mm push button, and the kind of switch isn't decided | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 For the [soldered board](../design/wiring/board.md) that replaces the breadboard in the body. Iman said yes on 2026-12-29 and has the tools, solder and heat-shrink tubing, but no thin wire. PiShop pages read on 2026-12-29.
 
@@ -62,7 +63,7 @@ For the [soldered board](../design/wiring/board.md) that replaces the breadboard
 
 ### Phase 7: Charge itself
 
-For the [charging station](../design/phase-7-charge-itself.md), with metal contacts. **Don't buy yet:** first the chassis gets a place for the contacts. The charger of the ordered battery module stays with the cable, so the station needs its own.
+For the [charging station](../design/phase-7-charge-itself.md), with metal contacts. **Don't buy yet:** first the chassis gets a place for the contacts. The charger of the battery module stays with the cable, so the station needs its own.
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
@@ -80,34 +81,21 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 | Phase 0: Healthy Pi | 6.95 | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 22.48 | 1.00 |
+| Phase 3: Drive | 30.28 | 6.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
 | Phase 7: Charge itself | 2.50 | 37.00 |
-| **All phases** | **203.27** | **38.00** |
-
-## Online instead of the local maker store
-
-The local store is cheaper for these, unless you are ordering from the shop anyway.
-
-| Item | Price | Where |
-| --- | --- | --- |
-| Red and black wire pair, 18 AWG, 25 ft | $16.95 | [Sayal](https://secure.sayal.com/STORE4/prodetails.php?SKU=249532), stores around Toronto |
+| **All phases** | **211.07** | **43.00** |
 
 ## Buy only if needed
 
 | Item | Price | Buy when |
 | --- | --- | --- |
 | Lever connectors WAGO 221: four with two holes (221-412), two with five (221-415). A box of 28 is $31.80 on Amazon.ca (2026-12-30) | From $31.80 a box | You don't want to [solder the servo power](../design/wiring/drive.md#soldering-instead-of-lever-connectors) |
-| 2x [EF90D 360° micro servo with wheel](https://www.pishop.ca/product/elecfreaks-360-digital-servo-with-wheel-and-tire-ef90d/), local pickup | $17.90 | You want to start at once. Plastic gears, and no published speed |
-| 2x [70 mm servo wheel](https://www.canadarobotix.com/products/2523) | $5.98 | You don't want to print wheel adapters. It is made for 25-tooth servos of MG995 size |
 | [Raspberry Pi 5, 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/), and check the battery module can supply it | $156.85 | The [vision test](../design/phase-5-be-aware.md#what-the-vision-test-decides) or the map is too much for the Pi 3B, and the development machine is not an option |
 | [ReSpeaker XVF3800 4-microphone array](https://ca.robotshop.com/products/respeaker-xmos-xvf3800-w-case-ai-powered-4-mic-array-for-clear-voice-in-noise). Check stock: last seen as "re-stocking soon" | ~$90 est | The phase 2 tests show that Rusty can't hear you from 3 m |
 
 ## Before you buy
 
-- The ESP32 kits contained no resistors or jumper wires. The sensor kit came with some jumper wires.
-- Buy the M2.5 screws after the chassis is designed. It decides their length.
 - Buy phase by phase. Later choices depend on what the earlier tests show.
 - The camera is cheaper at PiShop.ca ($50.95) but was out of stock. Canada Robotix ($55.99) has it on backorder, 2 to 4 weeks.
-- Buy 18650 cells only from a shop you trust. Fakes are common, and bad cells can catch fire.

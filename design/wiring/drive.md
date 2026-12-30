@@ -49,6 +49,11 @@ Trust the labels, not the colours, on the module and the regulator.
 | 13 | Module, `SDA` | Pi pin 3 | Jumper wire. For the [battery level](../phase-3-drive.md#battery-modes) |
 | 14 | Module, `SCL` | Pi pin 5 | Jumper wire |
 
+- **The regulator's input wires are the shorter, thicker ones**, says its [shop page](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/). The output wires are longer and thinner. If ours are labelled, go by the labels.
+- **The fuse sits as close to the module as it can.** It protects everything behind it.
+- **Wire 4 must hold well.** If it comes loose, the servos' current finds its way back through the breadboard and the Pi. Pull on it gently when the joint is done.
+- **The Pi's fan** shares pin 4: its red wire joins one of the red wires of 11 soldered or in a small lever connector. Its black wire goes on pin 14.
+
 ### Soldering instead of lever connectors
 
 Works for all six joints, and saves buying the connectors. **Only with the cells out of the module and nothing plugged in.**
@@ -58,15 +63,10 @@ Works for all six joints, and saves buying the connectors. **Only with the cells
 3. **Two joints of four wires:** the 5 V joint and the ground joint.
 
 - Slide the heat-shrink tubing on **first**, far from the joint. Twist the bare ends together over about 1 cm, heat the wire, and let it draw in the solder. Pull on it when it is cold, then shrink the tubing over all bare metal.
-- The leads of the fuse holder are thick and need a hot iron with a wide tip, and more time. Shorten them first.
+- **The leads of the fuse holder are thick** and soak up heat, in the first two joints only. The [tips for them](../../missions/phase-3-drive/tasks/08-battery.md#soldering-the-thick-wires) are in the battery task.
 - Never cover the fuse holder itself: the fuse must stay replaceable.
 - To take out a servo later, you have to cut its wires. Leave them a few centimetres longer.
 - **The fan's** red wire can be soldered to one red wire of 11 in the same way.
-
-- **The regulator's input wires are the shorter, thicker ones**, says its [shop page](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/). The output wires are longer and thinner. If ours are labelled, go by the labels.
-- **The fuse sits as close to the module as it can.** It protects everything behind it.
-- **Wire 4 must hold well.** If it comes loose, the servos' current finds its way back through the breadboard and the Pi. Pull on it gently after closing the lever.
-- **The Pi's fan** shares pin 4: its red wire joins one of the red wires of 11 in a small lever connector. Its black wire goes on pin 14.
 
 ### Sensing the switch
 
