@@ -15,7 +15,8 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - For the adapter: four screws of about 2 mm in the middle holes, on a 14.6 mm circle. The models still have three 3.3 mm holes on a 14 mm circle, which don't match. This changes together with the new wheels
 - [ ] Servos, how the wheel adapter is held. Each servo came with four horns, one black center screw (about 3 mm thick, 6 mm long), four silver mounting screws (about 2.6 mm thick, too thick for the horns' holes), four rubber grommets and four brass sleeves (Iman's photo, 2026-12-29)
   - Suggested by Claude: a pocket in the adapter shaped like the six-armed horn (about 33 mm across, by the photo). Its arms carry the turning force, and one longer M3 screw through the middle into the servo's shaft holds horn and adapter, and the wheel too if its hub allows. Nothing to buy. The other way is four self-tapping screws of 2 x 8 mm into the round horn's thin plastic
-  - Still open: the six-armed horn (a photo from straight above, tip to tip, thickness of the arms), whether the shaft's thread is M3, and how deep it is. A screw that is too long would hit the bottom
+  - The shaft takes an M3 screw: Iman turned an M3 x 20 about 8 mm into it (2026-12-29, 46.3 mm from the servo's bottom to the top of the shaft, 61.5 mm to the top of the screw, +0.5 mm included). Whether it stopped there by itself isn't known, so plan 5 to 7 mm of thread in the shaft, not more
+  - Still open: the six-armed horn (a photo from straight above, tip to tip, thickness of the arms)
 - [x] Servos: the wire's sleeve sticks out 3 to 4 mm by a photo (2026-12-29). The deck leaves about 8 mm there
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
@@ -70,7 +71,7 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 | Face frame | Inserts |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
 | Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
-| Wheel adapters | The servo's six-armed horn, the thread in its shaft, the toy wheels |
+| Wheel adapters | The servo's six-armed horn, the toy wheels |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
 
 ## Settings
