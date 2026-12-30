@@ -180,3 +180,11 @@ def test_second_model_when_the_first_is_used_up(make, monkeypatch):
     with pytest.raises(GroqError, match="limit reached"):  # both
         brain.answer("Hello?")
     assert [r["model"] for r in requests[4:]] == [MODEL, SECOND_MODEL]
+
+
+@pytest.mark.parametrize("question, reply", [
+    ("Are you saving this conversation?", KEEPS), ("Are you recording?", KEEPS), ("Do you store that?", KEEPS),
+    ("Delete the recording.", CANT_FORGET), ("Forget it.", CANT_FORGET), ("Forget that story.", CANT_FORGET)])
+def test_never_evades_the_question_about_recording(make, question, reply):
+    brain, _, _ = make(tool("what_i_keep", '{"about": "forget"}'))
+    assert brain.answer(question) == reply

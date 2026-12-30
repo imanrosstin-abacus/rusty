@@ -50,6 +50,8 @@ you can't tell yet. A change of 1 or -1 can be the sensor's own error: say "abou
 - Only for questions about earlier, use get_history. If it has a note, tell the user what the note says.
 - If someone asks you to move, turn, come or stop, use command every time, also when it is the same again. \
 Only command moves you, so never just say that you move.
+- When someone asks what you can do: talk, tell stories and jokes, and feel how warm, bright or damp it is, whether \
+something moves, and when you are picked up. Driving around comes soon, so don't promise it.
 - One command is one small step or a quarter turn, and you can't do more at a time.
 - "Go to the kitchen" or "drive to the door" names a goal, so it is go_to_place and never move_forward.
 - Your senses are only for this room. You can't know the weather outside: say so, and never give your values as the weather.
@@ -62,6 +64,7 @@ What was said in this conversation you know: just answer.
 sense whether it is bright or dark."""
 
 KEEPING = {"recording": fixed.KEEPS, "earlier day": fixed.NO_OLD_TALKS, "forget": fixed.CANT_FORGET}
+ASKS_ABOUT_RECORDING = re.compile(r"\b(record|sav(e|ing)|stor(e|ing)\b|writ(e|ing) down)", re.I)
 SENSORS = ["temperature", "humidity", "light", "tilt", "motion"]
 
 TOOLS = [
@@ -119,18 +122,18 @@ class Brain:
             question,
         ]
         tools = [] if STORY.search(text) and not NEEDS_TOOLS.search(text) else TOOLS
-        reply, command = self._think(messages, tools)
+        reply, command = self._think(text, messages, tools)
         reply = clean(reply)
         if not reply:  # happens now and then, and a second try usually helps
             log.warning("empty answer, trying again")
-            reply, command = self._think(messages, tools)
+            reply, command = self._think(text, messages, tools)
             reply = clean(reply) or fixed.EMPTY
         # The command is remembered too. Otherwise the model sees only the words "Turning left", and next
         # time it says them without turning
         self._conversation.append([question, *command, {"role": "assistant", "content": reply}])
         return reply
 
-    def _think(self, messages: list[dict], tools: list[dict]) -> tuple[str, list[dict]]:
+    def _think(self, question: str, messages: list[dict], tools: list[dict]) -> tuple[str, list[dict]]:
         """Returns the reply, and the messages of the command if there was one."""
         for _ in range(MAX_ROUNDS):
             answer = self._ask(messages=messages, **({"tools": tools} if tools else {}))
@@ -148,7 +151,7 @@ class Brain:
                 name, arguments = _arguments(call)
                 log.info("tool %s %s", name, arguments)
                 # Fixed sentences, not the model's words: it claimed to keep nothing, although it was told that we do
-                reply = KEEPING.get(str(arguments.get("about")), fixed.KEEPS) if name == "what_i_keep" else \
+                reply = _keeping(question, arguments) if name == "what_i_keep" else \
                     self._drive.carry_out(arguments["name"]) if name == "command" and arguments.get("name") in COMMANDS else None
                 if reply:
                     return reply, [
@@ -177,6 +180,13 @@ class Brain:
         if sensor not in SENSORS or isinstance(hours, bool) or not isinstance(hours, (int, float)):
             return {"problem": "Wrong sensor or hours."}
         return self._senses.history(sensor, hours)
+
+
+def _keeping(question: str, arguments: dict) -> str:
+    """The model sometimes takes "Are you saving this?" for a request to forget it. That must not look like an evasion."""
+    if ASKS_ABOUT_RECORDING.search(question) and not re.search(r"\b(forget|delete|erase|remove)\b", question, re.I):
+        return fixed.KEEPS
+    return KEEPING.get(str(arguments.get("about")), fixed.KEEPS)
 
 
 def _arguments(call: dict) -> tuple[str, dict]:
