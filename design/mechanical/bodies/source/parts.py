@@ -1,7 +1,7 @@
 """All parts but the shell, and the assembly. Run by build.sh after gen.py."""
 import numpy as np
 from gen import *
-H,hn,S,sn,TL,tn=np.load(P+'../pts.npy')
+H,hn,S,sn,TL,tn,M,un=np.load(P+'../pts.npy')
 W={}
 HEAD='partdown 3\npart "%s" {\n'
 O='  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])\n}\n'
@@ -358,11 +358,17 @@ W['battery']=HEAD%'Battery module'+'''  material "FR4" (density: 1850 kg/m3)
   bought
   designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
   // The board is 60 x 93 mm. The holes and the holder's outline are read from photos
-  // rough: the height of the holder and of the parts under the board are not measured
+  // Measured: 25.1 mm from the lowest parts under the board to the top of the empty holder, so about 23 mm above the board's underside
   sketch board_plan on xy(61 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   board = extrude(board_plan, 1.6 mm)
   sketch holder_plan on board.top { h = rect(60 mm, 77 mm, center: [0, -11 mm]) }
   holder = extrude(holder_plan, 9 mm)
+  // The end walls of the holder are its highest places
+  sketch ends_plan on board.top { e = rect(60 mm, 3 mm, center: [0, -48 mm]) + rect(60 mm, 3 mm, center: [0, 26 mm]) }
+  ends = extrude(ends_plan, 21.4 mm)
+  // rough: read from photos
+  sketch header_plan on board.top { p = rect(10.2 mm, 5.1 mm, center: [-12 mm, -53.5 mm]) }
+  header = extrude(header_plan, 9 mm)
   sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 74 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 74 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 74 mm]) }
   cells = extrude(cells_plan, 65 mm, down: true)
   // The tallest part under the board, marked 1R5
@@ -373,6 +379,8 @@ W['battery']=HEAD%'Battery module'+'''  material "FR4" (density: 1850 kg/m3)
   sockets = extrude(sockets_plan, 7 mm)
   color cells "#4fa36a"
   color holder "#26272a"
+  color ends "#26272a"
+  color header "#26272a"
   color sockets "#efeee8"
 '''+O
 W['pi']=HEAD%'Raspberry Pi 3B'+'''  material "FR4" (density: 1850 kg/m3)
@@ -668,11 +676,27 @@ W['stop_switch']=HEAD%'Servo stop button'+f'''  material "304 stainless"
   sketch case_plan on pad {{ c = circle(d: 15.8 mm) }}
   case = extrude(case_plan, 25 mm, from: -24.5 mm)
 '''+O
+U,uq=M*[-1,1,1],un*[-1,1,1]
+W['module_switch']=HEAD%'Battery module button'+f'''  material "304 stainless"
+  color "#b9bcbf"
+  mass 12 g
+  bought
+  designation "12 mm push button that comes with the battery module"
+  // The thread measured about 12.4 mm. rough: the length behind the wall is not measured, drawn as 22 mm
+  frame pad = place(origin: {v(U+uq)}, z: {d(uq)})
+  sketch rim_plan on pad {{ n = circle(d: 14.5 mm) }}
+  rim = extrude(rim_plan, 2 mm)
+  rim_edge = fillet(edges(rim.end), 0.8 mm)
+  sketch cap_plan on pad {{ c = circle(d: 9.5 mm) }}
+  cap = extrude(cap_plan, 2.8 mm)
+  sketch case_plan on pad {{ c = circle(d: 12.3 mm) }}
+  case = extrude(case_plan, 22.5 mm, from: -22 mm)
+'''+O
 A='''partdown 3
 assembly "Rusty" {
   use chassis = part("chassis.part")
 '''
-simple=['tray','mast','fan_bracket','fan','battery','spacer','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch','charge_socket']+(['charge_fuse','charge_diode','contact_r','contact_l','terminal_r','terminal_l'] if CONTACTS else [])+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
+simple=['tray','mast','fan_bracket','fan','battery','spacer','pi','breadboard','speaker','face','display','eyes','camera','sonar','pir','lidar','shell','stop_switch','module_switch','charge_socket']+(['charge_fuse','charge_diode','contact_r','contact_l','terminal_r','terminal_l'] if CONTACTS else [])+(['ear_r','ear_l','mic','spoiler'] if VARIANT=='hornless' else ['horn_r','horn_l','tail'])
 A+='  // Everything is drawn where it sits, so most parts share one origin\n'
 for s in simple:
     fn={'horn_r':'part("horn.part")','horn_l':'part("horn.part", mirror: yz)','contact_r':'part("contact.part")','contact_l':'part("contact.part", mirror: yz)','terminal_r':'part("terminal.part")','terminal_l':'part("terminal.part", mirror: yz)','ear_r':'part("earpod.part")','ear_l':'part("earpod.part", mirror: yz)'}.get(s,f'part("{s}.part")')

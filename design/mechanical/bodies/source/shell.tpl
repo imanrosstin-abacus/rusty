@@ -132,6 +132,12 @@ part "Body shell" {
   switch_hole = hole(switch_pad, at: [0, 0], d: 16.4 mm)
   // rough: fits a round 5.5 x 2.1 mm socket with an 11 mm thread, none is chosen yet
   charge_hole = hole(charge_pad, at: [0, 0], d: 11.2 mm)
+  // The battery module's own on and off button, in front of the charging socket
+  frame module_pad = place(origin: @UP@, z: @UN@)
+  sketch mdp on module_pad { d = circle(d: 21 mm) }
+  module_boss = extrude(mdp, 5 mm, from: -4 mm)
+  // Its thread measured about 12.4 mm
+  module_hole = hole(module_pad, at: [0, 0], d: 12.7 mm)
 
   // <horned>
   // Pad and screw for the tail

@@ -6,11 +6,17 @@ part "Battery module" {
   bought
   designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
   // The board is 60 x 93 mm. The holes and the holder's outline are read from photos
-  // rough: the height of the holder and of the parts under the board are not measured
+  // Measured: 25.1 mm from the lowest parts under the board to the top of the empty holder, so about 23 mm above the board's underside
   sketch board_plan on xy(61 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   board = extrude(board_plan, 1.6 mm)
   sketch holder_plan on board.top { h = rect(60 mm, 77 mm, center: [0, -11 mm]) }
   holder = extrude(holder_plan, 9 mm)
+  // The end walls of the holder are its highest places
+  sketch ends_plan on board.top { e = rect(60 mm, 3 mm, center: [0, -48 mm]) + rect(60 mm, 3 mm, center: [0, 26 mm]) }
+  ends = extrude(ends_plan, 21.4 mm)
+  // rough: read from photos
+  sketch header_plan on board.top { p = rect(10.2 mm, 5.1 mm, center: [-12 mm, -53.5 mm]) }
+  header = extrude(header_plan, 9 mm)
   sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 74 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 74 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 74 mm]) }
   cells = extrude(cells_plan, 65 mm, down: true)
   // The tallest part under the board, marked 1R5
@@ -21,6 +27,8 @@ part "Battery module" {
   sockets = extrude(sockets_plan, 7 mm)
   color cells "#4fa36a"
   color holder "#26272a"
+  color ends "#26272a"
+  color header "#26272a"
   color sockets "#efeee8"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

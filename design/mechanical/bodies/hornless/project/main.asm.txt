@@ -38,6 +38,8 @@ assembly "Rusty" {
   joint shell_on = fixed(chassis.o, shell.o, same_way: true)
   use stop_switch = part("stop_switch.part")
   joint stop_switch_on = fixed(chassis.o, stop_switch.o, same_way: true)
+  use module_switch = part("module_switch.part")
+  joint module_switch_on = fixed(chassis.o, module_switch.o, same_way: true)
   use charge_socket = part("charge_socket.part")
   joint charge_socket_on = fixed(chassis.o, charge_socket.o, same_way: true)
   use ear_r = part("earpod.part")

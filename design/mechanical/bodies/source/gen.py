@@ -63,13 +63,13 @@ WING_Z,WING_SCREW=133,20
 if __name__=='__main__':
     zo=[28,40,52,64,76,88,98,108,118,128,138,148]
     zi=[20,28.05,40,52,64,76,88,98,108,118,128,138,145.2]
-    H,hn=surf(63,-36); S,sn=surf(50,74); TL,tn=surf(0.001,92)
-    print('horn',H,hn,'switch',S,sn,'tail',TL,tn)
-    np.save(P+'../pts.npy',np.array([H,hn,S,sn,TL,tn]))
+    H,hn=surf(63,-36); S,sn=surf(50,74); M,un=surf(51,48); TL,tn=surf(0.001,92)
+    print('module',M,un,'horn',H,hn,'switch',S,sn,'tail',TL,tn)
+    np.save(P+'../pts.npy',np.array([H,hn,S,sn,TL,tn,M,un]))
     s=open(HERE/'shell.tpl').read()
     keep=lambda m: m.group(2) if m.group(1)==VARIANT or (CONTACTS and m.group(1)=='contacts') else ''
     s=re.sub(r'  // <(\w+)>\n(.*?)  // </\1>\n',keep,s,flags=re.S)
     m,mn=side(POD_MIC,pod_z(POD_MIC)); f,fn=side(POD_FRONT,pod_z(POD_FRONT)); r,rn=side(POD_REAR,pod_z(POD_REAR)); w,wn=back(WING_SCREW,WING_Z)
     for k,x in dict(MP=v(m),MN=d(mn),MX=d(pod_dir(POD_MIC)),FP=v(f),FN=d(fn),RP=v(r),RN=d(rn),WP=v(w),WN=d(wn)).items(): s=s.replace('@'+k+'@',x)
-    for k,x in dict(OUTER=lst(zo,False),INNER=lst(zi,True),HP=v(H),HN=d(hn),SP=v(S),SN=d(sn),SPL=v(S*[-1,1,1]),SNL=d(sn*[-1,1,1]),HPL=v(H*[-1,1,1]),HNL=d(hn*[-1,1,1]),TP=v(TL),TN=d(tn)).items(): s=s.replace('@'+k+'@',x)
+    for k,x in dict(UP=v(M*[-1,1,1]),UN=d(un*[-1,1,1]),OUTER=lst(zo,False),INNER=lst(zi,True),HP=v(H),HN=d(hn),SP=v(S),SN=d(sn),SPL=v(S*[-1,1,1]),SNL=d(sn*[-1,1,1]),HPL=v(H*[-1,1,1]),HNL=d(hn*[-1,1,1]),TP=v(TL),TN=d(tn)).items(): s=s.replace('@'+k+'@',x)
     open(P+'shell.part.txt','w').write(s)

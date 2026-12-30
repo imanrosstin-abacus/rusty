@@ -15,8 +15,10 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
 - [x] Battery module: the board is 60 × 93 mm, and its 3.0 mm holes are about 46 × 86 mm apart, from photos on 2026-12-29 (± 0.5 mm). It stands on four loose 6 mm spacers, for the parts under its board, and its screws go into inserts in the deck
 - [ ] Battery module, cover and frame: the module came with a frame, two solid covers, long posts and screws (photo, 2026-12-29). Claude recommends one cover and the frame under the board in place of the four printed spacers, so that nothing loose can touch the contacts. The second cover and the posts stay out. Measure the cover and frame pressed together: at 6 mm nothing else changes, otherwise the screws and the module's height do. The models still show the spacers
-- [ ] Battery module: height from the parts under the board to the top of the holder. The models take it as about 26 mm with the batteries in, from 57 to 83 mm above the floor. The tray starts at 91 mm
-- [ ] Module switch: the button that comes with the module. Diameter of the thread, length of the thread and of the whole button. It switches the module, so it isn't the servo stop button, and the bodies have no hole for it yet
+- [x] Battery module, height: 25.1 mm from the lowest parts under the board to the top of the empty holder (caliper, 24.5 mm read, 2026-12-29), so about 23 mm above the board's underside. In the models it ends at 84 mm above the floor, 7 mm under the tray
+- [x] Module switch, the button that comes with the module: its thread is about 12.4 mm wide (11.9 mm read). Both bodies have a 12.7 mm hole for it at the back left, in front of the charging socket. It switches the module, so it isn't the servo stop button
+- [ ] Module switch: length behind the wall, drawn as 22 mm. The next part behind it is 11 mm further
+- [ ] Charging socket that comes with the module: 6.7 mm read, about 7.2 mm. That may be across flattened sides, so measure again a quarter turn further. The bodies still have a hole of 11.2 mm
 - [ ] Charging socket that comes with the module: the same three sizes. By the photo its thread is about 8 mm, and the hole in the bodies is 11.2 mm
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height

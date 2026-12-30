@@ -1,0 +1,18 @@
+partdown 3
+part "Battery module button" {
+  material "304 stainless"
+  color "#b9bcbf"
+  mass 12 g
+  bought
+  designation "12 mm push button that comes with the battery module"
+  // The thread measured about 12.4 mm. rough: the length behind the wall is not measured, drawn as 22 mm
+  frame pad = place(origin: [-51.681 mm, 48.271 mm, 134.862 mm], z: [-0.68070, 0.27130, 0.68047])
+  sketch rim_plan on pad { n = circle(d: 14.5 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  rim_edge = fillet(edges(rim.end), 0.8 mm)
+  sketch cap_plan on pad { c = circle(d: 9.5 mm) }
+  cap = extrude(cap_plan, 2.8 mm)
+  sketch case_plan on pad { c = circle(d: 12.3 mm) }
+  case = extrude(case_plan, 22.5 mm, from: -22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
