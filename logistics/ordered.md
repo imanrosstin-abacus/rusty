@@ -19,6 +19,14 @@ Prices are in CA$, before tax and shipping.
 
 Total: $73.45, plus $11.13 shipping and tax = $84.58. That includes the GeeekPi power supply ($18.99) and the fuse holders ($14.99), which have arrived and are in the [inventory](./inventory.md).
 
+### Amazon.ca, 2026-12-29
+
+| Item | Qty | Each | For | Arrives |
+| --- | --- | --- | --- | --- |
+| [Off-road RC wheels](https://www.amazon.ca/dp/B081RRPPZ5), Rowiz, for 1:16 buggies, black with red rims, 12 mm hex, set of 4. Rusty uses 2, so 2 are spare. They replace the LEGO wheels. The order shows no diameter or width: [measure them](../design/mechanical/printing.md#measure-first) | 1 | $16.99 | Phase 3 | December 30 |
+
+Total with tax: $19.20.
+
 ### Rotor Village, 2026-12-26
 
 Shipped 2026-12-29 with Canada Post, Expedited Parcel: both packs, 4 cells. The shipping email gives no delivery date.

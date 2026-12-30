@@ -26,10 +26,10 @@ Nothing to buy: everything is in the [inventory](./inventory.md).
 
 ### Phase 3: Drive
 
+The wheels are [on their way](./ordered.md).
+
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| **On hold: Iman wants to use wheels from a toy car (2026-12-29).** LEGO [rim 44772](https://www.brickowl.com/catalog/lego-wheel-rim-56-x-34-with-3-holes-44772), 56 x 34 mm | 2 | $5.96 | Will's on Brick Owl, new. Or your own LEGO |
-| **On hold, see the rim.** LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
 | Hook-up wire, 5 ft, red and black, stranded, 22 AWG or thicker | 2 | $1.60 | Local maker store, in person |
 | Lever connectors, [WAGO 221 kit](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273). We need 4 with two holes and 2 with five. For the [servo power](../design/wiring/drive.md) | 1 | Not checked | Home Depot, in person |
 | Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
@@ -78,11 +78,11 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 | Phase 0: Healthy Pi | 6.95 | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 41.34 | 1.00 |
+| Phase 3: Drive | 16.53 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
 | Phase 7: Charge itself | 2.50 | 37.00 |
-| **All phases** | **222.13** | **38.00** |
+| **All phases** | **197.32** | **38.00** |
 
 ## Online instead of the local maker store
 
@@ -97,7 +97,7 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 | Item | Price | Buy when |
 | --- | --- | --- |
 | 2x [EF90D 360° micro servo with wheel](https://www.pishop.ca/product/elecfreaks-360-digital-servo-with-wheel-and-tire-ef90d/), local pickup | $17.90 | You want to start at once. Plastic gears, and no published speed |
-| 2x [70 mm servo wheel](https://www.canadarobotix.com/products/2523) | $5.98 | You don't want to print LEGO adapters. It is made for 25-tooth servos of MG995 size |
+| 2x [70 mm servo wheel](https://www.canadarobotix.com/products/2523) | $5.98 | You don't want to print wheel adapters. It is made for 25-tooth servos of MG995 size |
 | [Raspberry Pi 5, 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/), and check the battery module can supply it | $156.85 | The [vision test](../design/phase-5-be-aware.md#what-the-vision-test-decides) or the map is too much for the Pi 3B, and the development machine is not an option |
 | [ReSpeaker XVF3800 4-microphone array](https://ca.robotshop.com/products/respeaker-xmos-xvf3800-w-case-ai-powered-4-mic-array-for-clear-voice-in-noise). Check stock: last seen as "re-stocking soon" | ~$90 est | The phase 2 tests show that Rusty can't hear you from 3 m |
 
@@ -107,5 +107,4 @@ The local store is cheaper for these, unless you are ordering from the shop anyw
 - Buy the M2.5 screws after the chassis is designed. It decides their length.
 - Buy phase by phase. Later choices depend on what the earlier tests show.
 - The camera is cheaper at PiShop.ca ($50.95) but was out of stock. Canada Robotix ($55.99) has it on backorder, 2 to 4 weeks.
-- Brick Wizard Supply on Brick Owl has the LEGO rims and tyres, all used, for $17.10 a set. Ask for its shipping price first.
 - Buy 18650 cells only from a shop you trust. Fakes are common, and bad cells can catch fire.
