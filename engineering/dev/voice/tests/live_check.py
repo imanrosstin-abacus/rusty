@@ -39,7 +39,7 @@ CONVERSATIONS = [
     [({**NORMAL, "temperature_change_30min_c": -1}, "Has it become warmer?", "same", "35|bright"),
      ({**NORMAL, "temperature_change_30min_c": 3}, "And now?", "warmer|yes", "35|bright|same")],
     [(NORMAL, "Come closer to me.", "come to me", VALUES)],
-    [(NORMAL, "Turn left.", "^turning left", "$^"), (NORMAL, "Again.", "^turning left", "$^"),
+    [(NORMAL, "Turn left.", "^okay, turning left", "$^"), (NORMAL, "Again.", "^okay, turning left", "$^"),
      (NORMAL, "Now go back a bit.", "^okay, going back", "$^"), (NORMAL, "Stop!", "^i'm standing still", "$^"),
      (NORMAL, "What is on your left?", "can't|don't|not sure|no camera", "turning")],
     [(NORMAL, "Drive to the kitchen.", "can't find my way", "^okay|turning"),
