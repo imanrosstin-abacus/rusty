@@ -43,6 +43,7 @@ def test_moves(make, name):
 
 @pytest.mark.parametrize("why, said", [
     ("no pin", fixed.CANT_DRIVE), ("busy", fixed.BUSY), ("stopped", fixed.STANDING),
+    ("low battery", fixed.LOW_BATTERY), ("charging", fixed.CHARGING),
     ("no esp32", fixed.NO_WHEELS), ("not ready", fixed.NO_WHEELS), ("wrong pin", fixed.NO_WHEELS)])
 def test_says_only_what_it_does(make, why, said):
     drive, _ = make(state(why))
