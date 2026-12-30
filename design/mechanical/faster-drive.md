@@ -34,7 +34,9 @@ A full battery gives the motors about 10 % more speed, a nearly empty one about 
 
 ## What changes in the electronics
 
-- The motors run straight from the battery module (9 to 12.6 V) through the stop button and a fuse. Both stalled take up to 2.6 A, so the fuse becomes **3 A** instead of 2 A. The 5 V regulator becomes a spare.
+- The motors run straight from the battery module (9 to 12.6 V) through the stop button and the **2 A fuse, which stays 2 A**: Waveshare lists the [battery output](https://waveshare.com/wiki/UPS_Module_3S) at 2 A. The 5 V regulator becomes a spare.
+- **The battery itself is big enough.** Estimated current for both motors together: 0.4 A on carpet at 1 m/s, 1.1 A while speeding up within 0.4 s. Only both motors blocked at once go over 2 A, up to 2.6 A. So the firmware must start gently and switch a motor off when it gets power but doesn't turn.
+- Not documented: at which current the module protects itself. If it does, the Pi may lose power too. Measure the motor current, and block a wheel only briefly, before the Pi runs from the battery.
 - Each motor has three signals: speed, direction, pulses. Speed can stay on pins 25 and 26, and 13, 16, 17 and 27 are free. The pulse wires probably need pull-up resistors to 3.3 V.
 - A [similar motor](https://precisionminidrives.com/product/25mm-brushless-planetary-gear-motor-model-nfp-gm25-bl2430) stops at 2.0 V or more, or with the wire loose, and runs at 0.5 V or less. So the ESP32's 3.3 V should do. Test one motor first.
 - **Soldered board:** its Motors plug needs at least seven pins. The stop button sensing was made for 5 V, and **12.6 V there would damage the ESP32**, so its resistors must change.
