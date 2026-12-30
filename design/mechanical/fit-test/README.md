@@ -33,3 +33,17 @@ Iman printed the plate in red PETG.
 ![The display test from four sides](display/display-test.png)
 
 A second small plate, 86 × 50 mm, about 8 g, no supports: [rusty-display-test.3mf](display/rusty-display-test.3mf). It has the same opening and the same four posts as the new face frame, with pegs in place of the screws. The board goes face down on the pegs, with its row of pins on the side marked PINS. It fits if the whole lit picture shows, with no black strip. The opening leaves only about 0.5 mm around the picture. Checked against a photo of the lit screen on 2026-12-29: no change needed. Not opened in Bambu Studio before it was saved here.
+
+## Star and hex test
+
+![The star and hex test](star/star-test.png)
+
+A third small plate, 111 x 59 mm, about 20 g, no supports: [rusty-star-test.3mf](star/rusty-star-test.3mf). It tries the two fits of the [wheel adapter](../wheel-adapter/README.md) before the adapter is drawn:
+
+| Number | Play around the servo's six-armed star | Peg for the wheel's 12 mm hex |
+| --- | --- | --- |
+| 1 | 0.1 mm | 11.7 mm |
+| 2 | 0.25 mm | 11.85 mm |
+| 3 | 0.4 mm | 12.0 mm |
+
+The best pocket is the tightest one that the star drops into flat, without a hammer. The best peg is the largest one that the wheel slides onto by hand.
