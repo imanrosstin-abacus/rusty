@@ -7,6 +7,7 @@ from pathlib import Path
 
 KEY_FILE = Path(os.getenv("RUSTY_KEY_FILE", Path.home() / ".config" / "rusty" / "env"))
 PIN_FILE = KEY_FILE.with_name("drive.env")  # engineering/deploy/set-drive-pin.sh writes it
+VOLUME_FILE = KEY_FILE.with_name("sound.env")  # engineering/deploy/volume.sh writes it
 BUDGET_FILE = KEY_FILE.with_name("groq.env")  # engineering/deploy/groq-budget.sh writes it
 
 

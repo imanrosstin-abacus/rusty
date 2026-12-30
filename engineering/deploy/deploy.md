@@ -93,6 +93,17 @@ Rusty counts its conversations and what it sends to Groq, for each day. At the l
 - The dollars are our own calculation from Groq's price list, also on the free plan, where nothing is charged. The last request can go a little over the limit. Tests on the Mac are not included.
 - **On a paid plan, set a [spend limit](https://console.groq.com/docs/spend-limits) at Groq as well.** It covers everything that uses your account, but only counts whole months, and can be 10 to 15 minutes late.
 
+## The volume
+
+| What | Command |
+| --- | --- |
+| Set it to 60% | `engineering/deploy/volume.sh 60` |
+| Set it now to what is saved, and show it | `engineering/deploy/volume.sh` |
+| Go back to our default for the connected speaker, 75% for the one in Rusty | `engineering/deploy/volume.sh default` |
+
+- A change works at once, without a restart. It is saved in `~/.config/rusty/sound.env` on Rusty, and stays when a new version is installed.
+- Rusty sets it when it starts, and again at the start of each conversation. So it also comes back after the speaker was unplugged, or reset by a short fault on USB.
+
 ## The conversations
 
 Rusty keeps what people say to it and what it answers, as text with times. It never keeps sound. They stay when a new version is installed. Every conversation is a session with its own number, from the wake word to the goodbye.
@@ -156,6 +167,7 @@ It finds the ESP32, builds the firmware, flashes it, restarts the ESP32 and chec
 - `set-groq-key.sh`: copies the Groq key to Rusty, or replaces it
 - `set-drive-pin.sh`: sets the PIN for driving
 - `groq-budget.sh`: shows what Groq costs each day, and sets the limit
+- `volume.sh`: sets how loud Rusty is
 - `conversations.sh`: shows or deletes the conversations that Rusty keeps
 - `remote-up.sh`: sent to Rusty by `deploy.sh`; starts the release and rolls back. Do not run it by hand.
 

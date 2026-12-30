@@ -2,20 +2,23 @@
 
 A USB device wins over the ones that are built in. ALSA, the sound system of Linux, then converts the rate, and lets
 the tone and the voice play at the same time.
+
+python -m rusty_voice.sound sets the volume now and shows it.
 """
 
 from __future__ import annotations
 
 import logging
-import os
 import subprocess
 from pathlib import Path
+
+from .settings import VOLUME_FILE, read_setting
 
 log = logging.getLogger("rusty.sound")
 
 CARDS = Path("/sys/class/sound")  # Docker hides /proc/asound from containers
 CONFIG = Path.home() / ".asoundrc"
-VOLUME = os.getenv("RUSTY_VOLUME")  # percent. Without it, these
+# Percent, unless the setting RUSTY_VOLUME says otherwise
 VOLUMES = {"Speaker": "40", "Headphone": "40", "PCM": "40", "Headset": "61"}  # Headset: Apple's EarPods, quiet at 40
 CHOSEN = {"UACDemoV10": "75"}  # for one device, by its name in ALSA. This is the USB speaker in Rusty, chosen by the user
 
@@ -54,9 +57,19 @@ def config(microphone: str | None, speaker: str | None) -> str:
     return "pcm.!default {\n  type asym\n" + "\n".join(sides) + "\n}\n"
 
 
+def wanted_volume() -> str:
+    """The setting, or "" without one. A wrong one is ignored, so that Rusty doesn't fall silent."""
+    volume = read_setting("RUSTY_VOLUME", VOLUME_FILE)
+    if volume and not (volume.isascii() and volume.isdigit() and int(volume) <= 100):
+        log.warning("RUSTY_VOLUME is not a number from 0 to 100, so it is ignored")
+        return ""
+    return volume
+
+
 def set_levels(microphone: str, speaker: str) -> None:
     """A new device can start silent. Its microphone must not be played on its own headphones."""
-    wanted = [(speaker, name, f"{VOLUME or CHOSEN.get(speaker, usual)}%", "unmute") for name, usual in VOLUMES.items()]
+    volume = wanted_volume()
+    wanted = [(speaker, name, f"{volume or CHOSEN.get(speaker, usual)}%", "unmute") for name, usual in VOLUMES.items()]
     wanted.append((microphone, "Mic", "0%", "mute"))
     for card, name, level, switch in wanted:
         done = subprocess.run(["amixer", "-q", "-c", card, "sset", name, "playback", level, switch],
@@ -75,3 +88,15 @@ def use_best() -> tuple[str | None, str | None]:
     sounddevice._terminate()
     sounddevice._initialize()
     return chosen
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    microphone, speaker = choose(cards())
+    if not speaker:
+        raise SystemExit("ERROR: no loudspeaker")
+    set_levels(microphone or speaker, speaker)
+
+
+if __name__ == "__main__":
+    main()

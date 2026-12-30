@@ -61,6 +61,17 @@ def test_levels(monkeypatch, caplog):
     assert ["UACDemoV10", "sset", "PCM", "playback", "75%", "unmute"] in asked
 
 
+@pytest.mark.parametrize("setting, level", [("60", "60%"), ("", "75%"), ("0", "0%"), ("101", "75%"), ("loud", "75%")])
+def test_volume_from_the_setting(monkeypatch, tmp_path, setting, level):
+    asked = []
+    monkeypatch.setattr(sound, "VOLUME_FILE", tmp_path / "sound.env")
+    monkeypatch.setattr(sound.subprocess, "run", lambda command, **_: (
+        asked.append(command[3:]), subprocess.CompletedProcess(command, 0))[1])
+    (tmp_path / "sound.env").write_text(f"RUSTY_VOLUME={setting}\n")
+    sound.set_levels("Device", "UACDemoV10")
+    assert ["UACDemoV10", "sset", "PCM", "playback", level, "unmute"] in asked
+
+
 def test_volume_is_set_again_for_each_conversation():
     done = threading.Semaphore(0)
     session = service.Session(nullcontext(), done.release)
