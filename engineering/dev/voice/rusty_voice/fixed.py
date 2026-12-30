@@ -34,7 +34,7 @@ CANT_FIND = "I'd love to, but I can't find my way there yet. I'm still learning,
 KEEPS = "Once you say Hey Rusty, I keep what we say as text, but never the sound. I can't look it up or delete it myself."
 NO_WHEELS = "My wheels don't answer."
 BUSY = "Someone else is driving me right now."
-LOW_BATTERY = "My battery is low, so I'm staying right here. Please plug me in!"
+LOW_BATTERY = "My battery is low, so I'm staying right here. Can you plug me in?"
 CHARGING = "I'm charging, so I can't move until the cable is out."
 
 # When something happens, Rusty speaks first. rusty-pi gives the names
@@ -47,7 +47,7 @@ ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_MONTH, NO_REQUESTS, NO_INTERNET, SLOW, BRO
        FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, KEEPS, NO_WHEELS, BUSY, LOW_BATTERY, CHARGING,
        *(text for texts in EVENTS.values() for text in texts))
 FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
-BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute. The limits of the paid plan are higher
+BETWEEN_S = 1  # between two requests. Groq's free plan would need 7
 
 
 def path(text: str, folder: Path = FOLDER) -> Path:
