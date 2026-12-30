@@ -14,7 +14,7 @@ The user, 2026-12-29: "It talks like it wants to pickup a fight with me", "The t
 
 ## Done when
 
-- [ ] The user finds Rusty friendly
+- [x] The user finds Rusty friendly
 
 ## Test
 
@@ -36,3 +36,4 @@ The user, 2026-12-29: "It talks like it wants to pickup a fight with me", "The t
 - Installed at 19:10. In 9 conversations until 20:45: no crash, volume at 75 % each time, first sound after 1 s in the median. The second model took over 3 times. **But Groq's free limit for speech ran out 6 times** from 19:44 on, and Rusty said that it can't say its answer. Stories need much speech, and the free plan has only 100 requests and 3,600 tokens a day.
 - "Hey Rusty" scored 0.41 to 0.92 with the new microphone, sometimes only just enough. To be watched.
 - The user switched Groq to the paid plan, with a limit of $5 a month and an email at $3. Its limits, read from the answers: 100,000 requests or more a day for each model. Rusty gets its own sentence for the monthly limit; before, it would have said "Let's talk again tomorrow".
+- The user at 21:13: "The playful sound is so much better! thanks!" So the older fixed sentences are recorded again in this tone.
