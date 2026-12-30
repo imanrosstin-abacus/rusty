@@ -37,6 +37,14 @@ Nothing to buy: everything is in the [inventory](./inventory.md).
 | M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
+For the [soldered board](../design/wiring/board.md) that replaces the breadboard in the body. Iman said yes on 2026-12-29 and has the tools, solder, thin wire and heat-shrink tubing. PiShop pages read on 2026-12-29.
+
+| Item | Qty | Each | Where |
+| --- | --- | --- | --- |
+| [Blank board with holes](https://www.pishop.ca/product/5x7cm-diy-prototype-paper-pcb/), 5 x 7 cm, holes 2.54 mm apart. One is for practice. If the shop has it, take one with copper on both sides: it holds better. The page contradicts itself on this | 2 | $0.95 | PiShop.ca, pickup |
+| [Sockets for the ESP32](https://www.pishop.ca/product/female-header-set-for-raspberry-pi-pico/), sold for the Raspberry Pi Pico: two with 20 holes | 1 | $1.95 | PiShop.ca, pickup |
+| JST XH 2.54 mm plug kit, with wires already attached, 22 AWG, such as [this one](https://www.amazon.ca/2-54mm-Connector-Kit-Compatible-Pre-Crimped/dp/B0CM315RFP). It must include the sockets for the board. Needed now: four with 3 pins (one for practice), one with 5 and one with 6. For phase 4: three with 4 pins and one with 5 | 1 | Not checked | Amazon.ca |
+
 ### Phase 4: Self-drive
 
 | Item | Qty | Each | Where |
@@ -70,11 +78,11 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 | Phase 0: Healthy Pi | 6.95 | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 37.49 | 1.00 |
+| Phase 3: Drive | 41.34 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
 | Phase 7: Charge itself | 2.50 | 37.00 |
-| **All phases** | **218.28** | **38.00** |
+| **All phases** | **222.13** | **38.00** |
 
 ## Online instead of the local maker store
 

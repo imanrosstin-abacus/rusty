@@ -30,6 +30,8 @@ After the desk test, cut only the **red and brown** wires of each servo, about 3
 
 Trust the labels, not the colours, on the module and the regulator.
 
+**With the [soldered board](board.md)** in the body, wires 7 to 10 go to its Motors plug instead of the ESP32 and the breadboard: 7 to `left`, 8 to `right`, 9 to `GND`, 10 to `5 V in`. The three resistors for the switch then sit on that board.
+
 | # | From | To | Colour, thickness |
 | --- | --- | --- | --- |
 | 1 | Module, battery plus | Fuse holder with a **2 A** fuse, in a lever connector | Red, as supplied |

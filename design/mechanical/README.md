@@ -15,7 +15,7 @@ Everything about Rusty's body and how it goes together. The phase docs hold the 
 From the floor up. Both bodies share all of it.
 
 1. **Deck:** the servos and the caster hang below it. The battery module, the speaker and the face frame stand on it.
-2. **Tray,** on four legs: the Raspberry Pi on the right, the ESP32 on its breadboard on the left.
+2. **Tray,** on four legs: the Raspberry Pi on the right, the ESP32 on its [soldered board](../wiring/board.md) on the left. The models still show the breadboard.
 3. **Lidar mast,** on three legs: the lidar on top, the Pi's fan hanging below.
 4. **Shell:** four screws from below hold it to the deck. It lifts straight off.
 
