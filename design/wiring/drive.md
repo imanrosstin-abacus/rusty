@@ -20,7 +20,7 @@ How the battery feeds the Pi and the two servos in Rusty itself. For one servo o
 | Battery cable with an XH2.54 plug at both ends, about 15 cm. [Comes with the module](https://www.waveshare.com/ups-module-3s.htm?sku=23884) | Cut it in half. One half is the start of wires 1 and 4 |
 | Lever connectors, or [solder](#soldering-instead-of-lever-connectors) and heat-shrink tubing. For 24 to 12 AWG, such as [WAGO 221](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273): 4 with two holes, 2 with five holes | They join thick and thin wires without solder. The leads of our fuse holder are 12 AWG, much thicker than the others |
 | Stranded wire, 22 AWG or thicker, red and black | Wires 2, 3, 9 and 10, and any that is too short |
-| 4 wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black | Wires 11 and 12. Ordinary jumper wires are too thin |
+| 4 wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black | Wires 11 and 12. Ordinary jumper wires are too thin, so [make them](#making-the-wires-for-the-pi) |
 | 4 jumper wires with a pin and a socket | Wires 7 and 8, and pin 23 |
 | Toggle switch, and 3 resistors of 1 kΩ | Motor stop, and the wire that senses it |
 
@@ -67,6 +67,17 @@ Works for all six joints, and saves buying the connectors. **Only with the cells
 - Never cover the fuse holder itself: the fuse must stay replaceable.
 - To take out a servo later, you have to cut its wires. Leave them a few centimetres longer.
 - **The fan's** red wire can be soldered to one red wire of 11 in the same way.
+
+### Making the wires for the Pi
+
+Wires 11 and 12 carry up to about 2.5 A. A whole jumper wire is so thin that the Pi would lose voltage, but its ends are fine. They come from the [female to female jumper wires](../../logistics/ordered.md).
+
+1. Cut both ends off 4 jumper wires, with about 2 cm of wire left on each.
+2. Cut 2 red and 2 black pieces of the 22 AWG wire, so that each finished wire is 10 to 15 cm long.
+3. Slide heat-shrink tubing on, solder an end to each side, and shrink the tubing over the joints. That makes 8 joints.
+4. Pull on each joint, and beep each wire from end to end.
+
+Use both red wires and both black wires: each pair shares the current.
 
 ### Sensing the switch
 
