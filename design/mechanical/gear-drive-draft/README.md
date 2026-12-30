@@ -9,3 +9,4 @@ A sketch for Iman's question about lifting the body with small wheels. Not decid
 - The wheel, its rim and the caster are drawn from photos. The deck is simplified.
 - Still missing: a cover for the gears, room for the big gear in the body (it reaches 8 mm above the deck), a stop that keeps the axle from sliding out, and a strength check.
 - The space under the wheel's axle is still 28 mm at most: a gear lifts the body, not the axle. Small wheels still climb only small steps.
+- The lowest point is the small gear, about 13 mm above the floor. With the wheels straight on the servos it would be the servos, at about 17 mm.
