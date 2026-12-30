@@ -32,9 +32,10 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - Iman also has two LEGO wheels, 56 x 26 mm (55.5 mm measured, 2026-12-29), with a cross axle hole and six round holes about 8 mm from the middle. With the small caster Rusty would stand 4 mm too high at the back, so the servos would have to sit 4 mm lower under the deck. Then: about 17 mm of room under the servos, steps of about 3.5 mm, 0.15 m/s, and the lidar about 9 mm lower than drawn, which is fine. New, smaller wheel arches too. Claude suggests larger wheels for the body, and these for a first driving test. Not decided
   - Width: 20 to 36 mm. There is room from 52 to 88 mm to the side of the middle
   - Back: a flat hub or solid spokes at least 26 mm across, for a printed adapter with screws. Rubber or soft tires, because hard plastic slips
-- [ ] Caster: Iman has a small one with a black wheel at home, which can replace the one on the wishlist. Still needed: the holes in its plate. The models still show the other one
+- [x] Caster: decided 2026-12-29, Iman uses the small one with a black wheel from home, with a block above it that is part of the deck (Iman's idea), not a separate piece. The deck prints top side down, so the block needs no supports. Its height is set once the wheels are measured, rather a little too low, because a thin plate can add height later. Inserts in the block would let the caster come off from below. The models still show the other one
+  - Plate, from Iman's photos (2026-12-29): 38 to 38.5 mm on the long side by caliper, +0.5 mm included, 32.7 mm on the short side. Holes about 31.3 x 25.2 mm apart, about 4.5 mm wide, read from three photos, about 0.5 mm off at most. Its label: 94870, 30 lb (13.6 kg). M3 with washers fits. The deck has 32 x 25 mm
   - It swivels, is about 42.1 mm high (41.6 read, 2026-12-29) and its wheel is about 32 mm across, by a photo. It turns within about 24 mm of its middle, by a photo, and the bodies leave room for 34 mm
-  - It is about 9 mm lower than drawn. A printed block between deck and caster makes up for it: half the wheel's diameter + 10.2 - 42.1 mm, so none for 64 mm wheels and 9 mm for 82 mm wheels. The screws get longer by the same amount
+  - It is about 9 mm lower than drawn. The block makes up for it: half the wheel's diameter + 10.2 - 42.1 mm, so none for 64 mm wheels and 9 mm for 82 mm wheels. With inserts in the block, the screws stay short
   - A second one with a grey wheel, 66 mm high, doesn't swivel, so it would scrape sideways in turns
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
@@ -57,8 +58,8 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | Inserts, the holes of the caster, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
-| Tray | Inserts, breadboard with the ESP32 (length, width, height), a place for the DHT11 and the tilt switch |
+| Deck | Inserts, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Tray | Inserts, the soldered board that replaces the breadboard (size, screw holes, plugs; at most 50 × 80 mm and 20 mm high with everything on it), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |

@@ -30,7 +30,6 @@ Nothing to buy: everything is in the [inventory](./inventory.md).
 | --- | --- | --- | --- |
 | **On hold: Iman wants to use wheels from a toy car (2026-12-29).** LEGO [rim 44772](https://www.brickowl.com/catalog/lego-wheel-rim-56-x-34-with-3-holes-44772), 56 x 34 mm | 2 | $5.96 | Will's on Brick Owl, new. Or your own LEGO |
 | **On hold, see the rim.** LEGO [tyre 56907](https://www.brickowl.com/catalog/lego-tire-81-6-x-36-r-56907), 81.6 x 36 mm, fits rim 44772 | 2 | $4.05 | Will's on Brick Owl, used. Shipping for rims and tyres is about $12 |
-| **On hold: Iman's own small caster probably fits (2026-12-29).** Swivel caster, 1-1/2 in (38 mm) rubber wheel | 1 | $4.79 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/shepherd-hardware-light-duty-rubber-single-swivel-caster-40-lb-capacity-black-1-1-2-in-0460676p.html) |
 | Hook-up wire, 5 ft, red and black, stranded, 22 AWG or thicker | 2 | $1.60 | Local maker store, in person |
 | Lever connectors, [WAGO 221 kit](https://www.homedepot.ca/product/wago-221-lever-nut-combo-kit-40-pack/1001971273). We need 4 with two holes and 2 with five. For the [servo power](../design/wiring/drive.md) | 1 | Not checked | Home Depot, in person |
 | Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
