@@ -112,7 +112,6 @@ The kit has plugs with wires on one end. The sensors have pins, so each wire nee
 | Motors | empty, GND, 5 V in, empty, left, right | Wires 9, 10, 7 and 8 of the [drive wiring](drive.md#wires). Wire 10 comes later |
 | Drop sensors, motion sensor | 3V3, GND, SCL, SDA | Phase 4 |
 | Distance | GND, 5 V, empty, trigger, echo | Phase 4 |
-| Touch | 3V3, GND, signal | Don't solder it: the user left the touch sensor out on 2026-12-30 |
 
 Pin 1 is the one with the lowest row number, or the one furthest left for tilt and temperature, seen from above.
 
@@ -120,40 +119,37 @@ Pin 1 is the one with the lowest row number, or the one furthest left for tilt a
 
 **Don't solder these yet.** They wait for the sensors of phase 4 and for the motor stop switch. The right drop sensor has pin 32 as SDA and 33 as SCL. The firmware doesn't use them yet.
 
-**If Rusty gets sensors that count the wheels' turns:** they can take the touch sensor's place, as a 4-pin plug in Q18 to Q21 (3V3, GND, left, right), with the signals on pins 16 and 17, which are free. That assumes two sensors that run on 3.3 V with one signal each. The touch sensor would then need another place. Nothing to solder for this now.
+**If Rusty gets sensors that count the wheels' turns:** a 4-pin plug fits in Q18 to Q21 (3V3, GND, left, right), with the signals on pins 16 and 17, which are free. That assumes two sensors that run on 3.3 V with one signal each. That place was planned for the touch sensor, which the user left out on 2026-12-30. Nothing to solder there now.
 
 The resistors (1 kΩ) lie on top, under the ESP32: G6 to K6, K7 to G7, G8 to K8 for the motor switch, and G13 to K13, K14 to G14, G15 to K15 for the echo.
 
 | # | From | To | Colour | What |
 | --- | --- | --- | --- | --- |
-| 16 | O24 | Q19 | black | ground |
-| 17 | Q19 | Q12 | black | ground |
-| 18 | Q12 | Q8 | black | ground |
-| 19 | Q8 | Q3 | black | ground |
-| 20 | Q3 | B7 | black | ground |
-| 21 | B7 | K8 | black | ground |
-| 22 | K8 | K15 | black | ground |
-| 23 | N24 | Q18 | red | 3.3 V |
-| 24 | Q18 | Q7 | red | 3.3 V |
-| 25 | Q7 | Q2 | red | 3.3 V |
-| 26 | Q2 | B6 | red | 3.3 V |
-| 27 | B19 | Q13 | orange | 5 V for distance |
-| 28 | E11 | Q20 | yellow | touch |
-| 29 | E8 | B8 | blue | SCL, right drop sensor |
-| 30 | E7 | B9 | green | SDA, right drop sensor |
-| 31 | O3 | Q4 | blue | SCL, left drop and motion |
-| 32 | Q4 | Q9 | blue | SCL, left drop and motion |
-| 33 | O6 | Q5 | green | SDA, left drop and motion |
-| 34 | Q5 | Q10 | green | SDA, left drop and motion |
-| 35 | O8 | Q15 | yellow | distance trigger |
-| 36 | B13 | G6 | orange | motor switch, 5 V |
-| 37 | K6 | K7 | bare | motor switch, joins resistors |
-| 38 | G7 | G8 | bare | motor switch, joins resistors |
-| 39 | K6 | O2 | yellow | motor switch, 3.3 V |
-| 40 | Q16 | G13 | orange | echo, 5 V |
-| 41 | K13 | K14 | bare | echo, joins resistors |
-| 42 | G14 | G15 | bare | echo, joins resistors |
-| 43 | K13 | O9 | yellow | echo, 3.3 V |
+| 16 | O24 | Q12 | black | ground |
+| 17 | Q12 | Q8 | black | ground |
+| 18 | Q8 | Q3 | black | ground |
+| 19 | Q3 | B7 | black | ground |
+| 20 | B7 | K8 | black | ground |
+| 21 | K8 | K15 | black | ground |
+| 22 | N24 | Q7 | red | 3.3 V |
+| 23 | Q7 | Q2 | red | 3.3 V |
+| 24 | Q2 | B6 | red | 3.3 V |
+| 25 | B19 | Q13 | orange | 5 V for distance |
+| 26 | E8 | B8 | blue | SCL, right drop sensor |
+| 27 | E7 | B9 | green | SDA, right drop sensor |
+| 28 | O3 | Q4 | blue | SCL, left drop and motion |
+| 29 | Q4 | Q9 | blue | SCL, left drop and motion |
+| 30 | O6 | Q5 | green | SDA, left drop and motion |
+| 31 | Q5 | Q10 | green | SDA, left drop and motion |
+| 32 | O8 | Q15 | yellow | distance trigger |
+| 33 | B13 | G6 | orange | motor switch, 5 V |
+| 34 | K6 | K7 | bare | motor switch, joins resistors |
+| 35 | G7 | G8 | bare | motor switch, joins resistors |
+| 36 | K6 | O2 | yellow | motor switch, 3.3 V |
+| 37 | Q16 | G13 | orange | echo, 5 V |
+| 38 | K13 | K14 | bare | echo, joins resistors |
+| 39 | G14 | G15 | bare | echo, joins resistors |
+| 40 | K13 | O9 | yellow | echo, 3.3 V |
 
 ## Size
 

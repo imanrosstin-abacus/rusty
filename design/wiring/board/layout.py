@@ -34,7 +34,6 @@ PLUGS = {
  "Drop sensor, left":  ((17, 2), "v", ["3V3", "GND", "22", "21"], "later", ["3V3", "GND", "SCL", "SDA"]),
  "Motion sensor":      ((17, 7), "v", ["3V3", "GND", "22", "21"], "later", ["3V3", "GND", "SCL", "SDA"]),
  "Distance (HC-SR04)": ((17, 12), "v", ["GND", "5V", None, "19", "ECHO5V"], "5vlater", ["GND", "5 V", "empty", "trig", "echo"]),
- "Touch":              ((17, 18), "v", ["3V3", "GND", "27"], "later", ["3V3", "GND", "signal"]),
  "Tilt":               ((4, 24), "h", ["3V3", "GND", "14"], "now", ["3V3", "GND", "signal"]),
  "Temperature (DHT11)":((14, 24), "h", ["3V3", "GND", "4"], "now", ["3V3", "GND", "signal"]),
 }
@@ -59,7 +58,7 @@ NOW, LATER = [], []
 E = {(n, s): (c, i + 1) for s, c, l in (("L", CL, LEFT), ("R", CR, RIGHT)) for i, n in enumerate(l) if n != "GND"}
 E["GND", "L"], E["GND", "R"] = (5, 14), (15, 1)
 q = {n: holes(p) for n, p in PLUGS.items()}
-LI, DR, MO, PI, DL, IM, US, TO, TI, TE = (q[n] for n in ("Light", "Drop sensor, right", "Motors", "Movement (SR501)", "Drop sensor, left", "Motion sensor", "Distance (HC-SR04)", "Touch", "Tilt", "Temperature (DHT11)"))
+LI, DR, MO, PI, DL, IM, US, TI, TE = (q[n] for n in ("Light", "Drop sensor, right", "Motors", "Movement (SR501)", "Drop sensor, left", "Motion sensor", "Distance (HC-SR04)", "Tilt", "Temperature (DHT11)"))
 def chain(lst, col, what, *hs):
     for a, b in zip(hs, hs[1:]): lst.append((a, b, col, what))
 chain(NOW, "black", "ground", E["GND", "R"], LI[1], MO[1], PI[0], TI[1], TE[1])
@@ -72,10 +71,9 @@ chain(NOW, "yellow", "right motor", E["26", "L"], MO[5])
 chain(NOW, "yellow", "tilt", E["14", "L"], TI[2])
 chain(NOW, "yellow", "temperature", E["4", "R"], TE[2])
 
-chain(LATER, "black", "ground", TE[1], TO[1], US[0], IM[1], DL[1], DR[1], (11, 8), (11, 15))
-chain(LATER, "red", "3.3 V", TE[0], TO[0], IM[0], DL[0], DR[0])
+chain(LATER, "black", "ground", TE[1], US[0], IM[1], DL[1], DR[1], (11, 8), (11, 15))
+chain(LATER, "red", "3.3 V", TE[0], IM[0], DL[0], DR[0])
 chain(LATER, "orange", "5 V for distance", PI[1], US[1])
-chain(LATER, "yellow", "touch", E["27", "L"], TO[2])
 chain(LATER, "blue", "SCL, right drop sensor", E["33", "L"], DR[2])
 chain(LATER, "green", "SDA, right drop sensor", E["32", "L"], DR[3])
 chain(LATER, "blue", "SCL, left drop and motion", E["22", "R"], DL[2], IM[2])
@@ -170,7 +168,7 @@ if __name__ == "__main__":
         a(f'<rect x="{X0+x1*S}" y="{Y0+y1*S}" width="{(x2-x1)*S}" height="{(y2-y1)*S}" rx="6" fill="#2a3138" fill-opacity=".93"/>')
         for i in range(19):
             for c, n, an, dx in ((CL, LEFT[i], "start", 14), (CR, RIGHT[i], "end", -14)):
-                used = n in "3V3 GND 34 35 32 33 25 26 27 14 5V 23 22 21 19 18 4".split() and (c, i) not in ((CR, 6), (CL, 13))
+                used = n in "3V3 GND 34 35 32 33 25 26 14 5V 23 22 21 19 18 4".split() and (c, i) not in ((CR, 6), (CL, 13))
                 a(f'<circle cx="{X(c)}" cy="{Y(i+1)}" r="6" fill="{NET.get(n, "#f2c230") if used else "#69737b"}" stroke="#fff" stroke-width="1.3"/>')
                 t(X(c) + dx, Y(i + 1) + 5, n, 14, an, "#fff" if used else "#8d979e", 600 if used else 400)
         cx = X(10); a(f'<rect x="{cx-110}" y="{Y(1)-5}" width="220" height="200" rx="4" fill="#b9bfc3"/>')
