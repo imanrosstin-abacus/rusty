@@ -1,8 +1,6 @@
 # A faster drive: 1 m/s
 
-**On hold since 2026-12-30: this Rusty keeps its servos,** because the motors and their parts would add about $100. The next robot gets faster motors from the start: see [what the search found](faster-motors-search.md).
-
-The text below is the plan from 2026-12-29, when motors straight on the wheels were chosen. On that day the user found 0.19 m/s too slow, then asked for **1 m/s**, said noise is fine, and suggested a belt with printed gears. Nothing in the models, the firmware or the wishlist has changed yet. All speeds are calculated from data sheets, not measured.
+**For a next robot.** On 2026-12-29 the user first chose motors, then decided that this Rusty [keeps its servos](servo-gears/README.md), because of the cost. Motors to buy: see [what the search found](faster-motors-search.md). Before that, the user found 0.19 m/s too slow, then asked for **1 m/s**, said noise is fine, and suggested a belt with printed gears. Nothing in the models, the firmware or the wishlist has changed yet. All speeds are calculated from data sheets, not measured.
 
 1 m/s needs 265 rpm at a 72 mm wheel.
 

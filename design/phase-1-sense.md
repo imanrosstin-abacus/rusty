@@ -74,7 +74,7 @@ To connect the sensors, follow the [wiring guide](wiring/phase-1-sense.md).
 
 ## The touch sensor, found again
 
-The TTP223B was part of the first design. It was dropped on 2026-12-24 because it was lost, and found on 2026-12-26. It is not back in the design yet: that is the user's choice. The original plan was:
+The TTP223B was part of the first design. It was dropped on 2026-12-24 because it was lost, and found on 2026-12-26. **Decided 2026-12-30:** the user leaves it out of the build. The original plan, kept for reference:
 
 - **Fact:** "someone touched Rusty", sent at once, with the time of the last touch in the summary.
 - **Event:** a touch can make Rusty speak first, with a fixed sentence. It shares the limit of one sentence every 10 minutes.

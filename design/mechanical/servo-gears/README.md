@@ -1,0 +1,81 @@
+# Faster with the servos: printed gears
+
+On 2026-12-29 the user decided that **this Rusty keeps its two servos**: motors and their parts would cost about $100 more. Faster motors are for a next robot. This replaces the motor choice in [faster-drive.md](../faster-drive.md).
+
+**3 : 1 gears chosen by the user on 2026-12-29,** starting with the [test print](#test-print). Nothing in the body models has changed yet. Speeds are calculated from data sheets, not measured.
+
+![Side view of the gears and a cut through the wheel axle](layout.png)
+
+## How fast the servo turns
+
+Our seller's exact figure isn't known. [One shop](https://protosupplies.com/product/servo-motor-mg996-360-degree-continuous-rotation/) says about 50 rpm for this kind of servo. The [data sheet](https://components101.com/node/467) gives 0.17 s for 60°, which is 59 rpm. We calculate with 53 rpm at 5 V.
+
+**Test:** in the [desk test](../../wiring/servo-desk-test.md), mark the horn, run at full speed for 30 seconds and count the turns. Turns x 2 = rpm, so expect 25 to 30 turns. Four fresh AA batteries give about 6 V, and the servo then turns up to 20 % faster than in Rusty: write down the voltage.
+
+## Which ratio
+
+72 mm wheels, 1.5 kg, 5 V, 15 % lost in the gears.
+
+| | Direct | 2 : 1 | **3 : 1** | 4 : 1 | 5.5 : 1 |
+| --- | --- | --- | --- | --- | --- |
+| Carpet | 0.20 m/s | 0.39 | **0.57** | 0.75 | 1.0 |
+| Carpet, 5 % uphill | 0.19 m/s | 0.37 | **0.54** | 0.69 | 0.89 |
+| Most torque at each wheel. Carpet needs 0.14 kg·cm, with 5 % uphill 0.27 | 9.4 | 4.0 | **2.7** | 2.0 | 1.5 |
+| Slowest steady speed, a guess at 5 to 10 % of the top speed | 1 to 2 cm/s | 2 to 4 | **3 to 6** | 4 to 8 | 5 to 10 |
+| Stopping distance with 0.1 s reaction | | 9 cm | **13 cm** | | 23 cm |
+
+**3 : 1 is the best balance.** The tyres still slip before the servo is overloaded, and docking at 5 cm/s should still be possible. The two servos never turn at exactly the same speed, and gears multiply the difference: driving straight needs a correction, by the motion sensor of phase 4 or by counting wheel turns.
+
+- **The ratio stays open.** 45 and 15 teeth, 40 and 20 (2 : 1), and 48 and 12 (4 : 1) all have their centers 30 mm apart. A new pair of gears changes the speed, not the deck.
+- **6 V instead of 5 V** would add up to 20 %, about 0.68 m/s. Our regulator gives a fixed 5 V, so this needs another one. Later, if at all.
+- Balance: the wheels move 20 mm forward as [planned](../balance/README.md). Full forward to full reverse then takes at least 0.26 s downhill. Set it to 0.5 s.
+- By itself, Rusty keeps to about 0.2 m/s until the drop sensors [sit higher](../faster-drive.md#seeing-stairs-in-time), then about 0.5 m/s.
+
+## Gears or a belt
+
+Printed gears. A toothed belt is quieter and has less play, but it needs bought belts and small pulleys, about $20 more, and the noise is fine for the user.
+
+## How it is built
+
+- **Big gear:** has the pocket for the servo's six-armed star and its M3 screw, as planned for the wheel adapter.
+- **Small gear:** one printed part with the 12 mm hex for the wheel. So the [star and hex test print](../fit-test/README.md) is still needed for both.
+- **Axle:** an M4 screw through wheel, hex, gear and two ball bearings, with a lock nut. The bearings sit in a block that is part of the deck, and carry the weight. The servo no longer does.
+- The servos sit about 30 mm behind the wheel axle, with their bodies pointing backwards. The big gear reaches 12 mm above the floor.
+- Play between the teeth is a guess until the test print.
+- **With the real wheels, measured 2026-12-30:** the hex pocket lies deep inside the rim, and the gears must stay behind the wheel. So the hex between wheel and gear gets longer, about 12 to 15 mm instead of the 6 mm in the picture. The rest of the plan stays. The screw adds up to about 58 mm: 15.5 in the wheel, 2 of air, 8 for the gear, 9 of spacer, 17 for the bearing block, about 7 for nut and washers. So 60 mm still fits, with little to spare. Buy it after the [peg test](../fit-test/README.md#peg-test) and once the block is drawn.
+- Still missing: a cover that keeps hair and rug threads out of the gears, a strength check, and the screw's length, which depends on the real wheel.
+
+## Test print
+
+![The stand with the servo, the big gear and the small gear](test/gear-test.png)
+
+[rusty-gear-test.3mf](test/rusty-gear-test.3mf): a stand and two gears, about 44 g of PETG, no supports. It needs neither the bearings nor the wheels, so the small gear has no hex yet and turns on a printed pin.
+
+1. Stand the servo between the two blocks, its wire through the opening. Four M3 x 8 screws hold its ears and cut their own thread.
+2. Drop the star into the big gear, put both on the shaft, star side down, and fasten them with one M3 x 12. Stop if it gets stiff.
+3. Put the small gear on post 1, 2 and 3 in turn, and turn it by hand.
+
+| Post | Between the centers |
+| --- | --- |
+| 1 | 30.0 mm |
+| 2 | 30.2 mm |
+| 3 | 30.4 mm |
+
+**The best post is the lowest number that runs all the way round without a tight spot.** It decides the distance in the deck. Later, with power, the hole in the big gear is the mark for counting turns, and the small gear should turn three times as often.
+
+The star's pocket has 0.1 mm of play, pocket 1 of the star test: it fits, and the star stays in when turned over (Iman, 2026-12-29). The gears are module 1 with a pressure angle of 25°, so that small gears down to 12 teeth keep full strength. `gen.py`, `gears.py` and `mesh.py` make and check them. The generator expects the working folder it was written in.
+
+More durable shapes, as sketches: [gear options](options/README.md).
+
+## What to buy
+
+| Part | Price before tax |
+| --- | --- |
+| 4 ball bearings 624ZZ, 4 x 13 x 5 mm | [$1.95 each](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing) plus $10 shipping, $17.80. Amazon.ca has [packs of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP), price not checked |
+| 2 M4 screws, about 60 mm, 2 lock nuts, 4 washers | About $5, a guess. Hardware store |
+
+About **$25 with tax**. The rest is PETG and the M3 kit. The kit's longest screw is 20 mm, too short for the axle. Buy the screws once the wheels are measured.
+
+## Counting wheel turns later
+
+We already have two magnetic sensors from the sensor kit: a KY-003 and a KY-024, one for each wheel. Twelve small magnets in each big gear would give a pulse about every 6 cm of driving. That is coarse, but enough to measure distance and to compare left with right. Only the magnets are missing. Not tested: whether both work at 3.3 V.

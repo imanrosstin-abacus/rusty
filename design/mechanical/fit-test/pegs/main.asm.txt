@@ -1,0 +1,13 @@
+partdown 3
+assembly "Rusty peg test" {
+  use p1 = part("peg1.part")
+  use p2 = part("peg2.part")
+  frame at2 = place(origin: [34 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j2 = fixed(at2, p2.o, same_way: true)
+  use p3 = part("peg3.part")
+  frame at3 = place(origin: [68 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j3 = fixed(at3, p3.o, same_way: true)
+  use p4 = part("peg4.part")
+  frame at4 = place(origin: [102 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j4 = fixed(at4, p4.o, same_way: true)
+}

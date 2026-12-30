@@ -1,0 +1,20 @@
+partdown 3
+part "Peg 4" {
+  material "PETG"
+  color "#f4f4f2"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  // Round handle that stays outside the wheel
+  sketch grip on xy { c = circle(d: 28 mm) }
+  handle = extrude(grip, 5 mm)
+  // 12.15 mm across the flats, long enough to reach the pocket deep inside the rim
+  sketch six on xy(4 mm) { p = polygon([[7.015 mm, 0.000 mm], [3.507 mm, 6.075 mm], [-3.507 mm, 6.075 mm], [-7.015 mm, 0.000 mm], [-3.507 mm, -6.075 mm], [3.507 mm, -6.075 mm]]) }
+  peg = extrude(six, 27 mm)
+  peg_edge = chamfer(edges(peg.end), 0.5 mm)
+  // Way through for the axle screw
+  bore = hole(handle.bottom, at: [[0 mm, 0 mm]], d: 4.4 mm)
+  sketch names on handle.top { t = text("4", height: 5.5 mm, font: bold, at: [0 mm, -12.4 mm], align: center) }
+  number = cut(names, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(handle.bottom, at: [0, 0])
+}
