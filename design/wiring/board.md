@@ -11,7 +11,7 @@
 - **The plugs (JST XH type) fit only one way round.** Plugs with 5 V have five or six pins, those with 3.3 V only three or four, so 5 V can't end up on a 3.3 V sensor.
 - The two 5-pin plugs share the places of ground and 5 V. If they are swapped, those sensors give no readings, but nothing breaks.
 - **Motor power stays off this board.** The rest of the motor wiring is in the [drive wiring](drive.md).
-- **Made for a beginner at soldering:** 28 joints now, the others only when their parts are here. The plugs stand three holes away from the ESP32's sockets, and no bare wires are used.
+- **As little solder as possible:** 28 joints on the board and 2 in the motor cable now, the others only when their parts are here. The plugs stand three holes away from the ESP32's sockets, and no bare wires are used.
 - **Why not a ready-made board with screw terminals?** It needs no soldering, but those we found are at least 63 mm wide, and the body has room for 50.
 
 ## Round one: what to solder now
@@ -72,7 +72,7 @@ One at a time, with all openings the same way round. Tape holds them while the b
 
 ### Step 4: the wires
 
-Fifteen insulated wires, in the order of the table. After each one, tick it off and test it: a beep from end to end. Cut them only a little longer than the way, and keep them flat, because there are 3 mm of room below.
+Fifteen insulated wires, thin and stranded (26 AWG), in the order of the table. Together they are less than 1 m. The colours are those in the picture: with wire of one colour, put a piece of tape with its number on each. After each one, tick it off and test it: a beep from end to end. Cut them only a little longer than the way, and keep them flat, because there are 3 mm of room below.
 
 ### Step 5: check without the ESP32
 
@@ -99,7 +99,13 @@ If one is wrong, look for a drop of solder between two joints. Send the agent a 
 
 ## The cables to the sensors
 
-The kit has plugs with wires on one end. The sensors have pins, so each wire needs a socket at the other end: cut a [female to female jumper wire](../../logistics/ordered.md) in half, solder it to the plug's wire, and cover the joint with heat-shrink tubing. Slide the tubing on **before** soldering.
+**Buy these instead of soldering them:** wires with a JST XH contact at one end and a DuPont socket at the other. The XH contacts click into the empty plug housings of the kit, and the DuPont sockets push onto the pins of the sensors. So the four sensor cables need no solder.
+
+- **Pull on each wire** after it clicks in. A small tongue on the contact holds it. It must face the slot in the housing.
+- The DuPont ends are held only by friction. When everything works, wrap a little tape around sensor and plug.
+- The wires are about 16 cm long. For a longer way, plug a male to female jumper wire in between.
+- **The Motors cable needs two joints:** the servo's plug has holes, not pins. Cut two male to female jumper wires and solder the halves with the pin to `left` and `right`, with heat-shrink tubing over the joints (slide it on **before** soldering). For GND, cut off the DuPont end and strip the wire: it goes into the ground lever connector.
+- **If you can't get such wires:** cut a [female to female jumper wire](../../logistics/ordered.md) in half and solder it to each of the kit's own wires.
 
 **Go by the position in the plug, not by the wire's colour.** Beep each wire from the board to the sensor's end before you connect a sensor.
 

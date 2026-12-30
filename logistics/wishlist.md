@@ -38,13 +38,15 @@ The wheels are [on their way](./ordered.md).
 | Ball bearings 624ZZ, 4 x 13 x 5 mm. For the wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 4 | [$1.95](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing), read 2026-12-30, stock not shown | 3D Printing Canada: $10 flat shipping for parts of Ontario, Ottawa not confirmed. Or a [pack of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP) on Amazon.ca, price not checked |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
-For the [soldered board](../design/wiring/board.md) that replaces the breadboard in the body. Iman said yes on 2026-12-29 and has the tools, solder, thin wire and heat-shrink tubing. PiShop pages read on 2026-12-29.
+For the [soldered board](../design/wiring/board.md) that replaces the breadboard in the body. Iman said yes on 2026-12-29 and has the tools, solder and heat-shrink tubing, but no thin wire. PiShop pages read on 2026-12-29.
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
 | [Blank board with holes](https://www.pishop.ca/product/5x7cm-diy-prototype-paper-pcb/), 5 x 7 cm, holes 2.54 mm apart. One is for practice. If the shop has it, take one with copper on both sides: it holds better. The page contradicts itself on this | 2 | $0.95 | PiShop.ca, pickup |
 | [Sockets for the ESP32](https://www.pishop.ca/product/female-header-set-for-raspberry-pi-pico/), sold for the Raspberry Pi Pico: two with 20 holes | 1 | $1.95 | PiShop.ca, pickup |
 | JST XH 2.54 mm plug kit, with wires already attached, 22 AWG, such as [this one](https://www.amazon.ca/2-54mm-Connector-Kit-Compatible-Pre-Crimped/dp/B0CM315RFP). It must include the sockets for the board. Needed now: four with 3 pins (one for practice), one with 5 and one with 6. For phase 4: three with 4 pins and one with 5 | 1 | Not checked | Amazon.ca |
+| Wires with a JST XH contact at one end and a female DuPont socket at the other, about 16 cm, at least 15. They save 13 soldered joints in the sensor cables. Look for "XH2.54 to DuPont 2.54 pre-crimped", such as [these 25](https://www.amazon.com/Keszoox-Compatible-Dupont-Pre-Crimped-KS-Dup-XH-25pcs/dp/B0G64159V2) or [this kit](https://www.amazon.com/Kidisoii-Dupont2-54-Connector-Pre-Crimped-Compatible/dp/B0CMCN9CXD). Those pages are from Amazon.com: not confirmed on Amazon.ca. If a kit also has the plugs and the sockets for the board, it replaces the kit above | 1 | Not checked | Amazon.ca |
+| [Thin wire for the board](https://www.pishop.ca/product/silicone-cover-stranded-core-wire-25ft-26awg-green/), 26 AWG, stranded, silicone, green, 25 ft. We need less than 1 m. The silicone doesn't melt from the iron. In [black](https://www.pishop.ca/product/silicone-cover-stranded-core-wire-25ft-26awg-black/) it is $7.95, red is out of stock (2026-12-30) | 1 | $5.95 | PiShop.ca, pickup |
 
 ### Phase 4: Self-drive
 
@@ -79,11 +81,11 @@ For the [charging station](../design/phase-7-charge-itself.md), with metal conta
 | Phase 0: Healthy Pi | 6.95 | – |
 | Phase 1: Sense | – | – |
 | Phase 2: Talk | – | – |
-| Phase 3: Drive | 16.53 | 1.00 |
+| Phase 3: Drive | 22.48 | 1.00 |
 | Phase 4: Self-drive | 117.52 | – |
 | Phase 5: Be aware | 53.82 | – |
 | Phase 7: Charge itself | 2.50 | 37.00 |
-| **All phases** | **197.32** | **38.00** |
+| **All phases** | **203.27** | **38.00** |
 
 ## Online instead of the local maker store
 
