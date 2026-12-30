@@ -23,6 +23,8 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] Try the holes of the charging socket and the metal button in the test block for the inserts
 - [ ] Wheels: Iman wants a pair from a cheap toy RC car instead of the LEGO ones (2026-12-29). Measure the diameter, the width and the back with its axle hole. The models still show LEGO wheels
   - Diameter: 64 to 82 mm, with Iman's small caster and a block of 0 to 9 mm above it. The nearer to 82 mm, the less changes in the body. Below about 80 mm the wheel arches get smaller. 82 to 90 mm needs bigger arches
+  - Steps: by the formula in [phase 3](../phase-3-drive.md), a 5 mm step needs drive wheels of about 70 mm or more
+  - Iman also has two LEGO wheels, 56 x 26 mm (55.5 mm measured, 2026-12-29), with a cross axle hole and six round holes about 8 mm from the middle. With the small caster Rusty would stand 4 mm too high at the back, so the servos would have to sit 4 mm lower under the deck. Then: about 17 mm of room under the servos, steps of about 3.5 mm, 0.15 m/s, and the lidar about 9 mm lower than drawn, which is fine. New, smaller wheel arches too. Claude suggests larger wheels for the body, and these for a first driving test. Not decided
   - Width: 20 to 36 mm. There is room from 52 to 88 mm to the side of the middle
   - Back: a flat hub or solid spokes at least 26 mm across, for a printed adapter with screws. Rubber or soft tires, because hard plastic slips
 - [ ] Caster: Iman has a small one with a black wheel at home, which can replace the one on the wishlist. Still needed: the holes in its plate. The models still show the other one
