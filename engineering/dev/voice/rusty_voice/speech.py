@@ -107,28 +107,40 @@ class Loudspeaker:
         return self._stream
 
     def __call__(self, samples: np.ndarray, rate: int) -> None:
+        """Raises OSError when there is no sound, also not on the second try."""
+        try:
+            self._play(samples, rate)
+        except Exception as e:  # PortAudio has errors of its own
+            self.close()
+            if self._silenced.is_set():
+                return
+            # A short fault on USB makes the open stream useless, although the loudspeaker is still there
+            log.warning("the loudspeaker is opened again: %s", e)
+            try:
+                self._play(samples, rate)
+            except Exception as again:
+                self.close()  # for example, headphones were unplugged
+                raise OSError(f"the loudspeaker failed: {again}") from again
+
+    def _play(self, samples: np.ndarray, rate: int) -> None:
         cut_off = self._silenced.is_set()
         self._silenced.clear()
-        try:
-            stream = self.open(rate)
-            samples = np.asarray(samples, np.float32).reshape(-1, 1)
-            if self._room - stream.write_available > 0 and not cut_off:
-                samples = np.concatenate([np.zeros((int(rate * PAUSE_S), 1), np.float32), samples])
-            else:
-                self.played.start()
-                self._written = 0
-            self.played.add(self._written, samples[:, 0], rate)
-            self._written += len(samples)
-            piece = rate // 20
-            for i in range(0, len(samples), piece):
-                self._until_waiting(stream, int(rate * self.AHEAD_S))
-                if self._silenced.is_set():
-                    return
-                if stream.write(samples[i:i + piece]) and i:
-                    log.warning("the sound ran dry")
-        except Exception:
-            self.close()  # for example, headphones were unplugged. The next sentence opens a new one
-            raise
+        stream = self.open(rate)
+        samples = np.asarray(samples, np.float32).reshape(-1, 1)
+        if self._room - stream.write_available > 0 and not cut_off:
+            samples = np.concatenate([np.zeros((int(rate * PAUSE_S), 1), np.float32), samples])
+        else:
+            self.played.start()
+            self._written = 0
+        self.played.add(self._written, samples[:, 0], rate)
+        self._written += len(samples)
+        piece = rate // 20
+        for i in range(0, len(samples), piece):
+            self._until_waiting(stream, int(rate * self.AHEAD_S))
+            if self._silenced.is_set():
+                return
+            if stream.write(samples[i:i + piece]) and i:
+                log.warning("the sound ran dry")
 
     def finish(self) -> None:
         """Returns when everything has been heard."""

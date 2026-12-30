@@ -128,10 +128,21 @@ def test_unplugged_loudspeaker_is_opened_again(play):
         raise OSError("gone")
 
     stream.on_write = unplugged
-    with pytest.raises(OSError):
-        play(np.zeros(500), 10_000)
     play(np.zeros(500), 10_000)
-    assert stream.closed and Stream.opened == 2
+    assert stream.closed and Stream.opened == 2 and play._stream.written == 500  # the sentence is not lost
+
+
+def test_loudspeaker_that_is_gone(play, monkeypatch):
+    class PortAudioError(Exception):
+        """Not an OSError, as in sounddevice."""
+
+    def write(self, samples):
+        raise PortAudioError("No such device")
+
+    monkeypatch.setattr(Stream, "write", write)
+    with pytest.raises(OSError, match="No such device"):
+        play(np.zeros(500), 10_000)
+    assert Stream.opened == 2 and play._stream is None
 
 
 def test_silence_around_a_sentence_is_cut_and_a_quiet_one_is_louder():

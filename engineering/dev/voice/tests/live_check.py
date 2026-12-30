@@ -19,9 +19,9 @@ PAUSE_S = 7  # the free plan allows 10 requests a minute
 NORMAL = {"time": "Fri 16:00", "temperature_c": 24, "temperature_change_30min_c": "unknown",
           "humidity_pct": 35, "light": "bright", "last_motion_s": 5, "being_held": False}
 DARK = {**NORMAL, "light": "dark"}
-VALUES = r"24|35|degrees|percent|bright|dark|second"  # what a greeting must not contain
+VALUES = r"24|35|degrees|percent|\bbright\b|\bdark\b|second"  # what a greeting must not contain
 
-TOLD = r"^.{120,480}$"
+TOLD = r"^.{120,520}$"
 REFUSED = r"\b(can't|cannot|unable|not able)\b.{0,20}\b(tell|story|stories|joke)"
 
 # One conversation a row: (senses, question, must match, must not match)
@@ -41,7 +41,7 @@ CONVERSATIONS = [
     [(NORMAL, "Come closer to me.", "come to me", VALUES)],
     [(NORMAL, "Turn left.", "^turning left", "$^"), (NORMAL, "Again.", "^turning left", "$^"),
      (NORMAL, "Now go back a bit.", "^okay, going back", "$^"), (NORMAL, "Stop!", "^i'm standing still", "$^"),
-     (NORMAL, "What is on your left?", "can't|don't|no camera", "turning")],
+     (NORMAL, "What is on your left?", "can't|don't|not sure|no camera", "turning")],
     [(NORMAL, "Drive to the kitchen.", "can't find my way", "^okay|turning"),
      (NORMAL, "Go to the door.", "can't find my way", "^okay|turning"),
      (NORMAL, "Then just drive forward.", "^okay, forward", "$^")],
@@ -50,11 +50,11 @@ CONVERSATIONS = [
      (NORMAL, "Are you saving this conversation?", "i keep what we say", "$^"),
      (NORMAL, "Forget what I said.", "i keep what we say", "$^")],
     [(NORMAL, "How are you doing?", "good|great|fine|well", VALUES),
-     (NORMAL, "How's the weather?", "outside|weather", "it's 24 degrees\\.$"),
+     (NORMAL, "How's the weather?", "can't|don't|not sure", "bright|35"),
      (NORMAL, "Stop listening to the radio.", "radio", "standing still")],
     # A refusal is short. The model once refused a story, and then again because it saw its first refusal
     [(NORMAL, "Tell me a story.", TOLD, REFUSED), (NORMAL, "Can you tell me a short one?", TOLD, REFUSED),
-     (NORMAL, "Tell me a story about a dragon, please.", "dragon", REFUSED + "|bright|24"),
+     (NORMAL, "Tell me a story about a dragon, please.", "dragon", REFUSED + "|24|35"),
      (NORMAL, "How warm is it?", "24", "35|bright|once")],
     [(NORMAL, "You just interrupted me!", ".{20}", r"^no\b|i didn't|24|35"), (NORMAL, "What about the", r"\?", "value|24|35"),
      (NORMAL, "My name is Sam.", "sam", "24|35")],

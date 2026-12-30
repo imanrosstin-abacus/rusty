@@ -15,6 +15,7 @@ from contextlib import AbstractContextManager
 from pathlib import Path
 
 import numpy as np
+from sounddevice import PortAudioError
 
 from . import fixed, sound
 from .conversation_log import ConversationLog
@@ -93,7 +94,7 @@ def main() -> None:
         started = time.monotonic()
         try:
             talk(alive)
-        except (MicrophoneError, GroqError, OSError) as e:
+        except (MicrophoneError, GroqError, OSError, PortAudioError) as e:
             if str(e) != before or time.monotonic() - started > AGAIN_S:  # not every 10 seconds the same
                 log.warning("waiting: %s", e)
                 before = str(e)
