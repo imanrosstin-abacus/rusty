@@ -22,10 +22,13 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Charging socket that comes with the module: 8 mm thread with flat sides about 7.2 mm apart, 12 to 13 mm long, about 8.7 mm of it behind the 10.5 mm rim, from a caliper and photos on 2026-12-29 (± 0.5 mm). Both bodies have an 8.4 mm hole in a wall of 2.6 mm, because only about 6 mm of thread is left for wall and nut
 - [ ] Try the holes of the charging socket and the metal button in the test block for the inserts
 - [ ] Wheels: Iman wants a pair from a cheap toy RC car instead of the LEGO ones (2026-12-29). Measure the diameter, the width and the back with its axle hole. The models still show LEGO wheels
-  - Diameter: 75 to 82 mm fits with small changes. The caster sets this: it is listed as 47.6 or 51 mm high, and Rusty stands level when half the wheel plus 10.2 mm equals that. 65 to 90 mm needs another caster or a spacer under it, and new wheel arches
+  - Diameter: 64 to 82 mm, with Iman's small caster and a block of 0 to 9 mm above it. The nearer to 82 mm, the less changes in the body. Below about 80 mm the wheel arches get smaller. 82 to 90 mm needs bigger arches
   - Width: 20 to 36 mm. There is room from 52 to 88 mm to the side of the middle
   - Back: a flat hub or solid spokes at least 26 mm across, for a printed adapter with screws. Rubber or soft tires, because hard plastic slips
-- [ ] Caster: holes and height
+- [ ] Caster: Iman has a small one with a black wheel at home, which can replace the one on the wishlist. Still needed: the holes in its plate. The models still show the other one
+  - It swivels, is about 42.1 mm high (41.6 read, 2026-12-29) and its wheel is about 32 mm across, by a photo. It turns within about 24 mm of its middle, by a photo, and the bodies leave room for 34 mm
+  - It is about 9 mm lower than drawn. A printed block between deck and caster makes up for it: half the wheel's diameter + 10.2 - 42.1 mm, so none for 64 mm wheels and 9 mm for 82 mm wheels. The screws get longer by the same amount
+  - A second one with a grey wheel, 66 mm high, doesn't swivel, so it would scrape sideways in turns
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
 - [x] Display: the middle of the picture is 4.85 mm from the middle of the board, away from the row of pins. That is from the numbers on the drawing (9.26 mm from the edge without pins to the picture). A photo gives about 4.7 mm, and Iman saw a black strip in the old opening both ways round. The face frame now holds the board with four posts, pins on the side of the Pi. A photo of the lit screen (2026-12-29) agrees: 4 to 4.8 mm, after correcting for the glass standing 3 to 5 mm in front of the board. Without that correction the photo gives about 6 mm, which is too much
@@ -47,7 +50,7 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | Inserts, caster (not bought), a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Deck | Inserts, the holes of the caster, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
 | Tray | Inserts, breadboard with the ESP32 (length, width, height), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts, the display test |
