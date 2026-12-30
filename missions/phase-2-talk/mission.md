@@ -58,4 +58,4 @@ Run this on Rusty when every task is done.
 
 ## Open questions
 
-1. **Free plan of Groq:** its voice allows 100 requests a day, and 3,600 tokens. That is roughly 50 to 100 answers. If that is too few, a paid plan costs about $0.003 an answer. Decide after task 07.
+1. **Free plan of Groq:** its voice allows 100 requests a day, and 3,600 tokens. That is roughly 50 to 100 answers. If that is too few, a paid plan costs about $0.003 an answer. **Decided on 2026-12-29:** the user switched to the paid plan, with a limit of $5 a month at Groq and an email at $3. Our own limit is $10 a day, set by the user on the same day.

@@ -167,7 +167,7 @@ class Groq:
             wait = response.headers.get("retry-after", "?")
             raise LimitReached(f"limit reached, retry after {wait} s", fixed.NO_REQUESTS, _seconds(wait))
         if response.is_error and _code(response) == "blocked_api_access":
-            raise GroqError("the spend limit at Groq is reached", fixed.NO_BUDGET)
+            raise GroqError("the monthly spend limit at Groq is reached", fixed.NO_MONTH)
         if response.is_error:
             raise GroqError(f"error {response.status_code} {_code(response)}", fixed.BROKEN)
         return response

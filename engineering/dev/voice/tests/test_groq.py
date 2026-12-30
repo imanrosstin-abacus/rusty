@@ -97,7 +97,7 @@ def fail(error):
 
 @pytest.mark.parametrize("answer, spoken", [
     (lambda r: httpx.Response(401), "key"),
-    (lambda r: httpx.Response(429, headers={"retry-after": "7"}), "free questions"),
+    (lambda r: httpx.Response(429, headers={"retry-after": "7"}), "try again later"),
     (lambda r: httpx.Response(500, text="oops"), "went wrong"),
     (lambda r: httpx.Response(200, text="<html>"), "went wrong"),
     (fail(httpx.ConnectError("x")), "no internet"),

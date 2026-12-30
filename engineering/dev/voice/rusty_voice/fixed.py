@@ -13,7 +13,8 @@ from pathlib import Path
 NO_KEY = "I don't have a key for my ears and brain yet."
 BAD_KEY = "My key was refused. Please check it."
 NO_BUDGET = "I have used up my budget for today. Let's talk again tomorrow."
-NO_REQUESTS = "I have used up my free questions for now. Please try again later."
+NO_MONTH = "I have used up my budget for this month. Please ask the person who looks after me."
+NO_REQUESTS = "That was a lot of talking! I need a little break. Please try again later."
 NO_INTERNET = "I have no internet, so I can't answer."
 SLOW = "My brain is slow right now. Please try again."
 BROKEN = "Something went wrong in my brain. Please try again."
@@ -42,11 +43,11 @@ EVENTS = {
     "temperature drop": ("Brr, it's getting cold in here.", "Did someone open a window?"),
 }
 
-ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
+ALL = (NO_KEY, BAD_KEY, NO_BUDGET, NO_MONTH, NO_REQUESTS, NO_INTERNET, SLOW, BROKEN, NO_VOICE, EMPTY, TOO_HARD, BREAK, BYE,
        FORWARD, BACK, LEFT, RIGHT, STANDING, CANT_DRIVE, CANT_COME, CANT_FIND, KEEPS, NO_WHEELS, BUSY, LOW_BATTERY, CHARGING,
        *(text for texts in EVENTS.values() for text in texts))
 FOLDER = Path(__file__).parent.parent / "voices" / "fixed"
-BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute
+BETWEEN_S = 7  # Groq's free plan allows 10 requests a minute. The limits of the paid plan are higher
 
 
 def path(text: str, folder: Path = FOLDER) -> Path:
