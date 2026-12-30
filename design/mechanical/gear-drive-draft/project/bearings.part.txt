@@ -1,0 +1,12 @@
+partdown 3
+part "Ball bearings" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "Small ball bearing, 5 x 11 x 4 mm"
+  sketch plan on yz(42 mm) { r = circle(d: 11 mm, center: [-18 mm, 28.0 mm]) - circle(d: 5 mm, center: [-18 mm, 28.0 mm]) }
+  inner = extrude(plan, 4 mm)
+  sketch plan2 on yz(57.2 mm) { r = circle(d: 11 mm, center: [-18 mm, 28.0 mm]) - circle(d: 5 mm, center: [-18 mm, 28.0 mm]) }
+  outer = extrude(plan2, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

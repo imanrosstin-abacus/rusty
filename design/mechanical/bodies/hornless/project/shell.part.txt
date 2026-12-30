@@ -137,8 +137,11 @@ part "Body shell" {
   // why: a low round push button in place of a toggle lever, which could hurt someone who falls on it
   // rough: size of a common 16 mm button, none is chosen yet
   switch_hole = hole(switch_pad, at: [0, 0], d: 16.4 mm)
-  // rough: fits a round 5.5 x 2.1 mm socket with an 11 mm thread, none is chosen yet
-  charge_hole = hole(charge_pad, at: [0, 0], d: 11.2 mm)
+  // The socket that comes with the battery module: 8 mm thread with flat sides about 7.2 mm apart
+  charge_hole = hole(charge_pad, at: [0, 0], d: 8.4 mm)
+  // why: only about 6 mm of thread is left behind the rim, nut included, so the wall is thinned to 2.6 mm here
+  sketch nut_plan on charge_pad { c = circle(d: 19 mm) }
+  nut_room = cut(nut_plan, depth: 10 mm, from: 1.6 mm)
   // The battery module's own on and off button, in front of the charging socket
   frame module_pad = place(origin: [-51.000 mm, 48.000 mm, 134.181 mm], z: [-0.68070, 0.27130, 0.68047])
   sketch mdp on module_pad { d = circle(d: 21 mm) }

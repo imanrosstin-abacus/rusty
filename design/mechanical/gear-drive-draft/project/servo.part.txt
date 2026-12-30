@@ -1,0 +1,21 @@
+partdown 3
+part "Servo" {
+  material "Nylon" (density: 1150 kg/m3)
+  color "#2c2d31"
+  mass 55 g
+  bought
+  designation "MG996R servo, 360 degree continuous, owned"
+  let sy = 14.038 mm
+  let sz = 40.8 mm
+  sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.4 mm, center: [sy - 10.15 mm, sz], corner: 1 mm) }
+  body = extrude(body_plan, 37 mm)
+  sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 20.4 mm, center: [sy - 10.15 mm, sz], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [sy - 10.15 mm, sz], count: [2, 2], step: [49.5 mm, 10 mm])) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch boss_plan on yz(38.5 mm) { b = circle(d: 13 mm, center: [sy, sz]) }
+  boss = extrude(boss_plan, 4 mm)
+  sketch horn_plan on yz(41 mm) { b = circle(d: 21 mm, center: [sy, sz]) }
+  horn = extrude(horn_plan, 7.2 mm)
+  color horn "#d8d8d4"
+  frame hub = place(origin: [48.2 mm, sy, sz], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

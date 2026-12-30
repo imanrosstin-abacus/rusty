@@ -1,0 +1,6 @@
+{"title":"Try it","about":"Spin the servos and watch the gears turn the wheels","show":"world","format":"4.161","physics":8,"result":"simulated","place":"workbench",
+"design":{"fixed":true},
+"joints":{"drive_r":{"sound":"motor"},"drive_l":{"sound":"motor"}},
+"camera":{"from":["128 deg","10 deg"],"at":["40 mm",0,"40 mm"],"span":"230 mm"},
+"scenes":[{"title":"Spin the gears","duration":"6 s","expect":[],"inputs":["deck.zmax > 0 mm"],
+"steps":[{"t":"0.5 s","for":"5 s","drive":"drive_r","to":"-720 deg","most":"0.9 N·m","button":"Spin the gears"},{"t":"0.5 s","for":"5 s","drive":"drive_l","to":"720 deg","most":"0.9 N·m"}]}]}

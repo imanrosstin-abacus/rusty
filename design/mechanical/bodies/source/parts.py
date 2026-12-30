@@ -33,8 +33,8 @@ W['chassis']=HEAD%'Chassis deck'+PR%(PLUM,4,25)+'''
     back = rect(56.2 mm, 11 mm, center: [0, axle_y + 16.1 mm])
   }
   beams = extrude(beams_plan, 20.6 mm, down: true)
-  // why: the wire leaves the servo at this end, and the servo is lifted in from below
-  sketch wire_gap_plan on xy(under) { w = rect(28 mm, 6 mm, center: [0, axle_y + 13.6 mm]) }
+  // why: the wire leaves the servo at this end, and the servo is lifted in from below. Its sleeve sticks out 3 to 4 mm, and the wire needs room to bend
+  sketch wire_gap_plan on xy(under) { w = rect(28 mm, 8 mm, center: [0, axle_y + 14.6 mm]) }
   wire_gap = cut(wire_gap_plan, depth: 20.6 mm)
   // why: the servos measured 20.6 mm wide, so they need more room under the deck than their usual 19.7 mm
   sketch servo_room_plan on deck.bottom { r = rect(56.2 mm, 41.6 mm, center: [0, 10.2 mm - axle_y]) + rect(11.9 mm, 58 mm, center: [34.05 mm, 10.2 mm - axle_y]) + rect(11.9 mm, 58 mm, center: [-34.05 mm, 10.2 mm - axle_y]) }
@@ -576,19 +576,22 @@ W['charge_socket']=HEAD%'Charging socket'+f'''  material "ABS"
   color "#26272a"
   mass 6 g
   bought
-  designation "Panel socket 5.5 x 2.1 mm for the 12.6 V charger, with a built-in switch, 2 A or more"
+  designation "Round 5.5 x 2.1 mm socket that comes with the battery module"
   // why: the battery module charges through a round plug, not USB
-  // rough: drawn from common sockets with an 11 mm thread, none is chosen yet
+  // Read from photos, +-0.5 mm: 12.5 mm long, rim 10.5 mm wide, 8.7 mm behind the rim. Thread 8 mm, 7.2 mm across its flat sides
   frame pad = place(origin: {v(Q+qn)}, z: {d(qn)})
-  sketch rim_plan on pad {{ r = circle(d: 14.5 mm) - circle(d: 6.2 mm) }}
-  rim = extrude(rim_plan, 2 mm)
-  sketch tube_plan on pad {{ r = circle(d: 10.8 mm) - circle(d: 6.2 mm) }}
-  tube = extrude(tube_plan, 10.5 mm, from: -10 mm)
-  sketch back_plan on pad {{ r = circle(d: 10.8 mm) }}
-  back = extrude(back_plan, 9 mm, from: -18 mm)
+  sketch rim_plan on pad {{ r = circle(d: 10.5 mm) - circle(d: 6.2 mm) }}
+  rim = extrude(rim_plan, 3.8 mm)
+  sketch tube_plan on pad {{ r = circle(d: 8 mm) - circle(d: 6.2 mm) }}
+  tube = extrude(tube_plan, 7.5 mm, from: -7 mm)
+  sketch back_plan on pad {{ r = circle(d: 8 mm) }}
+  back = extrude(back_plan, 2.2 mm, from: -8.7 mm)
+  sketch nut_plan on pad {{ r = circle(d: 12.5 mm) - circle(d: 7.9 mm) }}
+  nut = extrude(nut_plan, 2.2 mm, from: -4.9 mm)
   sketch pin_plan on pad {{ r = circle(d: 2 mm) }}
-  pin = extrude(pin_plan, 9 mm, from: -9.5 mm)
+  pin = extrude(pin_plan, 9 mm, from: -7 mm)
   color pin "#d8d8d4"
+  color nut "#b9bcbf"
 '''+O
 W['contact']=HEAD%'Charging contact'+'''  material "C260 brass" (density: 8530 kg/m3)
   color "#d9ab35"

@@ -9,7 +9,8 @@ Start with the [fit test](fit-test/README.md), a small plate that tries the serv
 Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `rough:` in the design files show each guess.
 
 - [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them
-- [ ] Servos: the round horn, and how far the wire sticks out of the case
+- [ ] Servos: the round horn: width, thickness, places of its holes
+- [x] Servos: the wire's sleeve sticks out 3 to 4 mm by a photo (2026-12-29). The deck leaves about 8 mm there
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
 - [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
@@ -18,9 +19,20 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Battery module, height: 23.9 mm from the board's underside to the top of the empty holder (caliper, 23.4 read, 2026-12-29). In the models it ends at 85.6 mm above the floor, and the tray starts at 91 mm
 - [x] Module switch, the button that comes with the module: its thread is about 12.4 mm wide (11.9 mm read). Both bodies have a 12.7 mm hole for it at the back left, in front of the charging socket. It switches the module, so it isn't the servo stop button
 - [x] Module switch: 22.1 mm long in all (21.6 read), about 20 mm of it behind the rim. The wires need room to bend behind that
-- [ ] Charging socket that comes with the module: 6.7 mm read, about 7.2 mm. That may be across flattened sides, so measure again a quarter turn further. By an earlier photo it is about 8 mm. The bodies still have a hole of 11.2 mm
-- [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
-- [ ] Caster: holes and height
+- [x] Charging socket that comes with the module: 8 mm thread with flat sides about 7.2 mm apart, 12 to 13 mm long, about 8.7 mm of it behind the 10.5 mm rim, from a caliper and photos on 2026-12-29 (± 0.5 mm). Both bodies have an 8.4 mm hole in a wall of 2.6 mm, because only about 6 mm of thread is left for wall and nut
+- [ ] Try the holes of the charging socket and the metal button in the test block for the inserts
+- [ ] Wheels: Iman wants a pair from a cheap toy RC car instead of the LEGO ones (2026-12-29). Measure the diameter, the width and the back with its axle hole. The models still show LEGO wheels
+  - Diameter: 64 to 82 mm, with Iman's small caster and a block of 0 to 9 mm above it. The nearer to 82 mm, the less changes in the body. Below about 80 mm the wheel arches get smaller. 82 to 90 mm needs bigger arches
+  - Steps: by the formula in [phase 3](../phase-3-drive.md), a 5 mm step needs drive wheels of about 70 mm or more
+  - Decided 2026-12-29: look for wheels of 70 to 82 mm, straight on the servos. No [gears](./gear-drive-draft/README.md), and not the 56 mm LEGO wheels
+  - Suggested, not ordered: wheels for the WLtoys 144001 RC car, [72 mm, 26 mm (front) or 30 mm (rear) wide, 12 mm hex](https://www.quadifyrc.com/rccarreviews/wl-toys-144001-upgrade-wheels-best-for-bashing). Sold in sets of four on Amazon.ca. Some larger sets are 43 mm wide, which is too much
+  - Iman also has two LEGO wheels, 56 x 26 mm (55.5 mm measured, 2026-12-29), with a cross axle hole and six round holes about 8 mm from the middle. With the small caster Rusty would stand 4 mm too high at the back, so the servos would have to sit 4 mm lower under the deck. Then: about 17 mm of room under the servos, steps of about 3.5 mm, 0.15 m/s, and the lidar about 9 mm lower than drawn, which is fine. New, smaller wheel arches too. Claude suggests larger wheels for the body, and these for a first driving test. Not decided
+  - Width: 20 to 36 mm. There is room from 52 to 88 mm to the side of the middle
+  - Back: a flat hub or solid spokes at least 26 mm across, for a printed adapter with screws. Rubber or soft tires, because hard plastic slips
+- [ ] Caster: Iman has a small one with a black wheel at home, which can replace the one on the wishlist. Still needed: the holes in its plate. The models still show the other one
+  - It swivels, is about 42.1 mm high (41.6 read, 2026-12-29) and its wheel is about 32 mm across, by a photo. It turns within about 24 mm of its middle, by a photo, and the bodies leave room for 34 mm
+  - It is about 9 mm lower than drawn. A printed block between deck and caster makes up for it: half the wheel's diameter + 10.2 - 42.1 mm, so none for 64 mm wheels and 9 mm for 82 mm wheels. The screws get longer by the same amount
+  - A second one with a grey wheel, 66 mm high, doesn't swivel, so it would scrape sideways in turns
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
 - [x] Display: the middle of the picture is 4.85 mm from the middle of the board, away from the row of pins. That is from the numbers on the drawing (9.26 mm from the edge without pins to the picture). A photo gives about 4.7 mm, and Iman saw a black strip in the old opening both ways round. The face frame now holds the board with four posts, pins on the side of the Pi. A photo of the lit screen (2026-12-29) agrees: 4 to 4.8 mm, after correcting for the glass standing 3 to 5 mm in front of the board. Without that correction the photo gives about 6 mm, which is too much
@@ -42,13 +54,13 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | Inserts, caster (not bought), the servo's wire sleeve, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Deck | Inserts, the holes of the caster, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
 | Tray | Inserts, breadboard with the ESP32 (length, width, height), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts, the display test |
-| Shell | Inserts, charging socket, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
+| Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
 | Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
-| Wheel adapters | The servo's round horn, LEGO rims (not bought, or the user's own) |
+| Wheel adapters | The servo's round horn, the toy wheels |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
 
 ## Settings

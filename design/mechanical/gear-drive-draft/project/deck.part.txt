@@ -1,0 +1,10 @@
+partdown 3
+part "Deck, simplified" {
+  material "PETG"
+  color "#4b2f45"
+  made by print(walls: 4, infill: 40)
+  // Same height as in the body: its underside is 51 mm above the floor
+  sketch plan on xy(51 mm) { p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(114 mm, 15 mm, center: [0, -74.5 mm], corner: 7 mm) + rect(122 mm, 50 mm, center: [0, 63 mm], corner: 18 mm) }
+  deck = extrude(plan, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Axle holder" {
+  material "PETG"
+  color "#3f7fbf"
+  made by print(walls: 4, infill: 40)
+  // Holds the axle on both sides of the gear, so that the servo carries no weight
+  let wy = -18 mm
+  let wz = 28.0 mm
+  sketch inner_plan on yz(41.5 mm) { p = polygon([[-44 mm, 51 mm], [-10 mm, 51 mm], [wy + 10 mm, wz], [wy + 6 mm, wz - 8.5 mm], [wy - 6 mm, wz - 8.5 mm], [-44 mm, 36 mm]], corner: 3 mm) - circle(d: 11.1 mm, center: [wy, wz]) }
+  inner = extrude(inner_plan, 5 mm)
+  sketch outer_plan on yz(57.2 mm) { p = polygon([[-44 mm, 51 mm], [-26 mm, 51 mm], [wy + 10 mm, wz + 3 mm], [wy + 10 mm, wz - 4 mm], [wy + 6 mm, wz - 8.5 mm], [wy - 6 mm, wz - 8.5 mm], [-44 mm, 36 mm]], corner: 2 mm) - circle(d: 11.1 mm, center: [wy, wz]) }
+  outer = extrude(outer_plan, 4 mm)
+  sketch bridge_plan on yz(41.5 mm) { p = rect(7 mm, 13 mm, center: [-39.5 mm, 43.5 mm]) }
+  bridge = extrude(bridge_plan, 19.7 mm)
+  // Screwed to the deck from below
+  sketch tab_plan on xy(46 mm) { p = rect(22 mm, 16 mm, center: [33 mm, -36 mm], corner: 2 mm) - circle(d: 3.4 mm, center: [28 mm, -40 mm]) - circle(d: 3.4 mm, center: [28 mm, -32 mm]) }
+  tab = extrude(tab_plan, 5 mm)
+  frame axle = place(origin: [48.2 mm, wy, wz], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
