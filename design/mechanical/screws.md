@@ -16,7 +16,7 @@ Counted from the 3D models on 2026-12-27. Both bodies use the same number. The l
 | Horned: tail, from inside | 2 | 10 mm | Insert |
 | Hornless: 2 for each ear pod and 2 for the spoiler, from inside | 6 | 6 mm | Insert |
 | Display to the face frame, from behind | 4 | 6 mm | Cuts its own thread in a 2.6 mm hole |
-| Battery module, its frame and its cover to the deck, from above | 4 | 10 mm | Insert |
+| Battery module, its two frames and its cover to the deck, from above | 4 | 12 mm | Insert |
 | Caster to the deck | 4 | 10 mm | Nut and washer |
 
 That is 33 inserts. They are melted into 4 mm holes with a soldering iron. The [contacts proposal](charging/contacts-on-rusty/README.md) would add 2 screws of 6 mm and 2 inserts.

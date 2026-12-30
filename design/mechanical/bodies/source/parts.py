@@ -359,7 +359,7 @@ W['battery']=HEAD%'Battery module'+'''  material "FR4" (density: 1850 kg/m3)
   designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
   // The board is 60 x 93 mm. The holes and the holder's outline are read from photos
   // Measured: 23.9 mm from the board's underside to the top of the empty holder
-  sketch board_plan on xy(59.5 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
+  sketch board_plan on xy(61.7 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   board = extrude(board_plan, 1.6 mm)
   sketch holder_plan on board.top { h = rect(60 mm, 77 mm, center: [0, -11 mm]) }
   holder = extrude(holder_plan, 9 mm)
@@ -369,11 +369,11 @@ W['battery']=HEAD%'Battery module'+'''  material "FR4" (density: 1850 kg/m3)
   // rough: read from photos
   sketch header_plan on board.top { p = rect(10.2 mm, 5.1 mm, center: [-12 mm, -53.5 mm]) }
   header = extrude(header_plan, 9 mm)
-  sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 72.5 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 72.5 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 72.5 mm]) }
+  sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 74.7 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 74.7 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 74.7 mm]) }
   cells = extrude(cells_plan, 65 mm, down: true)
   // The tallest part under the board, marked 1R5
-  sketch coil_plan on xy(59.5 mm) { c = rect(7 mm, 7 mm, center: [17 mm, 2.5 mm]) }
-  coil = extrude(coil_plan, 1.7 mm, down: true)
+  sketch coil_plan on xy(61.7 mm) { c = rect(7 mm, 7 mm, center: [17 mm, 2.5 mm]) }
+  coil = extrude(coil_plan, 3 mm, down: true)
   // Sockets, from left to right: charging input, module switch, battery voltage, 5 V
   sketch sockets_plan on board.top { s = repeat(rect(7.5 mm, 5.8 mm), at: [[-14 mm, 32.5 mm], [-4.7 mm, 32.5 mm], [4.7 mm, 32.5 mm], [14 mm, 32.5 mm]]) }
   sockets = extrude(sockets_plan, 7 mm)
@@ -433,16 +433,17 @@ W['lidar']=HEAD%'RPLIDAR C1'+'''  material "ABS"
   head_edge = fillet(edges(head.top, head.sides), 2 mm)
   screws = hole(base.bottom, at: grid(center: [0, -2 mm], count: [2, 2], step: [43 mm, 43 mm]), d: 2.1 mm, depth: 4 mm)
 '''+O
-W['battery_base']=HEAD%'Battery cover and frame'+'''  material "PMMA"
+W['battery_base']=HEAD%'Battery cover and frames'+'''  material "PMMA"
   color "#1b1c20"
   bought
-  designation "Solid cover and frame that come with the battery module"
+  designation "Solid cover and two frames that come with the battery module"
   // why: they close off the bare contacts under the module, so that nothing loose can touch them
-  // Measured 4.2 to 4.7 mm together. rough: the outline of the frame's opening is read from photos
+  // why: two frames, because the board rocked on one
+  // Measured 8.2 to 8.7 mm together with the board. rough: the outline of the frames' opening is read from photos
   sketch cover_plan on xy(55 mm) { c = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3.4 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   cover = extrude(cover_plan, 2.3 mm)
   sketch frame_plan on cover.top { f = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - rect(52 mm, 71 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3.4 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
-  ring = extrude(frame_plan, 2.2 mm)
+  ring = extrude(frame_plan, 4.4 mm)
 '''+O
 W['speaker']=HEAD%'USB speaker'+'''  material "ABS"
   color "#33343a"
@@ -687,7 +688,7 @@ W['module_switch']=HEAD%'Battery module button'+f'''  material "304 stainless"
   mass 12 g
   bought
   designation "12 mm push button that comes with the battery module"
-  // The thread measured about 12.4 mm. rough: the length behind the wall is not measured, drawn as 22 mm
+  // The thread measured about 12.4 mm. It is 22.1 mm long in all, about 20 mm of it behind the rim
   frame pad = place(origin: {v(U+uq)}, z: {d(uq)})
   sketch rim_plan on pad {{ n = circle(d: 14.5 mm) }}
   rim = extrude(rim_plan, 2 mm)
@@ -695,7 +696,7 @@ W['module_switch']=HEAD%'Battery module button'+f'''  material "304 stainless"
   sketch cap_plan on pad {{ c = circle(d: 9.5 mm) }}
   cap = extrude(cap_plan, 2.8 mm)
   sketch case_plan on pad {{ c = circle(d: 12.3 mm) }}
-  case = extrude(case_plan, 22.5 mm, from: -22 mm)
+  case = extrude(case_plan, 20.5 mm, from: -20 mm)
 '''+O
 A='''partdown 3
 assembly "Rusty" {

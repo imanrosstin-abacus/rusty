@@ -7,7 +7,7 @@ part "Battery module" {
   designation "Waveshare UPS Module 3S with 3 Samsung 30Q cells"
   // The board is 60 x 93 mm. The holes and the holder's outline are read from photos
   // Measured: 23.9 mm from the board's underside to the top of the empty holder
-  sketch board_plan on xy(59.5 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
+  sketch board_plan on xy(61.7 mm) { b = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
   board = extrude(board_plan, 1.6 mm)
   sketch holder_plan on board.top { h = rect(60 mm, 77 mm, center: [0, -11 mm]) }
   holder = extrude(holder_plan, 9 mm)
@@ -17,11 +17,11 @@ part "Battery module" {
   // rough: read from photos
   sketch header_plan on board.top { p = rect(10.2 mm, 5.1 mm, center: [-12 mm, -53.5 mm]) }
   header = extrude(header_plan, 9 mm)
-  sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 72.5 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 72.5 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 72.5 mm]) }
+  sketch cells_plan on xz(43.5 mm) { c = circle(d: 18.4 mm, center: [0, 74.7 mm]) + circle(d: 18.4 mm, center: [19.5 mm, 74.7 mm]) + circle(d: 18.4 mm, center: [-19.5 mm, 74.7 mm]) }
   cells = extrude(cells_plan, 65 mm, down: true)
   // The tallest part under the board, marked 1R5
-  sketch coil_plan on xy(59.5 mm) { c = rect(7 mm, 7 mm, center: [17 mm, 2.5 mm]) }
-  coil = extrude(coil_plan, 1.7 mm, down: true)
+  sketch coil_plan on xy(61.7 mm) { c = rect(7 mm, 7 mm, center: [17 mm, 2.5 mm]) }
+  coil = extrude(coil_plan, 3 mm, down: true)
   // Sockets, from left to right: charging input, module switch, battery voltage, 5 V
   sketch sockets_plan on board.top { s = repeat(rect(7.5 mm, 5.8 mm), at: [[-14 mm, 32.5 mm], [-4.7 mm, 32.5 mm], [4.7 mm, 32.5 mm], [14 mm, 32.5 mm]]) }
   sockets = extrude(sockets_plan, 7 mm)

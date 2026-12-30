@@ -13,11 +13,11 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
 - [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
-- [x] Battery module: the board is 60 × 93 mm, and its 3.0 mm holes are about 46 × 86 mm apart, from photos on 2026-12-29 (± 0.5 mm). It stands on its own cover and frame, and its screws go into inserts in the deck
-- [x] Battery module, cover and frame: one of the module's two solid covers lies on the deck, then its frame, then the board. So nothing loose can touch the contacts, and no printed spacers are needed. Pressed together they are 4.2 to 4.7 mm (4.2 read), drawn as 4.5. The board lies flat on them (Iman, 2026-12-29). The second cover and the long posts (22 mm) stay out
-- [x] Battery module, height: 23.9 mm from the board's underside to the top of the empty holder (caliper, 23.4 read, 2026-12-29). In the models it ends at 83.4 mm above the floor, and the tray starts at 91 mm
+- [x] Battery module: the board is 60 × 93 mm, and its 3.0 mm holes are about 46 × 86 mm apart, from photos on 2026-12-29 (± 0.5 mm). It stands on its own cover and two frames, and its screws go into inserts in the deck
+- [x] Battery module, cover and frames: one of the module's two solid covers lies on the deck, then both frames, then the board. So nothing loose can touch the contacts, and no printed spacers are needed. On one frame the board rocked, on two it lies flat (Iman, 2026-12-29). With the board the stack is 8.2 to 8.7 mm (8.2 read), so cover and frames are drawn as 6.7 mm. The second cover and the long posts (22 mm) stay out
+- [x] Battery module, height: 23.9 mm from the board's underside to the top of the empty holder (caliper, 23.4 read, 2026-12-29). In the models it ends at 85.6 mm above the floor, and the tray starts at 91 mm
 - [x] Module switch, the button that comes with the module: its thread is about 12.4 mm wide (11.9 mm read). Both bodies have a 12.7 mm hole for it at the back left, in front of the charging socket. It switches the module, so it isn't the servo stop button
-- [ ] Module switch: length behind the wall, drawn as 22 mm. The next part behind it is 11 mm further
+- [x] Module switch: 22.1 mm long in all (21.6 read), about 20 mm of it behind the rim. The wires need room to bend behind that
 - [ ] Charging socket that comes with the module: 6.7 mm read, about 7.2 mm. That may be across flattened sides, so measure again a quarter turn further. By an earlier photo it is about 8 mm. The bodies still have a hole of 11.2 mm
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height
