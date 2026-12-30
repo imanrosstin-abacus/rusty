@@ -8,6 +8,7 @@ Everything about Rusty's body and how it goes together. The phase docs hold the 
 | [Screws](screws.md) | Which screw goes where, with sizes and counts |
 | [Cooling](cooling.md) | The fan for the Pi, its mount and the air openings |
 | [Charging](charging/README.md) | The cable socket, and the undecided proposal for metal contacts |
+| [Balance](balance/README.md) | Weight, tipping limits, and why the drive wheels should move 20 mm forward |
 | [Printing](printing.md) | What to measure first, and the settings for each part |
 
 ## How Rusty is stacked

@@ -66,7 +66,7 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | Inserts, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Deck | Drive wheels 20 mm further forward ([balance](balance/README.md)), inserts, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
 | Tray | Inserts, the real [soldered board](../wiring/board.md) to measure (approved by Iman 2026-12-29, 50 × 70 mm; held by two corner pockets in front and two springy clips behind, 3 mm free below; try them on a small test piece first), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |
