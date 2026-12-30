@@ -52,10 +52,26 @@ With the wheels 20 mm further forward, the new motors and the wider track, from 
 
 - **With the wheels where they are now** it would take 0.85 s, or 1.07 s downhill. The wheel move is necessary.
 - **Turns:** round one stopped wheel Rusty tips at about 0.63 m/s and the motors reach 0.50 m/s. Keep to half the tipping speed: 0.3 m/s in the tightest turn, 0.5 m/s at 20 cm radius, 0.8 m/s at 50 cm. On the spot is fine at a moderate speed.
-- **Driving by itself:** the drop sensors will look about 4 cm ahead, which allows about 0.2 m/s. If they looked 10 cm ahead, about 0.5 m/s. So 1 m/s is for driving by hand, away from stairs.
+- **Driving by itself:** about 0.2 m/s with the drop sensors as drawn, about 0.5 m/s with them [higher up](#seeing-stairs-in-time). So 1 m/s is for driving by hand, away from stairs.
 - **The battery** already sits low. 15 mm further back raises the braking limit only from 0.49 to 0.52 g. Moving the wheels does far more.
 - **A sudden stop stays dangerous for the nose:** if both wheels locked at 1 m/s, Rusty would tip onto it. One seller describes a stop through the speed wire as an emergency brake, so a loose wire or a restarting ESP32 could do this. Test it at low speed first.
 - At 1 m/s a bump has about 28 times the energy of one at 0.19 m/s. The horns, and a soft bumper, need another look.
+
+## Seeing stairs in time
+
+The two VL53L0X drop sensors look for edges. The lidar scans level and the ultrasonic sensor looks forward, so neither sees a step down. Estimates, with the wheels moved forward and braking as above.
+
+| Sensors | They notice an edge ahead of the wheels at | Speed that allows, with 2 cm to spare |
+| --- | --- | --- |
+| As drawn: low under the nose, 30° forward | 5 to 6 cm | 0.2 m/s |
+| The same place, 60° forward | 8 to 10 cm at best, with a long, faint spot | 0.4 m/s, but unreliable |
+| **At the front edge, about 7 cm above the floor, 45° forward** | 11 to 13 cm | **0.5 m/s** |
+| Needed for 1 m/s | over 30 cm | |
+
+- **Mounting them higher helps more than tilting them.** The floor is then about 10 cm away along the beam. They reach about [80 cm on grey surfaces](../phase-4-self-drive.md), so grey floors leave much room.
+- **Very dark or shiny floors** send back less light at an angle. How much less isn't known. The firmware must treat "no reading" as an edge: Rusty then stops for nothing at worst, instead of falling.
+- Test on every floor at home, by hand at the top of a step, before Rusty drives near stairs.
+- Not checked yet: a place at the front edge beside the display.
 
 ## Price
 
