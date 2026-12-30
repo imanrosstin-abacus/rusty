@@ -154,7 +154,7 @@ def test_clean():
     ("{}", KEEPS), ('{"about": ["x"]}', KEEPS)])
 def test_says_what_it_keeps_in_our_own_words(make, arguments, reply):
     brain, requests, _ = make(tool("what_i_keep", arguments))
-    assert brain.answer("Do you record me?") == reply and len(requests) == 1 and brain._drive.done == []
+    assert brain.answer("What about that?") == reply and len(requests) == 1 and brain._drive.done == []
 
 
 @pytest.mark.parametrize("question, tools", [
