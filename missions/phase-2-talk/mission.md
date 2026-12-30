@@ -43,6 +43,9 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [14 Keep the conversations](tasks/14-conversation-log.md) | agent | in progress |
 | [15 Count and limit what Groq costs](tasks/15-groq-budget.md) | agent | in progress |
 | [16 Tell stories, and sound friendly](tasks/16-friendlier.md) | agent | in progress |
+| [17 Redesign the eyes, minimalistic](tasks/17-minimalistic-eyes.md) | agent | todo, **optional** |
+
+**Task 17 is optional.** Start it only when the user says so. The mission can be done without it.
 
 ## Mission test
 
