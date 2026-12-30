@@ -1,6 +1,6 @@
-# A faster drive: proposal for 1 m/s
+# A faster drive: 1 m/s
 
-**Not decided.** On 2026-12-29 the user found 0.19 m/s too slow, then asked for **1 m/s**, said noise is fine, and suggested a belt with printed gears. Nothing in the models, the firmware or the wishlist has changed yet. All speeds are calculated from data sheets, not measured.
+**Decided on 2026-12-29: motors straight on the wheels.** The exact motor is still being picked, from Amazon.ca if possible. On that day the user found 0.19 m/s too slow, then asked for **1 m/s**, said noise is fine, and suggested a belt with printed gears. Nothing in the models, the firmware or the wishlist has changed yet. All speeds are calculated from data sheets, not measured.
 
 1 m/s needs 265 rpm at a 72 mm wheel.
 
