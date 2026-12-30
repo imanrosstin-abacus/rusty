@@ -52,19 +52,17 @@ After 20 minutes with closed eyes, rusty-pi makes the picture black and switches
 
 ## If the picture is gone, but the light is on
 
-The display gets its setup only once, when its driver starts. If a wire or the flat cable behind the glass lets go for a moment, the screen stays evenly pale, although the Pi still sends the eyes. This happened on 2026-12-29, when the display was squeezed from the sides. **Hold it by the edges of the red board.**
+The display gets its setup only once, when its driver starts. If a wire or the flat cable behind the glass lets go for a moment, the screen stays evenly pale, although the Pi still sends the eyes. This happened twice on 2026-12-29: when the display was squeezed from the sides, and when it was moved into its test print. **Hold it by the edges of the red board.**
 
-This starts the driver again, without restarting the Pi. rusty-pi must be stopped first, because it uses the display:
+This starts the driver again, without restarting the Pi:
 
 ```
-docker stop rusty-pi
-echo spi0.0 | sudo tee /sys/bus/spi/drivers/fb_ili9341/unbind
-sleep 2
-echo spi0.0 | sudo tee /sys/bus/spi/drivers/fb_ili9341/bind
-docker start rusty-pi
+engineering/deploy/display-again.sh
 ```
 
 If the screen is still pale, check the wires with the Pi off.
+
+**Rusty can't notice this by itself,** because the display never answers: its `SDO(MISO)` isn't connected. Starting the driver now and then would make the eyes disappear for a moment and stop the sensors each time. So we do it by hand until the display sits firmly in the body.
 
 ## Settings on the Pi
 
