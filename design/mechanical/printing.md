@@ -18,8 +18,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Battery module, height: 25.1 mm from the lowest parts under the board to the top of the empty holder (caliper, 24.5 mm read, 2026-12-29), so about 23 mm above the board's underside. In the models it ends at 84 mm above the floor, 7 mm under the tray
 - [x] Module switch, the button that comes with the module: its thread is about 12.4 mm wide (11.9 mm read). Both bodies have a 12.7 mm hole for it at the back left, in front of the charging socket. It switches the module, so it isn't the servo stop button
 - [ ] Module switch: length behind the wall, drawn as 22 mm. The next part behind it is 11 mm further
-- [ ] Charging socket that comes with the module: 6.7 mm read, about 7.2 mm. That may be across flattened sides, so measure again a quarter turn further. The bodies still have a hole of 11.2 mm
-- [ ] Charging socket that comes with the module: the same three sizes. By the photo its thread is about 8 mm, and the hole in the bodies is 11.2 mm
+- [ ] Charging socket that comes with the module: 6.7 mm read, about 7.2 mm. That may be across flattened sides, so measure again a quarter turn further. By an earlier photo it is about 8 mm. The bodies still have a hole of 11.2 mm
 - [ ] LEGO wheels: the holes in the rim and how deep the spokes sit
 - [ ] Caster: holes and height
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
