@@ -51,6 +51,8 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 
 [rusty-gear-test.3mf](test/rusty-gear-test.3mf): a stand and two gears, about 44 g of PETG, no supports. It needs neither the bearings nor the wheels, so the small gear has no hex yet and turns on a printed pin.
 
+It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
+
 1. Stand the servo between the two blocks, its wire through the opening. Four M3 x 8 screws hold its ears and cut their own thread.
 2. Drop the star into the big gear, put both on the shaft, star side down, and fasten them with one M3 x 12. Stop if it gets stiff.
 3. Put the small gear on post 1, 2 and 3 in turn, and turn it by hand.

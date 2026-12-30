@@ -56,6 +56,8 @@ The best pocket is the tightest one that the star drops into flat, without a ham
 
 [rusty-peg-test.3mf](pegs/rusty-peg-test.3mf): four loose pegs, 24 g of PETG in all, no supports. Each has 26 mm of hex above a round handle. The pocket's floor lies at most 15.5 mm inside the rim, so they reach it.
 
+**Or in one print with the [gear test](../servo-gears/README.md#test-print):** [rusty-gear-and-peg-test.3mf](gears-and-pegs/rusty-gear-and-peg-test.3mf), the same seven parts on one plate, about 67 g, no supports.
+
 | Peg | Across the flats |
 | --- | --- |
 | 1 | 11.7 mm |
