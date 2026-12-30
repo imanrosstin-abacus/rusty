@@ -40,7 +40,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
 - [x] Display: the middle of the picture is 4.85 mm from the middle of the board, away from the row of pins. That is from the numbers on the drawing (9.26 mm from the edge without pins to the picture). A photo gives about 4.7 mm, and Iman saw a black strip in the old opening both ways round. The face frame now holds the board with four posts, pins on the side of the Pi. A photo of the lit screen (2026-12-29) agrees: 4 to 4.8 mm, after correcting for the glass standing 3 to 5 mm in front of the board. Without that correction the photo gives about 6 mm, which is too much
 - [x] Display, which way up: in the same photo the top of the eyes points so that, seen from the front, the pins are on the left. In Rusty they are on the right, so `rotate=90` must become `rotate=270` once the display is in the body
-- [ ] Display: try the [display test](fit-test/display/rusty-display-test.3mf) before printing the face frame. The picture has to be turned in the software afterwards, see [display.md](../wiring/display.md)
+- [x] Display: the [display test](fit-test/display/rusty-display-test.3mf) passed (2026-12-29). The board fits the posts, and the lit picture "matches perfectly fine with the borders" (Iman). Both bodies already have the same opening and posts. The picture has to be turned in the software afterwards, see [display.md](../wiring/display.md)
 - [ ] M3 inserts: diameter
 - [ ] Fan: screw holes
 - [ ] The Pi's heat sink: height above the board
@@ -60,7 +60,7 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 | Deck | Inserts, the holes of the caster, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
 | Tray | Inserts, breadboard with the ESP32 (length, width, height), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
-| Face frame | Inserts, the display test |
+| Face frame | Inserts |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
 | Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
 | Wheel adapters | The servo's round horn, the toy wheels |
