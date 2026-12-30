@@ -24,7 +24,7 @@ GeeekPi 5 V 3.6 A supply with its USB-C to micro USB adapter. The Pi has heat si
 
 No new voltage drops in any load test, and no SD card errors. On 2026-12-27 two startups with nothing on USB were clean, but the voltage dropped when a USB microphone was plugged in, and at the startup with the microphone and the ESP32. So the supply has little to spare, and heat is a second problem: the Pi slows down from 80 °C, which also sets the flags.
 
-**The full day passed on 2026-12-28:** 26 hours with the EarPods, the ESP32 and the display connected, flags `0x0`, no voltage drops and no SD card errors. That was after `cloud-init` and the desktop were turned off, and without the load test. The load test is still open because of heat, until the fan is fitted.
+**The full day passed on 2026-12-28:** 26 hours with the EarPods, the ESP32 and the display connected, flags `0x0`, no voltage drops and no SD card errors. That was after `cloud-init` and the desktop were turned off, and without the load test. On 2026-12-29 the PiShop.ca supply replaced it: no drops in the first 34 minutes, also while a USB speaker and microphone were plugged in. The user dropped a second full day on it. The load test is still open because of heat, until the fan is fitted.
 
 Method, chart and readings: [load tests on the Pi](../engineering/qa/pi-load-tests/README.md).
 
