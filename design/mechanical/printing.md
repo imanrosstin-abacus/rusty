@@ -9,7 +9,10 @@ Start with the [fit test](fit-test/README.md), a small plate that tries the serv
 Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `rough:` in the design files show each guess.
 
 - [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them
-- [ ] Servos: the round horn: width, thickness, places of its holes
+- [ ] Servos: the round horn (the loose black disc). Still open: which small screws fit it, and whether some came with the servos
+  - Measured from Iman's photos (2026-12-29, +0.5 mm included): 21.1 mm across, raised hub 9.2 mm across. Flat part 2.5 mm thick, 6.1 mm in all, so the hub stands 3.6 mm above it (about 0.3 mm)
+  - Holes, read from the photo, about 0.3 mm off at most: twelve of about 1.6 mm, three on each of four sides. The middle ones are 14.6 mm apart across the center, their neighbours 3.5 mm to each side. Center hole about 3.1 mm
+  - For the adapter: four screws of about 2 mm in the middle holes, on a 14.6 mm circle. The models still have three 3.3 mm holes on a 14 mm circle, which don't match. This changes together with the new wheels
 - [x] Servos: the wire's sleeve sticks out 3 to 4 mm by a photo (2026-12-29). The deck leaves about 8 mm there
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
