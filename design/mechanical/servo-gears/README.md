@@ -2,7 +2,7 @@
 
 On 2026-12-29 the user decided that **this Rusty keeps its two servos**: motors and their parts would cost about $100 more. Faster motors are for a next robot. This replaces the motor choice in [faster-drive.md](../faster-drive.md).
 
-**The gears are a proposal.** Nothing in the models has changed yet. Speeds are calculated from data sheets, not measured.
+**3 : 1 gears chosen by the user on 2026-12-29,** starting with the [test print](#test-print). Nothing in the body models has changed yet. Speeds are calculated from data sheets, not measured.
 
 ![Side view of the gears and a cut through the wheel axle](layout.png)
 
@@ -41,8 +41,28 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 - **Small gear:** one printed part with the 12 mm hex for the wheel. So the [star and hex test print](../fit-test/README.md) is still needed for both.
 - **Axle:** an M4 screw through wheel, hex, gear and two ball bearings, with a lock nut. The bearings sit in a block that is part of the deck, and carry the weight. The servo no longer does.
 - The servos sit about 30 mm behind the wheel axle, with their bodies pointing backwards. The big gear reaches 12 mm above the floor.
-- Play between the teeth is a guess until tested. First print: one gear pair on a small plate with the bearings.
+- Play between the teeth is a guess until the test print.
 - Still missing: a cover that keeps hair and rug threads out of the gears, a strength check, and the screw's length, which depends on the real wheel.
+
+## Test print
+
+![The stand with the servo, the big gear and the small gear](test/gear-test.png)
+
+[rusty-gear-test.3mf](test/rusty-gear-test.3mf): a stand and two gears, about 44 g of PETG, no supports. It needs neither the bearings nor the wheels, so the small gear has no hex yet and turns on a printed pin.
+
+1. Stand the servo between the two blocks, its wire through the opening. Four M3 x 8 screws hold its ears and cut their own thread.
+2. Drop the star into the big gear, put both on the shaft, star side down, and fasten them with one M3 x 12. Stop if it gets stiff.
+3. Put the small gear on post 1, 2 and 3 in turn, and turn it by hand.
+
+| Post | Between the centers |
+| --- | --- |
+| 1 | 30.0 mm |
+| 2 | 30.2 mm |
+| 3 | 30.4 mm |
+
+**The best post is the lowest number that runs all the way round without a tight spot.** It decides the distance in the deck. Later, with power, the hole in the big gear is the mark for counting turns, and the small gear should turn three times as often.
+
+The star's pocket has 0.1 mm of play, pocket 1 of the star test: it fits, and the star stays in when turned over (Iman, 2026-12-29). The gears are module 1 with a pressure angle of 25°, so that small gears down to 12 teeth keep full strength. `gen.py`, `gears.py` and `mesh.py` make and check them. The generator expects the working folder it was written in.
 
 ## What to buy
 

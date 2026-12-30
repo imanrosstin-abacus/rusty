@@ -47,3 +47,5 @@ A third small plate, 111 x 59 mm, about 20 g, no supports: [rusty-star-test.3mf]
 | 3 | 0.4 mm | 12.0 mm |
 
 The best pocket is the tightest one that the star drops into flat, without a hammer. The best peg is the largest one that the wheel slides onto by hand.
+
+**Result, 2026-12-29:** the star fits pocket 1 (0.1 mm) perfectly, and falls out only when tapped from the back. The pegs wait for the wheels.

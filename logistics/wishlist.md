@@ -35,6 +35,7 @@ The wheels are [on their way](./ordered.md).
 | Wires with sockets at both ends, 22 AWG or thicker, 10 to 15 cm, 2 red and 2 black. From the battery module to the Pi | 4 | Not checked | Local maker store, in person |
 | M3 washers, 8. For the caster, whose holes are likely wider than M3 | 1 | ~$1 est | Local maker store, in person |
 | M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so try the local maker store first |
+| Ball bearings 624ZZ, 4 x 13 x 5 mm. For the wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 4 | [$1.95](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing), read 2026-12-30, stock not shown | 3D Printing Canada: $10 flat shipping for parts of Ontario, Ottawa not confirmed. Or a [pack of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP) on Amazon.ca, price not checked |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) |
 
 For the [soldered board](../design/wiring/board.md) that replaces the breadboard in the body. Iman said yes on 2026-12-29 and has the tools, solder, thin wire and heat-shrink tubing. PiShop pages read on 2026-12-29.

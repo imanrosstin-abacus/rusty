@@ -10,7 +10,7 @@ Everything about Rusty's body and how it goes together. The phase docs hold the 
 | [Charging](charging/README.md) | The cable socket, and the undecided proposal for metal contacts |
 | [Balance](balance/README.md) | Weight, tipping limits, and why the drive wheels should move 20 mm forward |
 | [Faster drive](faster-drive.md) | Motors for 1 m/s. For a next robot: this one keeps its servos |
-| [Servo gears](servo-gears/README.md) | Proposal: printed 3 : 1 gears, about 0.55 m/s |
+| [Servo gears](servo-gears/README.md) | Printed 3 : 1 gears, about 0.55 m/s. Chosen, being tested |
 | [Printing](printing.md) | What to measure first, and the settings for each part |
 
 ## How Rusty is stacked
