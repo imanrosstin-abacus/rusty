@@ -1,0 +1,10 @@
+partdown 3
+part "Servo gear, 28 teeth" {
+  material "PETG"
+  color "#f0b429"
+  made by print(walls: 4, infill: 40)
+  // Screwed to the servo's round disc
+  sketch plan on yz { g = gear(28, module: 1.5 mm, backlash: 0.25 mm) - repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 14 mm, count: 4)) - circle(d: 7 mm) - repeat(circle(d: 7 mm), at: ring(center: [0, 0], d: 28 mm, count: 6)) }
+  teeth = extrude(plan, 8 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

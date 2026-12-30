@@ -1,0 +1,25 @@
+partdown 3
+part "LEGO wheel and axle" {
+  material "ABS"
+  color "#9aa0a6"
+  bought
+  designation "LEGO wheel 56 x 26 mm, owned, with a 6-stud cross axle"
+  // rough: the shape is read from one photo. x = 0 is the inner side of the gear
+  sketch rim_half on xy { r = polygon([[14.6 mm, 14.5 mm], [40.3 mm, 14.5 mm], [40.3 mm, 17 mm], [14.6 mm, 17 mm]]) + polygon([[24 mm, 2.6 mm], [32 mm, 2.6 mm], [32 mm, 5 mm], [28 mm, 5 mm], [28 mm, 15 mm], [24 mm, 15 mm]]) }
+  rim = revolve(rim_half, axis: x)
+  sketch holes_plan on yz { h = spin(circle(d: 4.9 mm, center: [8 mm, 0]), count: 6) }
+  holes = cut(holes_plan)
+  sketch tyre_half on xy { r = polygon([[14.3 mm, 16.8 mm], [40.3 mm, 16.8 mm], [40.3 mm, 24 mm], [37 mm, 25.5 mm], [17.6 mm, 25.5 mm], [14.3 mm, 24 mm]]) }
+  tyre = revolve(tyre_half, axis: x)
+  sketch lug_plan on yz(14.8 mm) { l = spin(rect(4 mm, 3.6 mm, center: [0, 26 mm]), count: 16) }
+  lugs = extrude(lug_plan, 12 mm)
+  sketch lug2_plan on yz(27.8 mm) { l = turn(spin(rect(4 mm, 3.6 mm, center: [0, 26 mm]), count: 16), 11.25 deg) }
+  lugs2 = extrude(lug2_plan, 12 mm)
+  sketch axle_plan on yz(-7 mm) { x = rect(4.8 mm, 1.8 mm) + rect(1.8 mm, 4.8 mm) }
+  axle = extrude(axle_plan, 47.6 mm)
+  color tyre "#3b3e42"
+  color lugs "#3b3e42"
+  color lugs2 "#3b3e42"
+  color axle "#17181c"
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

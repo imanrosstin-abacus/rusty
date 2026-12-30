@@ -1,0 +1,10 @@
+partdown 3
+part "Wheel gear, 18 teeth" {
+  material "PETG"
+  color "#c9532c"
+  made by print(walls: 4, infill: 40)
+  // Sits on the wheel's LEGO axle and turns it
+  sketch plan on yz { g = gear(18, module: 1.5 mm, backlash: 0.25 mm, turn: 125.6554 deg) - rect(5 mm, 2 mm) - rect(2 mm, 5 mm) }
+  teeth = extrude(plan, 8 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
