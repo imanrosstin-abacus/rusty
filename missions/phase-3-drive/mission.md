@@ -33,6 +33,8 @@ Tasks run one at a time, from top to bottom. This table is the only place that h
 | [06 Test the servos on the desk](tasks/06-servos-on-desk.md) | user | todo |
 | [07 Measure the thresholds and get the missing parts](tasks/07-measure-and-buy.md) | user | todo |
 | [08 Run Rusty on battery](tasks/08-battery.md) | user | todo |
+| [13 Know the battery mode, and show it](tasks/13-battery-modes.md) | agent | done |
+| [14 Try the battery modes on Rusty](tasks/14-battery-modes-on-rusty.md) | user, software by the agent | todo |
 | [09 Finish the body and have it printed](tasks/09-body.md) | agent, choices by the user | todo |
 | [10 Put Rusty together](tasks/10-assemble.md) | user | todo |
 | [11 Calibrate the sensors in the body](tasks/11-calibrate-in-body.md) | user | todo |
@@ -48,6 +50,7 @@ Run this when every task is done.
 2. Turn off the phone's Wi-Fi while driving: Rusty stops within a second.
 3. Say "Hey Rusty, turn left": it turns and stops by itself.
 4. Drive for 5 minutes: no undervoltage on the Pi.
+5. With a low battery: the eyes show lightning bolts, and Rusty does not move until it was charged.
 
 ## Open questions
 

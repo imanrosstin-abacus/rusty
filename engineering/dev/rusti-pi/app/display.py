@@ -25,15 +25,21 @@ SYSTEM = Path("/sys/class/graphics")
 OFF = "off"  # not an expression: a black picture, and no light
 OFF_AFTER_S = 20 * 60  # with closed eyes
 
+LOW, LOW_TALKING = "low-battery", "low-battery-talking"  # whatever else happens, until the charger is in
+
 REACTIONS = {"flying": 5.0, "cold": 8.0, "interrupted": 1.6}  # how long they are shown, whatever else happens
 
 
 class Feelings:
-    """What the eyes should show: a short reaction, or what the voice program does. It forgets when it isn't told again."""
+    """What the eyes should show: a short reaction, or what the voice program does. It forgets when it isn't told again.
 
-    def __init__(self, sleepy: Callable[[], bool] = lambda: False, clock: Callable[[], float] = time.monotonic):
+    A low battery comes before all of it, also at night."""
+
+    def __init__(self, sleepy: Callable[[], bool] = lambda: False, clock: Callable[[], float] = time.monotonic,
+                 battery_low: Callable[[], bool] = lambda: False):
         self._sleepy = sleepy
         self._clock = clock
+        self._battery_low = battery_low
         self._talking = IDLE
         self._until = 0.0
         self._reaction = IDLE
@@ -67,6 +73,8 @@ class Feelings:
 
     def _feeling(self) -> str:
         now = self._clock()
+        if self._battery_low():
+            return LOW_TALKING if now < self._until else LOW
         if now < self._reaction_until:
             return self._reaction
         if now < self._until:

@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import display
-from app.display import AWAKE_S, OFF, OFF_AFTER_S, REACTIONS, Feelings, find
+from app.display import AWAKE_S, LOW, LOW_TALKING, OFF, OFF_AFTER_S, REACTIONS, Feelings, find
 from app.face import GLANCE, IDLE, Clip, Face, load
 from app.light import Light
 from app.main import app
@@ -142,6 +142,24 @@ def test_the_screen_is_off_after_a_long_sleep():
     assert after(1) == "idle"
     asleep[0] = True
     assert after(1) == "sleeping"
+
+
+def test_a_low_battery_comes_before_everything():
+    now, asleep, low = [100.0], [True], [False]
+    feelings = Feelings(lambda: asleep[0], lambda: now[0], lambda: low[0])
+    feelings.now()
+    now[0] += OFF_AFTER_S
+    assert feelings.now() == OFF
+    low[0] = True
+    assert feelings.now() == LOW  # also at night, with the screen off
+    feelings.react("flying")
+    assert feelings.now() == LOW
+    feelings.talk(True, "thinking")
+    assert feelings.now() == LOW_TALKING  # green, because sound leaves Rusty
+    now[0] += AWAKE_S
+    assert feelings.now() == LOW
+    low[0] = False
+    assert feelings.now() == "sleeping"  # and the 20 minutes start again
 
 
 class FakeLight:

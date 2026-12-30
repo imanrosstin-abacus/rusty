@@ -34,7 +34,7 @@ class Clip:
 
 
 def load(folder: Path = EYES) -> dict[str, Clip]:
-    """All expressions by name. They take about 2 MB. Raises OSError without them."""
+    """All expressions by name. They take about 3 MB. Raises OSError without them."""
     clips = {}
     for file in sorted(folder.glob("*.eyes")):
         head, data = file.read_bytes().split(b"\n", 1)

@@ -18,6 +18,7 @@ from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocket
 from fastapi.responses import FileResponse
 from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
+from .battery import SIMULATED, UNKNOWN, Battery, Ina219
 from .display import Display, Feelings
 from .drive import MOVES, Driver, Pin, Wheels
 from .events import Events, Latest
@@ -66,8 +67,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             os.getenv("TEMPERATURE_CORRECTION") or Settings.temperature_correction),
     ))
 
+    bus, pretend = os.getenv("BATTERY_BUS", ""), os.getenv("BATTERY_SIMULATED", "")
+    if pretend and pretend not in SIMULATED:
+        raise ValueError(f"BATTERY_SIMULATED must be one of {', '.join(SIMULATED)}")
+    if pretend:
+        log.warning("SIMULATED battery: %s", pretend)
+    battery = app.state.battery = Battery((lambda: SIMULATED[pretend]) if pretend else Ina219(bus).read if bus else None)
+
     app.state.latest = Latest()
-    feelings = app.state.feelings = Feelings(surroundings.dark_and_quiet)
+    feelings = app.state.feelings = Feelings(surroundings.dark_and_quiet, battery_low=battery.low)
 
     def tell(event: str) -> None:
         if event == "picked up" or not surroundings.dark_and_quiet():  # a cold room is no reason to wake anyone
@@ -91,7 +99,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     else:
         log.warning("no ESP32: ESP32_PORT is not set")
 
-    wheels = Wheels(reader.drive if reader else lambda left, right: False)
+    wheels = Wheels(reader.drive if reader else lambda left, right: False, hindrance=battery.hindrance)
     app.state.wheels, app.state.pin = wheels, Pin(os.getenv("DRIVE_PIN", ""))
     app.state.voice = Driver()
     app.state.store, app.state.reader, app.state.simulated = store, reader, simulated == "1"
@@ -100,6 +108,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     display = app.state.display = Display(screens, feelings, Light(os.getenv("DISPLAY_LIGHT", ""))) if screens else None
     store.start()
     surroundings.load()
+    battery.start()
     if reader:
         reader.start()
     wheels.start()
@@ -107,6 +116,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         display.start()
     yield
     wheels.end()
+    battery.stop()
     if display:
         display.stop()
     if reader:
@@ -140,8 +150,15 @@ async def health() -> dict:
         "uptime_seconds": round(time.monotonic() - STARTED, 1),
         "esp32": esp32_state(),
         "display": display_state(),
+        "battery": app.state.battery.mode,
         "storage": "ok" if app.state.store.working else "failing",
     }
+
+
+@app.get("/battery")
+async def battery() -> dict:
+    """The mode, how full the battery is, and what the battery module measures. Null when it isn't known."""
+    return app.state.battery.summary()
 
 
 @app.put("/talking", status_code=204, response_model=None)
@@ -247,7 +264,11 @@ async def control(page: WebSocket) -> None:
 @app.get("/surroundings")
 def surroundings() -> dict:  # not async: SQLite would block the server
     """The summary that the chat agent gets. What is not known is "unknown"."""
-    return app.state.surroundings.summary()
+    battery = app.state.battery.summary()
+    if battery["mode"] == UNKNOWN:  # at the desk there is no battery, so Rusty has nothing to say about it
+        return app.state.surroundings.summary()
+    level = UNKNOWN if battery["percent"] is None else battery["percent"]
+    return {**app.state.surroundings.summary(), "battery": battery["mode"], "battery_pct": level}
 
 
 @app.get("/readings")

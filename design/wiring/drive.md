@@ -44,6 +44,8 @@ Trust the labels, not the colours, on the module and the regulator.
 | 10 | 5 V joint | Row 30 of the breadboard, see [below](#sensing-the-switch) | Red, 22 AWG |
 | 11 | Module, 5 V, two wires | Pi pins 2 and 4 | Red, 22 AWG |
 | 12 | Module, ground, two wires | Pi pins 6 and 9 | Black, 22 AWG |
+| 13 | Module, `SDA` | Pi pin 3 | Jumper wire. For the [battery level](../phase-3-drive.md#battery-modes) |
+| 14 | Module, `SCL` | Pi pin 5 | Jumper wire |
 
 - **The regulator's input wires are the shorter, thicker ones**, says its [shop page](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/). The output wires are longer and thinner. If ours are labelled, go by the labels.
 - **The fuse sits as close to the module as it can.** It protects everything behind it.
@@ -86,6 +88,7 @@ With a multimeter, the cells in, and **nothing else connected**. Waveshare doesn
 1. **Which wire of the battery cable is plus?** It should read 9 to 12.6 V. Mark it. The two ends of the cable may be wired differently, so measure the half you will use.
 2. **Does the module's own switch turn off the battery output too?** If it doesn't, the servo side stays live when Rusty is off, and the motor stop switch must be off as well.
 3. **Which pins of the header are 5 V and ground?** 5 V should read 4.9 to 5.3 V.
+   **`SDA` and `SCL` must never read more than 3.4 V**, or they damage the Pi. The back of the board has a small bridge marked `I2C`, with `3V3` at one end and `5V` at the other. We can't tell from the [photo](../../logistics/raw/photos/battery-module-back.jpg) how it is set. If they read about 5 V, don't connect wires 13 and 14, and tell the agent.
 4. **Is battery minus the same as the header's ground?** Module off: the multimeter should beep between them. If it doesn't, stop and tell the agent.
 
 ## Check, then power on
@@ -105,7 +108,7 @@ Do it in this order. Each step adds one part.
 ## No pin is used twice
 
 - **ESP32:** 25, 26 and 23 are new. The sensors use 34, 14, 4 and 35, and phase 4 uses 18, 19, 21, 22, 32 and 33.
-- **Pi:** 2, 4, 6 and 9 for the module, 14 for the fan. The display uses 12, 17 to 20 and 22 to 24.
+- **Pi:** 2, 3, 4, 5, 6 and 9 for the module, 14 for the fan. The display uses 12, 17 to 20 and 22 to 24.
 
 ## Still open
 

@@ -41,11 +41,14 @@ class Driver:
 
 
 class Wheels:
-    """`send` gets the speeds of the left and the right wheel in percent, and returns whether the ESP32 got them."""
+    """`send` gets the speeds of the left and the right wheel in percent, and returns whether the ESP32 got them.
+    `hindrance` says why Rusty must not move now, such as "low battery", or None."""
 
-    def __init__(self, send: Callable[[int, int], bool], clock: Callable[[], float] = time.monotonic):
+    def __init__(self, send: Callable[[int, int], bool], clock: Callable[[], float] = time.monotonic,
+                 hindrance: Callable[[], str | None] = lambda: None):
         self._send = send
         self._clock = clock
+        self._hindrance = hindrance
         self._lock = threading.Lock()
         self._changed = threading.Event()
         self._ending = False
@@ -68,8 +71,13 @@ class Wheels:
         self._send(0, 0)
 
     def drive(self, who: Driver, left: int, right: int, seconds: float = FRESH_S) -> str:
-        """For so many seconds, unless a new command comes. Returns "ok", "busy" when someone else drives, or "stopped" until `who` lets go after a stop."""
+        """For so many seconds, unless a new command comes. Returns "ok", "busy" when someone else drives, "stopped" until `who` lets go after a stop, or the hindrance."""
         with self._lock:
+            if reason := self._hindrance():
+                who.stops_seen = -1  # a button that is still held must not start Rusty when the hindrance is over
+                self._driver = None
+                self._set(0, 0)
+                return reason
             now = self._clock()
             mine = self._driver is who
             if not mine and self._driver and now - self._moved < TURN_S:
@@ -120,6 +128,11 @@ class Wheels:
             now = self._clock()
             if self._speeds != (0, 0) and now >= self._until:
                 log.info("the last command is over, so Rusty stops")
+                self._set(0, 0)
+            if self._speeds != (0, 0) and (reason := self._hindrance()):
+                log.info("Rusty stops: %s", reason)
+                self._driver = None
+                self._stops += 1
                 self._set(0, 0)
             speeds = self._speeds
             if speeds == (0, 0) and now >= self._settled:

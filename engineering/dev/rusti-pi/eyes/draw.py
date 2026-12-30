@@ -46,7 +46,8 @@ class Eye:
     y: float = 0.0  # positive is down
     iris: float = 1.0
     pupil: float = 1.0
-    shape: str = "round"  # of the pupil, or "heart", "star". "arc": the whole eye is a laughing arc
+    shape: str = "round"  # of the pupil, or "heart", "star", "bolt". "arc": the whole eye is a laughing arc
+    light: float = 1.0  # of a bolt. 0: it is nearly out
     upper: float = 0.0  # how far the upper lid is closed
     lower: float = 0.0
     slant: float = 0.0  # of the upper lid. Positive: lower on the inside, which looks strict
@@ -76,6 +77,9 @@ def _points(function: Callable[[float], tuple[float, float]], n: int = 60) -> li
     return [function(i / (n - 1)) for i in range(n)]
 
 
+BOLT = ((0.26, -1.12), (-0.62, 0.14), (-0.08, 0.14), (-0.3, 1.12), (0.62, -0.2), (0.08, -0.2))
+
+
 def _shape(name: str, x: float, y: float, r: float) -> list[tuple[float, float]]:
     if name == "heart":
         def heart(t: float) -> tuple[float, float]:
@@ -83,6 +87,8 @@ def _shape(name: str, x: float, y: float, r: float) -> list[tuple[float, float]]
             return (x + r * 16 * math.sin(a) ** 3 / 15,
                     y - r * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a) + 2.5) / 15)
         return _points(heart, 90)
+    if name == "bolt":
+        return [(x + r * px, y + r * py) for px, py in BOLT]
     corners = {"star": 5, "sparkle": 4}[name]
     inner = {"star": 0.48, "sparkle": 0.2}[name]
     return [(x + r * (1 if i % 2 == 0 else inner) * math.sin(math.pi * i / corners),
@@ -144,9 +150,13 @@ def _eye(picture: Image.Image, eye: Eye, look: Look, side: int) -> None:
         if eye.shape == "star":  # in a night sky
             d = round(2.5 * r)
             ball.paste(_ball(d, d, ((112, 70, 220), (40, 16, 110))), (round(x - d / 2), round(y - d / 2)), _disc(d))
+        if eye.shape == "bolt":  # on something dark, so that it seems to shine
+            d = round(2.7 * r)
+            ball.paste(_ball(d, d, ((58, 50, 92), (16, 14, 44))), (round(x - d / 2), round(y - d / 2)), _disc(d))
+            color = tuple(round(c * (0.4 + 0.6 * eye.light)) for c in GOLD)
         pen.polygon(_shape(eye.shape, x, y + size * 0.07, size * 1.1), fill=tuple(c * 6 // 10 for c in color))
         pen.polygon(_shape(eye.shape, x, y, size), fill=color)
-        lights = ((x - r * (0.5 if eye.shape == "heart" else 0.1), y - r * (0.42 if eye.shape == "heart" else 0.3), r * 0.19),)
+        lights = () if eye.shape == "bolt" else ((x - r * (0.5 if eye.shape == "heart" else 0.1), y - r * (0.42 if eye.shape == "heart" else 0.3), r * 0.19),)
     for hx, hy, h in lights:
         pen.ellipse((hx - h, hy - h, hx + h, hy + h), fill=(255, 255, 255))
 
@@ -317,6 +327,19 @@ def sad(t: float) -> Look:
     return both(Eye(iris=1.08, pupil=1.1, y=0.35 + 0.08 * wave(t), upper=0.28, slant=-0.5, brow=0.1 + 0.08 * wave(t), brow_slant=-0.95, bend=0.6))
 
 
+def low_battery(t: float) -> Look:
+    """Tired lids, and a bolt that flickers twice in each round."""
+    light = path(t, (0, 1), (0.42, 1), (0.47, 0.1), (0.52, 0.85), (0.57, 0), (0.7, 0.15), (0.86, 1), (1, 1))
+    tired = path(t, (0, 0), (0.42, 0), (0.62, 1), (0.72, 1), (0.92, 0), (1, 0))
+    return both(Eye(shape="bolt", light=light, pupil=0.88, y=0.1, upper=0.2 + 0.16 * tired, slant=-0.25, brow=-0.1 - 0.35 * tired,
+                    brow_slant=-0.7, bend=0.6), dy=2.5 * tired)
+
+
+def low_battery_talking(t: float) -> Look:
+    """The same in a conversation. It is green like all of them, because what Rusty hears goes to the internet."""
+    return replace(low_battery(t), colors=GREEN, glow=0.6)
+
+
 def sleeping(t: float) -> Look:
     breath, zs = wave(t), []
     for late in (0, 0.5):
@@ -345,6 +368,8 @@ EXPRESSIONS = {
     "happy": Expression(happy, 0.9),
     "cold": Expression(cold, 2.0),
     "sad": Expression(sad, 2.4),
+    "low battery": Expression(low_battery, 3.2),
+    "low battery talking": Expression(low_battery_talking, 3.2),
     "sleeping": Expression(sleeping, 4.0),
 }
 

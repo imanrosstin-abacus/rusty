@@ -23,6 +23,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 | Show Rusty's eyes, with an expression for what happens | Done, on the [2.4-inch display](../../../design/wiring/display.md) |
 | Decide who drives, with a PIN, and stop without a fresh command | Done: [Driving](#driving) |
 | Control page for driving | Done: `/drive`, for the phone and the Mac |
+| Know the battery mode: show it, and don't move on a low battery | Done with a simulated battery: [Battery](#battery). Not tried with the real one |
 | Profiles, with conversations logged per profile | Planned |
 
 **Voice requirement:** a conversation must start with a voice activation command. Otherwise Rusty burns through tokens by listening to ambient sound.
@@ -32,10 +33,12 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 `GET /health` returns:
 
 ```json
-{"status": "ok", "service": "rusty-pi", "version": "20261224-001707", "uptime_seconds": 5.1, "esp32": "connected", "display": "connected", "storage": "ok"}
+{"status": "ok", "service": "rusty-pi", "version": "20261224-001707", "uptime_seconds": 5.1, "esp32": "connected", "display": "connected", "battery": "operational", "storage": "ok"}
 ```
 
-`version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `display` is one of the first three. `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
+`version` is the build time of the running release. `esp32` is `connected`, `disconnected`, `not set up` or `simulated`. `display` is one of the first three. `battery` is the [mode](#battery). `storage` is `ok`, or `failing` if the last write to the database failed. The status stays `ok` in all these cases. There is no authentication, so anyone on the same network can call the API.
+
+`GET /battery` returns `{"mode": "operational", "percent": 64, "volts": 11.31, "amperes": -0.82}`. The current is negative while the battery is used. All but the mode are `null` when there was no reading for a minute.
 
 `PUT /talking` with `{"awake": true, "face": "thinking"}` tells what Rusty does in a conversation, and the eyes show it. The voice program repeats it every 3 seconds, because it is forgotten after 10. `{"awake": false}` ends it.
 
@@ -51,6 +54,7 @@ Python 3.12 (slim image), FastAPI, SQLite. Speech to text, the language model an
 - A value that is missing or older than 60 seconds is `unknown`.
 - `temperature_change_30min_c` compares with the average from 30 to 35 minutes ago. It is `unknown` without readings from that time.
 - `last_motion_s` is `none` if no movement was ever stored, and `unknown` while the sensor warms up.
+- With a battery module there are also `battery`, the mode, and `battery_pct`.
 - `being_held` is `true` while the tilt switch is tipped.
 
 `GET /readings?sensor=temperature&since=2026-12-25T00:00:00Z` returns the stored readings, oldest first:
@@ -82,6 +86,7 @@ The page, `app/drive.html`, connects to the WebSocket `/drive/control`. All mess
 | `busy` | Someone else drives, or did in the last 3 seconds |
 | `stopped` | Someone pressed stop, or the page has just opened. Send zeros first, so let go of the buttons |
 | `no esp32`, `not ready` | The ESP32 is not connected, or has not said yet that it can drive. That takes up to 10 seconds, and never happens with firmware before 0.4.0 |
+| `low battery`, `charging` | Rusty must not move now. Afterwards, let go of the buttons first |
 | `not understood` | A broken message. Rusty stops |
 
 **By voice:** `POST /drive/move` with `{"name": "turn_left", "pin": "..."}` makes one short movement that ends by itself. The others are `turn_right`, `move_forward` and `move_back`. The answer has a `state` as above, and `seconds`, which is how long it takes. How far they go is in `MOVES` in `app/drive.py`: about 20 cm or a quarter turn, calculated and not yet measured.
@@ -90,10 +95,22 @@ The page, `app/drive.html`, connects to the WebSocket `/drive/control`. All mess
 
 The PIN keeps others on the same network from driving by accident or for fun. It travels unencrypted, so don't use one that protects something else.
 
+## Battery
+
+The modes are `operational`, `low battery`, `charging` and `unknown`. What each one does is in the [design](../../../design/phase-3-drive.md#battery-modes). The limits are at the top of `app/battery.py`. To see a mode without the battery:
+
+```bash
+ESP32_SIMULATED=1 BATTERY_SIMULATED="low battery" engineering/deploy/deploy.sh --local
+```
+
+A low battery takes a minute to show.
+
 ## The eyes
 
 | Expression | When |
 | --- | --- |
+| `low-battery` | The battery is low. It comes before all others, also when the screen was off |
+| `low-battery-talking`, **green** | The same in a conversation |
 | `idle`, `glance` | Rusty waits for "Hey Rusty". It blinks, and looks around now and then |
 | `listening`, **green** | A conversation is on, so what Rusty hears goes to Groq |
 | `thinking`, `talking`, `interrupted`, **green** | In a conversation |
@@ -142,6 +159,8 @@ Environment variables:
 | `ESP32_SIMULATED` | `1` invents readings. Off by default. It can't be combined with `ESP32_PORT` |
 | `DISPLAY_DEVICE` | The display, or a pattern such as `/dev/fb*`. Without it, nothing is drawn. Monitors are never used |
 | `DISPLAY_LIGHT` | The pins of the Pi, `/dev/gpiochip0`. Without it, or without the [wire](../../../design/wiring/display.md), the screen turns black but keeps glowing |
+| `BATTERY_BUS` | The I2C bus of the battery module, `/dev/i2c-1`. Without it, or without the module, the mode is `unknown` |
+| `BATTERY_SIMULATED` | A mode to pretend. Never use it on Rusty |
 | `DATABASE` | The SQLite file, `rusty.db` in the current folder by default. In Docker it is on the volume `data`, which stays when a new release is deployed. Invented readings go to a separate file, `simulated-rusty.db` |
 | `DARK_ABOVE` | The light value above which it is `dark`. 2500 by default. `compose.yaml` sets 3250, which was [measured](../../../missions/phase-1-sense/tasks/11-calibrate.md) |
 | `TEMPERATURE_CORRECTION` | Degrees added to what the DHT11 says. 0 by default |
@@ -154,11 +173,12 @@ Environment variables:
 - `app/main.py`: the server
 - `app/sensors.py`: reads the ESP32's [lines](../esp32/README.md#line-format), and keeps the latest reading of each sensor
 - `app/drive.py`: decides whether the wheels turn, and who may turn them
+- `app/battery.py`: reads the battery module, and decides on the mode
 - `app/surroundings.py`: gives the readings a meaning, and sums them up
 - `app/face.py`: which picture of the eyes comes next, and when they blink
 - `app/light.py`: switches the light of the display, with GPIO 18
 - `app/display.py`: decides what the eyes should show, finds the display and shows the pictures
-- `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 2 MB, which git does not keep. The deploy script runs it when a drawing has changed
+- `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 3 MB, which git does not keep. The deploy script runs it when a drawing has changed
 - `app/events.py`: notices events, and keeps the last one for the voice program. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32

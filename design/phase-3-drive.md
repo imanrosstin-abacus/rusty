@@ -119,6 +119,27 @@ phone or Mac browser ─ Wi-Fi ─ rusty-pi on the Pi ─ USB ─ ESP32 ─ serv
 - **Put a 2 A fuse between the module and the servo regulator.** Waveshare lists the battery output (XH2.54) at 2 A. At its full 3 A, the regulator draws about 1.9 A from nearly empty cells (9 V, 90% efficiency assumed). If the fuse blows in normal driving, measure the current before fitting a bigger one.
 - Use the Pi's own power supply at the desk. It saves battery cycles.
 
+### Battery modes
+
+Asked for by the user on 2026-12-29. rusty-pi asks the battery module every 2 seconds for its voltage and current.
+
+| Mode | When | Eyes | Moving |
+| --- | --- | --- | --- |
+| **Operational** | On battery, above 20 % | As usual | Yes |
+| **Low battery** | 20 % or less for a minute | Lightning bolts, **always**: also in a conversation, when picked up, and at night | No. If Rusty is driving, it stops |
+| **Charging** | The charger is plugged in, also when the battery is full | As usual, so that you see at once that the charger works | No, because of the cable |
+| Unknown | No battery module was found, such as at the desk | As usual | Yes |
+
+- **Percent is an estimate from the voltage.** A full battery has 12.6 V, and 20 % is about 10.35 V. [Task 14](../missions/phase-3-drive/tasks/14-battery-modes-on-rusty.md) measures it.
+- **20 % is about 40 minutes** of standing still, by the table above with 3000 mAh cells.
+- **A minute, not a moment:** the voltage drops each time the motors start.
+- **Only the charger ends a low battery,** and Rusty must reach 30 %. Otherwise it would switch back and forth.
+- **Charging is seen by the current.** On battery the Pi always draws much more than 0.12 A, so less than that means that the charger feeds it.
+- **If a wire comes loose, the mode stays,** so that a low battery never looks fine.
+- In a conversation the eyes are green around the bolts, because green shows that sound goes to the internet.
+
+**Not planned yet:** shutting the Pi down before the battery is empty. Without it, the module cuts the power, which can damage the SD card.
+
 ### How to charge
 
 The battery module comes with its own charger, 12.6 V 2 A. Plug it into the charging socket at the back of Rusty, which is wired to the module's round socket (5.5 x 2.1 mm).

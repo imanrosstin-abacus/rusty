@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from app.display import REACTIONS
+from app.display import LOW, LOW_TALKING, REACTIONS
 from app.face import GLANCE, IDLE, LISTENING, SLEEPING, SUDDEN
 
 np = pytest.importorskip("numpy")
@@ -14,7 +14,7 @@ import draw  # noqa: E402
 
 def test_every_expression_that_is_used_is_drawn():
     names = {name.replace(" ", "-") for name in draw.EXPRESSIONS}
-    assert {*REACTIONS, *SUDDEN, IDLE, GLANCE, LISTENING, SLEEPING} <= names
+    assert {*REACTIONS, *SUDDEN, LOW, LOW_TALKING, IDLE, GLANCE, LISTENING, SLEEPING} <= names
     assert {"thinking", "talking", "happy", "sad", "in-love", "dazzled"} <= names  # from the voice program
 
 
