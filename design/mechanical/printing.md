@@ -59,7 +59,7 @@ As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuri
 | Part | Waits for |
 | --- | --- |
 | Deck | Inserts, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
-| Tray | Inserts, the soldered board that replaces the breadboard (size, screw holes, plugs; at most 50 × 80 mm and 20 mm high with everything on it), a place for the DHT11 and the tilt switch |
+| Tray | Inserts, the real [soldered board](../wiring/board.md) to measure (approved by Iman 2026-12-29, 50 × 70 mm; held by two corner pockets in front and two springy clips behind, 3 mm free below; try them on a small test piece first), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
