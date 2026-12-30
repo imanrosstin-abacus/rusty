@@ -21,7 +21,7 @@ Total: $73.45, plus $11.13 shipping and tax = $84.58. That includes the GeeekPi 
 
 ### Rotor Village, 2026-12-26
 
-Shipped, as Iman said on 2026-12-29. No delivery date yet.
+Shipped 2026-12-29 with Canada Post, Expedited Parcel: both packs, 4 cells. The shipping email gives no delivery date.
 
 | Item | Qty | Each | For | Where |
 | --- | --- | --- | --- | --- |
