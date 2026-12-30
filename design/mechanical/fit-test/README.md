@@ -28,6 +28,8 @@ Iman printed the plate in red PETG.
 
 ## Display test
 
+**Passed, 2026-12-29:** the board fits the posts, and the whole lit picture shows, level with the borders.
+
 ![The display test from four sides](display/display-test.png)
 
 A second small plate, 86 × 50 mm, about 8 g, no supports: [rusty-display-test.3mf](display/rusty-display-test.3mf). It has the same opening and the same four posts as the new face frame, with pegs in place of the screws. The board goes face down on the pegs, with its row of pins on the side marked PINS. It fits if the whole lit picture shows, with no black strip. The opening leaves only about 0.5 mm around the picture. Checked against a photo of the lit screen on 2026-12-29: no change needed. Not opened in Bambu Studio before it was saved here.
