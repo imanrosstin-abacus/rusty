@@ -64,6 +64,8 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 
 The star's pocket has 0.1 mm of play, pocket 1 of the star test: it fits, and the star stays in when turned over (Iman, 2026-12-29). The gears are module 1 with a pressure angle of 25°, so that small gears down to 12 teeth keep full strength. `gen.py`, `gears.py` and `mesh.py` make and check them. The generator expects the working folder it was written in.
 
+More durable shapes, as sketches: [gear options](options/README.md).
+
 ## What to buy
 
 | Part | Price before tax |
