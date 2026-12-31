@@ -32,9 +32,10 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thi
   sketch tie_plan on xy(under) {{ t = rect(56.2 mm, 26 mm, center: [0, -44 mm]) }}
   tie = extrude(tie_plan, 18 mm, down: true)
   // The servo's wire leaves here
-  sketch wire_plan on xy(under) {{ w = rect(28 mm, 8 mm, center: [0, servo_y - 14.6 mm]) }}
+  // why: the wire turns 90 degrees behind its hard plastic protector and must stay loose, because Rusty shakes. So there are 8 mm or more behind the protector's tip
+  sketch wire_plan on xy(under) {{ w = rect(28 mm, 11.4 mm, center: [0, servo_y - 16.3 mm]) }}
   wire_gap = cut(wire_plan, depth: 20.6 mm)
-  // why: the rubber sleeve on the servo's wire sticks out 2 to 3.5 mm and is 6 to 8.6 mm wide (Iman's photos). It has to slide past the beam's ends on the way in, with the wire ahead of it in the narrow part
+  // why: the hard plastic protector on the servo's wire sticks out 2 to 3.5 mm and is about 5.5 mm wide (measured). It has to slide past the beam's ends on the way in, with the wire ahead of it in the narrow part
   // why: the lower side slopes at 45 degrees, so the slot prints without supports, top down
   sketch sleeve_plan on yz {{ s = polygon([[servo_y - 9 mm, 42.85 mm], [servo_y - 17.35 mm, 51.2 mm], [servo_y - 17.35 mm, 54.1 mm], [servo_y - 15.35 mm, 54.1 mm], [servo_y - 14.35 mm, 55.3 mm], [servo_y - 13.35 mm, 56.4 mm], [servo_y - 9 mm, 56.4 mm]]) }}
   sleeve_slot = cut(sleeve_plan)
