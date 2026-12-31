@@ -76,7 +76,9 @@ What it showed:
 - The deck's underside goes up to 62 mm, 11 mm higher than in the bodies, so Rusty gets about 11 mm taller. The block above the caster is 19.9 mm.
 - That lifts the balance point from about 76 to 89 mm (estimate, [higher.py](../balance/higher.py)). Braking forward, the caster lifts at 0.43 g instead of 0.51 g, on a 5 % downhill at 0.38 g. Full forward to full reverse at 0.6 m/s then needs at least 0.32 s there, so the planned 0.5 s still fits. Sideways it tips at 0.39 g, about 0.9 m/s in a turn of 20 cm.
 - The deck's nose can stay 114 mm wide, because at its new height the tires curve away from it.
-- No overlaps found in a quick check through a full turn. Strength is not checked.
+- No overlaps found in a quick check through a full turn.
+- **The gears can't skip in the deck, by calculation.** With a wheel blocked and the servo at its full 1.1 N·m, the teeth push with about 50 N. The steel axle on two ball bearings bends about 0.01 mm. Its printed mount moved 0.25 mm and was too weak, with a safety factor of 1.5. After thicker bearing blocks and a tie between them it moves about 0.12 mm, with a factor of 2.2. The teeth reach 2 mm into each other. One of the two load cases is a rough estimate. Left out: play in the bearings and the servo's shaft, knocks, and the gears' own teeth. There is no room for a second support outside the small gear, because the tire passes there.
+- The servo mounts are 2 mm longer, so that the ears rest on them. That number comes from a photo until the servo is measured. The published 3D model doesn't have these two changes yet.
 - The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 1.5 mm, so print the small gear alone first and try it in a wheel.
 - The axle screw needs about 50 mm from its head to the far side of the nut. So M4 x 50 is just too short, and M4 x 55 and M4 x 60 both fit. This depends on where the head sits, not on the pocket's depth. Not tried yet: whether an M4 screw goes through the wheel.
 
@@ -88,9 +90,13 @@ What it showed:
 
 It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 
-1. Stand the servo between the two blocks, its wire through the opening. Four M3 x 8 screws hold its ears and cut their own thread.
-2. Drop the star into the big gear, put both on the shaft, star side down, and fasten them with one M3 x 12. Stop if it gets stiff.
-3. Put the small gear on post 1, 2 and 3 in turn, and turn it by hand.
+1. Stand the servo between the two blocks, its wire through the opening. Four M3 x 10 screws hold its ears and cut their own thread.
+2. Drop the star into the big gear, put both on the shaft, star side down, push them all the way down and fasten them with one M3 x 12. Stop if it gets stiff. The big gear's top must end about 2 mm below the small gear's.
+3. Put the small gear on post 1, 2 and 3 in turn. **Turn the big gear by its rim**, and let the small one spin freely, as in Rusty.
+
+**First try, 2026-12-30:** Iman turned the small gear, and it skipped teeth. That way it has to turn the servo's whole gearbox backwards, and the tall posts on the 3 mm base swing away. In the photo the big gear also sat too high, without its middle screw. The servo's ears hung about 2 mm above the blocks (read from the photo), so M3 x 8 was too short.
+
+A stiffer stand is ready in [test/stiffer](test/stiffer), with walls between the posts and a 6 mm base, about 53 g. Print it only if the teeth still skip, and set `EAR` in its script to the measured height first.
 
 | Post | Between the centers |
 | --- | --- |

@@ -12,23 +12,29 @@ BUY=lambda d,m=None:(f'  mass {m}\n' if m else '')+f'  bought\n  designation "{d
 HUB='  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])\n'
 O='  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])\n'
 
-part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(4,25),f'''  param thick = 4 mm in 3..6 mm "Deck thickness"
+part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thick = 4 mm in 3..6 mm "Deck thickness"
   // why: the user wants the gears well off the floor. The servos sit 15 mm above the wheels' axle, 30 degrees up and back, and the deck above them
   let under = 62 mm
   let axle_z = 36.5 mm
   let axle_y = -38 mm
   let servo_y = -12.02 mm
+  // rough: the servo's bottom to the underside of its ears, about 28.6 mm by a photo. The ears must rest on the beams' ends
+  let ears = 30.1 mm
   // why: narrow between the gears, and the nose ends before the tires
   sketch plan on xy(under) {{ p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(104 mm, 15 mm, center: [0, -74.5 mm], corner: 7 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }}
   deck = extrude(plan, thick)
   // Each servo slides in between these two beams and is screwed to their ends
-  sketch beams_plan on xy(under) {{ b = rect(56.2 mm, 11 mm, center: [0, servo_y - 16.1 mm]) + rect(56.2 mm, 11 mm, center: [0, servo_y + 36.5 mm]) }}
+  sketch beams_plan on xy(under) {{ b = rect(2 * ears, 11 mm, center: [0, servo_y - 16.1 mm]) + rect(2 * ears, 11 mm, center: [0, servo_y + 36.5 mm]) }}
   beams = extrude(beams_plan, 20.6 mm, down: true)
+  // why: this ties the bearing blocks and the servos' front beam together. It ends above the axles' nuts
+  sketch tie_plan on xy(under) {{ t = rect(56.2 mm, 26 mm, center: [0, -44 mm]) }}
+  tie = extrude(tie_plan, 18 mm, down: true)
   // The servo's wire leaves here
   sketch wire_plan on xy(under) {{ w = rect(28 mm, 8 mm, center: [0, servo_y - 14.6 mm]) }}
   wire_gap = cut(wire_plan, depth: 20.6 mm)
   // Each block holds the two ball bearings of one wheel, so the servo carries no weight
-  sketch block_plan on yz(27.5 mm) {{ b = polygon([[axle_y - 9 mm, 27 mm], [axle_y + 9 mm, 27 mm], [axle_y + 9 mm, 40.5 mm], [axle_y + 7.4 mm, 40.5 mm], [axle_y + 7.4 mm, 64 mm], [axle_y - 9 mm, 64 mm]], corner: [5 mm, 5 mm, 0, 0, 0, 0]) }}
+  // why: thick around the bearings and wide at the deck, because a blocked wheel pulls and pushes here with about 50 N
+  sketch block_plan on yz(27.5 mm) {{ b = polygon([[-51 mm, 27 mm], [-26 mm, 27 mm], [-26 mm, 36 mm], [-30.6 mm, 40.6 mm], [-30.6 mm, 64 mm], [-57 mm, 64 mm], [-57 mm, 46 mm], [-51 mm, 40 mm]], corner: [5 mm, 5 mm, 3 mm, 4 mm, 0, 0, 5 mm, 5 mm]) }}
   block = extrude(block_plan, 17 mm)
   sketch bore_plan on yz(45 mm) {{ c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }}
   bore = cut(bore_plan, depth: 20 mm)
@@ -52,7 +58,7 @@ part('servo','Drive servo','"Nylon" (density: 1150 kg/m3)','#2c2d31',BUY('MG996R
   let sz = 51.5 mm
   sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) }
   body = extrude(body_plan, 37 mm)
-  sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [sy + 10.15 mm, sz], count: [2, 2], step: [49.5 mm, 10 mm])) }
+  sketch flange_plan on yz(30.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [sy + 10.15 mm, sz], count: [2, 2], step: [49.5 mm, 10 mm])) }
   flange = extrude(flange_plan, 2.5 mm)
   sketch boss_plan on yz(38 mm) { b = circle(d: 13 mm, center: [sy, sz]) }
   boss = extrude(boss_plan, 4.5 mm)
