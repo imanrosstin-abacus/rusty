@@ -102,6 +102,8 @@ It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 
 **Second version, `rusty-deck-corner-2.3mf`:** in the gear stand, Iman had to bend the base because the rubber sleeve on the servo's wire hit the mount on the way in. The first corner had the same fault; Iman stopped its print. Now the front mount has an open slot for sleeve and wire, sloped so that it prints without supports, and the mounts are 42.5 mm apart. From Iman's photos: case 41 to 41.5 mm long, sleeve 2 to 3.5 mm out, 3 to 4.5 mm high. Iman then measured its width: 5.0 mm read, about 5.5 mm. The slot was checked with 8.6 mm. Checked by sweeping the servo's outline along its whole way in, not only in its place. The two front screws sit 1 mm further out.
 
+![The servo and its wire on the way into the deck corner, in place, and with the gears](test/deck-corner/with-servo.jpg)
+
 **First try, 2026-12-30:** Iman turned the small gear, and it skipped teeth. That way it has to turn the servo's whole gearbox backwards, and the tall posts on the 3 mm base swing away. In the photo the big gear also sat too high, without its middle screw. The servo's ears hung about 2 mm above the blocks (read from the photo), so M3 x 8 was too short.
 
 A stiffer stand is ready in [test/stiffer](test/stiffer), with walls between the posts and a 6 mm base, about 53 g. Not needed, because post 2 ran well.
