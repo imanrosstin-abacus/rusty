@@ -1,6 +1,6 @@
 """Cuts the right front corner out of the deck; the gears are in ../final-gears. Run after ../model/gen.py and body.py."""
 import json
-VERSION='5'   # printed on the part, raise it with each new corner
+VERSION='6'   # printed on the part, raise it with each new corner
 s=open('/home/user/drive/project/deck.part.txt').read(); i=s.index('  frame axle_r =')
 s=s.replace('part "Lower deck, simplified"','part "Test corner of the deck"').replace('#e8e8e4','#2f62b5')
 i=s.index('  frame axle_r =')

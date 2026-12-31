@@ -41,18 +41,20 @@ part "Lower deck, simplified" {
   block = extrude(block_plan, 17 mm)
   sketch bore_plan on yz(45 mm) { c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }
   bore = cut(bore_plan, depth: 20 mm)
-  // Room for the 624ZZ bearings, 13 mm across. why: both holes were 13.1 mm in the test print. The inner bearing went in with a little force, which is right, but the outer hole was too tight
-  // why: the second circle, 0.2 mm lower, makes room for the upper edge that sags while the deck prints upside down
-  param seat_d = 13.2 mm in 13..13.5 mm "Hole for the outer bearing"
-  param seat2_d = 13.1 mm in 13..13.5 mm "Hole for the inner bearing"
-  sketch seat_plan on yz(44.5 mm) { c = circle(d: seat_d, center: [axle_y, axle_z]) + circle(d: seat_d, center: [axle_y, axle_z - 0.2 mm]) }
+  // Room for the 624ZZ bearings, 13 mm across. why: three quarters of each circle hold the bearing in the middle
+  // why: the side towards the floor is the hole's ceiling while the deck prints upside down. It came out flat, like a D, and jammed the bearings. So it has 45 degree flanks and a small flat pocket there
+  param seat_d = 13.15 mm in 13..13.5 mm "Holes for the ball bearings"
+  param sag_room = 0.4 mm in 0.2..0.8 mm "Room for the sagging side of these holes"
+  let c45 = seat_d * 0.35355
+  let low = seat_d / 2 + sag_room
+  sketch seat_plan on yz(44.5 mm) { c = circle(d: seat_d, center: [axle_y, axle_z]) + polygon([[axle_y - c45, axle_z - c45], [axle_y - 2 * c45 + low, axle_z - low], [axle_y + 2 * c45 - low, axle_z - low], [axle_y + c45, axle_z - c45]]) }
   seat = cut(seat_plan, depth: 5 mm)
-  sketch seat2_plan on yz(32.5 mm) { c = circle(d: seat2_d, center: [axle_y, axle_z]) }
+  sketch seat2_plan on yz(32.5 mm) { c = circle(d: seat_d, center: [axle_y, axle_z]) + polygon([[axle_y - c45, axle_z - c45], [axle_y - 2 * c45 + low, axle_z - low], [axle_y + 2 * c45 - low, axle_z - low], [axle_y + c45, axle_z - c45]]) }
   seat2 = cut(seat2_plan, depth: 5 mm)
   // A sloped rim at both ends, so that the bearings start straight
   sketch rim_plan on yz(44.5 mm) { c = circle(d: seat_d + 1.4 mm, center: [axle_y, axle_z]) }
   rim = cut(rim_plan, depth: 0.7 mm, draft: 45 deg)
-  sketch rim2_plan on yz(-27.5 mm) { c = circle(d: seat2_d + 1.4 mm, center: [axle_y, axle_z]) }
+  sketch rim2_plan on yz(-27.5 mm) { c = circle(d: seat_d + 1.4 mm, center: [axle_y, axle_z]) }
   rim2 = cut(rim2_plan, depth: 0.7 mm, draft: 45 deg)
   // why: the inner bearings go in from the middle, past the servo's beam. This rounds the beam and leaves room for a thumb or a flat stick (Iman found the beam in the way)
   sketch way_plan on yz(27.5 mm) { w = circle(d: 18 mm, center: [axle_y, axle_z]) }

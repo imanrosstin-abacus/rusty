@@ -86,4 +86,4 @@ r('  // Cables pass at the front','''  // The wiring board's holder: M3 screws w
   holder_screws = hole(tray.top, at: [[-33 mm, -43 mm], [-24 mm, 42.5 mm]], d: 3.4 mm)
   // Cables pass at the front''')
 open('project/tray.part.txt','w').write(t)
-json.dump({"title":"Let the bearings go in","reason":"One ball bearing did not fit and the servo's mount was in the way of the other."},open('project/change.json','w'))
+json.dump({"title":"Round out the bearing holes","reason":"The side of the holes that prints as a ceiling came out flat, so the bearings jammed."},open('project/change.json','w'))
