@@ -175,7 +175,7 @@ The resistors (1 kΩ) lie on top, under the ESP32: F7 to F11, G11 to G7, H7 to H
 | Board | 50 x 70 mm, by its print and our caliper photos (within 0.5 mm). 18 x 24 holes, 2.54 mm apart, counted. 1.6 mm thick, not measured |
 | Room in the body | 50 x 80 mm. The USB plug uses the last 10 mm. 20 mm high at the outer side, 22.5 mm is fine in the middle |
 | Corner holes | About 2 mm, 46.4 x 66 mm apart, by [Adafruit's drawing](https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/4786_Web.pdf) of this common size. Our photo agrees within about 0.3 mm |
-| How it is held | Printed corner pockets and clips, no screws. 3 mm of air below |
+| How it is held | A [printed holder](../mechanical/servo-gears/test/board-holder): two lips in front, two springy arms behind, no screws in the board. 3 mm of air below. The holder itself sits on the tray with two M3 x 10 screws and nuts. Not tried yet |
 | Height above the tray | About 20.4 mm, and 22.5 mm at the USB plug. Estimates |
 | ESP32 | Rows of pins 25.4 mm apart, by [Espressif's drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf). Our photo gives about 25 mm |
 

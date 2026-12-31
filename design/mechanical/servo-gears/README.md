@@ -49,7 +49,7 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 
 ![Rusty with horns on the raised gear deck](model/horned.png)
 
-Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through.
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `holder.py` runs last: it draws the soldered board and its holder.
 
 What the body needed:
 
