@@ -39,3 +39,7 @@ What makes the look, from `eyes.part.txt` in both models:
 - Hearts, stars and bolts are cut out of the eye like the pupil. The snow, the small heart and the sparkles are gone. One "z" stays, so that sleeping doesn't look like a switched-off screen.
 - Every expression repeats without a jump (checked by a script).
 - Next: the user looks at the preview. After a yes, `minimal.py` takes the place of `draw.py`, and goes on Rusty.
+- **The user chose them as they are:** "I liked the minimalistic eyes! let's keep them!" So they are in `eyes/draw.py` now, and `minimal.py` is gone.
+- Test 1 passes. The pictures are the same as in the preview, and take 1.1 MB instead of 2.8.
+- **Back to the detailed eyes:** `git checkout 6605eb3 -- engineering/dev/rusti-pi/eyes/draw.py`, then install as usual.
+- Left: install them when Rusty is on, then tests 2 and 3 on the display.

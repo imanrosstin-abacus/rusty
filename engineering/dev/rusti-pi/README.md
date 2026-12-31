@@ -123,6 +123,8 @@ A low battery takes a minute to show.
 
 **Only expressions of a conversation are green**, so that everyone can see when sound leaves Rusty. The others that occur in a conversation are shown only while Rusty speaks, and it sends nothing then.
 
+They look like the eyes on the [3D models](../../../design/mechanical/bodies/README.md): flat shapes, without brows or shading. The detailed ones from before are in git, see [task 17](../../../missions/phase-2-talk/tasks/17-minimalistic-eyes.md#diary).
+
 To change them, edit `eyes/draw.py` and run `.venv/bin/python eyes/build.py`. The Pi only shows the pictures, 15 a second at most, because sending one to the display takes 80 ms.
 
 ## Run it
@@ -178,7 +180,7 @@ Environment variables:
 - `app/face.py`: which picture of the eyes comes next, and when they blink
 - `app/light.py`: switches the light of the display, with GPIO 18
 - `app/display.py`: decides what the eyes should show, finds the display and shows the pictures
-- `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 3 MB, which git does not keep. The deploy script runs it when a drawing has changed
+- `eyes/draw.py`: draws the eyes. `eyes/build.py` saves all pictures in `app/eyes`, about 1 MB, which git does not keep. The deploy script runs it when a drawing has changed
 - `app/events.py`: notices events, and keeps the last one for the voice program. At most one every 10 minutes
 - `app/store.py`: writes the readings to SQLite once a minute
 - `app/simulator.py`: the simulated ESP32
