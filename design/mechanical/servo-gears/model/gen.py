@@ -91,8 +91,8 @@ part('small_gear','Small gear and wheel hex, 15 teeth','"PETG"','#2f62b5',PR(4,3
   // Touches only the inner ring of the bearing
   sketch collar_plan on yz(-0.95 mm) {{ c = circle(d: 6 mm) - circle(d: 4.4 mm) }}
   collar = extrude(collar_plan, 1.2 mm)
-  // rough: the hex pocket's floor is taken as 12.5 mm inside the rim. The peg test decides it
-  sketch hex_plan on yz(7.9 mm) {{ h = ngon(6, across: 12 mm) - circle(d: 4.4 mm) }}
+  // rough: the hex pocket's floor is taken as 12.5 mm inside the rim. The peg test decides it. Its width is tested: 12 mm has a tiny wiggle, 12.15 mm is too big
+  sketch hex_plan on yz(7.9 mm) {{ h = ngon(6, across: 12.05 mm) - circle(d: 4.4 mm) }}
   hex = extrude(hex_plan, 14.5 mm)
 '''+HUB)
 

@@ -65,6 +65,8 @@ The best pocket is the tightest one that the star drops into flat, without a ham
 | 3 | 12.0 mm |
 | 4 | 12.15 mm |
 
+**Width, 2026-12-30:** peg 3 goes in with a tiny wiggle, peg 4 is too big. Printed in blue PETG at the same temperature. So the wheel hex becomes 12.05 mm across, between the two. Still open: the depth of the pocket.
+
 1. Try them in the back of a wheel. The best peg is the largest one that goes all the way in by hand.
 2. Leave it in, on the bare rim, and measure from the rim's front to the end of the handle. That gives the depth of the pocket's floor: 57 mm minus the real length (31 mm for the peg, 26 mm for the rim).
 

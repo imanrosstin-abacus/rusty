@@ -10,7 +10,7 @@ part "Small gear and wheel hex, 15 teeth" {
   sketch collar_plan on yz(-0.95 mm) { c = circle(d: 6 mm) - circle(d: 4.4 mm) }
   collar = extrude(collar_plan, 1.2 mm)
   // rough: the hex pocket's floor is taken as 12.5 mm inside the rim. The peg test decides it
-  sketch hex_plan on yz(7.9 mm) { h = ngon(6, across: 12 mm) - circle(d: 4.4 mm) }
+  sketch hex_plan on yz(7.9 mm) { h = ngon(6, across: 12.05 mm) - circle(d: 4.4 mm) }
   hex = extrude(hex_plan, 14.5 mm)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
