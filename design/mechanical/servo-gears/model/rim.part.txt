@@ -1,0 +1,26 @@
+partdown 3
+part "RC wheel rim" {
+  material "ABS"
+  color "#1d1e21"
+  mass 14 g
+  bought
+  designation "RC wheel, 73 x 27 mm, 12 mm hex, owned"
+  // rough: outside sizes are measured, the inside is read from photos
+  sketch barrel_half on xy { r = polygon([[10 mm, 21 mm], [36 mm, 21 mm], [36 mm, 24.5 mm], [34 mm, 24.5 mm], [34 mm, 22.5 mm], [12 mm, 22.5 mm], [12 mm, 24.5 mm], [10 mm, 24.5 mm]]) }
+  barrel = revolve(barrel_half, axis: x)
+  sketch hub_half on xy { r = polygon([[16 mm, 0], [29.8 mm, 0], [29.8 mm, 7.9 mm], [16 mm, 7.9 mm]]) }
+  hub_body = revolve(hub_half, axis: x)
+  sketch spoke_plan on xy { s = polygon([[24 mm, 7 mm], [29 mm, 7 mm], [35.6 mm, 21.6 mm], [30.5 mm, 21.6 mm]]) }
+  spoke = extrude(spoke_plan, 3.6 mm, both: true)
+  spokes = spin(spoke, count: 10, about: x)
+  sketch pocket_plan on yz(22.5 mm) { h = ngon(6, across: 12.2 mm) }
+  pocket = cut(pocket_plan, depth: 6.5 mm)
+  sketch hole_plan on yz { c = circle(d: 4.4 mm) }
+  axle_hole = cut(hole_plan)
+  sketch front_plan on yz(29.8 mm) { c = circle(d: 11 mm) }
+  front = cut(front_plan, depth: 4.3 mm)
+  sketch ring_half on xy { r = polygon([[35 mm, 19.8 mm], [36.4 mm, 19.8 mm], [36.4 mm, 24.5 mm], [35 mm, 24.5 mm]]) }
+  ring = revolve(ring_half, axis: x)
+  color ring "#c02a26"
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

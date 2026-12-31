@@ -1,0 +1,11 @@
+partdown 3
+part "Ball bearing" {
+  material "1018 steel"
+  color "#c4c9cf"
+  bought
+  designation "624ZZ ball bearing, 4 x 13 x 5 mm"
+  sketch ring_plan on yz { r = circle(d: 13 mm) - circle(d: 4.05 mm) }
+  ring = extrude(ring_plan, 5 mm)
+  frame hub_near = place(origin: [6 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub_far = place(origin: [18 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Small caster, fork" {
+  material "1018 steel"
+  color "#a9adb1"
+  mass 20 g
+  bought
+  designation "Part of the caster"
+  // rough: read from a photo. The origin is the swivel's axis at z = 40
+  sketch ring_plan on xy(-4.6 mm) { p = circle(d: 24 mm) }
+  ring = extrude(ring_plan, 4.5 mm)
+  sketch side_plan on yz(7.5 mm) { s = polygon([[-10 mm, -4 mm], [10.5 mm, -4 mm], [12.5 mm, -27.5 mm], [4 mm, -27.5 mm]], corner: [0, 0, 4 mm, 4 mm]) - circle(d: 4.1 mm, center: [8 mm, -24 mm]) }
+  side = extrude(side_plan, 1.5 mm)
+  side_left = mirror(side, across: yz)
+  frame swivel = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 8 mm, -24 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

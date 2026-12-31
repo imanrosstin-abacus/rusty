@@ -1,0 +1,17 @@
+partdown 3
+part "Battery cover and frames" {
+  material "PMMA"
+  color "#1b1c20"
+  bought
+  designation "Solid cover and two frames that come with the battery module"
+  // why: they close off the bare contacts under the module, so that nothing loose can touch them
+  // why: two frames, because the board rocked on one
+  // Measured 8.2 to 8.7 mm together with the board. rough: the outline of the frames' opening is read from photos
+  sketch cover_plan on xy(55 mm) { c = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3.4 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
+  cover = extrude(cover_plan, 2.3 mm)
+  sketch frame_plan on cover.top { f = rect(60 mm, 93 mm, center: [0, -10.5 mm], corner: 3 mm) - rect(52 mm, 71 mm, center: [0, -10.5 mm], corner: 3 mm) - repeat(circle(d: 3.4 mm), at: grid(center: [0, -10.5 mm], count: [2, 2], step: [46 mm, 86 mm])) }
+  ring = extrude(frame_plan, 4.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: this deck is 4 mm lower than in the body model
+  frame lowered = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

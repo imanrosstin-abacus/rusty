@@ -1,0 +1,16 @@
+partdown 3
+part "M4 axle screw, washers and lock nut" {
+  material "304 stainless"
+  color "#aeb4bb"
+  bought
+  designation "M4 x 55 screw with lock nut and washer"
+  sketch shank_plan on yz(-29.5 mm) { c = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 55.5 mm)
+  sketch head_plan on yz(25.6 mm) { c = circle(d: 7 mm) - ngon(6, across: 3 mm) }
+  head = extrude(head_plan, 4 mm)
+  sketch washer_plan on yz(-19 mm) { c = circle(d: 6 mm) }
+  washer = extrude(washer_plan, 0.95 mm)
+  sketch nut_plan on yz(-24 mm) { h = ngon(6, across: 7 mm) }
+  nut = extrude(nut_plan, 5.1 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

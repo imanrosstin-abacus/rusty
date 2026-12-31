@@ -1,0 +1,14 @@
+partdown 3
+part "Small caster, wheel" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#1b1c20"
+  mass 12 g
+  bought
+  designation "Part of the caster"
+  sketch disc_plan on yz(-6.5 mm) { c = circle(d: 32 mm) }
+  disc = extrude(disc_plan, 13 mm)
+  sketch pin_plan on yz(-9.5 mm) { c = circle(d: 4 mm) }
+  pin = extrude(pin_plan, 19 mm)
+  color pin "#b9bcbf"
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

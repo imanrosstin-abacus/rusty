@@ -42,8 +42,22 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 - **Axle:** an M4 screw through wheel, hex, gear and two ball bearings, with a lock nut. The bearings sit in a block that is part of the deck, and carry the weight. The servo no longer does.
 - The servos sit about 30 mm behind the wheel axle, with their bodies pointing backwards. The big gear reaches 12 mm above the floor.
 - Play between the teeth is a guess until the test print.
-- **With the real wheels, measured 2026-12-30:** the hex pocket lies deep inside the rim, and the gears must stay behind the wheel. So the hex between wheel and gear gets longer, about 12 to 15 mm instead of the 6 mm in the picture. The rest of the plan stays. The screw adds up to about 58 mm: 15.5 in the wheel, 2 of air, 8 for the gear, 9 of spacer, 17 for the bearing block, about 7 for nut and washers. So 60 mm still fits, with little to spare. Buy it after the [peg test](../fit-test/README.md#peg-test) and once the block is drawn.
+- **With the real wheels, measured 2026-12-30:** the hex pocket lies deep inside the rim, and the gears must stay behind the wheel. So the hex between wheel and gear gets longer, about 14 mm instead of the 6 mm in the picture. The [model](#model) also shows that the 9 mm spacer isn't needed, so the axle screw becomes shorter: about 55 mm. Buy it after the [peg test](../fit-test/README.md#peg-test).
 - Still missing: a cover that keeps hair and rug threads out of the gears, a strength check, and the screw's length, which depends on the real wheel.
+
+## Model
+
+![The lower deck with servos, gears and wheels, from above and from below](model/deck.png)
+
+[3D model with moving gears](https://claude.ai/artifact/NZEbV2NzcXrSMeGANTbvJw), private to Iman: the lower deck, simplified, with servos, gears, bearings, the real wheels, the small caster and the battery module. Its Try it tab shows the gears turning, a drive with a stop, and a turn on the spot. The files are in [model](model); `gen.py` expects the working folder it was written in. Not a print file, and the bodies don't have any of this yet.
+
+What it showed:
+
+- The big gear passes 1.5 mm from the tire. The head of the star's M3 screw would stick out 3 mm, so the gear needs a recess for it, and a shorter screw than the test print's M3 x 12.
+- The deck's underside comes down from 51 to 47 mm above the floor, and the block above the caster is 4.9 mm.
+- With the wheels 20 mm further forward, the deck's nose must be narrower: 104 instead of 114 mm.
+- No overlaps found in a quick check through a full turn. Strength is not checked.
+- The depth of the hex pocket, 12.5 mm inside the rim, is a guess until the peg test.
 
 ## Test print
 
@@ -74,7 +88,7 @@ More durable shapes, as sketches: [gear options](options/README.md).
 | Part | Price before tax |
 | --- | --- |
 | 4 ball bearings 624ZZ, 4 x 13 x 5 mm | [$1.95 each](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing) plus $10 shipping, $17.80. Amazon.ca has [packs of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP), price not checked |
-| 2 M4 screws, about 60 mm, 2 lock nuts, 4 washers | About $5, a guess. Hardware store |
+| 2 M4 screws, about 55 mm, 2 lock nuts, 4 washers | About $5, a guess. Hardware store |
 
 About **$25 with tax**. The rest is PETG and the M3 kit. The kit's longest screw is 20 mm, too short for the axle. Buy the screws once the wheels are measured.
 

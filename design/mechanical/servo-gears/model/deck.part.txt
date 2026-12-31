@@ -1,0 +1,41 @@
+partdown 3
+part "Lower deck, simplified" {
+  material "PETG"
+  color "#e8e8e4"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param thick = 4 mm in 3..6 mm "Deck thickness"
+  // The deck's underside is 47 mm above the floor, so that the servos and the wheels share one height
+  let under = 47 mm
+  let axle_z = 36.5 mm
+  let axle_y = -38 mm
+  let servo_y = -8 mm
+  // why: narrow between the gears, and the nose ends before the tires
+  sketch plan on xy(under) { p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(104 mm, 15 mm, center: [0, -74.5 mm], corner: 7 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }
+  deck = extrude(plan, thick)
+  // Each servo slides in between these two beams and is screwed to their ends
+  sketch beams_plan on xy(under) { b = rect(56.2 mm, 11 mm, center: [0, servo_y - 16.1 mm]) + rect(56.2 mm, 11 mm, center: [0, servo_y + 36.5 mm]) }
+  beams = extrude(beams_plan, 20.6 mm, down: true)
+  // The servo's wire leaves here
+  sketch wire_plan on xy(under) { w = rect(28 mm, 8 mm, center: [0, servo_y - 14.6 mm]) }
+  wire_gap = cut(wire_plan, depth: 20.6 mm)
+  // Each block holds the two ball bearings of one wheel, so the servo carries no weight
+  sketch block_plan on yz(27.5 mm) { b = rect(18 mm, 22 mm, center: [axle_y, 38 mm], corner: [5 mm, 5 mm, 0, 0]) }
+  block = extrude(block_plan, 17 mm)
+  sketch bore_plan on yz(45 mm) { c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }
+  bore = cut(bore_plan, depth: 20 mm)
+  sketch seat_plan on yz(44.5 mm) { c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }
+  seat = cut(seat_plan, depth: 5 mm)
+  sketch seat2_plan on yz(32.5 mm) { c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }
+  seat2 = cut(seat2_plan, depth: 5 mm)
+  block_left = mirror(block, across: yz)
+  bores_left = mirror(bore + seat + seat2, across: yz)
+  // The caster stands on a block that is part of the deck (the user's idea)
+  sketch caster_plan on xy(under) { p = rect(34 mm, 40 mm, center: [0, 70 mm], corner: 3 mm) }
+  caster_block = extrude(caster_plan, 4.9 mm, down: true)
+  battery_holes = hole(deck.top, at: [[23 mm, -53.5 mm], [-23 mm, -53.5 mm], [23 mm, 32.5 mm], [-23 mm, 32.5 mm]], d: 3.4 mm)
+  frame axle_r = place(origin: [45.5 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_l = place(origin: [-45.5 mm, axle_y, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(deck.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
