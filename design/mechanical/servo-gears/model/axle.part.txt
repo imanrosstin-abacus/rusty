@@ -3,10 +3,10 @@ part "M4 axle screw, washers and lock nut" {
   material "304 stainless"
   color "#aeb4bb"
   bought
-  designation "M4 x 55 screw with lock nut and washer"
-  sketch shank_plan on yz(-29.5 mm) { c = circle(d: 4 mm) }
-  shank = extrude(shank_plan, 55.5 mm)
-  sketch head_plan on yz(25.6 mm) { c = circle(d: 7 mm) - ngon(6, across: 3 mm) }
+  designation "M4 x 60 screw, or 65 mm of M4 threaded rod with two lock nuts"
+  sketch shank_plan on yz(-31.8 mm) { c = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 60.3 mm)
+  sketch head_plan on yz(28.1 mm) { c = circle(d: 7 mm) - ngon(6, across: 3 mm) }
   head = extrude(head_plan, 4 mm)
   sketch washer_plan on yz(-19 mm) { c = circle(d: 6 mm) }
   washer = extrude(washer_plan, 0.95 mm)

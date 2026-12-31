@@ -27,7 +27,7 @@ def box(half,front,n=2.6,y0=-72):
 def outline(ring40,ring,z,inset):
     base=polar((ring40 if z<40 else ring)[:-1,:2])((TH-0)%(2*np.pi)) if True else None
     front=-108+3.5*smooth((z-48)/9)      # the bumper sticks out only below the distance sensor
-    b=ray(box(88-inset,front+(3 if inset else 0)))
+    b=ray(box(90.5-inset,front+(3 if inset else 0)))
     m=0.5*(base+b+np.sqrt((base-b)**2+4)) if not inset else 0.5*(base+b+np.sqrt((base-b)**2+4))
     w=1-smooth((z-46)/46)
     return base*(1-w)+m*w
@@ -66,7 +66,7 @@ s=s[:i]+'''  // The grin: the motion sensor looks out of it. The bumper goes on 
 '''+s[j:]
 open('project/shell.part.txt','w').write(s)
 import json
-json.dump({"title":"Put the front servo screws back in line","reason":"The test print showed that the front holes were 1 mm too far out, which made the servo sit crooked."},open('project/change.json','w'))
+json.dump({"title":"Fit the servo more closely","reason":"You saw 2 to 2.5 mm of room between the servo and its mounts. The mounts are now 41.5 mm apart, so about 1 to 1.5 mm in all should be left."},open('project/change.json','w'))
 
 # A disc in each wheel, so that the gears don't show between the spokes
 open('project/wheel_disc.part.txt','w').write('''partdown 3
@@ -79,7 +79,7 @@ part "Wheel disc" {
   // rough: the rim's inside, 42 mm across, is read from photos
   sketch disc_plan on yz(11 mm) { d = circle(d: 41.6 mm) - circle(d: 15 mm) }
   disc = extrude(disc_plan, 1.2 mm)
-  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub = place(origin: [-2.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
 ''')
 m=open('project/main.asm.txt').read(); i=m.rindex('}')

@@ -13,5 +13,5 @@ part "Tire with knobs" {
   knob2 = extrude(knob2_plan, 6 mm)
   sketch knob3_plan on yz(28 mm) { k = turn(spin(rect(5.5 mm, 3.5 mm, center: [0, 34.7 mm]), count: 20), 0 deg) }
   knob3 = extrude(knob3_plan, 5.5 mm)
-  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub = place(origin: [-2.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

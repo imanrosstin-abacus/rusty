@@ -71,7 +71,7 @@ The deck and drive alone:
 
 What it showed:
 
-- The big gear passes 1.5 mm from the tire. The head of the star's M3 screw would stick out 3 mm, so the gear needs a recess for it, and a shorter screw than the test print's M3 x 12.
+- The gears stay 4 mm from the tire (1.5 mm until 2026-12-31). Iman asked for more, because the tire flexes sideways in turns. By estimate, tire, bearings and axle together can move about 2.5 mm. So the wheels sit 2.5 mm further out and Rusty is about 183 mm wide. The small gear's hex is 2.5 mm longer; its final length waits for the real gap, measured with the hex all the way in. The head of the star's M3 screw would stick out 3 mm, so the gear needs a recess for it, and a shorter screw than the test print's M3 x 12.
 - **The gears sit high, as the user asked on 2026-12-30.** Side by side with the wheel axle, the big gear ended 13 mm above the floor. Now the servo's shaft sits 30° up and back from the axle, still 30 mm away, and the big gear ends 28 mm above the floor. The lowest part is the bearing block, at 27 mm.
 - The deck's underside goes up to 62 mm, 11 mm higher than in the bodies, so Rusty gets about 11 mm taller. The block above the caster is 19.9 mm.
 - That lifts the balance point from about 76 to 89 mm (estimate, [higher.py](../balance/higher.py)). Braking forward, the caster lifts at 0.43 g instead of 0.51 g, on a 5 % downhill at 0.38 g. Full forward to full reverse at 0.6 m/s then needs at least 0.32 s there, so the planned 0.5 s still fits. Sideways it tips at 0.39 g, about 0.9 m/s in a turn of 20 cm.
@@ -79,8 +79,8 @@ What it showed:
 - No overlaps found in a quick check through a full turn.
 - **The gears can't skip in the deck, by calculation.** With a wheel blocked and the servo at its full 1.1 N·m, the teeth push with about 50 N. The steel axle on two ball bearings bends about 0.01 mm. Its printed mount moved 0.25 mm and was too weak, with a safety factor of 1.5. After thicker bearing blocks and a tie between them it moves about 0.12 mm, with a factor of 2.2. The teeth reach 2 mm into each other. One of the two load cases is a rough estimate. Left out: play in the bearings and the servo's shaft, knocks, and the gears' own teeth. There is no room for a second support outside the small gear, because the tire passes there.
 - The servo's ears rest on the mounts: 29.8 mm from its bottom to the underside of its ears, within about 0.5 mm (Iman's caliper, 2026-12-30: 32.0 mm to the ears' top, less 2.2 mm). Behind each servo 1.5 mm stay free up to the middle.
-- The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 1.5 mm, so print the small gear alone first and try it in a wheel.
-- The axle screw needs about 50 mm from its head to the far side of the nut. So M4 x 50 is just too short, and M4 x 55 and M4 x 60 both fit. This depends on where the head sits, not on the pocket's depth. Not tried yet: whether an M4 screw goes through the wheel.
+- The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 4 mm, so print the small gear alone first and try it in a wheel.
+- The axle screw needs about 53 mm from under its head to the far side of the nut, with a washer under the head. So M4 x 55 just fits and M4 x 60 is the choice. This depends on where the head sits, not on the pocket's depth. Not tried yet: whether an M4 screw goes through the wheel. The lock nut sits straight on the bearing's inner ring, without a washer.
 
 ## Test print
 
@@ -106,6 +106,8 @@ It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 
 **Third version, `rusty-deck-corner-3.3mf`:** the front holes are back in line with the servo's, 49.5 mm from the back ones. The slot is reshaped to stay clear of them, and the mounts are 42 mm apart. Only the corner is in this file, about 43 g; both gears can be reused. On Iman's photo the teeth are about 3 mm from the tire instead of 1.5 mm; whether the hex was fully in isn't known yet.
 
+**Fourth version, `rusty-deck-corner-4.3mf`, replaces the third before it was printed:** on the second corner Iman saw 2 to 2.5 mm of room between the servo and the mounts, which were 42.5 mm apart. So the case is about 40 to 40.5 mm long, as in the first measurement (39.9 mm), and the later reading of 41 to 41.5 mm was too high. The mounts are now 41.5 mm apart, leaving about 1 to 1.5 mm in all. The four screws hold the servo; the room only lets it slide in. With the wheel's grip and weight added, the load check of the deck gives a factor of 2.1 (target 2) and 0.10 mm of movement (limit 0.3 mm).
+
 ![The servo and its wire on the way into the deck corner, in place, and with the gears](test/deck-corner/with-servo.jpg)
 
 **First try, 2026-12-30:** Iman turned the small gear, and it skipped teeth. That way it has to turn the servo's whole gearbox backwards, and the tall posts on the 3 mm base swing away. In the photo the big gear also sat too high, without its middle screw. The servo's ears hung about 2 mm above the blocks (read from the photo), so M3 x 8 was too short.
@@ -129,7 +131,7 @@ More durable shapes, as sketches: [gear options](options/README.md).
 | Part | Price before tax |
 | --- | --- |
 | 4 ball bearings 624ZZ, 4 x 13 x 5 mm | [$1.95 each](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing) plus $10 shipping, $17.80. Amazon.ca has [packs of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP), price not checked |
-| 2 M4 screws, 55 or 60 mm, head at most 8 mm across, 2 lock nuts, 4 washers | About $5, a guess. Hardware store |
+| 2 socket head screws M4 x 60 (DIN 912, head 7 mm across), 2 M4 nylon lock nuts, 2 M4 washers (9 mm across) | About $10 shipping plus a few dollars, see the [wishlist](../../../logistics/wishlist.md) |
 
 About **$25 with tax**. The rest is PETG and the M3 kit. The kit's longest screw is 20 mm, too short for the axle. Take a wheel along to the shop and check that the screw goes through it.
 

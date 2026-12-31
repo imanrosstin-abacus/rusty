@@ -22,7 +22,7 @@ For driving. Both are small: get them when you pass a store.
 | Item | Qty | Each | Where | Buy when |
 | --- | --- | --- | --- | --- |
 | [HighPi Pro 5 V fan](https://www.pishop.ca/product/highpi-pro-5v-cooling-fan/) for the Pi, 30 x 30 x 7.7 mm, screws included | 1 | $6.95 | PiShop.ca, pickup | The Pi gets too hot in the closed body |
-| M4 screws, 55 or 60 mm long, round head at most 8 mm across, with 2 lock nuts and 4 washers. Wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 2 | ~$5 est in all | Hardware store, in person | Now. Take a wheel along: the screw must go through its hole |
+| Socket head screws M4 x 60 mm, stainless (DIN 912, head 7 mm across), with 2 M4 nylon lock nuts and 2 M4 washers (9 mm across). Wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 2 | ~$5 est in packs of 10, plus shipping | [3D Printing Canada](https://3dprintingcanada.com/a/p/products/stainless-steel-metric-thread-socket-head-cap-screw-10-packs), size "M4 - 60 MM"; $10 shipping to Ontario. RobotShop has the same [screws](https://robotshop.com/products/3d-printing-canada-usa-stainless-steel-metric-thread-socket-head-cap-screw-m4-60mm-10-pack) and [lock nuts](https://ca.robotshop.com/products/3d-printing-canada-usa-stainless-steel-metric-thread-nyloc-hex-nuts-m4-10-pack). Home Depot had no long M4 screws | Now. Stock at checkout not checked |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) | The kind of switch is decided: the bodies are drawn for a 16 mm push button |
 
 ## Later phases

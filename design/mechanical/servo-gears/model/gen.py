@@ -9,6 +9,10 @@ def part(file,name,mat,col,how,body):
     W(file+'.part',f'partdown 3\npart "{name}" {{\n  material {mat}\n  color "{col}"\n{how}\n{body}}}\n')
 PR=lambda w,i:f'  made by print(walls: {w}, infill: {i}, supports: false)\n  or made by print(process: "SLS"), material "PA12"'
 BUY=lambda d,m=None:(f'  mass {m}\n' if m else '')+f'  bought\n  designation "{d}"'
+# why: Iman asked for more room between the gears and the tire, because the tire flexes sideways in turns and the axle tilts a little under load
+TIRE_GAP=4.0      # gears to tire, with the hex all the way in
+OUT=TIRE_GAP-1.5  # the wheel's parts are drawn for a gap of 1.5
+WHEEL_HUB=f'  frame hub = place(origin: [{-OUT} mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])\n'
 HUB='  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])\n'
 O='  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])\n'
 
@@ -24,9 +28,9 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thi
   // why: narrow between the gears, and the nose ends before the tires
   sketch plan on xy(under) {{ p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(104 mm, 15 mm, center: [0, -74.5 mm], corner: 7 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }}
   deck = extrude(plan, thick)
-  // why: 42 mm apart, because the servo's case reads 41 to 41.5 mm at its widest
+  // why: 41.5 mm apart. The case is about 40 to 40.5 mm long: Iman saw 2 to 2.5 mm of room where the beams were 42.5 mm apart
   // Each servo slides in between these two beams and is screwed to their ends
-  sketch beams_plan on xy(under) {{ b = rect(2 * ears, 11 mm, center: [0, servo_y - 16.2 mm]) + rect(2 * ears, 11 mm, center: [0, servo_y + 36.8 mm]) }}
+  sketch beams_plan on xy(under) {{ b = rect(2 * ears, 11 mm, center: [0, servo_y - 16.2 mm]) + rect(2 * ears, 11.5 mm, center: [0, servo_y + 36.55 mm]) }}
   beams = extrude(beams_plan, 20.6 mm, down: true)
   // why: this ties the bearing blocks and the servos' front beam together. It ends above the axles' nuts
   sketch tie_plan on xy(under) {{ t = rect(56.2 mm, 26 mm, center: [0, -44 mm]) }}
@@ -86,7 +90,7 @@ part('big_gear','Big gear, 45 teeth','"PETG"','#c8322b',PR(4,30),f'''  // 45 tee
   // The servo's six-armed star sits in here
   sketch star_plan on yz(2.9 mm) {{ p = {star(0.1,0,0)} }}
   star_pocket = cut(star_plan, depth: 2.9 mm)
-  // why: the screw's head must not stick out, because the tire passes 1.5 mm away
+  // why: the screw's head must not stick out, because the tire passes only a few mm away
   sketch screw_plan on yz {{ c = circle(d: 3.4 mm) }}
   screw = cut(screw_plan)
   sketch head_plan on yz(8 mm) {{ c = circle(d: 6.6 mm) }}
@@ -117,14 +121,14 @@ part('small_gear','Small gear and wheel hex, 15 teeth','"PETG"','#2f62b5',PR(4,3
   collar = extrude(collar_plan, 1.2 mm)
   // Measured with the peg test: 12 mm across has a tiny wiggle, 12.15 mm is too big. rough: the pocket's floor is 13.5 mm inside the rim, within about 1 mm
   sketch hex_plan on yz(7.9 mm) {{ h = ngon(6, across: 12.05 mm) - circle(d: 4.4 mm) }}
-  hex = extrude(hex_plan, 15.5 mm)
+  hex = extrude(hex_plan, 18 mm)
   hex_edge = chamfer(edges(hex.end), 0.4 mm)
-  frame print_bed = place(origin: [23.4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [25.9 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 '''+HUB)
 
-part('axle','M4 axle screw, washers and lock nut','"304 stainless"','#aeb4bb',BUY('M4 x 55 screw with lock nut and washer'),'''  sketch shank_plan on yz(-29.5 mm) { c = circle(d: 4 mm) }
-  shank = extrude(shank_plan, 55.5 mm)
-  sketch head_plan on yz(25.6 mm) { c = circle(d: 7 mm) - ngon(6, across: 3 mm) }
+part('axle','M4 axle screw, washers and lock nut','"304 stainless"','#aeb4bb',BUY('M4 x 60 screw, or 65 mm of M4 threaded rod with two lock nuts'),'''  sketch shank_plan on yz(-31.8 mm) { c = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 60.3 mm)
+  sketch head_plan on yz(28.1 mm) { c = circle(d: 7 mm) - ngon(6, across: 3 mm) }
   head = extrude(head_plan, 4 mm)
   sketch washer_plan on yz(-19 mm) { c = circle(d: 6 mm) }
   washer = extrude(washer_plan, 0.95 mm)
@@ -156,13 +160,13 @@ part('rim','RC wheel rim','"ABS"','#1d1e21',BUY('RC wheel, 73 x 27 mm, 12 mm hex
   sketch ring_half on xy { r = polygon([[35 mm, 19.8 mm], [36.4 mm, 19.8 mm], [36.4 mm, 24.5 mm], [35 mm, 24.5 mm]]) }
   ring = revolve(ring_half, axis: x)
   color ring "#c02a26"
-'''+HUB)
+'''+WHEEL_HUB)
 knob=lambda i,x,w,t:f'''  sketch knob{i}_plan on yz({x} mm) {{ k = turn(spin(rect(5.5 mm, 3.5 mm, center: [0, 34.7 mm]), count: 20), {t} deg) }}
   knob{i} = extrude(knob{i}_plan, {w} mm)
 '''
 part('tire','Tire with knobs','"Rubber" (density: 1100 kg/m3)','#35373b',BUY('Soft tire of the RC wheel, owned','26 g'),'''  sketch half on xy { r = polygon([[12.1 mm, 22.6 mm], [33.9 mm, 22.6 mm], [33.9 mm, 24.6 mm], [36.5 mm, 24.6 mm], [36.5 mm, 30 mm], [33 mm, 34 mm], [13 mm, 34 mm], [9.5 mm, 30 mm], [9.5 mm, 24.6 mm], [12.1 mm, 24.6 mm]]) }
   tire = revolve(half, axis: x)
-'''+knob(1,12.5,5.5,0)+knob(2,20,6,9)+knob(3,28,5.5,0)+HUB)
+'''+knob(1,12.5,5.5,0)+knob(2,20,6,9)+knob(3,28,5.5,0)+WHEEL_HUB)
 
 part('caster_plate','Small caster, plate','"1018 steel"','#b9bcbf',BUY('Swivel caster with a black wheel, 42.1 mm high, owned','35 g'),'''  sketch plate_plan on xy(40.1 mm) { p = rect(32 mm, 38 mm, center: [0, 70 mm], corner: 3 mm) }
   plate = extrude(plate_plan, 1.95 mm)

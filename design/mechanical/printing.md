@@ -8,7 +8,7 @@ Start with the [fit test](fit-test/README.md), a small plate that tries the serv
 
 Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `rough:` in the design files show each guess.
 
-- [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them
+- [x] Servos: body 39.9 × 20.6 mm, 54.2 mm over the ears, screw slots about 49 × 10 to 10.5 mm apart. Read from photos of a printed caliper on 2026-12-29, 0.5 mm added because it reads low, about ± 0.3 mm. The deck is corrected for them. Checked 2026-12-31: in mounts 42.5 mm apart the servo has 2 to 2.5 mm of room, so the body is about 40 to 40.5 mm long
 - [ ] Servos: the round horn (the loose black disc). Measured, but probably not used, see the six-armed one below
   - Measured from Iman's photos (2026-12-29, +0.5 mm included): 21.1 mm across, raised hub 9.2 mm across. Flat part 2.5 mm thick, 6.1 mm in all, so the hub stands 3.6 mm above it (about 0.3 mm)
   - Holes, read from the photo, about 0.3 mm off at most: twelve of about 1.6 mm, three on each of four sides. The middle ones are 14.6 mm apart across the center, their neighbours 3.5 mm to each side. Center hole about 3.1 mm
