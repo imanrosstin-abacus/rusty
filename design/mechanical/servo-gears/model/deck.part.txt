@@ -11,8 +11,8 @@ part "Lower deck, simplified" {
   let axle_z = 36.5 mm
   let axle_y = -38 mm
   let servo_y = -11.846 mm
-  // rough: the servo's bottom to the underside of its ears, about 28.6 mm by a photo. The ears must rest on the beams' ends
-  let ears = 30.1 mm
+  // Measured by Iman, 2026-12-30: 29.8 mm from the servo's bottom to the underside of its ears, within about 0.5 mm. The bottom stays 1.5 mm from the middle. The ears must rest on the beams' ends
+  let ears = 31.3 mm
   // why: narrow between the gears. The nose is as wide as in the body, because the tires curve away below it
   sketch plan on xy(under) { p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(114 mm, 12 mm, center: [0, -76 mm], corner: 5 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }
   deck = extrude(plan, thick)

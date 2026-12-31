@@ -28,7 +28,7 @@ big=gearpart('Big gear, 45 teeth','#c8322b',45,8,f'''  // The servo's six-armed 
 small=gearpart('Small gear, 15 teeth','#2f62b5',15,14,'''  bore = hole(xy(14 mm), at: [[0 mm, 0 mm]], d: 7.1 mm)
 ''')
 B=6.0        # base thickness
-EAR=28.6     # rough: servo's bottom to the underside of its ears, from a photo. To be measured
+EAR=29.8     # servo's bottom to the underside of its ears, measured 2026-12-30
 TOP=B+EAR
 POSTS=[(1,30.0,45),(2,30.2,100),(3,30.4,-45)]
 P=[(n,D,D*math.cos(math.radians(a)),D*math.sin(math.radians(a))) for n,D,a in POSTS]

@@ -17,6 +17,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - Suggested by Claude: a pocket in the adapter shaped like the six-armed horn (about 33 mm across, by the photo). Its arms carry the turning force, and one longer M3 screw through the middle into the servo's shaft holds horn and adapter, and the wheel too if its hub allows. Nothing to buy. The other way is four self-tapping screws of 2 x 8 mm into the round horn's thin plastic
   - The shaft takes an M3 screw: Iman turned an M3 x 20 about 8 mm into it (2026-12-29, 46.3 mm from the servo's bottom to the top of the shaft, 61.5 mm to the top of the screw, +0.5 mm included). Whether it stopped there by itself isn't known, so plan 5 to 7 mm of thread in the shaft, not more
   - Six-armed horn, from Iman's photos (2026-12-29, +0.5 mm included, about 0.3 mm): arms 2.7 mm thick, 5.9 mm in all with the hub. 32.0 mm from tip to tip, perhaps up to 32.4. Outline traced from a photo from above, about 0.1 mm off: arms taper from about 7.3 mm wide at 7 mm from the middle to 5.1 mm near the tip, tips rounded with 2.5 mm radius. An M3 screw passes through its middle by hand (Iman). Next: print the [star and hex test](fit-test/README.md#star-and-hex-test)
+- [x] Servos: 29.8 mm from the bottom to the underside of the ears, ears about 2.7 mm thick (Iman's caliper photos, 2026-12-30, within about 0.5 mm). In the deck model
 - [x] Servos: the wire's sleeve sticks out 3 to 4 mm by a photo (2026-12-29). The deck leaves about 8 mm there
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
@@ -68,7 +69,7 @@ As of 2026-12-30. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | The servo's height from its bottom to its ears (30.1 mm in the model is a guess), the [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ, ordered, due December 31), M4 axle screws (not bought), places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
+| Deck | The [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ, ordered, due December 31), M4 axle screws (not bought), places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
 | Tray | Inserts, the real [soldered board](../wiring/board.md) to measure (approved by Iman 2026-12-29, 50 × 70 mm; held by two corner pockets in front and two springy clips behind, 3 mm free below; try them on a small test piece first), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |

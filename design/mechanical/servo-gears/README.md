@@ -78,7 +78,7 @@ What it showed:
 - The deck's nose can stay 114 mm wide, because at its new height the tires curve away from it.
 - No overlaps found in a quick check through a full turn.
 - **The gears can't skip in the deck, by calculation.** With a wheel blocked and the servo at its full 1.1 N·m, the teeth push with about 50 N. The steel axle on two ball bearings bends about 0.01 mm. Its printed mount moved 0.25 mm and was too weak, with a safety factor of 1.5. After thicker bearing blocks and a tie between them it moves about 0.12 mm, with a factor of 2.2. The teeth reach 2 mm into each other. One of the two load cases is a rough estimate. Left out: play in the bearings and the servo's shaft, knocks, and the gears' own teeth. There is no room for a second support outside the small gear, because the tire passes there.
-- The servo mounts are 2 mm longer, so that the ears rest on them. That number comes from a photo until the servo is measured. The published 3D model doesn't have these two changes yet.
+- The servo's ears rest on the mounts: 29.8 mm from its bottom to the underside of its ears, within about 0.5 mm (Iman's caliper, 2026-12-30: 32.0 mm to the ears' top, less 2.2 mm). Behind each servo 1.5 mm stay free up to the middle.
 - The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 1.5 mm, so print the small gear alone first and try it in a wheel.
 - The axle screw needs about 50 mm from its head to the far side of the nut. So M4 x 50 is just too short, and M4 x 55 and M4 x 60 both fit. This depends on where the head sits, not on the pocket's depth. Not tried yet: whether an M4 screw goes through the wheel.
 
@@ -96,11 +96,13 @@ It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 
 **Result, 2026-12-30: post 2, 30.2 mm.** Iman: post 1 is too close (it catches), post 3 is too far. The deck model now has 30.2 mm. In the simulation, a blocked wheel at full servo force moves the axle about 0.12 mm (target: under 0.3 mm); play in the bearings and the servo's shaft isn't counted.
 
-**Next print:** [test/final-gears](test/final-gears), the big gear with a sunk screw head and the small gear with the wheel's hex (12.05 mm). It shows whether the hex goes all the way in and the gear stays clear of the tire. After that, [test/deck-corner](test/deck-corner): one real corner of the deck with servo and wheel. It waits for the servo's measured height up to its ears.
+**Next print:** [test/final-gears](test/final-gears), the big gear with a sunk screw head and the small gear with the wheel's hex (12.05 mm). It shows whether the hex goes all the way in and the gear stays clear of the tire. 
+
+**Deck corner, the same evening:** [test/deck-corner](test/deck-corner), one real corner of the deck plus the same two gears, about 57 g, no supports. The servo goes in with four M3 x 10 screws, the star's middle screw is now an M3 x 8 because its head is sunk 3.2 mm. The wheel needs two 624ZZ bearings, an M4 screw of 55 or 60 mm and a lock nut. It tries the servo's place, the bearings' fit, the gear distance and the wheel together.
 
 **First try, 2026-12-30:** Iman turned the small gear, and it skipped teeth. That way it has to turn the servo's whole gearbox backwards, and the tall posts on the 3 mm base swing away. In the photo the big gear also sat too high, without its middle screw. The servo's ears hung about 2 mm above the blocks (read from the photo), so M3 x 8 was too short.
 
-A stiffer stand is ready in [test/stiffer](test/stiffer), with walls between the posts and a 6 mm base, about 53 g. Print it only if the teeth still skip, and set `EAR` in its script to the measured height first.
+A stiffer stand is ready in [test/stiffer](test/stiffer), with walls between the posts and a 6 mm base, about 53 g. Not needed, because post 2 ran well.
 
 | Post | Between the centers |
 | --- | --- |

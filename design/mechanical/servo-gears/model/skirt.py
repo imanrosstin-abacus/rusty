@@ -66,7 +66,7 @@ s=s[:i]+'''  // The grin: the motion sensor looks out of it. The bumper goes on 
 '''+s[j:]
 open('project/shell.part.txt','w').write(s)
 import json
-json.dump({"title":"Use the gear test's results","reason":"30.2 mm between the gears ran best, the servo is taller up to its ears, and a blocked wheel needs stiffer mounts."},open('project/change.json','w'))
+json.dump({"title":"Use the gear test's and servo's sizes","reason":"30.2 mm between the gears ran best, the servo measures 29.8 mm up to its ears, and a blocked wheel needs stiffer mounts."},open('project/change.json','w'))
 
 # A disc in each wheel, so that the gears don't show between the spokes
 open('project/wheel_disc.part.txt','w').write('''partdown 3
