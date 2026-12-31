@@ -10,7 +10,7 @@ On 2026-12-29 the user decided that **this Rusty keeps its two servos**: motors 
 
 Our seller's exact figure isn't known. [One shop](https://protosupplies.com/product/servo-motor-mg996-360-degree-continuous-rotation/) says about 50 rpm for this kind of servo. The [data sheet](https://components101.com/node/467) gives 0.17 s for 60°, which is 59 rpm. We calculate with 53 rpm at 5 V.
 
-**Test:** in the [desk test](../../wiring/servo-desk-test.md), mark the horn, run at full speed for 30 seconds and count the turns. Turns x 2 = rpm, so expect 25 to 30 turns. Four fresh AA batteries give about 6 V, and the servo then turns up to 20 % faster than in Rusty: write down the voltage.
+**Test:** in the [desk test](../../wiring/servo-desk-test.md), mark the horn, run at full speed for 30 seconds and count the turns. Turns x 2 = rpm, so expect 25 to 30 turns. Four fresh AAA batteries give about 6 V, less while the servo runs. The servo may turn up to 20 % faster than in Rusty: measure the voltage while it runs.
 
 ## Which ratio
 
