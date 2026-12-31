@@ -1,4 +1,4 @@
-"""Cuts the right front corner out of the deck, with one pair of real gears. Run after ../model/gen.py and body.py."""
+"""Cuts the right front corner out of the deck; the gears are in ../final-gears. Run after ../model/gen.py and body.py."""
 import json
 s=open('/home/user/drive/project/deck.part.txt').read(); i=s.index('  frame axle_r =')
 s=s.replace('part "Lower deck, simplified"','part "Test corner of the deck"').replace('#e8e8e4','#2f62b5')
@@ -9,7 +9,5 @@ s=s[:i]+'''  // Only the corner with one servo and one wheel is left
 '''+s[i:]
 open('project/corner.part.txt','w').write(s)
 a='partdown 3\nassembly "Rusty wheel corner test" {\n  use corner = part("corner.part")\n'
-for n,f,x in(('big','big_gear',90),('small','small_gear',130)):
-    a+=f'  use {n} = part("{f}.part")\n  frame at_{n} = place(origin: [{x} mm, 0, 40 mm], z: [0, 0, 1], x: [1, 0, 0])\n  joint j_{n} = fixed(at_{n}, {n}.hub, same_way: true)\n'
 open('project/main.asm.txt','w').write(a+'}\n')
 d=json.load(open('project/design.json')); d['title']='Rusty deck corner'; json.dump(d,open('project/design.json','w'))

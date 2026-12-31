@@ -66,7 +66,7 @@ s=s[:i]+'''  // The grin: the motion sensor looks out of it. The bumper goes on 
 '''+s[j:]
 open('project/shell.part.txt','w').write(s)
 import json
-json.dump({"title":"More room for the servo's wire","reason":"The wire turns 90 degrees behind a hard plastic protector, so the opening there is deeper now."},open('project/change.json','w'))
+json.dump({"title":"Put the front servo screws back in line","reason":"The test print showed that the front holes were 1 mm too far out, which made the servo sit crooked."},open('project/change.json','w'))
 
 # A disc in each wheel, so that the gears don't show between the spokes
 open('project/wheel_disc.part.txt','w').write('''partdown 3
