@@ -11,7 +11,7 @@ part "Computer tray" {
   let pi_x = 36 mm
   let pi_y = 0.5 mm
 
-  // Holds the Raspberry Pi on the right and the breadboard on the left, above the battery
+  // Holds the Raspberry Pi on the right and the wiring board on the left, in its own holder, above the battery
   sketch plan on xy(under) { outline = rect(134 mm, 119 mm, center: [0, -7.5 mm], corner: 14 mm) }
   tray = extrude(plan, thick)
 
@@ -31,6 +31,9 @@ part "Computer tray" {
   // M2.5 screws cut their own thread here
   pi_holes = hole(tray.top, at: [[pi_x - 24.5 mm, pi_y - 39 mm], [pi_x + 24.5 mm, pi_y - 39 mm], [pi_x - 24.5 mm, pi_y + 19 mm], [pi_x + 24.5 mm, pi_y + 19 mm]], d: 2.1 mm)
   mast_screws = hole(tray.top, at: [[24 mm, -51 mm], [-24 mm, -51 mm], [0, 47 mm]], d: 3.4 mm)
+  // The wiring board's holder: M3 screws with nuts below
+  // why: a separate part, because the tray is printed upside down on its flat top
+  holder_screws = hole(tray.top, at: [[-33 mm, -43 mm], [-24 mm, 42.5 mm]], d: 3.4 mm)
   // Cables pass at the front and between the boards
   sketch pass_plan on tray.top { w = slot(from: [-12 mm, -57 mm], to: [12 mm, -57 mm], width: 9 mm) + slot(from: [0, -28 mm], to: [0, 24 mm], width: 7 mm) }
   passes = cut(pass_plan, depth: thick)

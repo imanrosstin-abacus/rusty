@@ -47,6 +47,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - A second one with a grey wheel, 66 mm high, doesn't swivel, so it would scrape sideways in turns
 - [x] Servo regulator (UBEC), from Iman's photos (2026-12-29, +0.5 mm included, about 0.5 mm off at most): 13.4 mm wide, 9.8 mm thick over the capacitor, hard part about 27 mm long. The clear sleeve is about 42 mm from end to end, with soft ends. Two thick input wires leave at one end, the thin output cable at the other
   - Its place: 30 x 14 x 10.5 mm, open at both ends, with about 10 mm more at each end for the sleeve and wires. Where it goes is decided together with the fuse holder
+- [x] Soldered board, from Iman's photos (2026-12-31): 70.0 × 50.0 mm read, within about 0.5 mm. Corner holes about 2 mm, about 66 × 46 mm apart, worked out from the 2.54 mm grid. Thickness not measured, taken as 1.6 mm. A separate holder on the tray takes it, because the tray is printed upside down on its flat top
 - [ ] Fuse holder, DHT11, light sensor, tilt switch: length, width and thickness
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
@@ -70,7 +71,8 @@ As of 2026-12-30. Most parts wait for the inserts, so nothing is lost by measuri
 | Part | Waits for |
 | --- | --- |
 | Deck | The [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ, ordered, due December 31), M4 axle screws (not bought), places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
-| Tray | Inserts, the real [soldered board](../wiring/board.md) to measure (approved by Iman 2026-12-29, 50 × 70 mm; held by two corner pockets in front and two springy clips behind, 3 mm free below; try them on a small test piece first), a place for the DHT11 and the tilt switch |
+| Tray | Inserts, a place for the DHT11 and the tilt switch |
+| Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |

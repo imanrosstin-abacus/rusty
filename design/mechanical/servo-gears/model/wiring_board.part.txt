@@ -1,0 +1,24 @@
+partdown 3
+part "ESP32 on the wiring board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1d6b4c"
+  mass 30 g
+  bought
+  designation "Board with holes, 5 x 7 cm, ESP32-DevKitC and plugs"
+  // rough: only the board is measured. Heights are from design/wiring/board.md
+  sketch plan on xy(3 mm) { b = rect(50 mm, 70 mm) - repeat(circle(d: 2 mm), at: [[-23 mm, -32.9 mm], [23 mm, -32.9 mm], [-23 mm, 32.9 mm], [23 mm, 32.9 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  sketch sockets_plan on board.top { s = rect(2.5 mm, 51 mm, center: [-12.7 mm, -3.7 mm]) + rect(2.5 mm, 51 mm, center: [12.7 mm, -3.7 mm]) }
+  sockets = extrude(sockets_plan, 8.5 mm)
+  color sockets "#26272a"
+  sketch esp_plan on sockets.top { e = rect(28 mm, 55 mm, center: [0, -2 mm]) }
+  esp = extrude(esp_plan, 4 mm)
+  color esp "#26272a"
+  sketch can_plan on esp.top { e = rect(16 mm, 18 mm, center: [0, -19 mm]) }
+  can = extrude(can_plan, 3 mm)
+  color can "#c9ccd0"
+  sketch plugs_plan on board.top { p = rect(5.8 mm, 9.9 mm, center: [19.05 mm, -24.1 mm]) + rect(5.8 mm, 17.5 mm, center: [19.05 mm, 2.5 mm]) + rect(5.8 mm, 14.9 mm, center: [19.05 mm, 20.3 mm]) }
+  plugs = extrude(plugs_plan, 7 mm)
+  color plugs "#eceae4"
+  frame o = place(origin: [36 mm, 1 mm, -95 mm], z: [0, 0, 1])
+}
