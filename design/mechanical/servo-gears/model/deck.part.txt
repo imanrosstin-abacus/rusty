@@ -54,6 +54,49 @@ part "Lower deck, simplified" {
   // The caster stands on a block that is part of the deck (the user's idea)
   sketch caster_plan on xy(under) { p = rect(34 mm, 40 mm, center: [0, 70 mm], corner: 3 mm) }
   caster_block = extrude(caster_plan, 19.9 mm, down: true)
+  // Screws for the caster: M3 x 12 with a washer, from below. They cut their own thread, as the servos' screws do
+  // rough: the plate's holes are 31.3 x 25.2 mm apart by photo, and 4.5 mm wide, so the screws can move 0.7 mm
+  caster_screws = hole(caster_block.bottom, at: [[12.6 mm, -54.35 mm], [-12.6 mm, -54.35 mm], [12.6 mm, -85.65 mm], [-12.6 mm, -85.65 mm]], d: 2.8 mm, depth: 12 mm)
+
+  // The servo regulator hangs under the deck, right of the caster. A cable tie holds it, through the windows
+  // Measured: 27 mm long, 13.4 mm wide, 9.8 mm thick, with soft ends and wires at both ends
+  sketch reg_plan on xy(under) { w = rect(2 mm, 32 mm, center: [20 mm, 70 mm]) + rect(2 mm, 32 mm, center: [36 mm, 70 mm]) + rect(3 mm, 1.6 mm, center: [21.5 mm, 54.8 mm]) + rect(3 mm, 1.6 mm, center: [34.5 mm, 54.8 mm]) + rect(3 mm, 1.6 mm, center: [21.5 mm, 85.2 mm]) + rect(3 mm, 1.6 mm, center: [34.5 mm, 85.2 mm]) }
+  reg_walls = extrude(reg_plan, 11 mm, down: true)
+  // why: two ribs leave room for the cable tie between the regulator and the deck
+  sketch reg_rib_plan on xy(under) { b = rect(14 mm, 2 mm, center: [28 mm, 62 mm]) + rect(14 mm, 2 mm, center: [28 mm, 78 mm]) }
+  reg_ribs = extrude(reg_rib_plan, 2 mm, down: true)
+  sketch reg_tie_plan on xy(under) { t = rect(22 mm, 6 mm, center: [28 mm, 70 mm]) }
+  reg_tie = cut(reg_tie_plan, depth: 2 mm)
+
+  // The fuse holder hangs left of the caster in the same way, so that the fuse can be changed from below
+  // rough: its size is not measured yet. Change these three when it is
+  param fuse_w = 22 mm in 8..24 mm "Fuse holder width"
+  param fuse_l = 34 mm in 20..36 mm "Fuse holder length"
+  param fuse_h = 12 mm in 6..16 mm "Fuse holder thickness"
+  let fuse_x = -20 mm - fuse_w / 2
+  sketch fuse_plan on xy(under) { w = rect(2 mm, fuse_l + 3 mm, center: [-19 mm, 70 mm]) + rect(2 mm, fuse_l + 3 mm, center: [-21 mm - fuse_w, 70 mm]) + rect(3 mm, 1.6 mm, center: [-20.5 mm, 70 mm - fuse_l / 2 - 0.7 mm]) + rect(3 mm, 1.6 mm, center: [-19.5 mm - fuse_w, 70 mm - fuse_l / 2 - 0.7 mm]) + rect(3 mm, 1.6 mm, center: [-20.5 mm, 70 mm + fuse_l / 2 + 0.7 mm]) + rect(3 mm, 1.6 mm, center: [-19.5 mm - fuse_w, 70 mm + fuse_l / 2 + 0.7 mm]) }
+  fuse_walls = extrude(fuse_plan, fuse_h, down: true)
+  sketch fuse_rib_plan on xy(under) { b = rect(fuse_w, 2 mm, center: [fuse_x, 62 mm]) + rect(fuse_w, 2 mm, center: [fuse_x, 78 mm]) }
+  fuse_ribs = extrude(fuse_rib_plan, 2 mm, down: true)
+  sketch fuse_tie_plan on xy(under) { t = rect(fuse_w + 8 mm, 6 mm, center: [fuse_x, 70 mm]) }
+  fuse_tie = cut(fuse_tie_plan, depth: 2 mm)
+
+  // Openings for the wires: behind the battery, in front of it, and beside the speaker for the motor stop switch
+  sketch openings_plan on xy(66 mm) { o = slot(from: [-10 mm, 43 mm], to: [10 mm, 43 mm], width: 9 mm) + slot(from: [-11 mm, -63 mm], to: [11 mm, -63 mm], width: 8 mm) + slot(from: [47 mm, 57 mm], to: [54 mm, 57 mm], width: 7 mm) }
+  openings = cut(openings_plan, depth: 5 mm)
+  // why: the servos' wires go forward through this tunnel and up in front of the battery. So they stay away from the turning axle ends below
+  sketch tunnel_plan on xz(58 mm) { t = rect(16 mm, 8 mm, center: [0, 53.5 mm], corner: 2 mm) }
+  tunnel = cut(tunnel_plan, depth: 25 mm)
+
+  // The cover under each pair of gears is screwed on here: at the back into a post, at the front into the slope of the bearing block
+  sketch post_plan on xy(under) { p = rect(9.5 mm, 9.5 mm, center: [49.3 mm, 41.3 mm], corner: 2 mm) }
+  post = extrude(post_plan, 10 mm, down: true)
+  post_hole = hole(post.bottom, at: [49.3 mm, -41.3 mm], d: 2.8 mm, depth: 10 mm)
+  post_left = mirror(post + post_hole, across: yz)
+  frame slope = place(origin: [36 mm, -54 mm, 43 mm], z: [0, -1, -1], x: [1, 0, 0])
+  sketch slope_plan on slope { h = circle(d: 2.8 mm) }
+  slope_hole = cut(slope_plan, depth: 11 mm)
+  slope_left = mirror(slope_hole, across: yz)
   battery_holes = hole(deck.top, at: [[23 mm, -53.5 mm], [-23 mm, -53.5 mm], [23 mm, 32.5 mm], [-23 mm, 32.5 mm]], d: 3.4 mm)
   tray_screws = hole(deck.top, at: [[34 mm, -60 mm], [-34 mm, -60 mm], [34 mm, 46 mm], [-34 mm, 46 mm]], d: 3.4 mm)
   shell_screws = hole(deck.top, at: [[50.5 mm, -76 mm], [-50.5 mm, -76 mm], [52 mm, 77 mm], [-52 mm, 77 mm]], d: 3.4 mm)

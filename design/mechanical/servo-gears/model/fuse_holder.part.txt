@@ -1,0 +1,12 @@
+partdown 3
+part "Fuse holder, rough" {
+  material "ABS"
+  color "#d8a520"
+  mass 8 g
+  bought
+  designation "In-line fuse holder for a blade fuse, owned"
+  // rough: a stand-in, because the real one is not measured yet
+  sketch plan on xy(59.9 mm) { p = rect(20 mm, 32 mm, center: [-31 mm, 70 mm], corner: 2 mm) }
+  body = extrude(plan, 12 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

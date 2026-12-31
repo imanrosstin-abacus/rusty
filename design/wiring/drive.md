@@ -50,7 +50,7 @@ Trust the labels, not the colours, on the module and the regulator.
 | 14 | Module, `SCL` | Pi pin 5 | Jumper wire |
 
 - **The regulator's input wires are the shorter, thicker ones**, says its [shop page](https://www.pishop.ca/product/ubec-dcdc-step-down-buck-converter-5v-3a-output/). The output wires are longer and thinner. If ours are labelled, go by the labels.
-- **The fuse sits as close to the module as it can.** It protects everything behind it.
+- **The fuse sits as close to the module as it can.** It protects everything behind it. Its place and the regulator's are [under the deck, beside the caster](../mechanical/servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover).
 - **Wire 4 must hold well.** If it comes loose, the servos' current finds its way back through the breadboard and the Pi. Pull on it gently when the joint is done.
 - **The Pi's fan** shares pin 4: its red wire joins one of the red wires of 11 soldered or in a small lever connector. Its black wire goes on pin 14.
 

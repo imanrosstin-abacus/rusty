@@ -43,13 +43,26 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 - The servos sit behind and above the wheel axle, with their bodies pointing backwards. The picture still shows them level with it: see [Model](#model) for the current place.
 - Play between the teeth is a guess until the test print.
 - **With the real wheels, measured 2026-12-30:** the hex pocket lies deep inside the rim, and the gears must stay behind the wheel. So the hex between wheel and gear gets longer, about 14 mm instead of the 6 mm in the picture. The [model](#model) also shows that the 9 mm spacer isn't needed, so the axle screw becomes shorter: about 55 mm. Buy it after the [peg test](../fit-test/README.md#peg-test).
-- Still missing: a cover that keeps hair and rug threads out of the gears, a strength check, and the screw's length, which depends on the real wheel.
+- Still missing: the screw's length, which depends on the real wheel.
+
+### Under the deck: caster, regulator, fuse, wires and gear cover
+
+Drawn on 2026-12-31, not printed or tried yet.
+
+![The underside with the caster, the regulator in blue, a stand-in for the fuse holder in yellow and a strip under each pair of gears](model/deck-underside.png)
+
+- **Caster:** four holes, 25.2 x 31.3 mm apart, in the block. M3 x 12 screws with a washer go in from below and cut their own thread, like the servos' screws. The holes in the caster's plate are wider than the screws, so they forgive about 0.7 mm.
+- **Regulator:** a pocket beside the caster, open at both ends for its wires. A cable tie up to 6 mm wide holds it.
+- **Fuse holder:** the same kind of pocket on the other side of the caster, so the fuse can be changed from below. **Its size is a guess.** `fuse_w`, `fuse_l` and `fuse_h` in `gen.py` set it. It can take a holder up to 24 x 36 x 16 mm.
+- **Wires:** an opening behind the battery, one in front of it, and one next to the motor stop switch. The servos' wires go forward through a tunnel above the axles and up through the front opening. That keeps them away from the turning axle ends.
+- **Gear cover:** a strip that follows the teeth 1 mm away, from below. It is meant to keep carpet and hair out, and leaves the sides open: a wall there would use up the tire's room. Its lowest point is 25.4 mm above the floor, 1.6 mm lower than the bearing blocks. One M3 x 8 screw at each end. Print two, one of them mirrored, lying on the outer side.
+- **Checks on the computer:** no parts overlap, the deck and the cover need no supports, and the deck passes the blocked-wheel test as before (2.7 times the load, target 2). Half of Rusty's weight on one cover bends it about 0.6 mm in a rough estimate, less than the 1 mm it has.
 
 ## Model
 
 ![Rusty with horns on the raised gear deck](model/horned.png)
 
-Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `holder.py` runs last: it draws the soldered board and its holder.
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` runs last and adds the gear cover. `holder.py` runs before it: it draws the soldered board and its holder.
 
 What the body needed:
 
@@ -61,7 +74,7 @@ What the body needed:
   - The shell still fits the P1S, upside down, and needs a few small supports, as before.
   - The disc's size is a guess until the inside of a rim is measured.
 - The tray's side skirts moved 5 mm in, away from the gears, and got shorter in front. The drop sensors moved 2 mm in, away from the tires, and look from about 5 cm up.
-- Not done: a cover for the gears from below, places for the regulator, fuse, small sensors and soldered board, wire openings in the deck, strength. Not print files.
+- Not done: places for the small sensors. Not print files.
 
 The deck and drive alone:
 

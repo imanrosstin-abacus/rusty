@@ -41,12 +41,12 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - Width: 20 to 36 mm. There is room from 52 to 88 mm to the side of the middle
   - Back: a flat hub or solid spokes at least 26 mm across, for a printed adapter with screws. Rubber or soft tires, because hard plastic slips
 - [x] Caster: decided 2026-12-29, Iman uses the small one with a black wheel from home, with a block above it that is part of the deck (Iman's idea), not a separate piece. The deck prints top side down, so the block needs no supports. Its height is set once the wheels are measured, rather a little too low, because a thin plate can add height later. Inserts in the block would let the caster come off from below. The models still show the other one
-  - Plate, from Iman's photos (2026-12-29): 38 to 38.5 mm on the long side by caliper, +0.5 mm included, 32.7 mm on the short side. Holes about 31.3 x 25.2 mm apart, about 4.5 mm wide, read from three photos, about 0.5 mm off at most. Its label: 94870, 30 lb (13.6 kg). M3 with washers fits. The deck has 32 x 25 mm
+  - Plate, from Iman's photos (2026-12-29): 38 to 38.5 mm on the long side by caliper, +0.5 mm included, 32.7 mm on the short side. Holes about 31.3 x 25.2 mm apart, about 4.5 mm wide, read from three photos, about 0.5 mm off at most. Its label: 94870, 30 lb (13.6 kg). M3 with washers fits. The deck of the gear drive has these holes since 2026-12-31
   - It swivels, is about 42.1 mm high (41.6 read, 2026-12-29) and its wheel is about 32 mm across, by a photo. It turns within about 24 mm of its middle, by a photo, and the bodies leave room for 34 mm
   - It is about 9 mm lower than drawn. The block makes up for it: half the wheel's diameter + 10.2 - 42.1 mm, so none for 64 mm wheels and 9 mm for 82 mm wheels. With inserts in the block, the screws stay short
   - A second one with a grey wheel, 66 mm high, doesn't swivel, so it would scrape sideways in turns
 - [x] Servo regulator (UBEC), from Iman's photos (2026-12-29, +0.5 mm included, about 0.5 mm off at most): 13.4 mm wide, 9.8 mm thick over the capacitor, hard part about 27 mm long. The clear sleeve is about 42 mm from end to end, with soft ends. Two thick input wires leave at one end, the thin output cable at the other
-  - Its place: 30 x 14 x 10.5 mm, open at both ends, with about 10 mm more at each end for the sleeve and wires. Where it goes is decided together with the fuse holder
+  - Its place: 30 x 14 x 10.5 mm, open at both ends, with about 10 mm more at each end for the sleeve and wires. It hangs under the deck, beside the caster, held by a cable tie
 - [x] Soldered board, from Iman's photos (2026-12-31): 70.0 × 50.0 mm read, within about 0.5 mm. Corner holes about 2 mm, about 66 × 46 mm apart, worked out from the 2.54 mm grid. Thickness not measured, taken as 1.6 mm. A separate holder on the tray takes it, because the tray is printed upside down on its flat top
 - [ ] Fuse holder, DHT11, light sensor, tilt switch: length, width and thickness
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
@@ -70,7 +70,8 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); size of the fuse holder; one real drop sensor (January 11). **Claude:** screw holes for the caster, places for the servo regulator, its fuse and the wires, holes for a cover under the gears. Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
+| Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); size of the fuse holder; one real drop sensor (January 11). The caster's holes, the places for the regulator, fuse and wires and the gear cover are [drawn since 2026-12-31](servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover). Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
+| Gear covers, two | The deck, because they are screwed to it |
 | Tray | Inserts, a place for the DHT11 and the tilt switch |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |

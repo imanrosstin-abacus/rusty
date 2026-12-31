@@ -1,0 +1,12 @@
+partdown 3
+part "Servo regulator" {
+  material "ABS"
+  color "#2a5f8f"
+  mass 12 g
+  bought
+  designation "5 V, 3 A step-down converter (UBEC), owned"
+  // Measured from photos, within about 0.5 mm
+  sketch plan on xy(59.9 mm) { p = rect(13.4 mm, 27 mm, center: [28 mm, 70 mm]) }
+  body = extrude(plan, 9.8 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Gear cover" {
+  material "PETG"
+  color "#e8e8e4"
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  // Meant to keep carpet and hair away from the gears from below. It does not close the sides. It stays 1.0 mm away from the teeth
+  // why: no wall between the gears and the tire, so that the tire keeps its room to bend
+  sketch strip_plan on yz(45.1 mm) { s = polygon([[-51.960 mm, 39.280 mm], [-45.602 mm, 30.803 mm], [-45.038 mm, 30.118 mm], [-44.414 mm, 29.491 mm], [-43.734 mm, 28.925 mm], [-43.005 mm, 28.425 mm], [-42.233 mm, 27.995 mm], [-41.423 mm, 27.638 mm], [-40.585 mm, 27.358 mm], [-39.723 mm, 27.157 mm], [-38.847 mm, 27.037 mm], [-37.962 mm, 27.000 mm], [-11.755 mm, 27.100 mm], [-9.440 mm, 27.218 mm], [-7.150 mm, 27.554 mm], [-4.902 mm, 28.105 mm], [-2.716 mm, 28.865 mm], [-0.609 mm, 29.829 mm], [40.633 mm, 51.111 mm], [41.367 mm, 49.689 mm], [0.121 mm, 28.405 mm], [-2.120 mm, 27.380 mm], [-4.449 mm, 26.570 mm], [-6.844 mm, 25.984 mm], [-9.283 mm, 25.626 mm], [-11.743 mm, 25.500 mm], [-37.959 mm, 25.400 mm], [-38.990 mm, 25.444 mm], [-40.013 mm, 25.584 mm], [-41.020 mm, 25.818 mm], [-42.000 mm, 26.145 mm], [-42.945 mm, 26.562 mm], [-43.848 mm, 27.065 mm], [-44.700 mm, 27.650 mm], [-45.494 mm, 28.311 mm], [-46.223 mm, 29.043 mm], [-46.879 mm, 29.838 mm], [-53.240 mm, 38.320 mm]]) }
+  strip = extrude(strip_plan, 8.9 mm)
+  // Flat against the slope of the bearing block
+  sketch tab_plan on yz(30 mm) { t = polygon([[-51.071 mm, 39.929 mm], [-56.671 mm, 45.529 mm], [-58.509 mm, 43.691 mm], [-52.909 mm, 38.091 mm]]) }
+  tab = extrude(tab_plan, 24 mm)
+  sketch back_plan on yz(45.1 mm) { b = polygon([[37.000 mm, 51.900 mm], [46.000 mm, 51.900 mm], [46.000 mm, 49.300 mm], [37.000 mm, 49.300 mm]]) }
+  back = extrude(back_plan, 8.9 mm)
+  // M3 x 8 screws from below
+  frame slope = place(origin: [36 mm, -54 mm, 43 mm], z: [0, -1, -1], x: [1, 0, 0])
+  sketch slope_plan on slope { h = circle(d: 3.4 mm) }
+  slope_hole = cut(slope_plan, depth: 20 mm, both: true)
+  sketch back_hole_plan on xy(52 mm) { h = circle(d: 3.4 mm, center: [49.3 mm, 41.3 mm]) }
+  back_hole = cut(back_hole_plan, depth: 10 mm)
+  frame print_bed = place(origin: [54 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

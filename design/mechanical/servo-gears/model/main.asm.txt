@@ -102,4 +102,12 @@ assembly "Rusty with horns and gears" {
   joint wheel_disc_r_on = fixed(small_r.hub, wheel_disc_r.hub, same_way: true)
   use wheel_disc_l = part("wheel_disc.part", mirror: yz)
   joint wheel_disc_l_on = fixed(small_l.hub, wheel_disc_l.hub, same_way: true)
+  use cover_r = part("gear_cover.part")
+  joint cover_r_on = fixed(deck.o, cover_r.o, same_way: true)
+  use cover_l = part("gear_cover.part", mirror: yz)
+  joint cover_l_on = fixed(deck.o, cover_l.o, same_way: true)
+  use regulator = part("regulator.part")
+  joint regulator_on = fixed(deck.o, regulator.o, same_way: true)
+  use fuse_holder = part("fuse_holder.part")
+  joint fuse_holder_on = fixed(deck.o, fuse_holder.o, same_way: true)
 }
