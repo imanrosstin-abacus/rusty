@@ -40,21 +40,23 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 - **Big gear:** has the pocket for the servo's six-armed star and its M3 screw, as planned for the wheel adapter.
 - **Small gear:** one printed part with the 12 mm hex for the wheel. So the [star and hex test print](../fit-test/README.md) is still needed for both.
 - **Axle:** an M4 screw through wheel, hex, gear and two ball bearings, with a lock nut. The bearings sit in a block that is part of the deck, and carry the weight. The servo no longer does.
-- The servos sit about 30 mm behind the wheel axle, with their bodies pointing backwards. The big gear reaches 12 mm above the floor.
+- The servos sit behind and above the wheel axle, with their bodies pointing backwards. The picture still shows them level with it: see [Model](#model) for the current place.
 - Play between the teeth is a guess until the test print.
 - **With the real wheels, measured 2026-12-30:** the hex pocket lies deep inside the rim, and the gears must stay behind the wheel. So the hex between wheel and gear gets longer, about 14 mm instead of the 6 mm in the picture. The [model](#model) also shows that the 9 mm spacer isn't needed, so the axle screw becomes shorter: about 55 mm. Buy it after the [peg test](../fit-test/README.md#peg-test).
 - Still missing: a cover that keeps hair and rug threads out of the gears, a strength check, and the screw's length, which depends on the real wheel.
 
 ## Model
 
-![The lower deck with servos, gears and wheels, from above and from below](model/deck.png)
+![The lower deck with servos, gears and wheels, from above, from below, from the side and from the front](model/deck.png)
 
 [3D model with moving gears](https://claude.ai/artifact/NZEbV2NzcXrSMeGANTbvJw), private to Iman: the lower deck, simplified, with servos, gears, bearings, the real wheels, the small caster and the battery module. Its Try it tab shows the gears turning, a drive with a stop, and a turn on the spot. The files are in [model](model); `gen.py` expects the working folder it was written in. Not a print file, and the bodies don't have any of this yet.
 
 What it showed:
 
 - The big gear passes 1.5 mm from the tire. The head of the star's M3 screw would stick out 3 mm, so the gear needs a recess for it, and a shorter screw than the test print's M3 x 12.
-- The deck's underside comes down from 51 to 47 mm above the floor, and the block above the caster is 4.9 mm.
+- **The gears sit high, as the user asked on 2026-12-30.** Side by side with the wheel axle, the big gear ended 13 mm above the floor. Now the servo's shaft sits 30° up and back from the axle, still 30 mm away, and the big gear ends 28 mm above the floor. The lowest part is the bearing block, at 27 mm.
+- The deck's underside goes up to 62 mm, 11 mm higher than in the bodies, so Rusty gets about 11 mm taller. The block above the caster is 19.9 mm.
+- That lifts the balance point from about 76 to 89 mm (estimate, [higher.py](../balance/higher.py)). Braking forward, the caster lifts at 0.43 g instead of 0.51 g, on a 5 % downhill at 0.38 g. Full forward to full reverse at 0.6 m/s then needs at least 0.32 s there, so the planned 0.5 s still fits. Sideways it tips at 0.39 g, about 0.9 m/s in a turn of 20 cm.
 - With the wheels 20 mm further forward, the deck's nose must be narrower: 104 instead of 114 mm.
 - No overlaps found in a quick check through a full turn. Strength is not checked.
 - The depth of the hex pocket, 12.5 mm inside the rim, is a guess until the peg test.

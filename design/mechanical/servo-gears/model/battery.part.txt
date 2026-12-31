@@ -31,6 +31,6 @@ part "Battery module" {
   color header "#26272a"
   color sockets "#efeee8"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  // why: this deck is 4 mm lower than in the body model
-  frame lowered = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // why: this deck is 11 mm higher than in the body model
+  frame lowered = place(origin: [0, 0, -11 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

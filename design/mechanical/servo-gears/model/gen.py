@@ -13,11 +13,11 @@ HUB='  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])\n'
 O='  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])\n'
 
 part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(4,25),f'''  param thick = 4 mm in 3..6 mm "Deck thickness"
-  // The deck's underside is 47 mm above the floor, so that the servos and the wheels share one height
-  let under = 47 mm
+  // why: the user wants the gears well off the floor. The servos sit 15 mm above the wheels' axle, 30 degrees up and back, and the deck above them
+  let under = 62 mm
   let axle_z = 36.5 mm
   let axle_y = -38 mm
-  let servo_y = -8 mm
+  let servo_y = -12.02 mm
   // why: narrow between the gears, and the nose ends before the tires
   sketch plan on xy(under) {{ p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(104 mm, 15 mm, center: [0, -74.5 mm], corner: 7 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }}
   deck = extrude(plan, thick)
@@ -28,7 +28,7 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(4,25),f'''  param thi
   sketch wire_plan on xy(under) {{ w = rect(28 mm, 8 mm, center: [0, servo_y - 14.6 mm]) }}
   wire_gap = cut(wire_plan, depth: 20.6 mm)
   // Each block holds the two ball bearings of one wheel, so the servo carries no weight
-  sketch block_plan on yz(27.5 mm) {{ b = rect(18 mm, 22 mm, center: [axle_y, 38 mm], corner: [5 mm, 5 mm, 0, 0]) }}
+  sketch block_plan on yz(27.5 mm) {{ b = polygon([[axle_y - 9 mm, 27 mm], [axle_y + 9 mm, 27 mm], [axle_y + 9 mm, 40.5 mm], [axle_y + 7.4 mm, 40.5 mm], [axle_y + 7.4 mm, 64 mm], [axle_y - 9 mm, 64 mm]], corner: [5 mm, 5 mm, 0, 0, 0, 0]) }}
   block = extrude(block_plan, 17 mm)
   sketch bore_plan on yz(45 mm) {{ c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }}
   bore = cut(bore_plan, depth: 20 mm)
@@ -40,7 +40,7 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(4,25),f'''  param thi
   bores_left = mirror(bore + seat + seat2, across: yz)
   // The caster stands on a block that is part of the deck (the user's idea)
   sketch caster_plan on xy(under) {{ p = rect(34 mm, 40 mm, center: [0, 70 mm], corner: 3 mm) }}
-  caster_block = extrude(caster_plan, 4.9 mm, down: true)
+  caster_block = extrude(caster_plan, 19.9 mm, down: true)
   battery_holes = hole(deck.top, at: [[23 mm, -53.5 mm], [-23 mm, -53.5 mm], [23 mm, 32.5 mm], [-23 mm, 32.5 mm]], d: 3.4 mm)
   frame axle_r = place(origin: [45.5 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
   frame axle_l = place(origin: [-45.5 mm, axle_y, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
@@ -48,8 +48,8 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(4,25),f'''  param thi
 '''+O)
 
 part('servo','Drive servo','"Nylon" (density: 1150 kg/m3)','#2c2d31',BUY('MG996R servo, 360 degree continuous, owned','55 g'),'''  // The body points to the back
-  let sy = -8 mm
-  let sz = 36.5 mm
+  let sy = -12.02 mm
+  let sz = 51.5 mm
   sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) }
   body = extrude(body_plan, 37 mm)
   sketch flange_plan on yz(28.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [sy + 10.15 mm, sz], count: [2, 2], step: [49.5 mm, 10 mm])) }
@@ -190,5 +190,5 @@ W('main.asm',s)
 S='/home/user/63bc4948-ab79-4d07-a8f4-f03866151572/project/'
 for a in('battery_base','battery'):
     t=open(S+a+'.part.txt').read(); i=t.rindex('}')
-    W(a+'.part',t[:i]+'  // why: this deck is 4 mm lower than in the body model\n  frame lowered = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])\n}\n')
+    W(a+'.part',t[:i]+'  // why: this deck is 11 mm higher than in the body model\n  frame lowered = place(origin: [0, 0, -11 mm], z: [0, 0, 1], x: [1, 0, 0])\n}\n')
 json.dump({"title":"Rusty gear drive, draft","units":"metric","couldInjure":True,"risks":[],"suggest":[{"title":"Try it","about":"See the gears turn and drive a lap"}]},open('project/design.json','w'))
