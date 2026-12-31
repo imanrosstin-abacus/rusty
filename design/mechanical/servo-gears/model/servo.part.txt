@@ -6,8 +6,8 @@ part "Drive servo" {
   bought
   designation "MG996R servo, 360 degree continuous, owned"
   // The body points to the back
-  let sy = -12.02 mm
-  let sz = 51.5 mm
+  let sy = -11.846 mm
+  let sz = 51.6 mm
   sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) }
   body = extrude(body_plan, 37 mm)
   sketch flange_plan on yz(30.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [sy + 10.15 mm, sz], count: [2, 2], step: [49.5 mm, 10 mm])) }

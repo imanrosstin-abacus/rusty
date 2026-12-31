@@ -13,11 +13,12 @@ HUB='  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])\n'
 O='  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])\n'
 
 part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thick = 4 mm in 3..6 mm "Deck thickness"
+  // why: 30.2 mm between the gears ran best in the test print: 30.0 has tight spots, 30.4 is loose
   // why: the user wants the gears well off the floor. The servos sit 15 mm above the wheels' axle, 30 degrees up and back, and the deck above them
   let under = 62 mm
   let axle_z = 36.5 mm
   let axle_y = -38 mm
-  let servo_y = -12.02 mm
+  let servo_y = -11.846 mm
   // rough: the servo's bottom to the underside of its ears, about 28.6 mm by a photo. The ears must rest on the beams' ends
   let ears = 30.1 mm
   // why: narrow between the gears, and the nose ends before the tires
@@ -32,6 +33,9 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thi
   // The servo's wire leaves here
   sketch wire_plan on xy(under) {{ w = rect(28 mm, 8 mm, center: [0, servo_y - 14.6 mm]) }}
   wire_gap = cut(wire_plan, depth: 20.6 mm)
+  // M3 x 10 screws cut their own thread here, as in the test stand
+  servo_right = hole(beams.right, at: [[servo_y - 14.6 mm, 46.6 mm], [servo_y - 14.6 mm, 56.6 mm], [servo_y + 34.9 mm, 46.6 mm], [servo_y + 34.9 mm, 56.6 mm]], d: 2.8 mm, depth: 12 mm)
+  servo_left = hole(beams.left, at: [[14.6 mm - servo_y, 46.6 mm], [14.6 mm - servo_y, 56.6 mm], [-servo_y - 34.9 mm, 46.6 mm], [-servo_y - 34.9 mm, 56.6 mm]], d: 2.8 mm, depth: 12 mm)
   // Each block holds the two ball bearings of one wheel, so the servo carries no weight
   // why: thick around the bearings and wide at the deck, because a blocked wheel pulls and pushes here with about 50 N
   sketch block_plan on yz(27.5 mm) {{ b = polygon([[-51 mm, 27 mm], [-26 mm, 27 mm], [-26 mm, 36 mm], [-30.6 mm, 40.6 mm], [-30.6 mm, 64 mm], [-57 mm, 64 mm], [-57 mm, 46 mm], [-51 mm, 40 mm]], corner: [5 mm, 5 mm, 3 mm, 4 mm, 0, 0, 5 mm, 5 mm]) }}
@@ -54,8 +58,8 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thi
 '''+O)
 
 part('servo','Drive servo','"Nylon" (density: 1150 kg/m3)','#2c2d31',BUY('MG996R servo, 360 degree continuous, owned','55 g'),'''  // The body points to the back
-  let sy = -12.02 mm
-  let sz = 51.5 mm
+  let sy = -11.846 mm
+  let sz = 51.6 mm
   sketch body_plan on yz(1.5 mm) { b = rect(40.7 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) }
   body = extrude(body_plan, 37 mm)
   sketch flange_plan on yz(30.1 mm) { f = rect(54.5 mm, 20.6 mm, center: [sy + 10.15 mm, sz], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [sy + 10.15 mm, sz], count: [2, 2], step: [49.5 mm, 10 mm])) }
@@ -67,7 +71,11 @@ part('servo','Drive servo','"Nylon" (density: 1150 kg/m3)','#2c2d31',BUY('MG996R
 
 part('big_gear','Big gear, 45 teeth','"PETG"','#c8322b',PR(4,30),f'''  // 45 teeth, module 1, pressure angle 25 degrees, as in the test print
   sketch teeth on yz {{ g = {F(gear(45))} }}
-  body = extrude(teeth, 8 mm)
+  body = extrude(teeth, 7.6 mm)
+  // why: this side lies on the bed, where the first layers spread a little, so its teeth start slightly thinner
+  sketch foot on yz(7.5 mm) {{ g = {F(gear(45,thin=0.2,add=0.8))} }}
+  start = extrude(foot, 0.5 mm)
+  frame print_bed = place(origin: [8 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // The servo's six-armed star sits in here
   sketch star_plan on yz(2.9 mm) {{ p = {star(0.1,0,0)} }}
   star_pocket = cut(star_plan, depth: 2.9 mm)
@@ -94,12 +102,17 @@ part('star','Servo star and M3 screw','"Nylon" (density: 1150 kg/m3)','#f1f1ec',
 
 part('small_gear','Small gear and wheel hex, 15 teeth','"PETG"','#2f62b5',PR(4,30),f'''  sketch teeth on yz {{ g = {F(gear(15))} - circle(d: 4.4 mm) }}
   body = extrude(teeth, 8 mm)
+  // why: the hex stands on the bed, so the ends of the teeth slope out at 45 degrees and don't hang in the air
+  sketch slope_half on xy {{ p = polygon([[8.1 mm, 6.2 mm], [8.1 mm, 9.5 mm], [4.8 mm, 9.5 mm]]) }}
+  slope = cut(slope_half, axis: x)
   // Touches only the inner ring of the bearing
   sketch collar_plan on yz(-0.95 mm) {{ c = circle(d: 6 mm) - circle(d: 4.4 mm) }}
   collar = extrude(collar_plan, 1.2 mm)
   // Measured with the peg test: 12 mm across has a tiny wiggle, 12.15 mm is too big. rough: the pocket's floor is 13.5 mm inside the rim, within about 1 mm
   sketch hex_plan on yz(7.9 mm) {{ h = ngon(6, across: 12.05 mm) - circle(d: 4.4 mm) }}
   hex = extrude(hex_plan, 15.5 mm)
+  hex_edge = chamfer(edges(hex.end), 0.4 mm)
+  frame print_bed = place(origin: [23.4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 '''+HUB)
 
 part('axle','M4 axle screw, washers and lock nut','"304 stainless"','#aeb4bb',BUY('M4 x 55 screw with lock nut and washer'),'''  sketch shank_plan on yz(-29.5 mm) { c = circle(d: 4 mm) }

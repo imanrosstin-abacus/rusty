@@ -5,11 +5,12 @@ part "Lower deck, simplified" {
   made by print(walls: 6, infill: 40, supports: false)
   or made by print(process: "SLS"), material "PA12"
   param thick = 4 mm in 3..6 mm "Deck thickness"
+  // why: 30.2 mm between the gears ran best in the test print: 30.0 has tight spots, 30.4 is loose
   // why: the user wants the gears well off the floor. The servos sit 15 mm above the wheels' axle, 30 degrees up and back, and the deck above them
   let under = 62 mm
   let axle_z = 36.5 mm
   let axle_y = -38 mm
-  let servo_y = -12.02 mm
+  let servo_y = -11.846 mm
   // rough: the servo's bottom to the underside of its ears, about 28.6 mm by a photo. The ears must rest on the beams' ends
   let ears = 30.1 mm
   // why: narrow between the gears. The nose is as wide as in the body, because the tires curve away below it
@@ -24,6 +25,9 @@ part "Lower deck, simplified" {
   // The servo's wire leaves here
   sketch wire_plan on xy(under) { w = rect(28 mm, 8 mm, center: [0, servo_y - 14.6 mm]) }
   wire_gap = cut(wire_plan, depth: 20.6 mm)
+  // M3 x 10 screws cut their own thread here, as in the test stand
+  servo_right = hole(beams.right, at: [[servo_y - 14.6 mm, 46.6 mm], [servo_y - 14.6 mm, 56.6 mm], [servo_y + 34.9 mm, 46.6 mm], [servo_y + 34.9 mm, 56.6 mm]], d: 2.8 mm, depth: 12 mm)
+  servo_left = hole(beams.left, at: [[14.6 mm - servo_y, 46.6 mm], [14.6 mm - servo_y, 56.6 mm], [-servo_y - 34.9 mm, 46.6 mm], [-servo_y - 34.9 mm, 56.6 mm]], d: 2.8 mm, depth: 12 mm)
   // Each block holds the two ball bearings of one wheel, so the servo carries no weight
   // why: thick around the bearings and wide at the deck, because a blocked wheel pulls and pushes here with about 50 N
   sketch block_plan on yz(27.5 mm) { b = polygon([[-51 mm, 27 mm], [-26 mm, 27 mm], [-26 mm, 36 mm], [-30.6 mm, 40.6 mm], [-30.6 mm, 64 mm], [-57 mm, 64 mm], [-57 mm, 46 mm], [-51 mm, 40 mm]], corner: [5 mm, 5 mm, 3 mm, 4 mm, 0, 0, 5 mm, 5 mm]) }

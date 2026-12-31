@@ -94,6 +94,10 @@ It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 2. Drop the star into the big gear, put both on the shaft, star side down, push them all the way down and fasten them with one M3 x 12. Stop if it gets stiff. The big gear's top must end about 2 mm below the small gear's.
 3. Put the small gear on post 1, 2 and 3 in turn. **Turn the big gear by its rim**, and let the small one spin freely, as in Rusty.
 
+**Result, 2026-12-30: post 2, 30.2 mm.** Iman: post 1 is too close (it catches), post 3 is too far. The deck model now has 30.2 mm. In the simulation, a blocked wheel at full servo force moves the axle about 0.12 mm (target: under 0.3 mm); play in the bearings and the servo's shaft isn't counted.
+
+**Next print:** [test/final-gears](test/final-gears), the big gear with a sunk screw head and the small gear with the wheel's hex (12.05 mm). It shows whether the hex goes all the way in and the gear stays clear of the tire. After that, [test/deck-corner](test/deck-corner): one real corner of the deck with servo and wheel. It waits for the servo's measured height up to its ears.
+
 **First try, 2026-12-30:** Iman turned the small gear, and it skipped teeth. That way it has to turn the servo's whole gearbox backwards, and the tall posts on the 3 mm base swing away. In the photo the big gear also sat too high, without its middle screw. The servo's ears hung about 2 mm above the blocks (read from the photo), so M3 x 8 was too short.
 
 A stiffer stand is ready in [test/stiffer](test/stiffer), with walls between the posts and a 6 mm base, about 53 g. Print it only if the teeth still skip, and set `EAR` in its script to the measured height first.

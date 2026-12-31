@@ -64,17 +64,17 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 
 ## What still blocks which part
 
-As of 2026-12-29. Most parts wait for the inserts, so nothing is lost by measuring in peace.
+As of 2026-12-30. Most parts wait for the inserts, so nothing is lost by measuring in peace.
 
 | Part | Waits for |
 | --- | --- |
-| Deck | Drive wheels 20 mm further forward ([balance](balance/README.md)), inserts, the wheels' diameter, a place for the servo regulator and its fuse, one real drop sensor (January 11) |
+| Deck | The servo's height from its bottom to its ears (30.1 mm in the model is a guess), the [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ) and M4 axle screws, places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
 | Tray | Inserts, the real [soldered board](../wiring/board.md) to measure (approved by Iman 2026-12-29, 50 × 70 mm; held by two corner pockets in front and two springy clips behind, 3 mm free below; try them on a small test piece first), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
 | Horns or ear pods | Inserts, the microphone's cable (not bought), the choice of body |
-| Wheel adapters | The star and hex test, the wheels |
+| Gears with wheel hex | The final gears test. They replace the wheel adapters |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
 
 ## Settings
