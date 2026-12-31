@@ -2,8 +2,6 @@
 
 **Mission:** [Phase 2: Talk](../mission.md)
 
-**Do not start before the user says so.**
-
 ## Description
 
 Asked for by the user on 2026-12-30: the eyes on the display should get the minimalistic look of the eyes on the 3D models, with [horns](../../../design/mechanical/bodies/horned/horned.png) or [without](../../../design/mechanical/bodies/hornless/hornless.png). Both models have the same eyes. They would replace the detailed ones from [task 12](12-expressive-eyes.md).
@@ -35,4 +33,9 @@ What makes the look, from `eyes.part.txt` in both models:
 
 ## Diary
 
-Nothing yet.
+**2026-12-30**
+- The user gave the go, and asked for a set for all current eyes at once. So step 1 is skipped: no versions to choose from first.
+- All 15 expressions are drawn in `eyes/minimal.py`, with the measures of the 3D model. Rusty still uses `eyes/draw.py`.
+- Hearts, stars and bolts are cut out of the eye like the pupil. The snow, the small heart and the sparkles are gone. One "z" stays, so that sleeping doesn't look like a switched-off screen.
+- Every expression repeats without a jump (checked by a script).
+- Next: the user looks at the preview. After a yes, `minimal.py` takes the place of `draw.py`, and goes on Rusty.
