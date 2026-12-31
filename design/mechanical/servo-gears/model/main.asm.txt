@@ -96,4 +96,8 @@ assembly "Rusty with horns and gears" {
   joint drop_r_on = fixed(deck.body, drop_r.o, same_way: true)
   use drop_l = part("drop.part", mirror: yz)
   joint drop_l_on = fixed(deck.body, drop_l.o, same_way: true)
+  use wheel_disc_r = part("wheel_disc.part")
+  joint wheel_disc_r_on = fixed(small_r.hub, wheel_disc_r.hub, same_way: true)
+  use wheel_disc_l = part("wheel_disc.part", mirror: yz)
+  joint wheel_disc_l_on = fixed(small_l.hub, wheel_disc_l.hub, same_way: true)
 }

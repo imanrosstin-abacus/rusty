@@ -310,6 +310,12 @@
     {
      "t": "1.2 s",
      "for": "1 s",
+     "change": "wheel_disc_r",
+     "opacity": 0.1
+    },
+    {
+     "t": "1.2 s",
+     "for": "1 s",
      "change": "rim_r",
      "opacity": 0.18
     },

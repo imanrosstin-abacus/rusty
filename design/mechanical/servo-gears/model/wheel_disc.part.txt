@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel disc" {
+  material "PETG"
+  color "#c02a26"
+  made by print(walls: 4, infill: 30, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  // why: it sits in the back of the rim and turns with it, so that neither the gears show nor a finger gets to them between the spokes
+  // rough: the rim's inside, 42 mm across, is read from photos
+  sketch disc_plan on yz(11 mm) { d = circle(d: 41.6 mm) - circle(d: 15 mm) }
+  disc = extrude(disc_plan, 1.2 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

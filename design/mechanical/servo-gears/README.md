@@ -49,14 +49,19 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 
 ![Rusty with horns on the raised gear deck](model/horned.png)
 
-Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned). The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through.
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through.
 
 What the body needed:
 
 - Everything above the deck sits 11 mm higher. Rusty is 190 mm tall with the lidar. The horns stay 7 mm below the lidar's beam, which is now about 179 mm above the floor, so the lidar misses anything lower than that.
-- The wheel arches moved forward and got smaller, 4 mm around the tires. The shell got a longer skirt, so it still ends 28 mm above the floor.
+- **More cover, as the user asked on 2026-12-30** ("just less revealing", without losing height). The front bumper, side flaps and rear now go all the way round and end 28 mm above the floor. The flaps cover the tires except for an arch that shows the rim. A disc in each wheel hides the gears behind the spokes. The mouth is smaller, and the bumper goes on below it.
+  - Rusty gets 3.7 mm longer and stays about as wide, 182 mm. The shell weighs about 24 g more.
+  - The tires keep 3.6 mm to the flaps, the caster 19 mm or more. The distance sensor and the drop sensors look past the bumper freely. The motion sensor loses a little view upwards and downwards.
+  - In the simulation Rusty drives over sills of 10, 15 and 20 mm at 0.6 m/s without tipping over.
+  - The shell still fits the P1S, upside down, and needs a few small supports, as before.
+  - The disc's size is a guess until the inside of a rim is measured.
 - The tray's side skirts moved 5 mm in, away from the gears, and got shorter in front. The drop sensors moved 2 mm in, away from the tires, and look from about 5 cm up.
-- Not done: a cover for the gears, places for the regulator, fuse, small sensors and soldered board, wire openings in the deck, strength. Not print files.
+- Not done: a cover for the gears from below, places for the regulator, fuse, small sensors and soldered board, wire openings in the deck, strength. Not print files.
 
 The deck and drive alone:
 
