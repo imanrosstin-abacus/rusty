@@ -67,7 +67,7 @@ The best pocket is the tightest one that the star drops into flat, without a ham
 
 **Width, 2026-12-30:** peg 3 goes in with a tiny wiggle, peg 4 is too big. Printed in blue PETG at the same temperature. So the wheel hex becomes 12.05 mm across, between the two.
 
-**Depth, 2026-12-30:** from the front of the tire to the end of peg 3's handle the caliper reads about 43.5 mm, so 44 mm with its 0.5 mm. The peg is 31 mm long and the tire 27 mm wide, so the peg's tip sits 13 mm behind the front and about 13.5 mm inside the rim's back edge (the rim is 26 mm wide, taken as centered in the tire). Within about 1 mm. The axle screw's head sits 15.5 mm inside, so about 2 mm of plastic is left between them.
+**Depth, 2026-12-30:** from the front of the tire to the end of peg 3's handle the caliper reads about 43.5 mm, so 44 mm with its 0.5 mm. The peg is 31 mm long and the tire 27 mm wide, so the peg's tip sits 13 mm behind the front and about 13.5 mm inside the rim's back edge (the rim is 26 mm wide, taken as centered in the tire). Within about 1 mm. Checked on the bare rim: 43.1 mm read, so 43.6 mm, which gives 13.4 mm. The axle screw's head sits 15.5 mm inside, so about 2 mm of plastic is left between them.
 
 1. Try them in the back of a wheel. The best peg is the largest one that goes all the way in by hand.
 2. Leave it in, on the bare rim, and measure from the rim's front to the end of the handle. That gives the depth of the pocket's floor: 57 mm minus the real length (31 mm for the peg, 26 mm for the rim).
