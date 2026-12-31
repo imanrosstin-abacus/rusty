@@ -53,26 +53,16 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thi
   block = extrude(block_plan, 17 mm)
   sketch bore_plan on yz(45 mm) {{ c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }}
   bore = cut(bore_plan, depth: 20 mm)
-  // Room for the 624ZZ bearings, 13 mm across. why: three quarters of each circle hold the bearing in the middle
-  // why: the side towards the floor is the hole's ceiling while the deck prints upside down. It came out flat, like a D, and jammed the bearings. So it has 45 degree flanks and a small flat pocket there
-  param seat_d = 13.15 mm in 13..13.5 mm "Holes for the ball bearings"
-  param sag_room = 0.4 mm in 0.2..0.8 mm "Room for the sagging side of these holes"
-  let c45 = seat_d * 0.35355
-  let low = seat_d / 2 + sag_room
-  sketch seat_plan on yz(44.5 mm) {{ c = circle(d: seat_d, center: [axle_y, axle_z]) + polygon([[axle_y - c45, axle_z - c45], [axle_y - 2 * c45 + low, axle_z - low], [axle_y + 2 * c45 - low, axle_z - low], [axle_y + c45, axle_z - c45]]) }}
+  // Holes for the 624ZZ bearings, 13 mm across. why: as in test corner 4, where the bearings go in with slight force. Iman wants exactly this fit
+  sketch seat_plan on yz(44.5 mm) {{ c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }}
   seat = cut(seat_plan, depth: 5 mm)
-  sketch seat2_plan on yz(32.5 mm) {{ c = circle(d: seat_d, center: [axle_y, axle_z]) + polygon([[axle_y - c45, axle_z - c45], [axle_y - 2 * c45 + low, axle_z - low], [axle_y + 2 * c45 - low, axle_z - low], [axle_y + c45, axle_z - c45]]) }}
+  sketch seat2_plan on yz(32.5 mm) {{ c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }}
   seat2 = cut(seat2_plan, depth: 5 mm)
-  // A sloped rim at both ends, so that the bearings start straight
-  sketch rim_plan on yz(44.5 mm) {{ c = circle(d: seat_d + 1.4 mm, center: [axle_y, axle_z]) }}
-  rim = cut(rim_plan, depth: 0.7 mm, draft: 45 deg)
-  sketch rim2_plan on yz(-27.5 mm) {{ c = circle(d: seat_d + 1.4 mm, center: [axle_y, axle_z]) }}
-  rim2 = cut(rim2_plan, depth: 0.7 mm, draft: 45 deg)
   // why: the inner bearings go in from the middle, past the servo's beam. This rounds the beam and leaves room for a thumb or a flat stick (Iman found the beam in the way)
   sketch way_plan on yz(27.5 mm) {{ w = circle(d: 18 mm, center: [axle_y, axle_z]) }}
   bearing_way = cut(way_plan, depth: 55 mm)
   block_left = mirror(block, across: yz)
-  bores_left = mirror(bore + seat + seat2 + rim + rim2, across: yz)
+  bores_left = mirror(bore + seat + seat2, across: yz)
   // The caster stands on a block that is part of the deck (the user's idea)
   sketch caster_plan on xy(under) {{ p = rect(34 mm, 40 mm, center: [0, 70 mm], corner: 3 mm) }}
   caster_block = extrude(caster_plan, 19.9 mm, down: true)

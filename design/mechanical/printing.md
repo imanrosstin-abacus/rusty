@@ -66,11 +66,11 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 
 ## What still blocks which part
 
-As of 2026-12-30. Most parts wait for the inserts, so nothing is lost by measuring in peace.
+As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuring in peace.
 
 | Part | Waits for |
 | --- | --- |
-| Deck | A test that both bearings go in ([corner 6](servo-gears/README.md)), gears and wheel running together (needs the M4 x 60 axle screw and lock nut, not bought; corner 4 will do), inserts, places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11). Settled on 2026-12-31: the servo's place and holes |
+| Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); size of the fuse holder; one real drop sensor (January 11). **Claude:** screw holes for the caster, places for the servo regulator, its fuse and the wires, holes for a cover under the gears. Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
 | Tray | Inserts, a place for the DHT11 and the tilt switch |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
