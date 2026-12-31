@@ -15,7 +15,7 @@ services:
       # serial ports and displays from it, and :ro keeps the files as they are
       - /dev:/hostdev:ro
     device_cgroup_rules: ["c 188:* rmw", "c 29:* rmw", "c 254:0 rmw", "c 89:1 rmw"] # ttyUSB, displays (fb), the pins of the Pi (gpiochip0), and the battery module (i2c-1)
-    group_add: ["20", "44", "${GPIO_GROUP:-986}", "${I2C_GROUP:-994}"] # dialout, video, gpio and i2c, which may use serial ports, displays, pins and the battery module on Raspberry Pi OS
+    group_add: ["20", "44", "${GPIO_GROUP:-986}", "${I2C_GROUP:-988}"] # dialout, video, gpio and i2c, which may use serial ports, displays, pins and the battery module on Raspberry Pi OS
     env_file:
       - path: ${HOME}/.config/rusty/drive.env # DRIVE_PIN, set by engineering/deploy/set-drive-pin.sh
         required: false # without it, nobody can drive

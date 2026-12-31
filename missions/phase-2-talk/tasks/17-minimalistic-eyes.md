@@ -43,3 +43,4 @@ What makes the look, from `eyes.part.txt` in both models:
 - Test 1 passes. The pictures are the same as in the preview, and take 1.1 MB instead of 2.8.
 - **Back to the detailed eyes:** `git checkout 6605eb3 -- engineering/dev/rusti-pi/eyes/draw.py`, then install as usual.
 - Left: install them when Rusty is on, then tests 2 and 3 on the display.
+- **Installed 2026-12-30 at 20:25**, version 20261230-202458, without a voltage drop. Usual, listening, thinking and sleeping were sent to the display. Left: the user says how they look there.

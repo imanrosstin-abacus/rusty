@@ -29,4 +29,6 @@
 
 ## Diary
 
-Nothing yet.
+**2026-12-30**
+- The version with the battery modes runs on Rusty (20261230-202458). Without I2C it says "unknown", as it should.
+- The group `i2c` is number 988 on our Pi, not 994. Corrected in `compose.yaml`. It isn't installed yet, and comes with the next version.
