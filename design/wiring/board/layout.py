@@ -140,8 +140,8 @@ def check(stage="all"):
     return box
 BEND, TAG, tags = {1: 18, 2: 32, 3: 32, 4: -10, 5: -34, 7: -42, 8: 34}, {1: .4, 7: .72, 11: .82, 12: .3, 13: .3, 4: .6}, []   # how far a drawn wire bows out, and where its number sits
 SCREWS = [(1.8, 2), (48.2, 2), (1.8, 68), (48.2, 68)]
-L = "ABCDEFGHIJKLMNOPQR"
-nm = lambda h: f"{L[h[0]-1]}{h[1]}"
+L = "ABCDEFGHIJKLMNOPQRSTUVWX"          # as printed on the real board: letters along the long side, 1 to 18 along the short side
+nm = lambda h: f"{L[h[1]-1]}{h[0]}"
 if __name__ == "__main__":
     check("now"); box = check()
     print(f"Layout is consistent. Now: {len(NOW)} wires, {len(JOINTS)} joints. Later: {len(LATER)} wires")
@@ -199,7 +199,7 @@ if __name__ == "__main__":
             if vert: t(lx, mid + 21, s, 15, an, "#55626a")
             else: t(lx, mid + 22, s, 15, an, "#55626a")
         t(40, 48, "Rusty's soldered board, seen from above", 32, weight=700)
-        t(40, 80, "50 × 70 mm, 18 × 24 holes. Pins of each plug are listed from top to bottom, or left to right.", 18, fill="#55626a")
+        t(40, 80, "50 × 70 mm, 18 × 24 holes. Hole A1 is at the top left. Pins of each plug are listed from top to bottom, or left to right.", 18, fill="#55626a")
         midx = X0 + W * S / 2
         t(midx, Y0 - 22, "▲ front of Rusty", 18, "middle", "#55626a", 600)
         t(X0 - 30, Y0 + 4, "◀ side of the Pi", 18, "end", "#55626a", 600)
@@ -232,9 +232,9 @@ if __name__ == "__main__":
         t(X(10), Y(6) + 26, "ESP32, on the other side", 17, "middle", "#6b7980")
         for r in range(1, ROWS + 1):
             for c in range(1, COLS + 1): a(f'<circle cx="{X(c):.1f}" cy="{Y(r):.1f}" r="5" fill="#fff" stroke="#a9bfae"/>')
-            t(X0 - 14, Y(r) + 5, str(r), 15, "end", "#55626a"); t(X0 + W * S + 14, Y(r) + 5, str(r), 15, "start", "#55626a")
+            t(X0 - 14, Y(r) + 5, L[r - 1], 15, "end", "#55626a"); t(X0 + W * S + 14, Y(r) + 5, L[r - 1], 15, "start", "#55626a")
         for c in range(1, COLS + 1):
-            t(X(c), Y0 - 10, L[c - 1], 15, "middle", "#55626a"); t(X(c), Y0 + H * S + 22, L[c - 1], 15, "middle", "#55626a")
+            t(X(c), Y0 - 10, str(c), 15, "middle", "#55626a"); t(X(c), Y0 + H * S + 22, str(c), 15, "middle", "#55626a")
         for n in PLUGS_NOW:
             b = box[n]; col = KIND[PLUGS[n][3]][0]; hs = holes(PLUGS[n]); v = PLUGS[n][1] == "v"
             if v: bx, by, bw, bh = X(hs[0][0]) - 30, Y0 + b[1] * S, 60, (b[3] - b[1]) * S
@@ -257,7 +257,7 @@ if __name__ == "__main__":
         for tx, ty, i, col in tags:
             a(f'<circle cx="{tx}" cy="{ty}" r="13" fill="{col}" stroke="#fff" stroke-width="2"/>'); t(tx, ty + 5, str(i), 15, "middle", "#fff", 700)
         t(40, 48, "Round one: the solder side, seen from below", 32, weight=700)
-        t(40, 80, f"{len(JOINTS)} joints and {len(NOW)} wires. Letters and row numbers are the same holes as from above, but left and right are swapped.", 18, fill="#55626a")
+        t(40, 80, f"{len(JOINTS)} joints and {len(NOW)} wires. Letters and numbers are those printed on the board. Hole A1 is at the top right here.", 18, fill="#55626a")
         t(X0 + W * S / 2, Y0 - 38, "▲ front of Rusty", 18, "middle", "#55626a", 600)
         t(X0 + W * S / 2, Y0 + H * S + 90, "▼ USB side", 18, "middle", "#55626a", 600)
         ly = Y0 + 20

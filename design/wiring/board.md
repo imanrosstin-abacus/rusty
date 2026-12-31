@@ -1,6 +1,6 @@
 # Soldered board for the body
 
-**Status: the user said yes to it on 2026-12-29. Parts ordered on 2026-12-30, not built.** It replaces the breadboard inside Rusty. The breadboard stays in use on the desk until this board has passed its tests.
+**Status: the user said yes to it on 2026-12-29. The boards, the sockets and the thin wire arrived on 2026-12-31, the plugs are on their way. Not built.** It replaces the breadboard inside Rusty. The breadboard stays in use on the desk until this board has passed its tests.
 
 ![The board from above, with the ESP32 in the middle and a plug for each sensor along the edges, and from the side](board/layout.svg)
 
@@ -20,31 +20,37 @@ Light, tilt, temperature, movement and the two motor signals.
 
 ![The solder side seen from below: 28 joints and 15 numbered wires](board/solder-side.svg)
 
-Letters A to R are the columns and 1 to 24 the rows, from above with the USB side at the bottom. **From below, left and right are swapped, as in this picture.** Write the letters and a few row numbers on both sides of the board with a marker.
+**The names of the holes are printed on our board:** the letters A to X along the long side, 01 to 18 along the short side. We write A1 for A and 01.
+
+- **Top, for the plugs and the ESP32:** hold the board with A away from you. 01 is on the left.
+- **Bottom, for the solder:** the side with the text "PY-5cmx7cm". With A away from you, 01 is on the **right**, as in this picture. The USB end is at X.
+- **Check it once:** push a wire through A1. It must come out at A1 on the other side too. If it doesn't, stop and tell the agent.
+- The print is faint. Go over A, X, 1 and 18 with a marker on both sides.
+- The long pads at both short ends stay empty.
 
 | # | From | To | Colour | What |
 | --- | --- | --- | --- | --- |
-| 1 | O1 | B3 | black | ground |
-| 2 | B3 | B12 | black | ground |
-| 3 | B12 | B18 | black | ground |
-| 4 | B18 | E24 | black | ground |
-| 5 | E24 | O24 | black | ground |
-| 6 | E1 | B2 | red | 3.3 V |
-| 7 | B2 | D24 | red | 3.3 V |
-| 8 | D24 | N24 | red | 3.3 V |
-| 9 | E19 | B19 | orange | 5 V for movement |
-| 10 | E5 | B4 | yellow | light |
-| 11 | E6 | B20 | yellow | movement |
-| 12 | E9 | B15 | yellow | left motor |
-| 13 | E10 | B16 | yellow | right motor |
-| 14 | E12 | F24 | yellow | tilt |
-| 15 | O13 | P24 | yellow | temperature |
+| 1 | A15 | C2 | black | ground |
+| 2 | C2 | L2 | black | ground |
+| 3 | L2 | R2 | black | ground |
+| 4 | R2 | X5 | black | ground |
+| 5 | X5 | X15 | black | ground |
+| 6 | A5 | B2 | red | 3.3 V |
+| 7 | B2 | X4 | red | 3.3 V |
+| 8 | X4 | X14 | red | 3.3 V |
+| 9 | S5 | S2 | orange | 5 V for movement |
+| 10 | E5 | D2 | yellow | light |
+| 11 | F5 | T2 | yellow | movement |
+| 12 | I5 | O2 | yellow | left motor |
+| 13 | J5 | P2 | yellow | right motor |
+| 14 | L5 | X6 | yellow | tilt |
+| 15 | M15 | X16 | yellow | temperature |
 
 ### Step 1: practise
 
 On the second board, with parts you can spare:
 
-1. Push a 3-pin plug socket through the holes and solder its three legs.
+1. Push the short 3-pin socket or the 3-pin strip through the holes and solder its three legs. Both came with the ESP32 sockets, and Rusty doesn't need them.
 2. **Heat the leg and the ring around the hole together for about 2 seconds, then add solder to them, not to the iron.** Take the solder away first, then the iron. A good joint is shiny and shaped like a small volcano. A ball on top of the leg hasn't stuck.
 3. Now a wire. Strip 3 mm, melt a little solder on the bare end, hold it against a finished joint and melt both together. Hold still until it is hard.
 4. Pull gently, and test with the multimeter: a beep from wire to leg, and none between two legs.
@@ -53,22 +59,22 @@ On the second board, with parts you can spare:
 ### Step 2: the sockets for the ESP32
 
 1. Push the **spare** ESP32 into the bare board: its rows must be 11 holes apart, counting both. If they aren't, stop and tell the agent.
-2. Take it out, and push the two 20-hole sockets on its pins, so that the free hole of each is at the USB end. Put the legs into columns E and O, rows 1 to 20. The ESP32 is now only a tool that keeps them straight.
-3. Solder **only E20 and O20.** They belong to the free holes, so no ESP32 pin gets hot. Check that the sockets are flat on the board. If one is crooked, melt its joint and press.
+2. Take it out, and push the two 20-hole sockets on its pins, so that the free hole of each is at the USB end. Put the legs into lines 5 and 15, A to T. The ESP32 is now only a tool that keeps them straight.
+3. Solder **only T5 and T15.** They belong to the free holes, so no ESP32 pin gets hot. Check that the sockets are flat on the board. If one is crooked, melt its joint and press.
 4. Pull the ESP32 out, straight up. It stays out until step 6.
-5. Solder E1, E5, E6, E9, E10, E12, E19, O1 and O13. The other legs stay without solder.
+5. Solder A5, E5, F5, I5, J5, L5, S5, A15 and M15. The other legs stay without solder.
 
 ### Step 3: the plug sockets
 
-One at a time, with all openings the same way round. Tape holds them while the board is upside down.
+They wait for the plug kit. One at a time, with all openings the same way round. Tape holds them while the board is upside down.
 
 | Plug | Legs in | Solder |
 | --- | --- | --- |
-| Light, 3 pins | B2 to B4 | All |
-| Motors, 6 pins | B11 to B16 | B11, B12, B15, B16 |
-| Movement, 5 pins | B18 to B22 | B18, B19, B20, B22 |
-| Tilt, 3 pins | D24 to F24 | All |
-| Temperature, 3 pins | N24 to P24 | All |
+| Light, 3 pins | B2 to D2 | All |
+| Motors, 6 pins | K2 to P2 | K2, L2, O2, P2 |
+| Movement, 5 pins | R2 to V2 | R2, S2, T2, V2 |
+| Tilt, 3 pins | X4 to X6 | All |
+| Temperature, 3 pins | X14 to X16 | All |
 
 ### Step 4: the wires
 
@@ -80,20 +86,20 @@ Fifteen insulated wires, thin and stranded (26 AWG), in the order of the table. 
 
 | Between | Must |
 | --- | --- |
-| Ground (B3) and 3.3 V (B2) | Be silent |
-| Ground (B3) and 5 V (B19) | Be silent |
-| 3.3 V (B2) and 5 V (B19) | Be silent |
+| Ground (C2) and 3.3 V (B2) | Be silent |
+| Ground (C2) and 5 V (S2) | Be silent |
+| 3.3 V (B2) and 5 V (S2) | Be silent |
 | Each soldered leg and the soldered legs next to it | Be silent |
-| B3, B12, B18, E24, O24 and O1 | Beep |
-| B2, D24, N24 and E1 | Beep |
+| C2, L2, R2, X5, X15 and A15 | Beep |
+| B2, X4, X14 and A5 | Beep |
 
 If one is wrong, look for a drop of solder between two joints. Send the agent a photo of the solder side before you go on.
 
 ### Step 6: power on
 
-1. Put the **spare** ESP32 in: USB end at the free holes, `3V3` in E1, one free hole left at the USB end of each row. **One hole off can destroy it.**
+1. Put the **spare** ESP32 in: USB end at the free holes, `3V3` in A5, one free hole left at the USB end of each row. **One hole off can destroy it.**
 2. No sensors yet. Plug USB into the Mac. Unplug at once if something gets hot or smells.
-3. Measure against ground at each plug: 3.3 V at B2, D24 and N24, about 5 V at B19.
+3. Measure against ground at each plug: 3.3 V at B2, X4 and X14, about 5 V at S2.
 4. Unplug USB, connect one sensor, plug in again, and compare its reading with the breadboard's. Then the next one.
 5. When all work, Rusty's own ESP32 can move over.
 
@@ -124,51 +130,51 @@ The kit's wires have an XH contact at one end, which clicks into the empty plug 
 | Drop sensors, motion sensor | 3V3, GND, SCL, SDA | Phase 4 |
 | Distance | GND, 5 V, empty, trigger, echo | Phase 4 |
 
-Pin 1 is the one with the lowest row number, or the one furthest left for tilt and temperature, seen from above.
+Pin 1 is the one nearest to A, or for tilt and temperature the one with the lowest number.
 
 ## Later
 
 **Don't solder these yet.** They wait for the sensors of phase 4 and for the motor stop switch. The right drop sensor has pin 32 as SDA and 33 as SCL. The firmware doesn't use them yet.
 
-**If Rusty gets sensors that count the wheels' turns:** a 4-pin plug fits in Q18 to Q21 (3V3, GND, left, right), with the signals on pins 16 and 17, which are free. That assumes two sensors that run on 3.3 V with one signal each. That place was planned for the touch sensor, which the user left out on 2026-12-30. Nothing to solder there now.
+**If Rusty gets sensors that count the wheels' turns:** a 4-pin plug fits in R17 to U17 (3V3, GND, left, right), with the signals on pins 16 and 17, which are free. That assumes two sensors that run on 3.3 V with one signal each. That place was planned for the touch sensor, which the user left out on 2026-12-30. Nothing to solder there now.
 
-The resistors (1 kΩ) lie on top, under the ESP32: G6 to K6, K7 to G7, G8 to K8 for the motor switch, and G13 to K13, K14 to G14, G15 to K15 for the echo.
+The resistors (1 kΩ) lie on top, under the ESP32: F7 to F11, G11 to G7, H7 to H11 for the motor switch, and M7 to M11, N11 to N7, O7 to O11 for the echo.
 
 | # | From | To | Colour | What |
 | --- | --- | --- | --- | --- |
-| 16 | O24 | Q12 | black | ground |
-| 17 | Q12 | Q8 | black | ground |
-| 18 | Q8 | Q3 | black | ground |
-| 19 | Q3 | B7 | black | ground |
-| 20 | B7 | K8 | black | ground |
-| 21 | K8 | K15 | black | ground |
-| 22 | N24 | Q7 | red | 3.3 V |
-| 23 | Q7 | Q2 | red | 3.3 V |
-| 24 | Q2 | B6 | red | 3.3 V |
-| 25 | B19 | Q13 | orange | 5 V for distance |
-| 26 | E8 | B8 | blue | SCL, right drop sensor |
-| 27 | E7 | B9 | green | SDA, right drop sensor |
-| 28 | O3 | Q4 | blue | SCL, left drop and motion |
-| 29 | Q4 | Q9 | blue | SCL, left drop and motion |
-| 30 | O6 | Q5 | green | SDA, left drop and motion |
-| 31 | Q5 | Q10 | green | SDA, left drop and motion |
-| 32 | O8 | Q15 | yellow | distance trigger |
-| 33 | B13 | G6 | orange | motor switch, 5 V |
-| 34 | K6 | K7 | bare | motor switch, joins resistors |
-| 35 | G7 | G8 | bare | motor switch, joins resistors |
-| 36 | K6 | O2 | yellow | motor switch, 3.3 V |
-| 37 | Q16 | G13 | orange | echo, 5 V |
-| 38 | K13 | K14 | bare | echo, joins resistors |
-| 39 | G14 | G15 | bare | echo, joins resistors |
-| 40 | K13 | O9 | yellow | echo, 3.3 V |
+| 16 | X15 | L17 | black | ground |
+| 17 | L17 | H17 | black | ground |
+| 18 | H17 | C17 | black | ground |
+| 19 | C17 | G2 | black | ground |
+| 20 | G2 | H11 | black | ground |
+| 21 | H11 | O11 | black | ground |
+| 22 | X14 | G17 | red | 3.3 V |
+| 23 | G17 | B17 | red | 3.3 V |
+| 24 | B17 | F2 | red | 3.3 V |
+| 25 | S2 | M17 | orange | 5 V for distance |
+| 26 | H5 | H2 | blue | SCL, right drop sensor |
+| 27 | G5 | I2 | green | SDA, right drop sensor |
+| 28 | C15 | D17 | blue | SCL, left drop and motion |
+| 29 | D17 | I17 | blue | SCL, left drop and motion |
+| 30 | F15 | E17 | green | SDA, left drop and motion |
+| 31 | E17 | J17 | green | SDA, left drop and motion |
+| 32 | H15 | O17 | yellow | distance trigger |
+| 33 | M2 | F7 | orange | motor switch, 5 V |
+| 34 | F11 | G11 | bare | motor switch, joins resistors |
+| 35 | G7 | H7 | bare | motor switch, joins resistors |
+| 36 | F11 | B15 | yellow | motor switch, 3.3 V |
+| 37 | P17 | M7 | orange | echo, 5 V |
+| 38 | M11 | N11 | bare | echo, joins resistors |
+| 39 | N7 | O7 | bare | echo, joins resistors |
+| 40 | M11 | I15 | yellow | echo, 3.3 V |
 
 ## Size
 
 | What | Value |
 | --- | --- |
-| Board | 50 x 70 mm, 1.6 mm thick, 18 x 24 holes, 2.54 mm apart |
+| Board | 50 x 70 mm, by its print and our caliper photos (within 0.5 mm). 18 x 24 holes, 2.54 mm apart, counted. 1.6 mm thick, not measured |
 | Room in the body | 50 x 80 mm. The USB plug uses the last 10 mm. 20 mm high at the outer side, 22.5 mm is fine in the middle |
-| Corner holes | 2.0 mm, 46.4 x 66 mm apart, from [Adafruit's drawing](https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/4786_Web.pdf) of this common size. Measure ours |
+| Corner holes | About 2 mm, 46.4 x 66 mm apart, by [Adafruit's drawing](https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/4786_Web.pdf) of this common size. Our photo agrees within about 0.3 mm |
 | How it is held | Printed corner pockets and clips, no screws. 3 mm of air below |
 | Height above the tray | About 20.4 mm, and 22.5 mm at the USB plug. Estimates |
 | ESP32 | Rows of pins 25.4 mm apart, by [Espressif's drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf). Our photo gives about 25 mm |

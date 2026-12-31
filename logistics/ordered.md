@@ -40,15 +40,3 @@ Dates are those shown at checkout.
 | Silicone wire, BNTECHGO, 22 AWG, stranded, 25 ft red and 25 ft black. For the [servo power](../design/wiring/drive.md) | 1 | $16.04 | Phase 3 | January 4 |
 
 Total: $48.52, plus $6.31 tax = $54.83.
-
-### PiShop.ca, 2026-12-30
-
-For the [soldered board](../design/wiring/board.md). Pickup or shipping, and the date, are not known yet.
-
-| Item | Qty | Each | For |
-| --- | --- | --- | --- |
-| [Blank board with holes](https://www.pishop.ca/product/5x7cm-diy-prototype-paper-pcb/), 5 x 7 cm, holes 2.54 mm apart. One is for practice | 2 | $0.95 | Phase 3 |
-| [Sockets for the ESP32](https://www.pishop.ca/product/female-header-set-for-raspberry-pi-pico/), sold for the Raspberry Pi Pico: two with 20 holes | 1 | $1.95 | Phase 3 |
-| [Thin wire](https://www.pishop.ca/product/silicone-cover-stranded-core-wire-25ft-26awg-green/), 26 AWG, stranded, silicone, green, 25 ft | 1 | $5.95 | Phase 3 |
-
-Total: $9.80, plus $1.27 tax = $11.07, before pickup or shipping.
