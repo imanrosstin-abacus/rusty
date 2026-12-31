@@ -35,8 +35,7 @@ Dates are those shown at checkout.
 
 | Item | Qty | Each | For | Arrives |
 | --- | --- | --- | --- | --- |
-| Ball bearings 624ZZ, uxcell, 4 x 13 x 5 mm, pack of 15. The [servo gears](../design/mechanical/servo-gears/README.md) need 4 | 1 | $12.49 | Phase 3 | December 31 |
 | JST XH 2.54 mm kit, style "Connector&Socket": plugs and board sockets with 2 to 7 pins, 90 wires of 13 cm with the contact attached, heat-shrink tubing. For the [soldered board](../design/wiring/board.md) | 1 | $19.99 | Phase 3 | January 2 or 4 |
 | Silicone wire, BNTECHGO, 22 AWG, stranded, 25 ft red and 25 ft black. For the [servo power](../design/wiring/drive.md) | 1 | $16.04 | Phase 3 | January 4 |
 
-Total: $48.52, plus $6.31 tax = $54.83.
+Total: $48.52, plus $6.31 tax = $54.83. That includes the ball bearings ($12.49), which arrived on 2026-12-31.

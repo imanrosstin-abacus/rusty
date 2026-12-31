@@ -108,6 +108,10 @@ It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 
 **Fourth version, `rusty-deck-corner-4.3mf`, replaces the third before it was printed:** on the second corner Iman saw 2 to 2.5 mm of room between the servo and the mounts, which were 42.5 mm apart. So the case is about 40 to 40.5 mm long, as in the first measurement (39.9 mm), and the later reading of 41 to 41.5 mm was too high. The mounts are now 41.5 mm apart, leaving about 1 to 1.5 mm in all. The four screws hold the servo; the room only lets it slide in. With the wheel's grip and weight added, the load check of the deck gives a factor of 2.1 (target 2) and 0.10 mm of movement (limit 0.3 mm).
 
+**Bearings, 2026-12-31:** the 624ZZ bearings arrived, and Iman tried them in the printed corner. The inner one, next to the servo's beam, went in with a little force. The outer one, on the gear side, didn't: too tight, though both holes were 13.1 mm in the model. Iman also saw that the beam's corner is in the way of the inner bearing. It passed only 0.1 mm away, which nobody had checked.
+
+**Fifth version, `rusty-deck-corner-5.3mf`:** the outer hole is 13.2 mm, with 0.2 mm more where its upper edge sags in printing. The inner one stays 13.1 mm. Both have a sloped rim. The beam is rounded with a radius of 9 mm around the axle, so a bearing and a 16 mm stick behind it get through. The servo's holes and mounts are as in the fourth version. Load check with the wheel's grip and weight: a factor of 2.3 (target 2), 0.10 mm of movement (limit 0.3 mm). Not printed yet. The fourth version can be used after sanding its outer hole by 0.1 to 0.2 mm.
+
 ![The servo and its wire on the way into the deck corner, in place, and with the gears](test/deck-corner/with-servo.jpg)
 
 **First try, 2026-12-30:** Iman turned the small gear, and it skipped teeth. That way it has to turn the servo's whole gearbox backwards, and the tall posts on the 3 mm base swing away. In the photo the big gear also sat too high, without its middle screw. The servo's ears hung about 2 mm above the blocks (read from the photo), so M3 x 8 was too short.

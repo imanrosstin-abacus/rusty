@@ -86,4 +86,4 @@ r('  // Cables pass at the front','''  // The wiring board's holder: M3 screws w
   holder_screws = hole(tray.top, at: [[-33 mm, -43 mm], [-24 mm, 42.5 mm]], d: 3.4 mm)
   // Cables pass at the front''')
 open('project/tray.part.txt','w').write(t)
-json.dump({"title":"Hold the wiring board","reason":"Your board arrived and measures 50 x 70 mm, so the breadboard is gone and the board gets its own holder on the tray."},open('project/change.json','w'))
+json.dump({"title":"Let the bearings go in","reason":"One ball bearing did not fit and the servo's mount was in the way of the other."},open('project/change.json','w'))

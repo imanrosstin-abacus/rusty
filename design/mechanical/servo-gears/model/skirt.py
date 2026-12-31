@@ -66,7 +66,6 @@ s=s[:i]+'''  // The grin: the motion sensor looks out of it. The bumper goes on 
 '''+s[j:]
 open('project/shell.part.txt','w').write(s)
 import json
-json.dump({"title":"Fit the servo more closely","reason":"You saw 2 to 2.5 mm of room between the servo and its mounts. The mounts are now 41.5 mm apart, so about 1 to 1.5 mm in all should be left."},open('project/change.json','w'))
 
 # A disc in each wheel, so that the gears don't show between the spokes
 open('project/wheel_disc.part.txt','w').write('''partdown 3

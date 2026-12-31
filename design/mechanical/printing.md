@@ -70,7 +70,7 @@ As of 2026-12-30. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | The [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ, ordered, due December 31), M4 axle screws (not bought), places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
+| Deck | The [final gears and deck corner tests](servo-gears/README.md), inserts, a corner that takes both bearings (624ZZ, arrived December 31), M4 axle screws (not bought), places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
 | Tray | Inserts, a place for the DHT11 and the tilt switch |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |

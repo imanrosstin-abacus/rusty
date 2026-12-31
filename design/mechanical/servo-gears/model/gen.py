@@ -53,12 +53,24 @@ part('deck','Lower deck, simplified','"PETG"','#e8e8e4',PR(6,40),f'''  param thi
   block = extrude(block_plan, 17 mm)
   sketch bore_plan on yz(45 mm) {{ c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }}
   bore = cut(bore_plan, depth: 20 mm)
-  sketch seat_plan on yz(44.5 mm) {{ c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }}
+  // Room for the 624ZZ bearings, 13 mm across. why: both holes were 13.1 mm in the test print. The inner bearing went in with a little force, which is right, but the outer hole was too tight
+  // why: the second circle, 0.2 mm lower, makes room for the upper edge that sags while the deck prints upside down
+  param seat_d = 13.2 mm in 13..13.5 mm "Hole for the outer bearing"
+  param seat2_d = 13.1 mm in 13..13.5 mm "Hole for the inner bearing"
+  sketch seat_plan on yz(44.5 mm) {{ c = circle(d: seat_d, center: [axle_y, axle_z]) + circle(d: seat_d, center: [axle_y, axle_z - 0.2 mm]) }}
   seat = cut(seat_plan, depth: 5 mm)
-  sketch seat2_plan on yz(32.5 mm) {{ c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }}
+  sketch seat2_plan on yz(32.5 mm) {{ c = circle(d: seat2_d, center: [axle_y, axle_z]) }}
   seat2 = cut(seat2_plan, depth: 5 mm)
+  // A sloped rim at both ends, so that the bearings start straight
+  sketch rim_plan on yz(44.5 mm) {{ c = circle(d: seat_d + 1.4 mm, center: [axle_y, axle_z]) }}
+  rim = cut(rim_plan, depth: 0.7 mm, draft: 45 deg)
+  sketch rim2_plan on yz(-27.5 mm) {{ c = circle(d: seat2_d + 1.4 mm, center: [axle_y, axle_z]) }}
+  rim2 = cut(rim2_plan, depth: 0.7 mm, draft: 45 deg)
+  // why: the inner bearings go in from the middle, past the servo's beam. This rounds the beam and leaves room for a thumb or a flat stick (Iman found the beam in the way)
+  sketch way_plan on yz(27.5 mm) {{ w = circle(d: 18 mm, center: [axle_y, axle_z]) }}
+  bearing_way = cut(way_plan, depth: 55 mm)
   block_left = mirror(block, across: yz)
-  bores_left = mirror(bore + seat + seat2, across: yz)
+  bores_left = mirror(bore + seat + seat2 + rim + rim2, across: yz)
   // The caster stands on a block that is part of the deck (the user's idea)
   sketch caster_plan on xy(under) {{ p = rect(34 mm, 40 mm, center: [0, 70 mm], corner: 3 mm) }}
   caster_block = extrude(caster_plan, 19.9 mm, down: true)
