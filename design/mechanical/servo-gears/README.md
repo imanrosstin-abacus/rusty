@@ -77,7 +77,8 @@ What it showed:
 - That lifts the balance point from about 76 to 89 mm (estimate, [higher.py](../balance/higher.py)). Braking forward, the caster lifts at 0.43 g instead of 0.51 g, on a 5 % downhill at 0.38 g. Full forward to full reverse at 0.6 m/s then needs at least 0.32 s there, so the planned 0.5 s still fits. Sideways it tips at 0.39 g, about 0.9 m/s in a turn of 20 cm.
 - The deck's nose can stay 114 mm wide, because at its new height the tires curve away from it.
 - No overlaps found in a quick check through a full turn. Strength is not checked.
-- The depth of the hex pocket, 12.5 mm inside the rim, is a guess until the peg test.
+- The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 1.5 mm, so print the small gear alone first and try it in a wheel.
+- The axle screw needs about 50 mm from its head to the far side of the nut. So M4 x 50 is just too short, and M4 x 55 and M4 x 60 both fit. This depends on where the head sits, not on the pocket's depth. Not tried yet: whether an M4 screw goes through the wheel.
 
 ## Test print
 
@@ -108,9 +109,9 @@ More durable shapes, as sketches: [gear options](options/README.md).
 | Part | Price before tax |
 | --- | --- |
 | 4 ball bearings 624ZZ, 4 x 13 x 5 mm | [$1.95 each](https://3dprintingcanada.com/products/624zz-4-x-13-x-4-mm-ball-bearing) plus $10 shipping, $17.80. Amazon.ca has [packs of 10](https://www.amazon.ca/624ZZ-4x13x5mm-Bearing-Steel-10Pcs/dp/B0F2ZBC6TP), price not checked |
-| 2 M4 screws, about 55 mm, 2 lock nuts, 4 washers | About $5, a guess. Hardware store |
+| 2 M4 screws, 55 or 60 mm, head at most 8 mm across, 2 lock nuts, 4 washers | About $5, a guess. Hardware store |
 
-About **$25 with tax**. The rest is PETG and the M3 kit. The kit's longest screw is 20 mm, too short for the axle. Buy the screws once the wheels are measured.
+About **$25 with tax**. The rest is PETG and the M3 kit. The kit's longest screw is 20 mm, too short for the axle. Take a wheel along to the shop and check that the screw goes through it.
 
 ## Counting wheel turns later
 

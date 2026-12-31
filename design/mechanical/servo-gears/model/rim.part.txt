@@ -13,8 +13,8 @@ part "RC wheel rim" {
   sketch spoke_plan on xy { s = polygon([[24 mm, 7 mm], [29 mm, 7 mm], [35.6 mm, 21.6 mm], [30.5 mm, 21.6 mm]]) }
   spoke = extrude(spoke_plan, 3.6 mm, both: true)
   spokes = spin(spoke, count: 10, about: x)
-  sketch pocket_plan on yz(22.5 mm) { h = ngon(6, across: 12.2 mm) }
-  pocket = cut(pocket_plan, depth: 6.5 mm)
+  sketch pocket_plan on yz(23.5 mm) { h = ngon(6, across: 12.2 mm) }
+  pocket = cut(pocket_plan, depth: 7.5 mm)
   sketch hole_plan on yz { c = circle(d: 4.4 mm) }
   axle_hole = cut(hole_plan)
   sketch front_plan on yz(29.8 mm) { c = circle(d: 11 mm) }

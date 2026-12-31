@@ -22,7 +22,7 @@ For driving. Both are small: get them when you pass a store.
 | Item | Qty | Each | Where | Buy when |
 | --- | --- | --- | --- | --- |
 | [HighPi Pro 5 V fan](https://www.pishop.ca/product/highpi-pro-5v-cooling-fan/) for the Pi, 30 x 30 x 7.7 mm, screws included | 1 | $6.95 | PiShop.ca, pickup | The Pi gets too hot in the closed body |
-| M4 screws, about 55 mm, to be confirmed by the peg test, with 2 lock nuts and 4 washers. Wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 2 | ~$5 est in all | Hardware store, in person | The peg test has given their length |
+| M4 screws, 55 or 60 mm long, round head at most 8 mm across, with 2 lock nuts and 4 washers. Wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 2 | ~$5 est in all | Hardware store, in person | Now. Take a wheel along: the screw must go through its hole |
 | Toggle switch for the servo power, 15 A at 12 V | 1 | $7.99 | [Canadian Tire](https://www.canadiantire.ca/en/pdp/invincible-marine-brass-12v-2-position-toggle-switch-0792983p.html) | The kind of switch is decided: the bodies are drawn for a 16 mm push button |
 
 ## Later phases

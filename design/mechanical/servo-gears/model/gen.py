@@ -91,9 +91,9 @@ part('small_gear','Small gear and wheel hex, 15 teeth','"PETG"','#2f62b5',PR(4,3
   // Touches only the inner ring of the bearing
   sketch collar_plan on yz(-0.95 mm) {{ c = circle(d: 6 mm) - circle(d: 4.4 mm) }}
   collar = extrude(collar_plan, 1.2 mm)
-  // rough: the hex pocket's floor is taken as 12.5 mm inside the rim. The peg test decides it. Its width is tested: 12 mm has a tiny wiggle, 12.15 mm is too big
+  // Measured with the peg test: 12 mm across has a tiny wiggle, 12.15 mm is too big. rough: the pocket's floor is 13.5 mm inside the rim, within about 1 mm
   sketch hex_plan on yz(7.9 mm) {{ h = ngon(6, across: 12.05 mm) - circle(d: 4.4 mm) }}
-  hex = extrude(hex_plan, 14.5 mm)
+  hex = extrude(hex_plan, 15.5 mm)
 '''+HUB)
 
 part('axle','M4 axle screw, washers and lock nut','"304 stainless"','#aeb4bb',BUY('M4 x 55 screw with lock nut and washer'),'''  sketch shank_plan on yz(-29.5 mm) { c = circle(d: 4 mm) }
@@ -121,8 +121,8 @@ part('rim','RC wheel rim','"ABS"','#1d1e21',BUY('RC wheel, 73 x 27 mm, 12 mm hex
   sketch spoke_plan on xy { s = polygon([[24 mm, 7 mm], [29 mm, 7 mm], [35.6 mm, 21.6 mm], [30.5 mm, 21.6 mm]]) }
   spoke = extrude(spoke_plan, 3.6 mm, both: true)
   spokes = spin(spoke, count: 10, about: x)
-  sketch pocket_plan on yz(22.5 mm) { h = ngon(6, across: 12.2 mm) }
-  pocket = cut(pocket_plan, depth: 6.5 mm)
+  sketch pocket_plan on yz(23.5 mm) { h = ngon(6, across: 12.2 mm) }
+  pocket = cut(pocket_plan, depth: 7.5 mm)
   sketch hole_plan on yz { c = circle(d: 4.4 mm) }
   axle_hole = cut(hole_plan)
   sketch front_plan on yz(29.8 mm) { c = circle(d: 11 mm) }
