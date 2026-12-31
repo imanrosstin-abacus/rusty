@@ -1,0 +1,30 @@
+partdown 3
+part "Lidar mast" {
+  material "PETG"
+  color "#4b2f45"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 4 mm in 3..6 mm "Plate thickness"
+  param insert_d = 4 mm in 3.8..5 mm "Hole for M3 inserts"
+  let under = 134 mm
+
+  // why: three legs miss the Pi, the breadboard and the USB plugs
+  sketch plan on xy(under) {
+    seat = rect(56 mm, 56 mm, center: [0, 2 mm], corner: 5 mm)
+    outline = round(seat + slot(from: [24 mm, -51 mm], to: [21 mm, -20 mm], width: 12 mm) + slot(from: [-24 mm, -51 mm], to: [-21 mm, -20 mm], width: 12 mm) + slot(from: [0, 47 mm], to: [0, 20 mm], width: 14 mm), 2 mm) - circle(d: 24 mm, center: [0, 2 mm])
+  }
+  plate = extrude(plan, thick)
+  sketch legs_plan on xy(95 mm) { legs = circle(d: 10 mm, center: [24 mm, -51 mm]) + circle(d: 10 mm, center: [-24 mm, -51 mm]) + circle(d: 10 mm, center: [0, 47 mm]) }
+  legs = extrude(legs_plan, 40 mm)
+  leg_inserts = hole(legs.bottom, at: [[24 mm, 51 mm], [-24 mm, 51 mm], [0, -47 mm]], d: insert_d, depth: 9 mm)
+  // why: the fan bracket hangs from here, because the tray has no free spot beside the Pi
+  sketch hanger_plan on xy(under + 1 mm) { h = rect(16.5 mm, 8 mm, center: [21.25 mm, 6 mm], corner: 1 mm) }
+  hanger = extrude(hanger_plan, 21 mm, down: true)
+  sketch hanger_holes on xz(-2 mm) { h = circle(d: insert_d, center: [18.5 mm, 122 mm]) + circle(d: insert_d, center: [25.5 mm, 122 mm]) }
+  hanger_inserts = cut(hanger_holes, depth: 6 mm)
+  // why: with M2.5 x 6 screws about 3 mm goes into the lidar. More than 4 mm damages it
+  lidar_screws = hole(plate.bottom, at: grid(center: [0, -2 mm], count: [2, 2], step: [43 mm, 43 mm]), d: 2.8 mm, counterbore_d: 5.4 mm, counterbore_depth: 1 mm)
+  frame print_bed = place(plate.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

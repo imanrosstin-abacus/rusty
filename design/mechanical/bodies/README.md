@@ -10,6 +10,8 @@ Two looks on the same chassis. Everything inside, the wheels and the face are id
 | Rear | Devil tail | Ducktail spoiler over the air vents |
 | Widest part | The horns, 19 cm | The body, 18 cm |
 
+**The user wants the horned one (2026-12-30).** Its version on the raised gear deck, with the real wheels, is in [servo gears](../servo-gears/README.md#model). The two models here still have the old wheels, without gears.
+
 The model links are private to their owner.
 
 Back to the [mechanical design](../README.md): screws, cooling, charging, printing and what to measure first.

@@ -1,0 +1,43 @@
+partdown 3
+part "Computer tray" {
+  material "PETG"
+  color "#4b2f45"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 4 mm in 3..6 mm "Tray thickness"
+  param insert_d = 4 mm in 3.8..5 mm "Hole for M3 inserts"
+  let under = 91 mm
+  let pi_x = 36 mm
+  let pi_y = 0.5 mm
+
+  // Holds the Raspberry Pi on the right and the breadboard on the left, above the battery
+  sketch plan on xy(under) { outline = rect(134 mm, 119 mm, center: [0, -7.5 mm], corner: 14 mm) }
+  tray = extrude(plan, thick)
+
+  // Four legs stand on the deck
+  let leg_places = [[34 mm, -60 mm], [-34 mm, -60 mm], [34 mm, 46 mm], [-34 mm, 46 mm]]
+  sketch legs_plan on xy(55 mm) { legs = repeat(circle(d: 10 mm), at: leg_places) }
+  legs = extrude(legs_plan, 37 mm)
+  leg_inserts = hole(legs.bottom, at: [[34 mm, 60 mm], [-34 mm, 60 mm], [34 mm, -46 mm], [-34 mm, -46 mm]], d: insert_d, depth: 9 mm)
+
+  // why: side skirts keep hair and fingers in the wheels away from the wiring. They hang here, so that the shell can lift straight off
+  sketch skirt_plan on xy(56 mm) { s = rect(2 mm, 68 mm, center: [42 mm, -8 mm]) + rect(2 mm, 68 mm, center: [-42 mm, -8 mm]) }
+  skirts = extrude(skirt_plan, 36 mm)
+
+  // why: the Pi lies flat, so its underside and SD card need this opening
+  sketch window_plan on tray.top { w = rect(42 mm, 74 mm, center: [pi_x, pi_y - 1 mm], corner: 4 mm) + rect(40 mm, 62 mm, center: [-35 mm, -1 mm], corner: 8 mm) }
+  windows = cut(window_plan, depth: thick)
+  // M2.5 screws cut their own thread here
+  pi_holes = hole(tray.top, at: [[pi_x - 24.5 mm, pi_y - 39 mm], [pi_x + 24.5 mm, pi_y - 39 mm], [pi_x - 24.5 mm, pi_y + 19 mm], [pi_x + 24.5 mm, pi_y + 19 mm]], d: 2.1 mm)
+  mast_screws = hole(tray.top, at: [[24 mm, -51 mm], [-24 mm, -51 mm], [0, 47 mm]], d: 3.4 mm)
+  // Cables pass at the front and between the boards
+  sketch pass_plan on tray.top { w = slot(from: [-12 mm, -57 mm], to: [12 mm, -57 mm], width: 9 mm) + slot(from: [0, -28 mm], to: [0, 24 mm], width: 7 mm) }
+  passes = cut(pass_plan, depth: thick)
+  // The display's plugs stick out backwards through one of these. Both sides have one, so that the display fits either way round
+  sketch plug_plan on tray.top { w = rect(6 mm, 30 mm, center: [42.5 mm, -59 mm]) + rect(6 mm, 30 mm, center: [-42.5 mm, -59 mm]) }
+  plug_room = cut(plug_plan, depth: thick)
+
+  frame print_bed = place(tray.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

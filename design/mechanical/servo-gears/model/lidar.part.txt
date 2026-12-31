@@ -1,0 +1,16 @@
+partdown 3
+part "RPLIDAR C1" {
+  material "ABS"
+  color "#2b2c30"
+  mass 110 g
+  bought
+  designation "SLAMTEC RPLIDAR C1"
+  sketch base_plan on xy(138 mm) { b = rect(55.6 mm, 55.6 mm, center: [0, 2 mm], corner: 6 mm) }
+  base = extrude(base_plan, 23.1 mm)
+  base_edge = fillet(edges(base.top, base.sides), 1.5 mm)
+  sketch head_plan on base.top { c = circle(d: 51 mm, center: [0, 2 mm]) }
+  head = extrude(head_plan, 18.2 mm)
+  head_edge = fillet(edges(head.top, head.sides), 2 mm)
+  screws = hole(base.bottom, at: grid(center: [0, -2 mm], count: [2, 2], step: [43 mm, 43 mm]), d: 2.1 mm, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

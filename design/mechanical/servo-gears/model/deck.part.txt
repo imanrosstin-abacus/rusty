@@ -10,8 +10,8 @@ part "Lower deck, simplified" {
   let axle_z = 36.5 mm
   let axle_y = -38 mm
   let servo_y = -12.02 mm
-  // why: narrow between the gears, and the nose ends before the tires
-  sketch plan on xy(under) { p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(104 mm, 15 mm, center: [0, -74.5 mm], corner: 7 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }
+  // why: narrow between the gears. The nose is as wide as in the body, because the tires curve away below it
+  sketch plan on xy(under) { p = rect(80 mm, 150 mm, center: [0, 2 mm]) + rect(89 mm, 30 mm, center: [0, -47 mm], corner: 3 mm) + rect(114 mm, 12 mm, center: [0, -76 mm], corner: 5 mm) + rect(122 mm, 57 mm, center: [0, 59.5 mm], corner: 20 mm) }
   deck = extrude(plan, thick)
   // Each servo slides in between these two beams and is screwed to their ends
   sketch beams_plan on xy(under) { b = rect(56.2 mm, 11 mm, center: [0, servo_y - 16.1 mm]) + rect(56.2 mm, 11 mm, center: [0, servo_y + 36.5 mm]) }
@@ -34,6 +34,15 @@ part "Lower deck, simplified" {
   sketch caster_plan on xy(under) { p = rect(34 mm, 40 mm, center: [0, 70 mm], corner: 3 mm) }
   caster_block = extrude(caster_plan, 19.9 mm, down: true)
   battery_holes = hole(deck.top, at: [[23 mm, -53.5 mm], [-23 mm, -53.5 mm], [23 mm, 32.5 mm], [-23 mm, 32.5 mm]], d: 3.4 mm)
+  tray_screws = hole(deck.top, at: [[34 mm, -60 mm], [-34 mm, -60 mm], [34 mm, 46 mm], [-34 mm, 46 mm]], d: 3.4 mm)
+  shell_screws = hole(deck.top, at: [[50.5 mm, -76 mm], [-50.5 mm, -76 mm], [52 mm, 77 mm], [-52 mm, 77 mm]], d: 3.4 mm)
+  face_screws = hole(deck.top, at: [[29 mm, -76 mm], [-29 mm, -76 mm]], d: 3.4 mm)
+  // Wedges aim the two drop sensors 30 degrees forward of straight down
+  sketch wedge_plan on yz(26 mm) { w = polygon([[-82 mm, under + 1 mm], [-82 mm, 57 mm], [-69 mm, 49.2 mm], [-69 mm, under + 1 mm]]) }
+  wedge = extrude(wedge_plan, 26 mm)
+  wedge_left = mirror(wedge, across: yz)
+  // The body's parts are drawn for a deck 11 mm lower
+  frame body = place(origin: [0, 0, 11 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame axle_r = place(origin: [45.5 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
   frame axle_l = place(origin: [-45.5 mm, axle_y, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(deck.top, at: [0, 0])

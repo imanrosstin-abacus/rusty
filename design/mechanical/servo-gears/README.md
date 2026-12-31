@@ -47,9 +47,22 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 
 ## Model
 
+![Rusty with horns on the raised gear deck](model/horned.png)
+
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned). The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through.
+
+What the body needed:
+
+- Everything above the deck sits 11 mm higher. Rusty is 190 mm tall with the lidar. The horns stay 7 mm below the lidar's beam, which is now about 179 mm above the floor, so the lidar misses anything lower than that.
+- The wheel arches moved forward and got smaller, 4 mm around the tires. The shell got a longer skirt, so it still ends 28 mm above the floor.
+- The tray's side skirts moved 5 mm in, away from the gears, and got shorter in front. The drop sensors moved 2 mm in, away from the tires, and look from about 5 cm up.
+- Not done: a cover for the gears, places for the regulator, fuse, small sensors and soldered board, wire openings in the deck, strength. Not print files.
+
+The deck and drive alone:
+
 ![The lower deck with servos, gears and wheels, from above, from below, from the side and from the front](model/deck.png)
 
-[3D model with moving gears](https://claude.ai/artifact/NZEbV2NzcXrSMeGANTbvJw), private to Iman: the lower deck, simplified, with servos, gears, bearings, the real wheels, the small caster and the battery module. Its Try it tab shows the gears turning, a drive with a stop, and a turn on the spot. The files are in [model](model); `gen.py` expects the working folder it was written in. Not a print file, and the bodies don't have any of this yet.
+[3D model with moving gears](https://claude.ai/artifact/NZEbV2NzcXrSMeGANTbvJw), private to Iman: the lower deck with servos, gears, bearings, the real wheels, the small caster and the battery module. Its Try it tab shows the gears turning, a drive with a stop, and a turn on the spot. The files are in [model](model); the scripts expect the working folder they were written in. Not a print file.
 
 What it showed:
 
@@ -57,7 +70,7 @@ What it showed:
 - **The gears sit high, as the user asked on 2026-12-30.** Side by side with the wheel axle, the big gear ended 13 mm above the floor. Now the servo's shaft sits 30° up and back from the axle, still 30 mm away, and the big gear ends 28 mm above the floor. The lowest part is the bearing block, at 27 mm.
 - The deck's underside goes up to 62 mm, 11 mm higher than in the bodies, so Rusty gets about 11 mm taller. The block above the caster is 19.9 mm.
 - That lifts the balance point from about 76 to 89 mm (estimate, [higher.py](../balance/higher.py)). Braking forward, the caster lifts at 0.43 g instead of 0.51 g, on a 5 % downhill at 0.38 g. Full forward to full reverse at 0.6 m/s then needs at least 0.32 s there, so the planned 0.5 s still fits. Sideways it tips at 0.39 g, about 0.9 m/s in a turn of 20 cm.
-- With the wheels 20 mm further forward, the deck's nose must be narrower: 104 instead of 114 mm.
+- The deck's nose can stay 114 mm wide, because at its new height the tires curve away from it.
 - No overlaps found in a quick check through a full turn. Strength is not checked.
 - The depth of the hex pocket, 12.5 mm inside the rim, is a guess until the peg test.
 

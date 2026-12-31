@@ -1,0 +1,19 @@
+partdown 3
+part "Tail" {
+  material "PETG"
+  color "#f0e2c4"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: short, thick and blunt, so it doubles as a pull tab and survives knocks
+  frame seat = place(origin: [0.000 mm, 92.810 mm, 118.274 mm], z: [-0.00000, -0.80963, -0.58694], x: [1, 0, 0])
+  tail = sculpt([
+    limb([[-0.000 mm, 90.381 mm, 116.513 mm], [0.000 mm, 98.477 mm, 122.382 mm], [0.000 mm, 108.810 mm, 127.274 mm], [0.000 mm, 112.810 mm, 134.274 mm], [0.000 mm, 112.810 mm, 140.274 mm]], d: [23 mm, 18 mm, 12 mm, 10 mm, 10 mm]),
+    slab(polygon([[-16 mm, -7 mm], [0, -2 mm], [16 mm, -7 mm], [0, 15 mm]], corner: 3 mm), 9 mm, on: xz, round: 5 mm, at: [0.000 mm, 112.810 mm, 141.274 mm], blend: 2 mm)
+  ], blend: 5 mm, detail: 0.5 mm)
+  sketch foot_plan on seat { s = rect(60 mm, 60 mm) }
+  foot = cut(foot_plan, depth: 40 mm, from: -40 mm)
+  inserts = hole(seat, at: [[6 mm, 0], [-6 mm, 0]], d: 4 mm, depth: 7 mm)
+  frame print_bed = place(origin: [0.000 mm, 92.810 mm, 118.274 mm], z: [-0.00000, -0.80963, -0.58694])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
