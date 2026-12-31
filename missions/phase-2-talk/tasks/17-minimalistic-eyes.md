@@ -23,7 +23,7 @@ What makes the look, from `eyes.part.txt` in both models:
 
 ## Done when
 
-- [ ] The user likes the new eyes on Rusty's display
+- [x] The user likes the new eyes on Rusty's display
 
 ## Test
 
@@ -44,3 +44,6 @@ What makes the look, from `eyes.part.txt` in both models:
 - **Back to the detailed eyes:** `git checkout 6605eb3 -- engineering/dev/rusti-pi/eyes/draw.py`, then install as usual.
 - Left: install them when Rusty is on, then tests 2 and 3 on the display.
 - **Installed 2026-12-30 at 20:25**, version 20261230-202458, without a voltage drop. Usual, listening, thinking and sleeping were sent to the display. Left: the user says how they look there.
+
+**2026-12-31**
+- The user, asked how the eyes look on the display: "Looks good!" Done. Test 2 was not run one by one, and low battery was not shown there: that comes with [task 14 of phase 3](../../phase-3-drive/tasks/14-battery-modes-on-rusty.md).
