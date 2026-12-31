@@ -68,7 +68,7 @@ As of 2026-12-30. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | The servo's height from its bottom to its ears (30.1 mm in the model is a guess), the [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ) and M4 axle screws, places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
+| Deck | The servo's height from its bottom to its ears (30.1 mm in the model is a guess), the [final gears and deck corner tests](servo-gears/README.md), inserts, bearings (624ZZ, ordered, due December 31), M4 axle screws (not bought), places for the servo regulator, its fuse and the wires, a cover under the gears, one real drop sensor (January 11) |
 | Tray | Inserts, the real [soldered board](../wiring/board.md) to measure (approved by Iman 2026-12-29, 50 × 70 mm; held by two corner pockets in front and two springy clips behind, 3 mm free below; try them on a small test piece first), a place for the DHT11 and the tilt switch |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | Inserts |
