@@ -102,7 +102,7 @@ Chosen by the user on 2026-12-31, after drafts with grins and an A-shaped grille
 
 ![The front without the shell: speaker below the eyes, motion sensor in front of it, distance sensor below](model/face-inside.png)
 
-- **Mouth:** the speaker, in its own case, faces forward behind a rectangular grille of four level rows, 4 mm high. The face frame holds its rim with a 2 mm lip, and two cable ties joined together are meant to hold it from behind. The model leaves only about 0.3 mm to the front legs of the tray, so try it with a test print of the face frame first.
+- **Mouth:** the speaker, in its own case, faces forward behind a rectangular grille of four level rows, 4 mm high. The face frame holds its rim with a 2 mm lip, four wedges follow its round ends, and the front legs of the tray stand right behind it. The model leaves only about 0.3 mm there, so try the [speaker holder test](#speaker-holder-test) first.
 - **Speaker cable** (about 1 m, 3 mm thick): up behind the speaker, over the tray between the two boards, to the Pi. The rest is coiled at the back, where the speaker used to stand. Not drawn.
 - **Nose:** the motion sensor, in a housing of the shell. It sticks out about 2 cm, because the speaker is right behind it, so it touches a wall first. The space behind its board is a guess of 9.5 mm: **measure how high the parts on its back are.** How the board is fastened isn't drawn.
 - **Distance sensor:** in the bumper, about 34 mm above the floor and tilted up by 10°. It may pick up carpet, so test that. Its row of pins has no room above or below, so bend the pins back or solder the wires on.
@@ -112,6 +112,15 @@ Chosen by the user on 2026-12-31, after drafts with grins and an A-shaped grille
 - **Microphone:** plugged into the Pi, sound holes up. Six slots in the roof behind the lidar; the three on the right are straight above it. Water or crumbs can fall through them onto the Pi.
 - **Checks on the computer:** no parts overlap, also with the wheels turning. The deck needs no supports and passes the blocked-wheel test at 2.3 (forward) and 3.0 (reverse) times the load, target 2. The arms beside the notch aren't tested for a bump.
 - **Balance, estimate** with a guessed speaker weight of 74 g: 26 % of the weight on the caster instead of 33 %. Braking forward, the caster lifts at 0.35 g instead of 0.43 g. Full forward to full reverse on a 5 % slope needs at least 0.41 s, so 0.5 s still fits, with less to spare.
+
+### Speaker holder test
+
+![How to try it](test/speaker-holder/how-to.png)
+
+[rusty-speaker-holder-1.3mf](test/speaker-holder/rusty-speaker-holder-1.3mf): the lower part of the face frame, about 10 g of PETG, no supports. Not printed yet. To find out:
+
+1. Does the speaker go in from behind, all the way to the thin ring? Does it wiggle?
+2. With a ruler across the two back ends: does the speaker's back stick out past it, and how far? The tray's legs start there.
 
 ## Test print
 

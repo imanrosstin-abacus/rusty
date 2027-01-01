@@ -34,7 +34,7 @@ cut('pir.part.txt','  sketch board_plan','  color board',f'''  frame aim = place
 s=open('drop.part.txt').read(); a='origin: [39 mm, -75.75 mm, 42.1 mm]'; assert a in s
 open('drop.part.txt','w').write(s.replace(a,'origin: [35.7 mm, -80 mm, 31 mm]'))
 cut('face.part.txt','  // Upright plate for the two lower','  // The picture is 48.96',f'''  // Cheeks beside the speaker carry the mask
-  sketch cheek_plan on yz(43.8 mm) {{ c = polygon([[-95 mm, 50 mm], [-95 mm, 78 mm], [-92 mm, 83 mm], [-84 mm, 96.5 mm], [-74 mm, 96.5 mm], [-74 mm, 65 mm], [-56 mm, 65 mm], [-56 mm, 55.1 mm], [-82 mm, 55.1 mm], [-82 mm, 50 mm]]) }}
+  sketch cheek_plan on yz(43.8 mm) {{ c = polygon([[-95 mm, 50 mm], [-95 mm, 78 mm], [-92 mm, 83 mm], [-84 mm, 96.5 mm], [-74 mm, 96.5 mm], [-74 mm, 65 mm], [-56 mm, 65 mm], [-56 mm, 55.1 mm], [-83 mm, 55.1 mm], [-83 mm, 36 mm], [-92.5 mm, 36 mm], [-92.5 mm, 47.5 mm]]) }}
   cheek = extrude(cheek_plan, 2.2 mm)
   // One M3 x 16 screw on each side goes from below through the sensor bar and the deck into this foot, and cuts its own thread
   sketch foot_plan on xy(55.1 mm) {{ f = rect(11 mm, 11 mm, center: [50.5 mm, -61.5 mm], corner: 1.5 mm) - circle(d: 2.8 mm, center: [50.5 mm, -61.5 mm]) }}
@@ -42,11 +42,12 @@ cut('face.part.txt','  // Upright plate for the two lower','  // The picture is 
   cheek_left = mirror(cheek + foot, across: yz)
   sketch ear_plan on lean {{ e = rect(7 mm, 18 mm, center: [42.3 mm, -17 mm]) + rect(7 mm, 18 mm, center: [-42.3 mm, -17 mm]) }}
   ear = extrude(ear_plan, 3 mm, down: true)
-  // A lip of 2 mm holds the speaker's rim from the front. Cable ties hold it from behind
-  sketch rim_plan on xz({SF+.1} mm) {{ r = rect(85.3 mm, 43.8 mm, center: [0, {SZ} mm], corner: 21.4 mm) + rect(8 mm, 11 mm, center: [37 mm, 41 mm]) + rect(8 mm, 11 mm, center: [-37 mm, 41 mm]) + rect(8 mm, 11 mm, center: [37 mm, 70 mm]) + rect(8 mm, 11 mm, center: [-37 mm, 70 mm]) - rect(80.5 mm, 39 mm, center: [0, {SZ} mm], corner: 19.4 mm) + rect(3.6 mm, 10 mm, center: [43.2 mm, {SZ} mm]) + rect(3.6 mm, 10 mm, center: [-43.2 mm, {SZ} mm]) }}
+  // A lip of 2 mm holds the speaker's rim from the front
+  sketch rim_plan on xz({SF+.1} mm) {{ r = rect(85.9 mm, 44.4 mm, center: [0, {SZ} mm], corner: 21.7 mm) + rect(8 mm, 11 mm, center: [37 mm, 41 mm]) + rect(8 mm, 11 mm, center: [-37 mm, 41 mm]) + rect(8 mm, 10 mm, center: [37 mm, 69.5 mm]) + rect(8 mm, 10 mm, center: [-37 mm, 69.5 mm]) - rect(80.5 mm, 39 mm, center: [0, {SZ} mm], corner: 19.4 mm) }}
   rim = extrude(rim_plan, 1.6 mm)
-  sketch link_plan on xz(94 mm) {{ r = rect(1.2 mm, 10 mm, center: [44.4 mm, {SZ} mm]) + rect(1.2 mm, 10 mm, center: [-44.4 mm, {SZ} mm]) }}
-  link = extrude(link_plan, {SF+.5-94} mm)
+  // why: four wedges follow the speaker's round ends, so that it can't drop or turn, and join the cheeks. The tray's front legs keep it from sliding back
+  sketch cradle_plan on xz({SF+.1} mm) {{ r = rect(11.1 mm, 11 mm, center: [38.45 mm, 41 mm]) + rect(11.1 mm, 11 mm, center: [-38.45 mm, 41 mm]) + rect(11.1 mm, 11 mm, center: [38.45 mm, 70 mm]) + rect(11.1 mm, 11 mm, center: [-38.45 mm, 70 mm]) - rect(85.3 mm, 43.8 mm, center: [0, {SZ} mm], corner: 21.4 mm) }}
+  cradle = extrude(cradle_plan, 12.5 mm, down: true)
 ''')
 s=open('face.part.txt').read(); i=s.index('  sketch sonar_plan'); j=s.index('  frame o =',i); open('face.part.txt','w').write(s[:i]+s[j:])
 open('sensor_bar.part.txt','w').write(f'''partdown 3
@@ -197,4 +198,4 @@ if V=='g':
   nose_hole = cut(nose_hole_plan, depth: 30 mm, both: true)
 """+s[j:]
     open('shell.part.txt','w').write(s)
-json.dump({"title":"Give Rusty a mouth and a nose","reason":"You wanted the speaker in front behind a rectangular grille, and the motion sensor as the nose. The other front sensors moved to make room."},open('change.json','w'))
+json.dump({"title":"Hold the speaker at its round ends","reason":"Four wedges now follow the speaker's round ends, so that it is meant to stay put without cable ties."},open("change.json","w"))

@@ -78,7 +78,7 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 | Tray | Inserts, a place for the DHT11 and the tilt switch |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
-| Face frame | A test print with the real speaker |
+| Face frame | The [speaker holder test](servo-gears/README.md#speaker-holder-test) |
 | Sensor bar | One real drop sensor (January 11) |
 | Shell | Inserts, kind of servo stop switch, a place for the light sensor, the height of the parts on the motion sensor's back, the decision on metal contacts |
 | Horns or ear pods | Inserts, the choice of body |
