@@ -1,8 +1,8 @@
 # Plan
 
-**Status: 2026-12-24.** The order of the phases is agreed. Each phase has a [design doc](../design/README.md) with specs, calculations and options. Phases can be reordered, changed or dropped as the budget and priorities change.
+**Status: 2026-12-24.** The order of the phases is agreed. Each phase has a [design doc](../design/README.md) with specs, calculations and options, except phase 8, whose first task writes it. Phases can be reordered, changed or dropped as the budget and priorities change.
 
-Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the achievable goals: self-driving, conversation, awareness of its surroundings, and voice commands such as "come closer". Phase 6 holds the remaining use cases, and phase 7 lets Rusty charge itself.
+Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the achievable goals: self-driving, conversation, awareness of its surroundings, and voice commands such as "come closer". Phase 6 holds the remaining use cases, phase 7 lets Rusty charge itself, and phase 8 improves the software around its language model.
 
 | Phase | Rusty can... | Must buy? |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Each phase ends with something Rusty can visibly do. Phases 0 to 5 reach the ach
 | 5. Be aware | tell what is around it, and come closer when asked | Yes: camera |
 | 6. Remember people | recognize people it has met | No |
 | 7. Charge itself | drive to its station and charge there. The cable keeps working | Small parts and a second charger |
+| 8. Better harness | use its language model better: what it is told, what it remembers, what it can do | Not known yet |
 
 Talking comes before driving. It needs only cheap parts and no chassis, so Rusty can do something fun soon. Movement commands start to work in phase 3.
 
@@ -121,6 +122,15 @@ Before storing faces or conversations, decide who has to agree to it, where the 
 **Buy:** brass strip, a small switch, a diode, two sockets, a second charger, and the printed station.
 
 **Done when:** Rusty parks and starts charging in 9 out of 10 tries from anywhere in the room, and the station has no power when Rusty is not on it.
+
+### Phase 8: Better harness
+[Mission](../missions/phase-8-harness/mission.md)
+- The harness is the software around Rusty's language model: its instructions, what is sent along with each question, its tools, and the checks of its answers.
+- A first version exists since phase 2. The first task looks at what it lacks and proposes what to build.
+- Who a person is, their profile and their conversations stay in [phase 6](#phase-6-remember-people).
+- It needs only phase 2, so it can come earlier than its number says.
+
+**Done when:** to be decided with the user in the first task.
 
 ## Decisions
 

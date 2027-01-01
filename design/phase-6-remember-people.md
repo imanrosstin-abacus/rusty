@@ -4,6 +4,8 @@
 
 Nothing extra to buy: it uses the camera and microphone from earlier phases.
 
+The software around the language model, such as its instructions and tools, is [phase 8](../missions/phase-8-harness/mission.md).
+
 ## People
 
 - Compute face data on Rusty or the development machine, not in the cloud.

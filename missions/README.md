@@ -14,6 +14,7 @@ Missions are worked on from top to bottom. This table is the only place that hol
 | [Voice prototype](voice-prototype/mission.md) | Talk to Rusty on the Mac, with answers from its real sensors | in progress |
 | [Phase 2: Talk](phase-2-talk/mission.md) | Talk to Rusty itself, not to the Mac | in progress |
 | [Phase 3: Drive](phase-3-drive/mission.md) | Drive Rusty from a phone, the Mac or by voice, on battery | in progress |
+| [Phase 8: Better harness](phase-8-harness/mission.md) | Improve the software around Rusty's language model | planning |
 
 ## Structure
 
