@@ -50,7 +50,12 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - Its place: 30 x 14 x 10.5 mm, open at both ends, with about 10 mm more at each end for the sleeve and wires. It hangs under the deck, beside the caster, held by a cable tie
 - [x] Soldered board, from Iman's photos (2026-12-31): 70.0 × 50.0 mm read, within about 0.5 mm. Corner holes about 2 mm, about 66 × 46 mm apart, worked out from the 2.54 mm grid. Thickness not measured, taken as 1.6 mm. A separate holder on the tray takes it, because the tray is printed upside down on its flat top
 - [x] Fuse holder, from Iman's photos (2026-12-31, +0.5 mm included, about 0.5 mm off at most): 36.5 mm high with its cap, 15.4 mm thick, 40.8 mm long over the two round ends. Worked out from the same photos: body 29.5 mm long and 15.7 mm high, cap 26 mm wide, round ends 8.8 mm across. The cap's strap sticks out 9 mm on one side
-- [ ] DHT11, light sensor, tilt switch: length, width and thickness
+- [x] DHT11 on its board (caliper photos, 2026-12-31, correction included). The seat is drawn once the front of the shell is chosen:
+  - Board 29.5 mm long without the plug, within about 0.5 mm. About 6.5 mm thick with the blue housing, a weak reading: leave 8 mm
+  - By proportion: board 14.3 mm wide, leave 15.5 mm. Hole about 3.0 mm, its middle 6.3 mm from the plug end. Hold the board with a clip or peg, not by this hole
+  - The plug goes about 13 mm past the lower end, then the wires bend. The pins stick out 1.5 mm at the back there: recess of 2.5 mm
+  - The blue housing fills the upper 17 mm, so the slits go there
+- [ ] Light sensor, tilt switch: length, width and thickness
 - [x] Display: measured about 76.8 mm long, glass 59.4 mm. It looks the same as the MSP2402, whose [drawing](https://www.lcdwiki.com/res/MSP2402/MSP2401_Size_QD.pdf) gives a board of 77.2 × 42.7 mm, a picture of 49.0 × 36.7 mm, and four 3.2 mm holes 67.3 × 36.7 mm apart
 - [x] Display, thickness and back: 6.3 mm for glass and board, 9.2 mm with the memory card slot. The plugs and the bend of the wires are taken as 25 mm behind the board, by eye from the photos. The computer tray has a slot for them on each side, so the display fits either way round
 - [x] Display: the middle of the picture is 4.85 mm from the middle of the board, away from the row of pins. That is from the numbers on the drawing (9.26 mm from the edge without pins to the picture). A photo gives about 4.7 mm, and Iman saw a black strip in the old opening both ways round. The face frame now holds the board with four posts, pins on the side of the Pi. A photo of the lit screen (2026-12-29) agrees: 4 to 4.8 mm, after correcting for the glass standing 3 to 5 mm in front of the board. Without that correction the photo gives about 6 mm, which is too much
@@ -80,7 +85,7 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | The [speaker holder test](servo-gears/README.md#speaker-holder-test) |
 | Sensor bar | One real drop sensor (January 11) |
-| Shell | Inserts, kind of servo stop switch, the size of the DHT11, which motion sensor and where (the user wants only its dome to show), the decision on metal contacts |
+| Shell | Inserts, kind of servo stop switch, which motion sensor and where (the user wants only its dome to show), the decision on metal contacts |
 | Horns or ear pods | Inserts, the choice of body |
 | Gears with wheel hex | The final gears test. They replace the wheel adapters |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
