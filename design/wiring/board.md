@@ -116,7 +116,7 @@ The kit's wires have an XH contact at one end, which clicks into the empty plug 
 
 - The wires are 13 cm long. For a longer way, solder a piece of the thin wire in between.
 - **The Motors cable needs two joints:** the servo's plug has holes, not pins. Cut two male to female jumper wires and solder the halves with the pin to `left` and `right`, with heat-shrink tubing over the joints. The bare end of GND goes into the ground joint of the servo power.
-- **To replace a sensor without the iron,** you would need wires with a DuPont socket at the far end. They are under "Buy only if needed" on the [wishlist](../../logistics/wishlist.md#buy-only-if-needed).
+- **To replace a sensor without the iron,** you would need wires with a DuPont socket at the far end. They are under "Optional, or only if needed" on the [wishlist](../../logistics/wishlist.md#optional-or-only-if-needed).
 
 **Go by the position in the plug, not by the wire's colour.** Beep each wire from the board to the sensor's end before you connect a sensor.
 
