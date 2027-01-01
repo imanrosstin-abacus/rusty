@@ -6,11 +6,11 @@ part "Servo star and M3 screw" {
   designation "Six-armed horn of the servo, owned, with an M3 x 8 screw"
   sketch star_plan on yz(0.1 mm) { p = polygon([[13.905 mm, -2.475 mm], [14.390 mm, -2.343 mm], [14.839 mm, -2.117 mm], [15.234 mm, -1.805 mm], [15.559 mm, -1.421 mm], [15.801 mm, -0.981 mm], [15.950 mm, -0.500 mm], [16.000 mm, 0.000 mm], [15.950 mm, 0.500 mm], [15.801 mm, 0.981 mm], [15.559 mm, 1.421 mm], [15.234 mm, 1.805 mm], [14.839 mm, 2.117 mm], [14.390 mm, 2.343 mm], [13.905 mm, 2.475 mm], [6.451 mm, 3.725 mm], [9.096 mm, 10.804 mm], [9.224 mm, 11.291 mm], [9.253 mm, 11.793 mm], [9.180 mm, 12.290 mm], [9.010 mm, 12.764 mm], [8.749 mm, 13.193 mm], [8.408 mm, 13.563 mm], [8.000 mm, 13.856 mm], [7.542 mm, 14.063 mm], [7.051 mm, 14.174 mm], [6.548 mm, 14.185 mm], [6.054 mm, 14.096 mm], [5.586 mm, 13.909 mm], [5.166 mm, 13.634 mm], [4.809 mm, 13.280 mm], [0.000 mm, 7.450 mm], [-4.809 mm, 13.280 mm], [-5.166 mm, 13.634 mm], [-5.586 mm, 13.909 mm], [-6.054 mm, 14.096 mm], [-6.548 mm, 14.185 mm], [-7.051 mm, 14.174 mm], [-7.542 mm, 14.063 mm], [-8.000 mm, 13.856 mm], [-8.408 mm, 13.563 mm], [-8.749 mm, 13.193 mm], [-9.010 mm, 12.764 mm], [-9.180 mm, 12.290 mm], [-9.253 mm, 11.793 mm], [-9.224 mm, 11.291 mm], [-9.096 mm, 10.804 mm], [-6.451 mm, 3.725 mm], [-13.905 mm, 2.475 mm], [-14.390 mm, 2.343 mm], [-14.839 mm, 2.117 mm], [-15.234 mm, 1.805 mm], [-15.559 mm, 1.421 mm], [-15.801 mm, 0.981 mm], [-15.950 mm, 0.500 mm], [-16.000 mm, 0.000 mm], [-15.950 mm, -0.500 mm], [-15.801 mm, -0.981 mm], [-15.559 mm, -1.421 mm], [-15.234 mm, -1.805 mm], [-14.839 mm, -2.117 mm], [-14.390 mm, -2.343 mm], [-13.905 mm, -2.475 mm], [-6.451 mm, -3.725 mm], [-9.096 mm, -10.804 mm], [-9.224 mm, -11.291 mm], [-9.253 mm, -11.793 mm], [-9.180 mm, -12.290 mm], [-9.010 mm, -12.764 mm], [-8.749 mm, -13.193 mm], [-8.408 mm, -13.563 mm], [-8.000 mm, -13.856 mm], [-7.542 mm, -14.063 mm], [-7.051 mm, -14.174 mm], [-6.548 mm, -14.185 mm], [-6.054 mm, -14.096 mm], [-5.586 mm, -13.909 mm], [-5.166 mm, -13.634 mm], [-4.809 mm, -13.280 mm], [-0.000 mm, -7.450 mm], [4.809 mm, -13.280 mm], [5.166 mm, -13.634 mm], [5.586 mm, -13.909 mm], [6.054 mm, -14.096 mm], [6.548 mm, -14.185 mm], [7.051 mm, -14.174 mm], [7.542 mm, -14.063 mm], [8.000 mm, -13.856 mm], [8.408 mm, -13.563 mm], [8.749 mm, -13.193 mm], [9.010 mm, -12.764 mm], [9.180 mm, -12.290 mm], [9.253 mm, -11.793 mm], [9.224 mm, -11.291 mm], [9.096 mm, -10.804 mm], [6.451 mm, -3.725 mm]]) }
   arms = extrude(star_plan, 2.7 mm)
-  sketch neck_plan on yz(-2.8 mm) { c = circle(d: 8.5 mm) }
-  neck = extrude(neck_plan, 3.2 mm)
+  sketch neck_plan on yz(-3.0 mm) { c = circle(d: 8.5 mm) }
+  neck = extrude(neck_plan, 3.4 mm)
   sketch shank_plan on yz(2 mm) { c = circle(d: 3 mm) }
-  shank = extrude(shank_plan, 3.5 mm)
-  sketch head_plan on yz(4.9 mm) { c = circle(d: 5.5 mm) - ngon(6, across: 2.5 mm) }
+  shank = extrude(shank_plan, 2.5 mm)
+  sketch head_plan on yz(4.05 mm) { c = circle(d: 5.5 mm) - ngon(6, across: 2.5 mm) }
   head = extrude(head_plan, 3 mm)
   color head "#8d949c"
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

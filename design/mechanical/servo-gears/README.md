@@ -63,7 +63,7 @@ Drawn on 2026-12-31, not printed or tried yet.
 
 ![Rusty with horns on the raised gear deck](model/horned.png)
 
-Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` adds the gear cover. `mouth.py` runs last and adds the [face](#face-mouth-nose-and-front-sensors). `holder.py` runs before it: it draws the soldered board and its holder. The last two scripts are `front.py` (the longer front) and `seats.py` (the small sensors). Without `front.py`, the shorter front with the boxed nose comes back, and `seats.py` was only tried with the longer one.
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` adds the gear cover. `mouth.py` runs last and adds the [face](#face-mouth-nose-and-front-sensors). `holder.py` runs before it: it draws the soldered board and its holder. The last three scripts are `front.py` (the longer front), `seats.py` (the small sensors) and `gearfix.py` (the gears in line). Without `front.py`, the shorter front with the boxed nose comes back, and `seats.py` was only tried with the longer one.
 
 What the body needed:
 
@@ -137,6 +137,20 @@ Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measu
 
 1. Does the speaker go in from behind, all the way to the thin ring? Does it wiggle?
 2. With a ruler across the two back ends: does the speaker's back stick out past it, and how far? The tray's legs start there.
+
+### Gears in line
+
+![The new gears](test/final-gears/gears-2.png)
+
+[rusty-gears-2.3mf](test/final-gears/rusty-gears-2.3mf), about 13 g, no supports, both gears marked 2. Not printed yet.
+
+**Why:** on corner 4, with nose test 3's rod, Iman saw on 2027-01-01 that the big gear sits too far out, so the rod's small play matters more at the teeth. By Iman's photos the servo's collar is at about 42.9 mm from its bottom, not 41 mm as in the model. The height had never been measured. So star and gear sat about 2 to 2.5 mm too far out, and only about half of the small gear's full teeth met the big gear.
+
+**What changed** (`gearfix.py`, runs after `seats.py`): the big gear's teeth are 7.2 mm wide and start 1.9 mm closer to the servo than the star's arms. The star drops into a deeper pocket. By the model the gear keeps about 1.1 mm from the bearing block and 4.7 mm from the tire, and its screw's head 2.95 mm from the tire. The height is read from photos and may be off by about 0.6 mm; then there are still about 0.5 mm to the block. The small gear has the 2.5 mm longer hex that the deck model already had, because with the old one the screw's head would come within about 0.5 mm of the tire.
+
+**Compared with moving the bearing block out** (Iman's idea): a block 2 mm longer puts the bearings 14 mm apart instead of 12 and would cut the wiggle at the teeth by only about 8 %. It needs a new corner, and the wheels would sit 2 mm further out on each side. Not done.
+
+**Play at the teeth, calculated:** about 0.65 mm in all with rod 1, 0.35 mm with rod 2, 0.2 mm with a steel M4. Play inside the bearings isn't counted. Iman's gear test found 30.2 mm between the gears good and 30.0 and 30.4 not, so the plastic rod is a harder test than the steel screw. Proposed for the steel screw: a 7 mm long ring, 6 mm across, between the two bearings' inner rings. Then the nut can clamp everything into one stiff unit. Not drawn or asked for yet.
 
 ### Nose test
 

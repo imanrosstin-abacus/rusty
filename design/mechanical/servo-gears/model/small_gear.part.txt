@@ -16,6 +16,10 @@ part "Small gear and wheel hex, 15 teeth" {
   sketch hex_plan on yz(7.9 mm) { h = ngon(6, across: 12.05 mm) - circle(d: 4.4 mm) }
   hex = extrude(hex_plan, 18 mm)
   hex_edge = chamfer(edges(hex.end), 0.4 mm)
+  // Number 2: this one has the 2.5 mm longer hex
+  frame number_face = place(origin: [12 mm, 0, 6.025 mm], z: [0, 0, 1], x: [0, 1, 0])
+  sketch number_plan on number_face { n = text("2", height: 4 mm, font: sans, at: [0, 0], align: center) }
+  number = cut(number_plan, depth: 0.4 mm)
   frame print_bed = place(origin: [25.9 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
