@@ -11,7 +11,7 @@
 - **The plugs (JST XH type) fit only one way round.** Plugs with 5 V have five or six pins, those with 3.3 V only three or four, so 5 V can't end up on a 3.3 V sensor.
 - The two 5-pin plugs share the places of ground and 5 V. If they are swapped, those sensors give no readings, but nothing breaks.
 - **Motor power stays off this board.** The rest of the motor wiring is in the [drive wiring](drive.md).
-- **As little solder as possible:** 28 joints on the board, 12 at the sensors and 2 in the motor cable now, the others only when their parts are here. The plugs stand three holes away from the ESP32's sockets, and no bare wires are used.
+- **As little solder as possible:** 28 joints on the board, 12 in the sensor cables and 2 in the motor cable now, the others only when their parts are here. The plugs stand three holes away from the ESP32's sockets, and no bare wires are used.
 - **Why not a ready-made board with screw terminals?** It needs no soldering, but those we found are at least 63 mm wide, and the body has room for 50.
 
 ## Round one: what to solder now
@@ -107,16 +107,25 @@ If one is wrong, look for a drop of solder between two joints. Send the agent a 
 
 **Do these last, one sensor at a time, after the board has passed step 6 up to the voltages.** Until then the breadboard needs the sensors.
 
-The kit's wires have an XH contact at one end, which clicks into the empty plug housings. The other end is bare: solder it straight to the pin of the sensor. That is 12 joints for the four sensors. The cable still unplugs at the board, and nothing can shake loose at the sensor.
+Each wire has two parts: a 13 cm wire of the plug kit, whose contact clicks into the plug housing, and a piece of a [female to female jumper wire](../../logistics/ordered.md), whose socket pushes onto the sensor's pin. One joint connects them. That is 12 joints for the four sensors, and none of them is on a sensor, so a sensor can be swapped without the iron.
 
-1. Click the wires into the housing and **pull on each one.** A small tongue on the contact holds it. It must face the slot in the housing.
+**How long?** Lay a string along the way in the body first.
+
+| Length needed | Jumper piece | Gives |
+| --- | --- | --- |
+| Up to 20 cm | Half a jumper wire | About 22 cm |
+| Up to 30 cm | A whole one with one socket cut off | About 32 cm |
+
+The places are the user's choice of 2026-12-31: temperature in the front corner on the ESP32's side, tilt flat next to the board, light under the left roof slots, motion in the nose. All but tilt need about 15 to 25 cm, by an estimate from the body model. So measure before you cut.
+
+1. Click the kit's wires into the housing and **pull on each one.** A small tongue on the contact holds it. It must face the slot in the housing.
 2. Slide a piece of heat-shrink tubing on each wire, away from the end.
-3. Melt a little solder on the wire's bare end and on the sensor's pin, hold them together, and heat both for about 2 seconds. Let the sensor cool between joints.
-4. Push the tubing over the joint and shrink it.
+3. Melt a little solder on both bare ends, hold them side by side, and melt them together. Keep still until the joint is cold, and pull on it.
+4. Push the tubing over the joint and shrink it. No bare metal may show: the joints of one cable lie next to each other.
+5. When the sensor works, hold its sockets with heat-shrink tubing or a cable tie, because friction alone may not survive the driving.
 
-- The wires are 13 cm long. For a longer way, solder a piece of the thin wire in between.
 - **The Motors cable needs two joints:** the servo's plug has holes, not pins. Cut two male to female jumper wires and solder the halves with the pin to `left` and `right`, with heat-shrink tubing over the joints. The bare end of GND goes into the ground joint of the servo power.
-- **To replace a sensor without the iron,** you would need wires with a DuPont socket at the far end. They are under "Optional, or only if needed" on the [wishlist](../../logistics/wishlist.md#optional-or-only-if-needed).
+- **To avoid these joints,** you would need ready-made wires with both ends. They are under "Optional, or only if needed" on the [wishlist](../../logistics/wishlist.md#optional-or-only-if-needed), and are about 16 cm long, so probably too short for most sensors.
 
 **Go by the position in the plug, not by the wire's colour.** Beep each wire from the board to the sensor's end before you connect a sensor.
 
