@@ -79,6 +79,6 @@ Not in the total.
 | Item | Price | Buy when |
 | --- | --- | --- |
 | Digital caliper, metal, 150 mm, with a depth rod | ~$20 to $35 est | You want to measure parts better than the printed caliper can (about 0.5 mm). Claude recommends it, not decided yet. Canadian Tire, Princess Auto or Amazon.ca |
-| Wires with a JST XH contact at one end and a female DuPont socket at the other, at least 12. Search "XH2.54 to DuPont 2.54 pre-crimped". Not confirmed on Amazon.ca | Not checked | You don't want to [solder the sensor cables](../design/wiring/board.md#the-cables-to-the-sensors) |
+| Wires with a JST XH contact at one end and a female DuPont socket at the other, at least 12. Search "XH2.54 to DuPont 2.54 pre-crimped". Not confirmed on Amazon.ca | Not checked | You don't want to [solder the sensor cables](../design/wiring/board-cables.md) |
 | [Raspberry Pi 5, 4 GB](https://www.pishop.ca/product/raspberry-pi-5-4gb/), and check the battery module can supply it | $156.85 | The [vision test](../design/phase-5-be-aware.md#what-the-vision-test-decides) or the map is too much for the Pi 3B, and the development machine is not an option |
 | [ReSpeaker XVF3800 4-microphone array](https://ca.robotshop.com/products/respeaker-xmos-xvf3800-w-case-ai-powered-4-mic-array-for-clear-voice-in-noise). Check stock: last seen as "re-stocking soon" | ~$90 est | The phase 2 tests show that Rusty can't hear you from 3 m |
