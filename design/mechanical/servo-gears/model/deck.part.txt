@@ -37,12 +37,13 @@ part "Lower deck, simplified" {
   servo_left = hole(beams.left, at: [[14.6 mm - servo_y, 46.4 mm], [14.6 mm - servo_y, 56.8 mm], [-servo_y - 34.9 mm, 46.6 mm], [-servo_y - 34.9 mm, 56.6 mm]], d: 2.8 mm, depth: 12 mm)
   // Each block holds the two ball bearings of one wheel, so the servo carries no weight
   // why: thick around the bearings and wide at the deck, because a blocked wheel pulls and pushes here with about 50 N
+  // why: 2 mm longer towards the wheel since 2027-01-01 (Iman's idea), so that the small gear meets the big one over its full width, and the bearings sit 14 mm apart
   sketch block_plan on yz(27.5 mm) { b = polygon([[-51 mm, 27 mm], [-26 mm, 27 mm], [-26 mm, 36 mm], [-30.6 mm, 40.6 mm], [-30.6 mm, 64 mm], [-57 mm, 64 mm], [-57 mm, 46 mm], [-51 mm, 40 mm]], corner: [5 mm, 5 mm, 3 mm, 4 mm, 0, 0, 5 mm, 5 mm]) }
-  block = extrude(block_plan, 17 mm)
-  sketch bore_plan on yz(45 mm) { c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }
+  block = extrude(block_plan, 19 mm)
+  sketch bore_plan on yz(47 mm) { c = circle(d: 9.5 mm, center: [axle_y, axle_z]) }
   bore = cut(bore_plan, depth: 20 mm)
   // Holes for the 624ZZ bearings, 13 mm across. why: as in test corner 4, where the bearings go in with slight force. Iman wants exactly this fit
-  sketch seat_plan on yz(44.5 mm) { c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }
+  sketch seat_plan on yz(46.5 mm) { c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }
   seat = cut(seat_plan, depth: 5 mm)
   sketch seat2_plan on yz(32.5 mm) { c = circle(d: 13.1 mm, center: [axle_y, axle_z]) }
   seat2 = cut(seat2_plan, depth: 5 mm)
@@ -118,8 +119,11 @@ part "Lower deck, simplified" {
   // The flip sensor's seat: two M3 x 8 screws from above cut their own thread here, in the thick part over the caster
   flip_screws = hole(deck.top, at: [[0, 57 mm], [0, 83 mm]], d: 2.8 mm, depth: 9 mm)
   frame body = place(origin: [0, 0, 11 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame axle_r = place(origin: [45.5 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame axle_l = place(origin: [-45.5 mm, axle_y, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
+  // Room for the tires
+  sketch tire_room_plan on xy(under) { r = polygon([[55 mm, -40 mm], [55 mm, -55.5 mm], [56.6 mm, -62 mm], [70 mm, -62 mm], [70 mm, -40 mm]]) + polygon([[-55 mm, -40 mm], [-55 mm, -55.5 mm], [-56.6 mm, -62 mm], [-70 mm, -62 mm], [-70 mm, -40 mm]]) }
+  tire_room = cut(tire_room_plan, depth: 20 mm, both: true)
+  frame axle_r = place(origin: [47.5 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_l = place(origin: [-47.5 mm, axle_y, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(deck.top, at: [0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

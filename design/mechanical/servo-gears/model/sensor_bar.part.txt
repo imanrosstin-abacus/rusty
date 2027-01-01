@@ -16,5 +16,11 @@ part "Sensor bar" {
   sketch leg_plan on yz(48.4 mm) { l = polygon([[-97 mm, 16.5 mm], [-97 mm, 21.5 mm], [-77 mm, 50.9 mm], [-69 mm, 50.9 mm], [-90 mm, 16.5 mm]]) }
   leg = extrude(leg_plan, 3 mm)
   leg_left = mirror(leg, across: yz)
+  // Room for the tires
+  sketch tire_room_plan on xy(48.9 mm) { r = polygon([[54.5 mm, -50 mm], [54.5 mm, -58.5 mm], [56.6 mm, -68 mm], [70 mm, -68 mm], [70 mm, -50 mm]]) + polygon([[-54.5 mm, -50 mm], [-54.5 mm, -58.5 mm], [-56.6 mm, -68 mm], [-70 mm, -68 mm], [-70 mm, -50 mm]]) }
+  tire_room = cut(tire_room_plan, depth: 10 mm, both: true)
+  // Room for the longer bearing blocks
+  sketch block_room_plan on xy(48.9 mm) { r = rect(4 mm, 4 mm, center: [45 mm, -56 mm]) + rect(4 mm, 4 mm, center: [-45 mm, -56 mm]) }
+  block_room = cut(block_room_plan, depth: 10 mm, both: true)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

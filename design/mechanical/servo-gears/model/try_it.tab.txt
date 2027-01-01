@@ -69,7 +69,7 @@
  "let": {
   "full": "53 rpm",
   "ratio": "3",
-  "half_track": "68.5 mm",
+  "half_track": "69.2 mm",
   "r": "36.5 mm"
  },
  "grips": {

@@ -8,5 +8,5 @@ part "Wheel disc" {
   // rough: the rim's inside, 42 mm across, is read from photos
   sketch disc_plan on yz(11 mm) { d = circle(d: 41.6 mm) - circle(d: 15 mm) }
   disc = extrude(disc_plan, 1.2 mm)
-  frame hub = place(origin: [-2.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

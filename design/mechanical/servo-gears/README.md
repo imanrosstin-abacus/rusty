@@ -85,7 +85,7 @@ The deck and drive alone:
 
 What it showed:
 
-- The gears stay 4 mm from the tire (1.5 mm until 2026-12-31). Iman asked for more, because the tire flexes sideways in turns. By estimate, tire, bearings and axle together can move about 2.5 mm. So the wheels sit 2.5 mm further out and Rusty is about 183 mm wide. The small gear's hex is 2.5 mm longer; its final length waits for the real gap, measured with the hex all the way in. The head of the star's M3 screw would stick out 3 mm, so the gear needs a recess for it, and a shorter screw than the test print's M3 x 12.
+- The small gear keeps the length it was printed with, and its gap to the tire stays (Iman, 2027-01-01: "I'm happy with the current gap"). This replaces the wish for 4 mm and the 2.5 mm longer hex. By the model about 1.5 mm are left between gear and tire. The wheels sit 2 mm further out because of the [longer bearing block](#gears-in-line), and Rusty is about 183 mm wide. The head of the star's M3 screw would stick out 3 mm, so the gear needs a recess for it, and a shorter screw than the test print's M3 x 12.
 - **The gears sit high, as the user asked on 2026-12-30.** Side by side with the wheel axle, the big gear ended 13 mm above the floor. Now the servo's shaft sits 30° up and back from the axle, still 30 mm away, and the big gear ends 28 mm above the floor. The lowest part is the bearing block, at 27 mm.
 - The deck's underside goes up to 62 mm, 11 mm higher than in the bodies, so Rusty gets about 11 mm taller. The block above the caster is 19.9 mm.
 - That lifts the balance point from about 76 to 89 mm (estimate, [higher.py](../balance/higher.py)). Braking forward, the caster lifts at 0.43 g instead of 0.51 g, on a 5 % downhill at 0.38 g. Full forward to full reverse at 0.6 m/s then needs at least 0.32 s there, so the planned 0.5 s still fits. Sideways it tips at 0.39 g, about 0.9 m/s in a turn of 20 cm.
@@ -93,7 +93,7 @@ What it showed:
 - No overlaps found in a quick check through a full turn.
 - **The gears can't skip in the deck, by calculation.** With a wheel blocked and the servo at its full 1.1 N·m, the teeth push with about 50 N. The steel axle on two ball bearings bends about 0.01 mm. Its printed mount moved 0.25 mm and was too weak, with a safety factor of 1.5. After thicker bearing blocks and a tie between them it moves about 0.12 mm, with a factor of 2.2. The teeth reach 2 mm into each other. One of the two load cases is a rough estimate. Left out: play in the bearings and the servo's shaft, knocks, and the gears' own teeth. There is no room for a second support outside the small gear, because the tire passes there.
 - The servo's ears rest on the mounts: 29.8 mm from its bottom to the underside of its ears, within about 0.5 mm (Iman's caliper, 2026-12-30: 32.0 mm to the ears' top, less 2.2 mm). Behind each servo 1.5 mm stay free up to the middle.
-- The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 4 mm, so print the small gear alone first and try it in a wheel.
+- The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes close to the tire, so print the small gear alone first and try it in a wheel.
 - The axle screw needs about 53 mm from under its head to the far side of the nut, with a washer under the head. So M4 x 55 just fits and M4 x 60 is the choice. This depends on where the head sits, not on the pocket's depth. An M4 screw goes through the wheel and the bearing (Iman, 2026-12-31). The lock nut sits straight on the bearing's inner ring, without a washer.
 
 ### Face: mouth, nose and front sensors
@@ -140,17 +140,19 @@ Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measu
 
 ### Gears in line
 
-![The new gears](test/final-gears/gears-2.png)
+![Corner 7, and both gears with their teeth in line](test/deck-corner/corner-7.png)
 
-[rusty-gears-2.3mf](test/final-gears/rusty-gears-2.3mf), about 13 g, no supports, both gears marked 2. Not printed yet.
+[rusty-deck-corner-7.3mf](test/deck-corner/rusty-deck-corner-7.3mf), about 43 g, no supports, a large 7 on the outside of the servo's back mount. Not printed yet. Both gears of [test/final-gears](test/final-gears) stay.
 
-**Why:** on corner 4, with nose test 3's rod, Iman saw on 2027-01-01 that the big gear sits too far out, so the rod's small play matters more at the teeth. By Iman's photos the servo's collar is at about 42.9 mm from its bottom, not 41 mm as in the model. The height had never been measured. So star and gear sat about 2 to 2.5 mm too far out, and only about half of the small gear's full teeth met the big gear.
+**Why:** on corner 4, with nose test 3's rod, Iman saw on 2027-01-01 that the big gear sits too far out, so the rod's small play matters more at the teeth. By Iman's photos the servo's collar is at about 42.9 mm from its bottom, not 41 mm as in the model. The height had never been measured. So star and gear sat about 2 mm too far out, and only about half of the small gear's full teeth met the big gear.
 
-**What changed** (`gearfix.py`, runs after `seats.py`): the big gear's teeth are 7.2 mm wide and start 1.9 mm closer to the servo than the star's arms. The star drops into a deeper pocket. By the model the gear keeps about 1.1 mm from the bearing block and 4.7 mm from the tire, and its screw's head 2.95 mm from the tire. The height is read from photos and may be off by about 0.6 mm; then there are still about 0.5 mm to the block. The small gear has the 2.5 mm longer hex that the deck model already had, because with the old one the screw's head would come within about 0.5 mm of the tire.
+**Decision (Iman):** the bearing block gets longer towards the wheel, and both printed gears stay. Two other ways were drawn and dropped: a big gear whose teeth reach back around the star, with a longer small gear or with the printed one.
 
-**Compared with moving the bearing block out** (Iman's idea): a block 2 mm longer puts the bearings 14 mm apart instead of 12 and would cut the wiggle at the teeth by only about 8 %. It needs a new corner, and the wheels would sit 2 mm further out on each side. Not done.
+**What changed** (`gearfix.py`, runs after `seats.py`): the block is 19 mm long instead of 17, only on the outer side. The outer bearing moves out with it, so the bearings sit 14 mm apart instead of 12. The holes are those of corner 4. The wheels sit 2 mm further out than on corner 4. The gear cover starts at the longer block, and the deck's arms and the sensor bar make room for block and tire.
 
-**Play at the teeth, calculated:** about 0.65 mm in all with rod 1, 0.35 mm with rod 2, 0.2 mm with a steel M4. Play inside the bearings isn't counted. Iman's gear test found 30.2 mm between the gears good and 30.0 and 30.4 not, so the plastic rod is a harder test than the steel screw. Proposed for the steel screw: a 7 mm long ring, 6 mm across, between the two bearings' inner rings. Then the nut can clamp everything into one stiff unit. Not drawn or asked for yet.
+**Checks on the computer:** no parts overlap, also with the wheels turning. The teeth overlap over their full width. The big gear keeps about 1 mm from the block (0.4 to 1.6 mm, because the collar's height is read from photos) and 1.5 mm from the tire (0.9 to 2.1 mm). The tire keeps 2 mm or more from deck, cover, sensor bar and face, and 4 mm from the fenders. The M4 x 60 screw is long enough. Rod 2 is too: its clip sits one notch nearer the end, with about 0.5 mm of slide. The deck passes the blocked-wheel test at 2.3 (forward) and 2.9 (reverse) times the load, target 2. This is an estimate for the deck alone.
+
+**Play at the teeth, calculated for corner 4:** about 0.65 mm in all with rod 1, 0.35 mm with rod 2, 0.2 mm with a steel M4, and about 8 % less with the longer block. Play inside the bearings isn't counted. Iman's gear test found 30.2 mm between the gears good and 30.0 and 30.4 not, so the plastic rod is a harder test than the steel screw. Proposed for the steel screw: a 9 mm long ring, 6 mm across, between the two bearings' inner rings. Then the nut can clamp everything into one stiff unit. Not drawn or asked for yet.
 
 ### Nose test
 
@@ -201,6 +203,8 @@ It also comes [on one plate with the peg test](../fit-test/README.md#peg-test).
 **Result of the fourth version, 2026-12-31 (Iman):** the servo fits fine, so its holes and the room between the mounts are settled. Both bearing holes are tight, the inner one more this time, and not because of the beam. One side of each hole is printed slightly flat, like a D. By Iman's look it is the bottom of the hole, at the servo's level. Why isn't known. A short M4 screw goes through the rim and the bearing with hardly any wobble. Gears and wheel aren't tested together yet, because the long M4 screw and lock nut are missing. That test can be done on this corner. Iman's photos show the servo straight and the wire leaving in a gentle bend, clear of the beam. The sloped lower lip of the wire slot printed a little rough, because it hangs over. It touches nothing, so it stays as it is.
 
 **Sixth version, `rusty-deck-corner-6.3mf`, replaced, don't print:** both bearing holes are 13.15 mm, with 45 degree flanks and a flat pocket 0.4 mm deep on the side towards the floor. That was a guess about where the flat side is, and Iman says it was the other one. Three quarters of the circle still hold the bearing in the middle. The rest is as in the fifth version, which had no room for the sag at the inner hole. Load check: a factor of 2.6 (target 2), 0.10 mm of movement (limit 0.3 mm). Never printed.
+
+**Seventh version, `rusty-deck-corner-7.3mf`, the current one:** the fourth corner's holes, the rounded beam, and a block 2 mm longer towards the wheel. See [Gears in line](#gears-in-line).
 
 **Decision, 2026-12-31 (Iman): the bearing holes stay as on the fourth corner,** 13.1 mm and round. The bearings go in with slight force and aren't hurt. The servo's holes print a little tight too and are also fine. The full deck has exactly these holes again, on both sides, plus the rounded beam from the fifth version. Load check of the deck with the wheel's grip and weight: a factor of 2.6 (target 2), 0.10 mm of movement (limit 0.3 mm).
 

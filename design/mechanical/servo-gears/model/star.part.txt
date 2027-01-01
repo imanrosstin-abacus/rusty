@@ -9,8 +9,8 @@ part "Servo star and M3 screw" {
   sketch neck_plan on yz(-3.0 mm) { c = circle(d: 8.5 mm) }
   neck = extrude(neck_plan, 3.4 mm)
   sketch shank_plan on yz(2 mm) { c = circle(d: 3 mm) }
-  shank = extrude(shank_plan, 2.5 mm)
-  sketch head_plan on yz(4.05 mm) { c = circle(d: 5.5 mm) - ngon(6, across: 2.5 mm) }
+  shank = extrude(shank_plan, 3.5 mm)
+  sketch head_plan on yz(4.9 mm) { c = circle(d: 5.5 mm) - ngon(6, across: 2.5 mm) }
   head = extrude(head_plan, 3 mm)
   color head "#8d949c"
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
