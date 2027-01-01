@@ -2,7 +2,7 @@
 import sys,os,re
 SHARP='--sharp' in sys.argv; sys.argv=[a for a in sys.argv if a!='--sharp']   # --sharp keeps the pointed lip below the eyes
 L=float(sys.argv[1]) if len(sys.argv)>1 else 12
-NZ=float(sys.argv[2]) if len(sys.argv)>2 else 69
+NZ=float(sys.argv[2]) if len(sys.argv)>2 else 68
 os.chdir('project')   # runs after mouth.py. Leave this script out to get the shorter front with the boxed nose back
 def ed(f,prs):
     s=open(f).read()
@@ -24,14 +24,15 @@ for l in open('shell.part.txt').read().split('\n'):
     out.append(l)
 s='\n'.join(out)
 i=s.index('  // The nose: a housing'); j=s.index('\n',s.index('  nose_hole = cut',i))+1
-PL=f'origin: [0, {-99.6-L:g} mm, {NZ} mm], z: [0, -0.9903, 0.1392], x: [1, 0, 0]'
-s=s[:i]+f'''  // The nose: only the motion sensor's dome comes out. Its board sits in a flat seat inside the wall
+PL=f'origin: [0, {-98.25-L:g} mm, {NZ} mm], z: [0, -0.9986, 0.0523], x: [1, 0, 0]'
+s=s[:i]+f'''  // The nose: only the motion sensor's dome comes out. Measured: the cap has a square base of 23.5 mm, 3.2 mm thick, in front of a board of 33 x 25 mm
+  // why: about 2 mm of wall stays in front of the square base, so that only the round dome comes through
   frame nose_aim = place({PL})
-  sketch nose_seat_plan on nose_aim {{ r = rect(33.3 mm, 24.8 mm, corner: 1 mm) }}
-  nose_seat = cut(nose_seat_plan, depth: 4 mm, from: -1.8 mm)
-  // Room for the parts on the board's back
-  sketch nose_parts_plan on nose_aim {{ r = rect(33.3 mm, 24.8 mm, corner: 1 mm) }}
-  nose_parts = cut(nose_parts_plan, depth: 12 mm, from: -1.8 mm)
+  sketch nose_base_plan on nose_aim {{ r = rect(24.3 mm, 24.3 mm, corner: 0.8 mm) }}
+  nose_base = cut(nose_base_plan, depth: 6 mm, from: -4.8 mm)
+  // Room for the board and the parts on its back
+  sketch nose_seat_plan on nose_aim {{ r = rect(34.2 mm, 26.8 mm, corner: 1 mm) }}
+  nose_seat = cut(nose_seat_plan, depth: 14.3 mm, from: -1.9 mm)
   sketch nose_plan on nose_aim {{ c = circle(d: 23.6 mm) }}
   nose_hole = cut(nose_plan, depth: 30 mm, both: true)
 '''+s[j:]
@@ -46,8 +47,8 @@ ed('face.part.txt',[('  // Four posts hold',"  // why: room for the top of the m
 
 # Measured 2026-12-31 from Iman's caliper photos: tall parts reach about 8 mm behind the board, up to its corners.
 # The straight plug would reach about 13 to 17 mm, so the pins are drawn bent flat over the low middle of the board.
-ed('pir.part.txt',[('rect(24 mm, 20 mm)','rect(32 mm, 23.4 mm)'),('9.5 mm, from: -9.4 mm','8.3 mm, from: -8.2 mm')])
-ed('shell.part.txt',[('rect(24 mm, 4 mm), at: grid(center: [0, 48 mm], count: [3, 4], step: [25.8 mm, 6 mm])','rect(24 mm, 3.6 mm), at: grid(center: [0, 45.7 mm], count: [3, 4], step: [25.8 mm, 5.4 mm])')])
+ed('pir.part.txt',[('rect(32.5 mm, 24 mm)','rect(33 mm, 25 mm)'),('  sketch dome_plan on aim','  sketch base_plan on aim { b = rect(23.5 mm, 23.5 mm) }\n  base = extrude(base_plan, 3.3 mm, from: 1.5 mm)\n  sketch dome_plan on aim'),('13 mm, from: 1.5 mm','14 mm, from: 4.7 mm'),('rect(24 mm, 20 mm)','rect(33.4 mm, 26 mm)'),('9.5 mm, from: -9.4 mm','8.3 mm, from: -8.2 mm')])
+ed('shell.part.txt',[('rect(24 mm, 4 mm), at: grid(center: [0, 48 mm], count: [3, 4], step: [25.8 mm, 6 mm])','rect(24 mm, 3.4 mm), at: grid(center: [0, 45.3 mm], count: [3, 4], step: [25.8 mm, 5.2 mm])')])
 
 # Iman, 2026-12-31, on the picture: "remove this vertex". The pointed lip below the eyes is gone: a rounded top joins the visor and the front wall
 if not SHARP:

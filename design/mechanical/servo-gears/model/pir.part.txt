@@ -5,14 +5,16 @@ part "SR501 motion sensor" {
   mass 6 g
   bought
   designation "SR501 motion sensor, owned"
-  frame aim = place(origin: [0, -111.6 mm, 69 mm], z: [0, -0.9903, 0.1392], x: [1, 0, 0])
-  sketch board_plan on aim { b = rect(32.5 mm, 24 mm) }
+  frame aim = place(origin: [0, -110.25 mm, 68 mm], z: [0, -0.9986, 0.0523], x: [1, 0, 0])
+  sketch board_plan on aim { b = rect(33 mm, 25 mm) }
   board = extrude(board_plan, 1.6 mm)
+  sketch base_plan on aim { b = rect(23.5 mm, 23.5 mm) }
+  base = extrude(base_plan, 3.3 mm, from: 1.5 mm)
   sketch dome_plan on aim { c = circle(d: 22.8 mm) }
-  dome = extrude(dome_plan, 13 mm, from: 1.5 mm)
+  dome = extrude(dome_plan, 14 mm, from: 4.7 mm)
   dome_round = fillet(edges(dome.end), 9 mm)
   // rough: room for the parts and plugs on the back
-  sketch parts_plan on aim { p = rect(32 mm, 23.4 mm) }
+  sketch parts_plan on aim { p = rect(33.4 mm, 26 mm) }
   parts = extrude(parts_plan, 8.3 mm, from: -8.2 mm)
   color board "#2f7d46"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

@@ -98,20 +98,21 @@ part "Body shell" {
   visor = cut(visor_plan, depth: 40 mm, both: true)
 
   // Level slits of 4 mm in a plain rectangle, below the nose
-  sketch grin_plan on xz(111 mm) { g = repeat(rect(24 mm, 3.6 mm), at: grid(center: [0, 45.7 mm], count: [3, 4], step: [25.8 mm, 5.4 mm])) }
+  sketch grin_plan on xz(111 mm) { g = repeat(rect(24 mm, 3.4 mm), at: grid(center: [0, 45.3 mm], count: [3, 4], step: [25.8 mm, 5.2 mm])) }
   grin = cut(grin_plan, depth: 30 mm, both: true)
   // A small chin around the distance sensor
   sketch chin_plan on xz(117.4 mm) { c = rect(50 mm, 6 mm, center: [0, 16.5 mm], corner: 2 mm) }
   chin = extrude(chin_plan, 2.6 mm)
   sketch nostril_plan on xz(112 mm) { n = circle(d: 18.5 mm, center: [13 mm, 24.5 mm]) + circle(d: 18.5 mm, center: [-13 mm, 24.5 mm]) }
   nostrils = cut(nostril_plan, depth: 20 mm, both: true)
-  // The nose: only the motion sensor's dome comes out. Its board sits in a flat seat inside the wall
-  frame nose_aim = place(origin: [0, -111.6 mm, 69 mm], z: [0, -0.9903, 0.1392], x: [1, 0, 0])
-  sketch nose_seat_plan on nose_aim { r = rect(33.3 mm, 24.8 mm, corner: 1 mm) }
-  nose_seat = cut(nose_seat_plan, depth: 4 mm, from: -1.8 mm)
-  // Room for the parts on the board's back
-  sketch nose_parts_plan on nose_aim { r = rect(33.3 mm, 24.8 mm, corner: 1 mm) }
-  nose_parts = cut(nose_parts_plan, depth: 12 mm, from: -1.8 mm)
+  // The nose: only the motion sensor's dome comes out. Measured: the cap has a square base of 23.5 mm, 3.2 mm thick, in front of a board of 33 x 25 mm
+  // why: about 2 mm of wall stays in front of the square base, so that only the round dome comes through
+  frame nose_aim = place(origin: [0, -110.25 mm, 68 mm], z: [0, -0.9986, 0.0523], x: [1, 0, 0])
+  sketch nose_base_plan on nose_aim { r = rect(24.3 mm, 24.3 mm, corner: 0.8 mm) }
+  nose_base = cut(nose_base_plan, depth: 6 mm, from: -4.8 mm)
+  // Room for the board and the parts on its back
+  sketch nose_seat_plan on nose_aim { r = rect(34.2 mm, 26.8 mm, corner: 1 mm) }
+  nose_seat = cut(nose_seat_plan, depth: 14.3 mm, from: -1.9 mm)
   sketch nose_plan on nose_aim { c = circle(d: 23.6 mm) }
   nose_hole = cut(nose_plan, depth: 30 mm, both: true)
 

@@ -105,7 +105,7 @@ Chosen by the user on 2026-12-31, after drafts with grins and an A-shaped grille
 - **Mouth:** the speaker, in its own case, faces forward behind a rectangular grille of four level rows, 4 mm high. The face frame holds its rim with a 2 mm lip, four wedges follow its round ends, and the front legs of the tray stand right behind it. The model leaves only about 0.3 mm there, so try the [speaker holder test](#speaker-holder-test) first.
 - **Speaker cable** (about 1 m, 3 mm thick): up behind the speaker, over the tray between the two boards, to the Pi. The rest is coiled at the back, where the speaker used to stand. Not drawn.
 - **Longer front:** 12 mm longer since 2026-12-31, chosen by the user ("12 mm longer definitely is the way to go!"), so that the nose can follow the body's curve. The speaker stayed where it was, so about 12 mm more air is between it and the grille. A ring of foam there may help the sound; not tried.
-- **Nose:** the motion sensor, in a flat seat inside the shell. Only its dome comes out. **Its three pins must be bent flat over the board once,** because the straight plug doesn't fit in front of the speaker. Below the display it is tight: about 1.5 mm. How the board is fastened isn't drawn.
+- **Nose:** the motion sensor, in a flat seat inside the shell. Only its dome comes out, because its square base stops behind about 2 mm of wall. It points up by 3°. **Its three pins must be bent flat over the board once,** because the straight plug doesn't fit in front of the speaker. Below the display it is tight: about 0.3 mm in the model, if the parts on the back reach 8.2 mm. How the board is fastened isn't drawn.
 - **Edge above the nose:** rounded, so that the whole eyes show. The user is fine with rounded or sharp. Both install and come apart the same way. The rounded one needs about 9 cm² of supports there, the sharp one about 5 cm². For the sharp one, run `front.py --sharp`.
 
   ![Rounded and sharp](model/rounded-and-sharp.png)
@@ -140,9 +140,9 @@ Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measu
 
 ![How to try it](test/nose/how-to.png)
 
-[rusty-nose-test-1.3mf](test/nose/rusty-nose-test-1.3mf): the nose area of the shell, about 8 g of PETG. It stands on a foot that the real shell doesn't have. Not printed yet. The back is open, so the sensor's pins can stay straight for this test. To find out:
+[rusty-nose-test-2.3mf](test/nose/rusty-nose-test-2.3mf): the nose area of the shell, about 8 g of PETG. It stands on a foot that the real shell doesn't have. Not printed yet. Number 1 had no room for the square base and is replaced. The back is open, so the sensor's pins can stay straight for this test. To find out:
 
-1. Does the dome fit through, and does the board lie flat in its pocket?
+1. Does the dome fit through, and does its square base stop against the wall?
 2. Does only the dome show from the front?
 3. Does anything on the board's back touch the slanted wall?
 
