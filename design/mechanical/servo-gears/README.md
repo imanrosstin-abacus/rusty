@@ -142,7 +142,7 @@ Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measu
 
 ![Corner 7, and both gears with their teeth in line](test/deck-corner/corner-7.png)
 
-[rusty-deck-corner-7.3mf](test/deck-corner/rusty-deck-corner-7.3mf), about 43 g, no supports, a large 7 on the outside of the servo's back mount. Printed and built by Iman on 2027-01-01: "the teeth are matching now". The printed rod's clip kept coming out and the rod wasn't good enough, so the turning test waits for the steel M4 x 60 screw. Both gears of [test/final-gears](test/final-gears) stay.
+[rusty-deck-corner-7.3mf](test/deck-corner/rusty-deck-corner-7.3mf), about 43 g, no supports, a large 7 on the outside of the servo's back mount. Printed and built by Iman on 2027-01-01: "the teeth are matching now". The printed rod's clip kept coming out and the rod wasn't good enough, but by hand the gears run smoothly without catching, and the big gear stays clear of the block. A try with the servo running waits for the steel M4 x 60 screw. Both gears of [test/final-gears](test/final-gears) stay.
 
 **Why:** on corner 4, with nose test 3's rod, Iman saw on 2027-01-01 that the big gear sits too far out, so the rod's small play matters more at the teeth. By Iman's photos the servo's collar is at about 42.9 mm from its bottom, not 41 mm as in the model. The height had never been measured. So star and gear sat about 2 mm too far out, and only about half of the small gear's full teeth met the big gear.
 
