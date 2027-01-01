@@ -1,0 +1,22 @@
+partdown 3
+part "Flip sensor" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#d2a531"
+  mass 4 g
+  bought
+  designation "Tilt switch on a board, owned"
+  // Measured: 45 mm from the tube's tip to the plug end, about 8 mm thick. By photo: board 31.5 x 14 mm, tube 9 degrees up
+  sketch board_plan on xy(72.25 mm) { b = rect(31.5 mm, 14 mm, center: [6.75 mm, 70 mm]) - circle(d: 2.9 mm, center: [15.5 mm, 70 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch parts_plan on xy(73.8 mm) { p = rect(9 mm, 9.5 mm, center: [3 mm, 70 mm]) }
+  parts = extrude(parts_plan, 4.4 mm)
+  frame tube_at = place(origin: [-8 mm, 70 mm, 76.6 mm], z: [-0.9877, 0, 0.1564])
+  sketch tube_plan on tube_at { t = circle(d: 5 mm) }
+  tube = extrude(tube_plan, 14.5 mm, from: -2 mm)
+  sketch plug_plan on xy(73.8 mm) { p = rect(16 mm, 7.7 mm, center: [27.5 mm, 70 mm]) }
+  plug = extrude(plug_plan, 2.6 mm)
+  color board "#1b1c20"
+  color parts "#2c6fb3"
+  color plug "#1b1c20"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -50,7 +50,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - Its place: 30 x 14 x 10.5 mm, open at both ends, with about 10 mm more at each end for the sleeve and wires. It hangs under the deck, beside the caster, held by a cable tie
 - [x] Soldered board, from Iman's photos (2026-12-31): 70.0 × 50.0 mm read, within about 0.5 mm. Corner holes about 2 mm, about 66 × 46 mm apart, worked out from the 2.54 mm grid. Thickness not measured, taken as 1.6 mm. A separate holder on the tray takes it, because the tray is printed upside down on its flat top
 - [x] Fuse holder, from Iman's photos (2026-12-31, +0.5 mm included, about 0.5 mm off at most): 36.5 mm high with its cap, 15.4 mm thick, 40.8 mm long over the two round ends. Worked out from the same photos: body 29.5 mm long and 15.7 mm high, cap 26 mm wide, round ends 8.8 mm across. The cap's strap sticks out 9 mm on one side
-- [x] DHT11 on its board (caliper photos, 2026-12-31, correction included). The seat is drawn once the front of the shell is chosen:
+- [x] DHT11 on its board (caliper photos, 2026-12-31, correction included). The seat is [drawn](servo-gears/README.md#seats-for-the-small-sensors):
   - Board 29.5 mm long without the plug, within about 0.5 mm. About 6.5 mm thick with the blue housing, a weak reading: leave 8 mm
   - By proportion: board 14.3 mm wide, leave 15.5 mm. Hole about 3.0 mm, its middle 6.3 mm from the plug end. Hold the board with a clip or peg, not by this hole
   - The plug goes about 13 mm past the lower end, then the wires bend. The pins stick out 1.5 mm at the back there: recess of 2.5 mm
@@ -90,12 +90,12 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 | --- | --- |
 | Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); one real drop sensor (January 11). Since 2026-12-31 it has a notch for the speaker in front. The caster's holes, the places for the regulator, fuse and wires and the gear cover are [drawn since 2026-12-31](servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover). Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
 | Gear covers, two | The deck, because they are screwed to it |
-| Tray | Inserts ([places](README.md#where-the-small-sensors-go) are agreed) |
+| Tray | Inserts |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | The [speaker holder test](servo-gears/README.md#speaker-holder-test) |
 | Sensor bar | One real drop sensor (January 11) |
-| Shell | Inserts, kind of servo stop switch, which motion sensor and where (the user wants only its dome to show), the decision on metal contacts |
+| Shell | Inserts, kind of servo stop switch, a try of the DHT11 rails, the decision on metal contacts |
 | Horns or ear pods | Inserts, the choice of body |
 | Gears with wheel hex | The final gears test. They replace the wheel adapters |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
@@ -104,7 +104,7 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 
 PETG. Either body takes about 410 g without supports. With supports and waste, expect 500 to 600 g (a guess), so one 1 kg roll is enough for one body.
 
-Every part fits the P1S in one piece. The largest is the shell, about 181 × 212 × 120 mm, and the printer takes 256 mm each way.
+Every part fits the P1S in one piece. The largest is the shell, about 183 × 227 × 131 mm in the version with gears, and the printer takes 256 mm each way.
 
 | Part | Count | Walls | Infill | Which way up on a filament printer |
 | --- | --- | --- | --- | --- |

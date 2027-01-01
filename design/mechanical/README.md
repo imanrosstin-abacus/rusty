@@ -28,17 +28,17 @@ From the floor up. Both bodies share all of it.
 - **Do not print yet.** Several holes are guesses until the parts arrive: see [what to measure](printing.md#measure-first).
 - **Which body,** and whether it gets the metal contacts. Both must be decided before printing.
 - **No screws or clips drawn yet** for the display, camera, distance sensor, motion sensor and drop sensors.
-- **Small sensors:** the DHT11, the tilt switch and the light sensor have [agreed places](#where-the-small-sensors-go), but no seats drawn yet. Their sizes come first.
+- **Small sensors:** the DHT11, the tilt switch and the light sensor have [seats](servo-gears/README.md#seats-for-the-small-sensors) since 2026-12-31, in the version with gears only. Not tried yet.
 - Have someone qualified check the design before it is used.
 
 ## Where the small sensors go
 
-Agreed with the user on 2026-12-31 (Toronto time). The seats are drawn once the [sizes](printing.md#measure-first) are known. Each needs about 15 mm behind its pins for the plug.
+Agreed with the user on 2026-12-31 (Toronto time). Each needs about 15 mm behind its pins for the plug.
 
 | Sensor | Place | Watch out for |
 |---|---|---|
 | DHT11 (temperature) | In the closed front corner on the ESP32's side, behind a few small slits like the vents | Blue grid towards the slits. Its plug must come off when the shell is lifted |
-| Tilt switch (flip) | Flat on the tray next to the ESP32's board, one screw through its hole. If there is no room, the free area at the back of the deck | Firm and level. Needs no opening |
+| Tilt switch (flip) | Flat at the back of the deck, one screw through its hole. The other agreed place, next to the ESP32's board, has no room | Firm and level. Needs no opening |
 | KY-018 (light) | Right under the left slots in the roof, board upright with the plug down, light-sensitive part up and as close to a slot as possible | Fixed to the mast or the tray, not to the shell |
 
 Under the roof slots the light sensor sees the light of the room, and the display's light hardly reaches it. "Dark" must be [calibrated again](../../missions/phase-3-drive/tasks/11-calibrate-in-body.md) once the sensor is in its place.

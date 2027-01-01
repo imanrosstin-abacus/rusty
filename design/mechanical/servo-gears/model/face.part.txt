@@ -8,12 +8,12 @@ part "Face frame" {
   param insert_d = 4 mm in 3.8..5 mm "Hole for M3 inserts"
 
   // The mask leans back 31 degrees, just behind the visor
-  frame lean = place(origin: [0, -79.928 mm, 104.176 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
+  frame lean = place(origin: [0, -91.928 mm, 104.176 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
   sketch mask_plan on lean { m = polygon([[-41 mm, -26 mm], [41 mm, -26 mm], [41 mm, 14 mm], [17 mm, 43 mm], [-17 mm, 43 mm], [-41 mm, 14 mm]], corner: 5 mm) }
   mask = extrude(mask_plan, 3 mm, down: true)
 
   // Cheeks beside the speaker carry the mask
-  sketch cheek_plan on yz(43.8 mm) { c = polygon([[-95 mm, 50 mm], [-95 mm, 78 mm], [-92 mm, 83 mm], [-84 mm, 96.5 mm], [-74 mm, 96.5 mm], [-74 mm, 65 mm], [-56 mm, 65 mm], [-56 mm, 55.1 mm], [-83 mm, 55.1 mm], [-83 mm, 36 mm], [-92.5 mm, 36 mm], [-92.5 mm, 47.5 mm]]) }
+  sketch cheek_plan on yz(43.8 mm) { c = polygon([[-95 mm, 50 mm], [-95 mm, 68 mm], [-104 mm, 83 mm], [-96 mm, 96.5 mm], [-74 mm, 96.5 mm], [-74 mm, 65 mm], [-56 mm, 65 mm], [-56 mm, 55.1 mm], [-83 mm, 55.1 mm], [-83 mm, 36 mm], [-92.5 mm, 36 mm], [-92.5 mm, 47.5 mm]]) }
   cheek = extrude(cheek_plan, 2.2 mm)
   // One M3 x 16 screw on each side goes from below through the sensor bar and the deck into this foot, and cuts its own thread
   sketch foot_plan on xy(55.1 mm) { f = rect(11 mm, 11 mm, center: [50.5 mm, -61.5 mm], corner: 1.5 mm) - circle(d: 2.8 mm, center: [50.5 mm, -61.5 mm]) }
@@ -30,10 +30,13 @@ part "Face frame" {
   // The picture is 48.96 x 36.72 mm, so it shows with 0.4 to 0.5 mm to spare on every side
   sketch screen_plan on lean { s = rect(50 mm, 37.6 mm, center: [0, -3.5 mm], corner: 1.5 mm) }
   screen = cut(screen_plan, depth: 20 mm, both: true)
+  // why: room for the top of the motion sensor's board. Hidden behind the shell's edge
+  sketch chin_notch_plan on lean { n = rect(35 mm, 12 mm, center: [0, -27.5 mm]) }
+  chin_notch = cut(chin_notch_plan, depth: 20 mm, both: true)
   // Four posts hold the display's board from behind, with M3 x 6 mm screws that cut their own thread
   // why: they sit 4.85 mm to the side of the opening, because the picture isn't in the middle of the board. The row of pins is on the side of the Pi
   // Tried with a printed test piece: the lit picture matches the opening
-  frame lean_back = place(origin: [0, -79.928 mm, 104.176 mm], z: [0, 0.8575, -0.5145], x: [1, 0, 0])
+  frame lean_back = place(origin: [0, -91.928 mm, 104.176 mm], z: [0, 0.8575, -0.5145], x: [1, 0, 0])
   let post_places = [[36.52 mm, 21.86 mm], [36.52 mm, -14.86 mm], [-30.74 mm, 21.86 mm], [-30.74 mm, -14.86 mm]]
   sketch posts_plan on lean_back { p = repeat(circle(d: 5.8 mm), at: post_places) }
   posts = extrude(posts_plan, 5.3 mm, from: 2.5 mm)

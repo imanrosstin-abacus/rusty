@@ -5,7 +5,7 @@ part "HC-SR04 distance sensor" {
   mass 9 g
   bought
   designation "HC-SR04 ultrasonic sensor, owned"
-  frame aim = place(origin: [0, -87 mm, 22.5 mm], z: [0, -0.9848, 0.1736], x: [1, 0, 0])
+  frame aim = place(origin: [0, -99 mm, 22.5 mm], z: [0, -0.9848, 0.1736], x: [1, 0, 0])
   sketch board_plan on aim { b = rect(45 mm, 20 mm) }
   board = extrude(board_plan, 1.6 mm)
   sketch cans_plan on aim { c = circle(d: 16 mm, center: [13 mm, 0]) + circle(d: 16 mm, center: [-13 mm, 0]) }

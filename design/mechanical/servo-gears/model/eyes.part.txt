@@ -5,7 +5,7 @@ part "Eyes on the display" {
   bought
   designation ""
   // The picture on the display, drawn as a thin layer. The software decides what it really shows
-  frame back = place(origin: [0, -77.35 mm, 102.63 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
+  frame back = place(origin: [0, -89.35 mm, 102.63 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
   sketch plan on back {
     lid_r = polygon([[0, 2 mm], [25 mm, 11 mm], [25 mm, 17 mm], [0, 17 mm]])
     lid_l = polygon([[0, 2 mm], [-25 mm, 11 mm], [-25 mm, 17 mm], [0, 17 mm]])

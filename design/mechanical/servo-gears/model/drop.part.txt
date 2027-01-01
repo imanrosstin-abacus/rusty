@@ -5,7 +5,7 @@ part "VL53L0X drop sensor" {
   mass 2 g
   bought
   designation "VL53L0X distance sensor, GY-530 board"
-  frame under = place(origin: [35.7 mm, -80 mm, 31 mm], z: [0, -0.5, -0.86603], x: [1, 0, 0])
+  frame under = place(origin: [35.7 mm, -93.5 mm, 31 mm], z: [0, -0.5, -0.86603], x: [1, 0, 0])
   sketch board_plan on under { b = rect(25 mm, 10.7 mm) }
   board = extrude(board_plan, 1.6 mm)
   sketch chip_plan on under { b = rect(4.4 mm, 2.4 mm) }

@@ -4,7 +4,7 @@ part "Sensor bar" {
   color "#4b2f45"
   made by print(walls: 3, infill: 30)
   // Hangs under the deck's two arms and carries the distance sensor and the two drop sensors. rough: the boards' own fixings come once their holes are measured
-  frame aim = place(origin: [0, -87 mm, 22.5 mm], z: [0, -0.9848, 0.1736], x: [1, 0, 0])
+  frame aim = place(origin: [0, -99 mm, 22.5 mm], z: [0, -0.9848, 0.1736], x: [1, 0, 0])
   // The sensor's two eyes go through this plate, 16.5 mm as in the fit test
   sketch plate_plan on aim { p = rect(49 mm, 20.5 mm, center: [0, -0.25 mm], corner: 2 mm) - circle(d: 16.5 mm, center: [13 mm, 0]) - circle(d: 16.5 mm, center: [-13 mm, 0]) }
   plate = extrude(plate_plan, 2.5 mm, from: 1.7 mm)
@@ -13,7 +13,7 @@ part "Sensor bar" {
   // why: clamped between the screw's head and the deck's arms, with the face frame's feet on top
   sketch flange_plan on xy(46.9 mm) { f = rect(11 mm, 20 mm, center: [50.5 mm, -66 mm], corner: 1.5 mm) + rect(11 mm, 20 mm, center: [-50.5 mm, -66 mm], corner: 1.5 mm) - circle(d: 3.4 mm, center: [50.5 mm, -61.5 mm]) - circle(d: 3.4 mm, center: [-50.5 mm, -61.5 mm]) }
   flange = extrude(flange_plan, 4 mm)
-  sketch leg_plan on yz(48.4 mm) { l = polygon([[-85 mm, 16.5 mm], [-85 mm, 21.5 mm], [-77 mm, 50.9 mm], [-69 mm, 50.9 mm], [-78 mm, 16.5 mm]]) }
+  sketch leg_plan on yz(48.4 mm) { l = polygon([[-97 mm, 16.5 mm], [-97 mm, 21.5 mm], [-77 mm, 50.9 mm], [-69 mm, 50.9 mm], [-90 mm, 16.5 mm]]) }
   leg = extrude(leg_plan, 3 mm)
   leg_left = mirror(leg, across: yz)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

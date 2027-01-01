@@ -25,6 +25,17 @@ part "Lidar mast" {
   hanger_inserts = cut(hanger_holes, depth: 6 mm)
   // why: with M2.5 x 6 screws about 3 mm goes into the lidar. More than 4 mm damages it
   lidar_screws = hole(plate.bottom, at: grid(center: [0, -2 mm], count: [2, 2], step: [43 mm, 43 mm]), d: 2.8 mm, counterbore_d: 5.4 mm, counterbore_depth: 1 mm)
+  // The light sensor's clip, below the left slots in the roof. Its board goes in from below, disc first
+  sketch light_plan on xy(134 mm) { c = rect(29.5 mm, 10 mm, center: [-17.75 mm, 51.5 mm]) - rect(7 mm, 8 mm, center: [-22.5 mm, 53 mm]) }
+  light_arm = extrude(light_plan, 4 mm)
+  sketch light_posts_plan on xy(135 mm) { c = rect(3.5 mm, 7 mm, center: [-14.25 mm, 50 mm]) + rect(3.5 mm, 7 mm, center: [-30.75 mm, 50 mm]) }
+  light_posts = extrude(light_posts_plan, 18.9 mm, down: true)
+  sketch light_slot_plan on xy(136.4 mm) { r = rect(15.5 mm, 2.2 mm, center: [-22.5 mm, 50.5 mm]) }
+  light_slot = cut(light_slot_plan, depth: 30 mm)
+  sketch light_room_plan on xy(136.4 mm) { r = rect(13 mm, 7 mm, center: [-22.5 mm, 53.5 mm]) }
+  light_room = cut(light_room_plan, depth: 30 mm)
+  sketch light_nub_plan on xy(117.5 mm) { n = rect(1.2 mm, 1 mm, center: [-15.3 mm, 49.3 mm]) + rect(1.2 mm, 1 mm, center: [-29.7 mm, 49.3 mm]) }
+  light_nub = extrude(light_nub_plan, 1 mm, down: true)
   frame print_bed = place(plate.top, at: [0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

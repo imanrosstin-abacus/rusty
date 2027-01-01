@@ -1,0 +1,18 @@
+partdown 3
+part "Temperature sensor" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2c6fb3"
+  mass 4 g
+  bought
+  designation "DHT11 on a board, owned"
+  // Measured: 29.5 mm long, about 14.3 mm wide. rough: 6.5 mm thick
+  frame at = place(origin: [-74.5 mm, -82.2 mm, 89 mm], z: [-0.7897, -0.4693, 0.3951], x: [0.5109, -0.8597, 0])
+  sketch board_plan on at { b = rect(14.3 mm, 29.5 mm, center: [0, 0]) }
+  board = extrude(board_plan, 1.6 mm, from: -11 mm)
+  sketch house_plan on at { h = rect(12 mm, 16 mm, center: [0, 6.5 mm]) }
+  house = extrude(house_plan, 5 mm, from: -9.5 mm)
+  sketch plug_plan on at { p = rect(7.7 mm, 17 mm, center: [0, -19.5 mm]) }
+  plug = extrude(plug_plan, 2.6 mm, from: -9.5 mm)
+  color board "#1d2f4f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

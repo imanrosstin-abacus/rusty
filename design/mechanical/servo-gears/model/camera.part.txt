@@ -5,7 +5,7 @@ part "Camera Module 3 Wide" {
   mass 4 g
   bought
   designation "Raspberry Pi Camera Module 3 Wide"
-  frame back = place(origin: [0, -77.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
+  frame back = place(origin: [0, -89.27 mm, 102.58 mm], z: [0, -0.8575, 0.5145], x: [1, 0, 0])
   sketch board_plan on back { b = rect(25 mm, 24 mm, center: [0, 31 mm], corner: 2 mm) }
   board = extrude(board_plan, 1.1 mm, from: -6 mm)
   sketch lens_plan on back { c = rect(11 mm, 11 mm, center: [0, 29 mm], corner: 1 mm) }

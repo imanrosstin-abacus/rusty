@@ -63,7 +63,7 @@ Drawn on 2026-12-31, not printed or tried yet.
 
 ![Rusty with horns on the raised gear deck](model/horned.png)
 
-Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` adds the gear cover. `mouth.py` runs last and adds the [face](#face-mouth-nose-and-front-sensors). `holder.py` runs before it: it draws the soldered board and its holder.
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` adds the gear cover. `mouth.py` runs last and adds the [face](#face-mouth-nose-and-front-sensors). `holder.py` runs before it: it draws the soldered board and its holder. The last two scripts are `front.py` (the longer front) and `seats.py` (the small sensors). Without `front.py`, the shorter front with the boxed nose comes back, and `seats.py` was only tried with the longer one.
 
 What the body needed:
 
@@ -104,14 +104,28 @@ Chosen by the user on 2026-12-31, after drafts with grins and an A-shaped grille
 
 - **Mouth:** the speaker, in its own case, faces forward behind a rectangular grille of four level rows, 4 mm high. The face frame holds its rim with a 2 mm lip, four wedges follow its round ends, and the front legs of the tray stand right behind it. The model leaves only about 0.3 mm there, so try the [speaker holder test](#speaker-holder-test) first.
 - **Speaker cable** (about 1 m, 3 mm thick): up behind the speaker, over the tray between the two boards, to the Pi. The rest is coiled at the back, where the speaker used to stand. Not drawn.
-- **Nose:** the motion sensor, in a housing of the shell. It sticks out about 2 cm, because the speaker is right behind it, so it touches a wall first. The space behind its board is a guess of 9.5 mm: **measure how high the parts on its back are.** How the board is fastened isn't drawn. **About to change:** the user wants only the dome to show, following the body's curve. Two drafts wait for their pick.
+- **Longer front:** 12 mm longer since 2026-12-31, chosen by the user ("12 mm longer definitely is the way to go!"), so that the nose can follow the body's curve. The speaker stayed where it was, so about 12 mm more air is between it and the grille. A ring of foam there may help the sound; not tried.
+- **Nose:** the motion sensor, in a flat seat inside the shell. Only its dome comes out. **Its three pins must be bent flat over the board once,** because the straight plug doesn't fit in front of the speaker. Below the display it is tight: about 0.6 mm. How the board is fastened isn't drawn.
+- **Edge above the nose:** rounded, so that the whole eyes show. The user is fine with rounded or sharp. Both install and come apart the same way. The rounded one needs about 9 cm² of supports there, the sharp one about 5 cm². For the sharp one, run `front.py --sharp`.
+
+  ![Rounded and sharp](model/rounded-and-sharp.png)
 - **Distance sensor:** in the bumper, about 34 mm above the floor and tilted up by 10°. It may pick up carpet, so test that. Its row of pins has no room above or below, so bend the pins back or solder the wires on.
 - **Drop sensors:** about 42 mm above the floor, looking 30° forward under the bumper. Their holders wait for a real one (January 11).
 - **Sensor bar:** a new part under the front of the deck that carries these three. One M3 x 16 screw on each side goes from below through the bar and the deck into the foot of the face frame.
 - **Deck:** a notch in front for the speaker, with an arm on each side. The old holes for the face frame are gone.
 - **Microphone:** plugged into the Pi, sound holes up. Six slots in the roof behind the lidar; the three on the right are straight above it. Water or crumbs can fall through them onto the Pi.
 - **Checks on the computer:** no parts overlap, also with the wheels turning. The deck needs no supports and passes the blocked-wheel test at 2.3 (forward) and 3.0 (reverse) times the load, target 2. The arms beside the notch aren't tested for a bump.
-- **Balance, estimate** with a guessed speaker weight of 74 g: 26 % of the weight on the caster instead of 33 %. Braking forward, the caster lifts at 0.35 g instead of 0.43 g. Full forward to full reverse on a 5 % slope needs at least 0.41 s, so 0.5 s still fits, with less to spare.
+- **Balance, estimate** with a guessed speaker weight of 74 g: 26 % of the weight on the caster instead of 33 %. Braking forward, the caster lifts at 0.35 g instead of 0.43 g. Full forward to full reverse on a 5 % slope needs at least 0.41 s, so 0.5 s still fits, with less to spare. The longer front takes about 1 % more off the caster, and lowers that braking limit by about 4 %. A rough estimate: 0.43 s on the slope.
+
+### Seats for the small sensors
+
+Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measure-first)). Not printed or tried yet.
+
+![Places of the three sensors, without the shell](model/sensor-seats.png)
+
+- **DHT11:** two rails in the shell's front corner on the ESP32's side, behind three slits of 2.5 mm. The board slides in from below, and a small bump on each side is meant to keep it in. It comes off with the shell, so pull its plug then. Lead its wires inwards and up, because the wheel turns about 3 cm behind the plug.
+- **Light sensor:** a clip below the lidar mast, under the left roof slots. The board goes in from below with the disc up. The disc ends about 3 mm below the roof.
+- **Flip sensor:** a small separate seat on the deck, above the caster. Two M3 x 8 screws from above hold the seat, and one M2.5 x 6 holds the board. The tray has only 4 mm beside the ESP32's board, so it went to the other agreed place.
 
 ### Speaker holder test
 

@@ -1,0 +1,18 @@
+partdown 3
+part "Light sensor" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#c9a13b"
+  mass 2 g
+  bought
+  designation "KY-018 light sensor, owned"
+  // Measured: 24.5 mm from the disc's tip to the plug end. By photo: board 18.3 x 14.8 mm
+  sketch board_plan on xz(-49.7 mm) { b = rect(14.8 mm, 18.3 mm, center: [-22.5 mm, 127.1 mm]) }
+  board = extrude(board_plan, 1.6 mm, down: true)
+  sketch disc_plan on xz(-49.9 mm) { d = circle(d: 5 mm, center: [-22.5 mm, 139.8 mm]) + rect(3 mm, 5 mm, center: [-22.5 mm, 136.5 mm]) }
+  disc = extrude(disc_plan, 1.5 mm, down: true)
+  sketch plug_plan on xz(-51.2 mm) { p = rect(7.7 mm, 16.5 mm, center: [-22.5 mm, 113.7 mm]) }
+  plug = extrude(plug_plan, 4 mm, down: true)
+  color board "#1b1c20"
+  color plug "#1b1c20"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
