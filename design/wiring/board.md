@@ -116,7 +116,16 @@ Each wire has two parts: a 13 cm wire of the plug kit, whose contact clicks into
 | Up to 20 cm | Half a jumper wire | About 22 cm |
 | Up to 30 cm | A whole one with one socket cut off | About 32 cm |
 
-The places are the user's choice of 2026-12-31: temperature in the front corner on the ESP32's side, tilt flat next to the board, light under the left roof slots, motion in the nose. All but tilt need about 15 to 25 cm, by an estimate from the body model. So measure before you cut.
+Estimates from the body model with some slack, for the [seats of the sensors](../mechanical/servo-gears/README.md#seats-for-the-small-sensors). Nobody has traced the real way, so the string decides.
+
+| Sensor | Its place | Length | Jumper piece |
+| --- | --- | --- | --- |
+| Tilt | Level on a small seat at the back of the deck, above the caster | 15 to 18 cm | Half |
+| Light | Under the left roof slots, plug down | 12 to 15 cm | Half |
+| Temperature | In the shell, front corner on the ESP32's side. Lead its wires inwards and up: the wheel turns about 3 cm behind the plug. Pull its plug when the shell comes off | 22 to 26 cm | Whole |
+| Movement | In the nose. **Measure this one last:** the front isn't final, and the way around the speaker and the display may be longer | 22 to 26 cm | Whole |
+
+That takes 9 of the 40 jumper wires: 3 cut in half and 6 whole ones.
 
 1. Click the kit's wires into the housing and **pull on each one.** A small tongue on the contact holds it. It must face the slot in the housing.
 2. Slide a piece of heat-shrink tubing on each wire, away from the end.
