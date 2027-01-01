@@ -6,7 +6,7 @@ Two looks on the same chassis. Everything inside, the wheels and the face are id
 | --- | --- | --- |
 | Picture | ![Horned](horned/horned.png) | ![Hornless](hornless/hornless.png) |
 | 3D model | [Open](https://claude.ai/artifact/DKKEKtpFcTTuLdCnmfS3WH) | [Open](https://claude.ai/artifact/YPQX5z1Kpoec8fjwXbZvqY) |
-| Microphone | In the ear at the foot of a horn | Flat in the right ear pod |
+| Microphone | Plugged into the Pi (2026-12-31). The ear at the foot of a horn is the fallback | Plugged into the Pi. The right ear pod is the fallback |
 | Rear | Devil tail | Ducktail spoiler over the air vents |
 | Widest part | The horns, 19 cm | The body, 18 cm |
 
