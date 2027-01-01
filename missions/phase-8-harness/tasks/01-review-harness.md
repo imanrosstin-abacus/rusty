@@ -11,8 +11,9 @@ Find out where the software around the language model holds Rusty back, and prop
 1. Ask the user what bothers them most when they talk to Rusty, and what it should be able to do.
 2. Go through each part in the [mission's table](../mission.md#description), and the problems noted in the diaries of [phase 2](../../phase-2-talk/mission.md). Note what is missing, with an example for each.
 3. Compare the options, with what each costs in money and in delay. Keep to the limits of the [phase 2 design](../../../design/phase-2-talk.md#specs): an answer starts within 3 s.
-4. Settle with the user what belongs here and what in [phase 6](../../../design/phase-6-remember-people.md).
-5. Write `design/phase-8-harness.md`, and add it to the [list of designs](../../../design/README.md). Then add the next tasks, the "done when" and the mission test to the mission and the plan.
+4. Decide how the model should use the [hint from the SR501](../mission.md#decided) that people may be around.
+5. Settle with the user what belongs here and what in [phase 6](../../../design/phase-6-remember-people.md).
+6. Write `design/phase-8-harness.md`, and add it to the [list of designs](../../../design/README.md). Then add the next tasks, the "done when" and the mission test to the mission and the plan.
 
 Real conversations are private: never copy them into the project.
 
