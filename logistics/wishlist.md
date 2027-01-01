@@ -20,7 +20,7 @@ For driving. **The axle parts come first:** the gear and wheel test waits for th
 | M4 nylon lock nuts, for the axles | 2, plus 1 or 2 spares | In the line above | The same shop |
 | M4 flat washers, 9 mm across, for the axles | 2, plus 1 or 2 spares | In the line above | The same shop |
 | M3 washers, 8. For the caster, whose holes are about 4.5 mm wide | 1 | ~$1 est | Ottawa Fastener Supply, or a local maker store |
-| M2.5 x 6 mm screws, pack of 10. 4 for the Raspberry Pi and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so ask at Ottawa Fastener Supply or a local maker store first |
+| M2.5 x 6 mm screws, pack of 10. At least 9: 4 for the Raspberry Pi, 1 for the tilt switch and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so ask at Ottawa Fastener Supply or a local maker store first |
 
 ## Wait with these
 
