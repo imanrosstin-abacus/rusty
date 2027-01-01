@@ -142,12 +142,17 @@ Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measu
 
 ![How to try it](test/nose/how-to.png)
 
-[rusty-nose-test-2.3mf](test/nose/rusty-nose-test-2.3mf): the nose area of the shell, about 8 g of PETG. It stands on a foot that the real shell doesn't have. Not printed yet, and optional: on 2026-12-31 the user said it isn't needed, because the sensor is screwed on. It would show whether the dome's hole, the depth and the screw posts fit before the whole shell is printed. Number 1 had no room for the square base and is replaced. The back is open, so the sensor's pins can stay straight for this test. To find out:
+[rusty-nose-test-3.3mf](test/nose/rusty-nose-test-3.3mf): the nose area of the shell plus a printed test axle, about 10 g of PETG before supports. Not printed yet. The nose is upside down, like the whole shell when it prints, so its hole should come out as in the real body. It stands on two legs that the real shell doesn't have. Number 1 had no room for the square base. Number 2 was meant to stand on a foot, but the file had it upside down with the foot in the air, standing on a thin edge. Both are replaced. Optional for the nose itself: the sensor is screwed on. The back is open, so the sensor's pins can stay straight for this test. To find out:
 
 1. Does the dome fit through, and does its square base stop against the wall?
 2. Does only the dome show from the front?
 3. Does anything on the board's back touch the slanted wall?
 4. Do the two posts line up with the board's holes, and do the screws hold?
+
+**Test axle** (asked for by the user, 2027-01-01): a stand-in for the M4 x 60 screw until it arrives, to turn wheel and gears **by hand only** on deck corner 4. Not for driving and not for carrying weight: PETG bends and creeps, and the rod is notched. Two rods lie flat on the plate, 3.7 mm (number 1) and 3.85 mm (number 2), because the fit in the 4 mm bearings depends on the printer. In place of a nut, a clip snaps into one of five notches, 2.5 mm apart. Its collar touches only the inner ring of the bearing. The collars of the two clips are 1 and 2.25 mm long, so one of them leaves at most about 1.3 mm of play. The clip stays within 6 mm of the middle, because the servo's beam is 6.6 mm away. Checked in the model on corner 4: clip goes in from below, and nothing touches while the wheel turns. To find out:
+
+1. Which rod slides through both bearings without force?
+2. Do big and small gear run freely, and does the small gear stay clear of the tire?
 
 ## Test print
 
