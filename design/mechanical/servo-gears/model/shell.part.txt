@@ -112,7 +112,14 @@ part "Body shell" {
   nose_base = cut(nose_base_plan, depth: 6 mm, from: -4.8 mm)
   // Room for the board and the parts on its back
   sketch nose_seat_plan on nose_aim { r = rect(34.2 mm, 26.8 mm, corner: 1 mm) }
-  nose_seat = cut(nose_seat_plan, depth: 14.3 mm, from: -1.9 mm)
+  nose_seat = cut(nose_seat_plan, depth: 15.6 mm, from: -3.2 mm)
+  // Two posts for the board's own screw holes: about 2 mm wide and 29.4 mm apart, by photo
+  // why: 0.2 mm short, so that the screws press the dome's base against the wall and don't bend the board
+  sketch nose_posts_plan on nose_aim { p = circle(d: 5 mm, center: [14.7 mm, 0]) + circle(d: 5 mm, center: [-14.7 mm, 0]) }
+  nose_posts = extrude(nose_posts_plan, 3.6 mm, from: 1.8 mm)
+  // why: 1.4 mm for screws of about 1.7 mm that cut their own thread. About 1 mm of wall stays in front of the hole, so screws longer than 5 mm would come through
+  sketch nose_pilot_plan on nose_aim { p = circle(d: 1.4 mm, center: [14.7 mm, 0]) + circle(d: 1.4 mm, center: [-14.7 mm, 0]) }
+  nose_pilots = cut(nose_pilot_plan, depth: 4 mm, from: -5.2 mm)
   sketch nose_plan on nose_aim { c = circle(d: 23.6 mm) }
   nose_hole = cut(nose_plan, depth: 30 mm, both: true)
 

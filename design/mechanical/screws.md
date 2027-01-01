@@ -2,7 +2,7 @@
 
 Counted from the 3D models on 2026-12-27. Both bodies use the same number. The lengths are worked out from the models, not tried.
 
-**The version with [gears](servo-gears/README.md) differs:** the servos take M3 x 10, the caster 4 M3 x 12 with washers and no nuts, each gear cover 2 M3 x 8. Two M3 x 16 hold the sensor bar, the deck and the face frame together, in place of the face frame's two M3 x 8. Two M3 x 8 hold the flip sensor's seat on the deck, and one M2.5 x 6 holds the sensor on it. All of them cut their own thread.
+**The version with [gears](servo-gears/README.md) differs:** the servos take M3 x 10, the caster 4 M3 x 12 with washers and no nuts, each gear cover 2 M3 x 8. Two M3 x 16 hold the sensor bar, the deck and the face frame together, in place of the face frame's two M3 x 8. Two M3 x 8 hold the flip sensor's seat on the deck, and one M2.5 x 6 holds the sensor on it. All of them cut their own thread. Two screws of up to about 2 mm x 4 to 5 mm hold the motion sensor; they aren't in any kit of ours yet.
 
 **M3, 41 in all.** The lengths are ones from the [kit we have](../../logistics/inventory.md).
 

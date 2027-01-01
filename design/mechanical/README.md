@@ -27,7 +27,7 @@ From the floor up. Both bodies share all of it.
 
 - **Do not print yet.** Several holes are guesses until the parts arrive: see [what to measure](printing.md#measure-first).
 - **Which body,** and whether it gets the metal contacts. Both must be decided before printing.
-- **No screws or clips drawn yet** for the display, camera, distance sensor, motion sensor and drop sensors.
+- **No screws or clips drawn yet** for the display, camera, distance sensor and drop sensors. The motion sensor has two screw posts in the version with gears.
 - **Small sensors:** the DHT11, the tilt switch and the light sensor have [seats](servo-gears/README.md#seats-for-the-small-sensors) since 2026-12-31, in the version with gears only. Not tried yet.
 - Have someone qualified check the design before it is used.
 

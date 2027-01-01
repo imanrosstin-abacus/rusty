@@ -105,7 +105,9 @@ Chosen by the user on 2026-12-31, after drafts with grins and an A-shaped grille
 - **Mouth:** the speaker, in its own case, faces forward behind a rectangular grille of four level rows, 4 mm high. The face frame holds its rim with a 2 mm lip, four wedges follow its round ends, and the front legs of the tray stand right behind it. The model leaves only about 0.3 mm there, so try the [speaker holder test](#speaker-holder-test) first.
 - **Speaker cable** (about 1 m, 3 mm thick): up behind the speaker, over the tray between the two boards, to the Pi. The rest is coiled at the back, where the speaker used to stand. Not drawn.
 - **Longer front:** 12 mm longer since 2026-12-31, chosen by the user ("12 mm longer definitely is the way to go!"), so that the nose can follow the body's curve. The speaker stayed where it was, so about 12 mm more air is between it and the grille. A ring of foam there may help the sound; not tried.
-- **Nose:** the motion sensor, in a flat seat inside the shell. Only its dome comes out, because its square base stops behind about 2 mm of wall. It points up by 3°. **Its three pins must be bent flat over the board once,** because the straight plug doesn't fit in front of the speaker. Below the display it is tight: about 0.3 mm in the model, if the parts on the back reach 8.2 mm. How the board is fastened isn't drawn.
+- **Nose:** the motion sensor, in a flat seat inside the shell. Only its dome comes out, because its square base stops behind about 2 mm of wall. It points up by 3°. **Its three pins must be bent flat over the board once,** because the straight plug doesn't fit in front of the speaker. Below the display it is tight: about 0.3 mm in the model, if the parts on the back reach 8.2 mm. 
+
+  **Two small screws hold its board,** an idea of the user: through its two bare holes, from behind, into two posts on the wall. They should be up to about 2 mm thick and 4 to 5 mm long, with a head of at most 4 mm, because parts sit about 2.5 mm away. About 1 mm of wall is left in front of the posts' holes, so longer screws could come through. Screw the sensor on while the shell is off: a 4 mm wide screwdriver has a straight way from behind. The holes' places come from photos (29.4 mm apart, half way up the board), so they may be off by about half a millimetre.
 - **Edge above the nose:** rounded, so that the whole eyes show. The user is fine with rounded or sharp. Both install and come apart the same way. The rounded one needs about 9 cm² of supports there, the sharp one about 5 cm². For the sharp one, run `front.py --sharp`.
 
   ![Rounded and sharp](model/rounded-and-sharp.png)
@@ -140,11 +142,12 @@ Drawn on 2026-12-31 from the user's caliper photos ([sizes](../printing.md#measu
 
 ![How to try it](test/nose/how-to.png)
 
-[rusty-nose-test-2.3mf](test/nose/rusty-nose-test-2.3mf): the nose area of the shell, about 8 g of PETG. It stands on a foot that the real shell doesn't have. Not printed yet. Number 1 had no room for the square base and is replaced. The back is open, so the sensor's pins can stay straight for this test. To find out:
+[rusty-nose-test-2.3mf](test/nose/rusty-nose-test-2.3mf): the nose area of the shell, about 8 g of PETG. It stands on a foot that the real shell doesn't have. Not printed yet, and optional: on 2026-12-31 the user said it isn't needed, because the sensor is screwed on. It would show whether the dome's hole, the depth and the screw posts fit before the whole shell is printed. Number 1 had no room for the square base and is replaced. The back is open, so the sensor's pins can stay straight for this test. To find out:
 
 1. Does the dome fit through, and does its square base stop against the wall?
 2. Does only the dome show from the front?
 3. Does anything on the board's back touch the slanted wall?
+4. Do the two posts line up with the board's holes, and do the screws hold?
 
 ## Test print
 

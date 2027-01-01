@@ -32,7 +32,14 @@ s=s[:i]+f'''  // The nose: only the motion sensor's dome comes out. Measured: th
   nose_base = cut(nose_base_plan, depth: 6 mm, from: -4.8 mm)
   // Room for the board and the parts on its back
   sketch nose_seat_plan on nose_aim {{ r = rect(34.2 mm, 26.8 mm, corner: 1 mm) }}
-  nose_seat = cut(nose_seat_plan, depth: 14.3 mm, from: -1.9 mm)
+  nose_seat = cut(nose_seat_plan, depth: 15.6 mm, from: -3.2 mm)
+  // Two posts for the board's own screw holes: about 2 mm wide and 29.4 mm apart, by photo
+  // why: 0.2 mm short, so that the screws press the dome's base against the wall and don't bend the board
+  sketch nose_posts_plan on nose_aim {{ p = circle(d: 5 mm, center: [14.7 mm, 0]) + circle(d: 5 mm, center: [-14.7 mm, 0]) }}
+  nose_posts = extrude(nose_posts_plan, 3.6 mm, from: 1.8 mm)
+  // why: 1.4 mm for screws of about 1.7 mm that cut their own thread. About 1 mm of wall stays in front of the hole, so screws longer than 5 mm would come through
+  sketch nose_pilot_plan on nose_aim {{ p = circle(d: 1.4 mm, center: [14.7 mm, 0]) + circle(d: 1.4 mm, center: [-14.7 mm, 0]) }}
+  nose_pilots = cut(nose_pilot_plan, depth: 4 mm, from: -5.2 mm)
   sketch nose_plan on nose_aim {{ c = circle(d: 23.6 mm) }}
   nose_hole = cut(nose_plan, depth: 30 mm, both: true)
 '''+s[j:]
@@ -47,7 +54,7 @@ ed('face.part.txt',[('  // Four posts hold',"  // why: room for the top of the m
 
 # Measured 2026-12-31 from Iman's caliper photos: tall parts reach about 8 mm behind the board, up to its corners.
 # The straight plug would reach about 13 to 17 mm, so the pins are drawn bent flat over the low middle of the board.
-ed('pir.part.txt',[('rect(32.5 mm, 24 mm)','rect(33 mm, 25 mm)'),('  sketch dome_plan on aim','  sketch base_plan on aim { b = rect(23.5 mm, 23.5 mm) }\n  base = extrude(base_plan, 3.3 mm, from: 1.5 mm)\n  sketch dome_plan on aim'),('13 mm, from: 1.5 mm','14 mm, from: 4.7 mm'),('rect(24 mm, 20 mm)','rect(33.4 mm, 26 mm)'),('9.5 mm, from: -9.4 mm','8.3 mm, from: -8.2 mm')])
+ed('pir.part.txt',[('rect(32.5 mm, 24 mm)','rect(33 mm, 25 mm) - circle(d: 2 mm, center: [14.7 mm, 0]) - circle(d: 2 mm, center: [-14.7 mm, 0])'),('  sketch dome_plan on aim','  sketch base_plan on aim { b = rect(23.5 mm, 23.5 mm) }\n  base = extrude(base_plan, 3.3 mm, from: 1.5 mm)\n  sketch dome_plan on aim'),('13 mm, from: 1.5 mm','14 mm, from: 4.7 mm'),('rect(24 mm, 20 mm)','rect(33.4 mm, 26 mm) - rect(4.6 mm, 5 mm, center: [14.7 mm, 0]) - rect(4.6 mm, 5 mm, center: [-14.7 mm, 0])'),('9.5 mm, from: -9.4 mm','8.3 mm, from: -8.2 mm')])
 ed('shell.part.txt',[('rect(24 mm, 4 mm), at: grid(center: [0, 48 mm], count: [3, 4], step: [25.8 mm, 6 mm])','rect(24 mm, 3.4 mm), at: grid(center: [0, 45.3 mm], count: [3, 4], step: [25.8 mm, 5.2 mm])')])
 
 # Iman, 2026-12-31, on the picture: "remove this vertex". The pointed lip below the eyes is gone: a rounded top joins the visor and the front wall
