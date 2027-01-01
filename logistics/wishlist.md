@@ -12,15 +12,15 @@ Prices are in CA$, before tax and shipping, from December 24 to 30, 2026. **est*
 
 For driving. **The axle parts come first:** the gear and wheel test waits for them, and the lower deck waits for that test.
 
-**Where to ask for everything here:** [Ottawa Fastener Supply](https://www.ottawafastenersupply.com/products/fasteners-anchors-ottawa/), 2205 Robertson Rd, Nepean, 613-828-5311. Saturday 8 AM to 5 PM by their website. **Call first:** their stock and their holiday hours aren't confirmed.
+**Where to ask for everything here:** a local fastener shop. **Call first:** its stock isn't confirmed.
 
 | Item | Qty | Each | Where |
 | --- | --- | --- | --- |
-| Socket head cap screws M4 x 60 mm, or 65 or 70. Head 7 mm across, **not countersunk**. Wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 2, plus 1 or 2 spares | ~$5 est for all axle parts | Ottawa Fastener Supply. Amazon.ca delivers only after January 17, and Home Depot had no long M4 screws. Fallback: [3D Printing Canada](https://3dprintingcanada.com/a/p/products/stainless-steel-metric-thread-socket-head-cap-screw-10-packs), pack of 10, size "M4 - 60 MM", $10 shipping |
+| Socket head cap screws M4 x 60 mm, or 65 or 70. Head 7 mm across, **not countersunk**. Wheel axles of the [servo gears](../design/mechanical/servo-gears/README.md) | 2, plus 1 or 2 spares | ~$5 est for all axle parts | Local fastener shop. Amazon.ca delivers only after January 17, and Home Depot had no long M4 screws. Fallback: [3D Printing Canada](https://3dprintingcanada.com/a/p/products/stainless-steel-metric-thread-socket-head-cap-screw-10-packs), pack of 10, size "M4 - 60 MM", $10 shipping |
 | M4 nylon lock nuts, for the axles | 2, plus 1 or 2 spares | In the line above | The same shop |
 | M4 flat washers, 9 mm across, for the axles | 2, plus 1 or 2 spares | In the line above | The same shop |
-| M3 washers, 8. For the caster, whose holes are about 4.5 mm wide | 1 | ~$1 est | Ottawa Fastener Supply, or a local maker store |
-| M2.5 x 6 mm screws, pack of 10. At least 9: 4 for the Raspberry Pi, 1 for the tilt switch and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so ask at Ottawa Fastener Supply or a local maker store first |
+| M3 washers, 8. For the caster, whose holes are about 4.5 mm wide | 1 | ~$1 est | Local fastener shop, or a local maker store |
+| M2.5 x 6 mm screws, pack of 10. At least 9: 4 for the Raspberry Pi, 1 for the tilt switch and 4 for the lidar (phase 4), which M3 doesn't fit. At most 4 mm may go into the lidar | 1 | $1.49 | [Canada Robotix](https://www.canadarobotix.com/products/843), checked 2026-12-26. Its shipping is expensive, so ask at a local fastener shop or a local maker store first |
 
 ## Wait with these
 
