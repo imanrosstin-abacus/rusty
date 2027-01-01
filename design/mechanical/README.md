@@ -39,6 +39,6 @@ Agreed with the user on 2026-12-31 (Toronto time). The seats are drawn once the 
 |---|---|---|
 | DHT11 (temperature) | In the closed front corner on the ESP32's side, behind a few small slits like the vents | Blue grid towards the slits. Its plug must come off when the shell is lifted |
 | Tilt switch (flip) | Flat on the tray next to the ESP32's board, one screw through its hole. If there is no room, the free area at the back of the deck | Firm and level. Needs no opening |
-| KY-018 (light) | Right under the left slots in the roof, light-sensitive part up and as close to a slot as possible | Fixed to the mast or the tray, not to the shell |
+| KY-018 (light) | Right under the left slots in the roof, board upright with the plug down, light-sensitive part up and as close to a slot as possible | Fixed to the mast or the tray, not to the shell |
 
 Under the roof slots the light sensor sees the light of the room, and the display's light hardly reaches it. "Dark" must be [calibrated again](../../missions/phase-3-drive/tasks/11-calibrate-in-body.md) once the sensor is in its place.
