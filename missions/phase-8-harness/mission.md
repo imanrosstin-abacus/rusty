@@ -23,7 +23,7 @@ Asked for by the user on 2026-12-31. The **harness** is the software around the 
 ## Decided
 
 - **2026-12-31, the SR501 is only a hint.** The user wants this motion sensor to tell the harness that people may be around, and not to activate anything, because it isn't accurate enough. It misses people who sit still, Rusty's own driving triggers it, and it has given [false signals](../phase-2-talk/tasks/13-screen-off.md#diary). Today the model already gets the seconds since the last movement with every question.
-  **One exception, decided the same day:** movement still opens Rusty's eyes in the dark, and keeps them and the screen on. So nothing changes there. See `dark_and_quiet` in [`surroundings.py`](../../engineering/dev/rusti-pi/app/surroundings.py).
+  **One exception, decided the same day:** movement still opens Rusty's eyes in the dark, and keeps them and the screen on. It only takes Rusty from asleep to awake: when the eyes already show something, such as a conversation, movement must not change them. The code already works like this, checked the same day. See `dark_and_quiet` in [`surroundings.py`](../../engineering/dev/rusti-pi/app/surroundings.py) and `Feelings` in [`display.py`](../../engineering/dev/rusti-pi/app/display.py).
 
 ## Needed before we start
 
