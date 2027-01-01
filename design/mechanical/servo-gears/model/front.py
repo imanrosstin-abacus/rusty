@@ -2,7 +2,7 @@
 import sys,os,re
 SHARP='--sharp' in sys.argv; sys.argv=[a for a in sys.argv if a!='--sharp']   # --sharp keeps the pointed lip below the eyes
 L=float(sys.argv[1]) if len(sys.argv)>1 else 12
-NZ=float(sys.argv[2]) if len(sys.argv)>2 else 70
+NZ=float(sys.argv[2]) if len(sys.argv)>2 else 69
 os.chdir('project')   # runs after mouth.py. Leave this script out to get the shorter front with the boxed nose back
 def ed(f,prs):
     s=open(f).read()
@@ -53,12 +53,12 @@ ed('shell.part.txt',[('rect(24 mm, 4 mm), at: grid(center: [0, 48 mm], count: [3
 if not SHARP:
     P0=lambda y,z: f'[{y-(L-12):.2f} mm, {z} mm]'
     ed('shell.part.txt',[('  // Trim everything back to the smooth form',f"""  // why: a rounded top from the visor to the front wall, in place of a pointed lip
-  sketch brow_plan on yz(-75 mm) {{ b = path({P0(-105.6,86.9)}, arc({P0(-119,78.5)}, through: {P0(-113.8,85)}), line({P0(-119,75.5)}), arc({P0(-104.3,84.7)}, through: {P0(-112.6,82.9)})) }}
+  sketch brow_plan on yz(-75 mm) {{ b = path({P0(-105.3,87.35)}, arc({P0(-119,80)}, through: {P0(-113.8,85.9)}), line({P0(-119,77)}), arc({P0(-104,85.15)}, through: {P0(-112.6,83.8)})) }}
   brow = extrude(brow_plan, 150 mm)
 
   // Trim everything back to the smooth form"""),
-('slab = rect(170 mm, 105 mm, center: [0, 28.5 mm])','slab = rect(170 mm, 102.5 mm, center: [0, 29.75 mm])'),
-('  // why: the flap covers the tire',f"""  sketch brow_cut_plan on yz {{ b = path({P0(-105.6,86.9)}, arc({P0(-119,78.5)}, through: {P0(-113.8,85)}), line({P0(-135,78.5)}), line({P0(-135,112.6)}), line({P0(-90.2,112.6)})) }}
+('slab = rect(170 mm, 105 mm, center: [0, 28.5 mm])','slab = rect(170 mm, 102 mm, center: [0, 30 mm])'),
+('  // why: the flap covers the tire',f"""  sketch brow_cut_plan on yz {{ b = path({P0(-105.3,87.35)}, arc({P0(-119,80)}, through: {P0(-113.8,85.9)}), line({P0(-135,80)}), line({P0(-135,112.6)}), line({P0(-90.2,112.6)})) }}
   brow_cut = cut(brow_cut_plan, depth: 180 mm, both: true)
 
   // why: the flap covers the tire""")])

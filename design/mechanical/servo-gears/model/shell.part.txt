@@ -70,7 +70,7 @@ part "Body shell" {
   rear_block_left = mirror(rear_block, across: yz)
 
   // why: a rounded top from the visor to the front wall, in place of a pointed lip
-  sketch brow_plan on yz(-75 mm) { b = path([-105.60 mm, 86.9 mm], arc([-119.00 mm, 78.5 mm], through: [-113.80 mm, 85 mm]), line([-119.00 mm, 75.5 mm]), arc([-104.30 mm, 84.7 mm], through: [-112.60 mm, 82.9 mm])) }
+  sketch brow_plan on yz(-75 mm) { b = path([-105.30 mm, 87.35 mm], arc([-119.00 mm, 80 mm], through: [-113.80 mm, 85.9 mm]), line([-119.00 mm, 77 mm]), arc([-104.00 mm, 85.15 mm], through: [-112.60 mm, 83.8 mm])) }
   brow = extrude(brow_plan, 150 mm)
 
   // The DHT11's rails. Its board slides in from below, blue housing towards the slits
@@ -82,10 +82,10 @@ part "Body shell" {
   trim = cut(sew: [outer_rings], outside: true)
 
   // The flat visor
-  sketch visor_cut_plan on visor_in { slab = rect(170 mm, 102.5 mm, center: [0, 29.75 mm]) }
+  sketch visor_cut_plan on visor_in { slab = rect(170 mm, 102 mm, center: [0, 30 mm]) }
   visor_flat = cut(visor_cut_plan, depth: 40 mm, from: -42.4 mm)
 
-  sketch brow_cut_plan on yz { b = path([-105.60 mm, 86.9 mm], arc([-119.00 mm, 78.5 mm], through: [-113.80 mm, 85 mm]), line([-135.00 mm, 78.5 mm]), line([-135.00 mm, 112.6 mm]), line([-90.20 mm, 112.6 mm])) }
+  sketch brow_cut_plan on yz { b = path([-105.30 mm, 87.35 mm], arc([-119.00 mm, 80 mm], through: [-113.80 mm, 85.9 mm]), line([-135.00 mm, 80 mm]), line([-135.00 mm, 112.6 mm]), line([-90.20 mm, 112.6 mm])) }
   brow_cut = cut(brow_cut_plan, depth: 180 mm, both: true)
 
   // why: the flap covers the tire, 3 to 4 mm away from it. This arch shows the rim and leaves the axle's screw in reach
@@ -106,7 +106,7 @@ part "Body shell" {
   sketch nostril_plan on xz(112 mm) { n = circle(d: 18.5 mm, center: [13 mm, 24.5 mm]) + circle(d: 18.5 mm, center: [-13 mm, 24.5 mm]) }
   nostrils = cut(nostril_plan, depth: 20 mm, both: true)
   // The nose: only the motion sensor's dome comes out. Its board sits in a flat seat inside the wall
-  frame nose_aim = place(origin: [0, -111.6 mm, 70 mm], z: [0, -0.9903, 0.1392], x: [1, 0, 0])
+  frame nose_aim = place(origin: [0, -111.6 mm, 69 mm], z: [0, -0.9903, 0.1392], x: [1, 0, 0])
   sketch nose_seat_plan on nose_aim { r = rect(33.3 mm, 24.8 mm, corner: 1 mm) }
   nose_seat = cut(nose_seat_plan, depth: 4 mm, from: -1.8 mm)
   // Room for the parts on the board's back
