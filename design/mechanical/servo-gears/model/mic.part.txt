@@ -1,0 +1,11 @@
+partdown 3
+part "USB microphone" {
+  material "ABS"
+  color "#1098ad"
+  bought
+  designation "Mini USB microphone, plugged into the Pi"
+  // Measured: head 18.9 mm wide, 9.8 mm high, 7.5 mm thick
+  sketch plan on xy(103 mm) { p = rect(18.9 mm, 9.8 mm, center: [17 mm, 50.2 mm], corner: 3 mm) }
+  head = extrude(plan, 7.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

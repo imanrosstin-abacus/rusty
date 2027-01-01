@@ -19,6 +19,9 @@ part "Computer tray" {
   let leg_places = [[34 mm, -60 mm], [-34 mm, -60 mm], [34 mm, 46 mm], [-34 mm, 46 mm]]
   sketch legs_plan on xy(55 mm) { legs = repeat(circle(d: 10 mm), at: leg_places) }
   legs = extrude(legs_plan, 37 mm)
+  // Flat fronts on the two front legs leave about 1 mm behind the speaker
+  sketch leg_flat_plan on xy(79 mm) { f = rect(84 mm, 3 mm, center: [0, -65.5 mm]) }
+  leg_flat = cut(leg_flat_plan, depth: 30 mm)
   leg_inserts = hole(legs.bottom, at: [[34 mm, 60 mm], [-34 mm, 60 mm], [34 mm, -46 mm], [-34 mm, -46 mm]], d: insert_d, depth: 9 mm)
 
   // why: side skirts keep hair and fingers in the wheels away from the wiring. They hang here, so that the shell can lift straight off

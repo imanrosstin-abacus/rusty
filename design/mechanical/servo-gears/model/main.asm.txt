@@ -110,4 +110,8 @@ assembly "Rusty with horns and gears" {
   joint regulator_on = fixed(deck.o, regulator.o, same_way: true)
   use fuse_holder = part("fuse_holder.part")
   joint fuse_holder_on = fixed(deck.o, fuse_holder.o, same_way: true)
+  use sensor_bar = part("sensor_bar.part")
+  joint sensor_bar_on = fixed(deck.body, sensor_bar.o, same_way: true)
+  use mic = part("mic.part")
+  joint mic_on = fixed(deck.body, mic.o, same_way: true)
 }

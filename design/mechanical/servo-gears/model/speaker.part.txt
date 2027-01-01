@@ -7,8 +7,9 @@ part "USB speaker" {
   designation "Mini USB stereo speaker, about 84 x 43 x 36 mm"
   // why: it stands on its long edge, because its sound holes are on the large flat face and must look at the grille in the back
   // Measured 43 mm high. rough: 84 mm long is the shop's size, and 36 mm deep is read from a photo
-  sketch plan on xz(-57 mm) { s = rect(84 mm, 43 mm, center: [0, 76.5 mm], corner: 21 mm) }
-  box = extrude(plan, 36 mm, down: true)
-  back = fillet(edges(box.start), 12 mm)
+  // Measured: 84.5 x 43 x 32.4 mm, with a domed back
+  sketch plan on xz(96.0 mm) { s = rect(84.5 mm, 43 mm, center: [0, 55.5 mm], corner: 21 mm) }
+  box = extrude(plan, 32.4 mm, down: true)
+  back = fillet(edges(box.end), 16 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

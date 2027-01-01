@@ -22,6 +22,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Servos: the screw holes are fine in the fit test, 49.5 × 10 mm apart (Iman, 2026-12-29). The deck has the same spacing
 - [x] Distance sensor: both eyes go through the fit test's two 16.5 mm holes, 26 mm apart. Both bodies use the same holes in the face frame. The board is about 45 mm long
 - [x] Motion sensor: the dome goes through the fit test's 23.6 mm hole and its square base stays behind (Iman, 2026-12-29). Both bodies have the same hole
+- [ ] Motion sensor: how high the parts on the back of its board are, with the plug on. The nose of the shell has room for 9.5 mm
 - [x] Battery module: the board is 60 × 93 mm, and its 3.0 mm holes are about 46 × 86 mm apart, from photos on 2026-12-29 (± 0.5 mm). It stands on its own cover and two frames, and its screws go into inserts in the deck
 - [x] Battery module, cover and frames: one of the module's two solid covers lies on the deck, then both frames, then the board. So nothing loose can touch the contacts, and no printed spacers are needed. On one frame the board rocked, on two it lies flat (Iman, 2026-12-29). With the board the stack is 8.2 to 8.7 mm (8.2 read), so cover and frames are drawn as 6.7 mm. The second cover and the long posts (22 mm) stay out
 - [x] Battery module, height: 23.9 mm from the board's underside to the top of the empty holder (caliper, 23.4 read, 2026-12-29). In the models it ends at 85.6 mm above the floor, and the tray starts at 91 mm
@@ -59,12 +60,12 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [ ] Fan: screw holes
 - [ ] The Pi's heat sink: height above the board
 - [ ] Servo stop button, once chosen
-- [x] Speaker: 43 mm high, measured on 2026-12-29. The back is a dome. It stands on its long edge with its sound holes to the grille in the back, held by a strap, and its cable is coiled in front of it
-- [x] Speaker: about 84.5 mm long and 32.4 mm deep, measured on 2026-12-29. The models use 84 × 36 mm, so there is some spare room. The cable leaves through the rounded back near one side, where it has more than 20 mm to bend, below the tray
+- [x] Speaker: 43 mm high, measured on 2026-12-29. The back is a dome. It lies on its long edge behind the [grille in the front](servo-gears/README.md#face-mouth-nose-and-front-sensors) since 2026-12-31
+- [x] Speaker: about 84.5 mm long and 32.4 mm deep, measured on 2026-12-29. The models use 84 × 36 mm, so there is some spare room. The cable leaves through the rounded back near one side, where it has about 7 mm to turn upward. To be tried
 - [x] Microphone: the head is a half disc, 18.9 mm wide and about 9.8 mm long, and the whole thing is about 22 mm long. The pocket is 20 mm wide. Its holes are on one flat side: that side faces forward in the horned body, and out in the hornless one
 - [x] Microphone: the head is about 7.5 mm thick, measured on 2026-12-29. It fits the 8.4 mm pocket of the horned body, and the pocket of the hornless one is open towards the inside
 - [x] Microphone cable: not needed for now. The microphone plugs straight into the Pi (2026-12-31): mostly covered with printed parts, it still understood every recorded sentence, though one of three wake-ups was borderline. Not tested yet with the fan running, with Rusty's own voice from the front, or inside the printed shell. If it hears too little there, the fallback is a 30 cm USB 2.0 extension (A plug to A socket) up to the horn, whose pocket stays. That socket may be at most about 8 × 16 mm
-- [x] Microphone in the Pi: its sound holes face up (Iman, 2026-12-31), towards the openings planned in the roof above it
+- [x] Microphone in the Pi: its sound holes face up (Iman, 2026-12-31), towards the openings in the roof above it
 
 ## What still blocks which part
 
@@ -72,13 +73,14 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 
 | Part | Waits for |
 | --- | --- |
-| Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); one real drop sensor (January 11). The caster's holes, the places for the regulator, fuse and wires and the gear cover are [drawn since 2026-12-31](servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover). Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
+| Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); one real drop sensor (January 11). Since 2026-12-31 it has a notch for the speaker in front. The caster's holes, the places for the regulator, fuse and wires and the gear cover are [drawn since 2026-12-31](servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover). Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
 | Gear covers, two | The deck, because they are screwed to it |
 | Tray | Inserts, a place for the DHT11 and the tilt switch |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
-| Face frame | Inserts |
-| Shell | Inserts, kind of servo stop switch, a place for the light sensor, the decision on metal contacts |
+| Face frame | A test print with the real speaker |
+| Sensor bar | One real drop sensor (January 11) |
+| Shell | Inserts, kind of servo stop switch, a place for the light sensor, the height of the parts on the motion sensor's back, the decision on metal contacts |
 | Horns or ear pods | Inserts, the choice of body |
 | Gears with wheel hex | The final gears test. They replace the wheel adapters |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |

@@ -62,7 +62,7 @@ part "Body shell" {
 
   // why: the front blocks start at 45.3 mm, so that the display board, 44.2 mm to one side, passes between them
   // why: four blocks take the screws that hold the shell on the deck
-  sketch front_block_plan on yz(45.3 mm) { block = polygon([[-100 mm, 55.3 mm], [-69 mm, 55.3 mm], [-69 mm, 63 mm], [-100 mm, 94 mm]]) }
+  sketch front_block_plan on yz(46.8 mm) { block = polygon([[-100 mm, 55.3 mm], [-69 mm, 55.3 mm], [-69 mm, 61.8 mm], [-88 mm, 61.8 mm], [-100 mm, 73.8 mm]]) }
   front_block = extrude(front_block_plan, 10.7 mm)
   front_block_left = mirror(front_block, across: yz)
   sketch rear_block_plan on yz(45 mm) { block = polygon([[70 mm, 55.3 mm], [102 mm, 55.3 mm], [102 mm, 95 mm], [70 mm, 63 mm]]) }
@@ -73,7 +73,7 @@ part "Body shell" {
   trim = cut(sew: [outer_rings], outside: true)
 
   // The flat visor
-  sketch visor_cut_plan on visor_in { slab = rect(170 mm, 150 mm, center: [0, 6 mm]) }
+  sketch visor_cut_plan on visor_in { slab = rect(170 mm, 105 mm, center: [0, 28.5 mm]) }
   visor_flat = cut(visor_cut_plan, depth: 40 mm, from: -42.4 mm)
 
   // why: the flap covers the tire, 3 to 4 mm away from it. This arch shows the rim and leaves the axle's screw in reach
@@ -85,14 +85,23 @@ part "Body shell" {
   sketch visor_plan on visor_in { eye = polygon([[-36 mm, -20 mm], [36 mm, -20 mm], [36 mm, 13 mm], [14 mm, 38 mm], [-14 mm, 38 mm], [-36 mm, 13 mm]], corner: visor_corner) }
   visor = cut(visor_plan, depth: 40 mm, both: true)
 
-  // Nostrils: the ultrasonic sensor looks through these
-  sketch nostril_plan on xz(100 mm) { n = circle(d: 18.5 mm, center: [13 mm, 66 mm]) + circle(d: 18.5 mm, center: [-13 mm, 66 mm]) }
-  nostrils = cut(nostril_plan, depth: 30 mm, both: true)
-
-  // The grin: the motion sensor looks out of it. The bumper goes on below it
-  // why: narrow at the bottom, so that it prints upside down with only a short bridge
-  sketch mouth_plan on xz(95 mm) { m = polygon([[-9 mm, 25.5 mm], [9 mm, 25.5 mm], [28 mm, 50 mm], [-28 mm, 50 mm]], corner: [4 mm, 4 mm, 5 mm, 5 mm]) }
-  mouth = cut(mouth_plan, depth: 44 mm, both: true)
+  // Level slits of 4 mm in a plain rectangle, below the nose
+  sketch grin_plan on xz(99 mm) { g = repeat(rect(24 mm, 4 mm), at: grid(center: [0, 48 mm], count: [3, 4], step: [25.8 mm, 6 mm])) }
+  grin = cut(grin_plan, depth: 30 mm, both: true)
+  // A small chin around the distance sensor
+  sketch chin_plan on xz(105.4 mm) { c = rect(50 mm, 6 mm, center: [0, 16.5 mm], corner: 2 mm) }
+  chin = extrude(chin_plan, 2.6 mm)
+  sketch nostril_plan on xz(100 mm) { n = circle(d: 18.5 mm, center: [13 mm, 24.5 mm]) + circle(d: 18.5 mm, center: [-13 mm, 24.5 mm]) }
+  nostrils = cut(nostril_plan, depth: 20 mm, both: true)
+  // The nose: a housing for the motion sensor. Its board goes in from inside, and its dome comes out at the front
+  // why: it stands out, because the speaker is right behind it and the sensor's back carries parts of up to about 10 mm (rough)
+  sketch nose_plan on xz(103 mm) { n = rect(37.5 mm, 28.6 mm, center: [0, 75 mm], corner: 5 mm) }
+  nose = extrude(nose_plan, 9.4 mm)
+  nose_round = fillet(edges(nose.end), 3 mm)
+  sketch nose_in_plan on xz(109.4 mm) { n = rect(33.3 mm, 24.8 mm, center: [0, 75 mm], corner: 1 mm) }
+  nose_in = cut(nose_in_plan, depth: 20 mm)
+  sketch nose_hole_plan on xz(104 mm) { c = circle(d: 23.6 mm, center: [0, 75 mm]) }
+  nose_hole = cut(nose_hole_plan, depth: 30 mm, both: true)
 
   // why: the shell drops straight down over the lidar, which stays fixed to the frame
   sketch crown_plan on xy(150 mm) { hole = rect(55.6 mm + 2 * lidar_gap, 55.6 mm + 2 * lidar_gap, center: [0, 2 mm], corner: 5 mm) }
@@ -105,9 +114,14 @@ part "Body shell" {
   // why: about 800 mm2 in all, more than the 30 mm fan's own opening. Each slot is 4 mm, so that a small finger is meant to stay out
   sketch vent_plan on xz(-92 mm) { v = slot(from: [12 mm, 93 mm], to: [43 mm, 93 mm], width: gill_w) + slot(from: [-12 mm, 93 mm], to: [-43 mm, 93 mm], width: gill_w) + slot(from: [13 mm, 102 mm], to: [37 mm, 102 mm], width: gill_w) + slot(from: [-13 mm, 102 mm], to: [-37 mm, 102 mm], width: gill_w) + slot(from: [16 mm, 111 mm], to: [34 mm, 111 mm], width: gill_w) + slot(from: [-16 mm, 111 mm], to: [-34 mm, 111 mm], width: gill_w) + slot(from: [17 mm, 120 mm], to: [31 mm, 120 mm], width: gill_w) + slot(from: [-17 mm, 120 mm], to: [-31 mm, 120 mm], width: gill_w) }
   vents = cut(vent_plan, depth: 60 mm, both: true)
-  // Speaker grille at the back
-  sketch grille_plan on xz(-100 mm) { g = repeat(circle(d: 3.4 mm), at: spread(rect(62 mm, 26 mm, center: [0, 71 mm], corner: 12 mm), step: 5.6 mm, margin: 2 mm, stagger: true)) }
-  grille = cut(grille_plan, depth: 44 mm, both: true)
+  // Openings above the microphone in the Pi (x 17, y 50). Its sound holes sit on a flat side, which is meant to face up.
+  // The left row only matches. why 4 mm: as the vents, so that a small finger is meant to stay out
+  sketch ear_slits_plan on xy(152 mm) { r = repeat(slot(from: [14 mm, 0], to: [31 mm, 0], width: 4 mm) + slot(from: [-31 mm, 0], to: [-14 mm, 0], width: 4 mm), at: [[0, 43.5 mm], [0, 50.5 mm], [0, 57.5 mm]]) }
+  ear_slits = cut(ear_slits_plan, depth: 36 mm)
+
+  // Room for the speaker's top edge
+  sketch spk_room_plan on xz(98.2 mm) { r = rect(86.5 mm, 45 mm, center: [0, 55.5 mm], corner: 22 mm) }
+  spk_room = cut(spk_room_plan, depth: 30 mm)
 
   // Flat pads for the horns
   frame horn_right = place(origin: [63.000 mm, -36.000 mm, 124.029 mm], z: [0.75341, -0.16795, 0.63574], x: [0, 1, 0])

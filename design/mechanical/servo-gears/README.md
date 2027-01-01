@@ -63,19 +63,19 @@ Drawn on 2026-12-31, not printed or tried yet.
 
 ![Rusty with horns on the raised gear deck](model/horned.png)
 
-Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` runs last and adds the gear cover. `holder.py` runs before it: it draws the soldered board and its holder.
+Since 2026-12-30 the model has the **horned body**, because the user wants the horns back. `gen.py` writes the deck and the drive, then `body.py` adds changed copies of the [horned body](../bodies/horned), and `skirt.py` extends its bumpers and side flaps. The body's own model and the hornless one are untouched. In Try it, "See the gears" makes the body see-through. `cover.py` adds the gear cover. `mouth.py` runs last and adds the [face](#face-mouth-nose-and-front-sensors). `holder.py` runs before it: it draws the soldered board and its holder.
 
 What the body needed:
 
 - Everything above the deck sits 11 mm higher. Rusty is 190 mm tall with the lidar. The horns stay 7 mm below the lidar's beam, which is now about 179 mm above the floor, so the lidar misses anything lower than that.
-- **More cover, as the user asked on 2026-12-30** ("just less revealing", without losing height). The front bumper, side flaps and rear now go all the way round and end 28 mm above the floor. The flaps cover the tires except for an arch that shows the rim. A disc in each wheel hides the gears behind the spokes. The mouth is smaller, and the bumper goes on below it.
+- **More cover, as the user asked on 2026-12-30** ("just less revealing", without losing height). The front bumper, side flaps and rear now go all the way round and end 28 mm above the floor. The flaps cover the tires except for an arch that shows the rim. A disc in each wheel hides the gears behind the spokes. The mouth of that day has been replaced by a grille.
   - Rusty gets 3.7 mm longer and stays about as wide, 182 mm. The shell weighs about 24 g more.
-  - The tires keep 3.6 mm to the flaps, the caster 19 mm or more. The distance sensor and the drop sensors look past the bumper freely. The motion sensor loses a little view upwards and downwards.
+  - The tires keep 3.6 mm to the flaps, the caster 19 mm or more. That was checked before the front sensors moved.
   - In the simulation Rusty drives over sills of 10, 15 and 20 mm at 0.6 m/s without tipping over.
   - The shell still fits the P1S, upside down, and needs a few small supports, as before.
   - The disc's size is a guess until the inside of a rim is measured.
 - The tray's side skirts moved 5 mm in, away from the gears, and got shorter in front. The drop sensors moved 2 mm in, away from the tires, and look from about 5 cm up.
-- Not done: places for the small sensors. Not print files.
+- Not done: places for the DHT11, light sensor and tilt switch. Not print files.
 
 The deck and drive alone:
 
@@ -95,6 +95,23 @@ What it showed:
 - The servo's ears rest on the mounts: 29.8 mm from its bottom to the underside of its ears, within about 0.5 mm (Iman's caliper, 2026-12-30: 32.0 mm to the ears' top, less 2.2 mm). Behind each servo 1.5 mm stay free up to the middle.
 - The hex pocket is about 13.5 mm deep and the hex 12.05 mm across, from the [peg test](../fit-test/README.md#peg-test). The depth is within about 1 mm, and the gear passes the tire at only 4 mm, so print the small gear alone first and try it in a wheel.
 - The axle screw needs about 53 mm from under its head to the far side of the nut, with a washer under the head. So M4 x 55 just fits and M4 x 60 is the choice. This depends on where the head sits, not on the pocket's depth. An M4 screw goes through the wheel and the bearing (Iman, 2026-12-31). The lock nut sits straight on the bearing's inner ring, without a washer.
+
+### Face: mouth, nose and front sensors
+
+Chosen by the user on 2026-12-31, after drafts with grins and an A-shaped grille. Not printed or tried yet.
+
+![The front without the shell: speaker below the eyes, motion sensor in front of it, distance sensor below](model/face-inside.png)
+
+- **Mouth:** the speaker, in its own case, faces forward behind a rectangular grille of four level rows, 4 mm high. The face frame holds its rim with a 2 mm lip, and two cable ties joined together are meant to hold it from behind. The model leaves only about 0.3 mm to the front legs of the tray, so try it with a test print of the face frame first.
+- **Speaker cable** (about 1 m, 3 mm thick): up behind the speaker, over the tray between the two boards, to the Pi. The rest is coiled at the back, where the speaker used to stand. Not drawn.
+- **Nose:** the motion sensor, in a housing of the shell. It sticks out about 2 cm, because the speaker is right behind it, so it touches a wall first. The space behind its board is a guess of 9.5 mm: **measure how high the parts on its back are.** How the board is fastened isn't drawn.
+- **Distance sensor:** in the bumper, about 34 mm above the floor and tilted up by 10°. It may pick up carpet, so test that. Its row of pins has no room above or below, so bend the pins back or solder the wires on.
+- **Drop sensors:** about 42 mm above the floor, looking 30° forward under the bumper. Their holders wait for a real one (January 11).
+- **Sensor bar:** a new part under the front of the deck that carries these three. One M3 x 16 screw on each side goes from below through the bar and the deck into the foot of the face frame.
+- **Deck:** a notch in front for the speaker, with an arm on each side. The old holes for the face frame are gone.
+- **Microphone:** plugged into the Pi, sound holes up. Six slots in the roof behind the lidar; the three on the right are straight above it. Water or crumbs can fall through them onto the Pi.
+- **Checks on the computer:** no parts overlap, also with the wheels turning. The deck needs no supports and passes the blocked-wheel test at 2.3 (forward) and 3.0 (reverse) times the load, target 2. The arms beside the notch aren't tested for a bump.
+- **Balance, estimate** with a guessed speaker weight of 74 g: 26 % of the weight on the caster instead of 33 %. Braking forward, the caster lifts at 0.35 g instead of 0.43 g. Full forward to full reverse on a 5 % slope needs at least 0.41 s, so 0.5 s still fits, with less to spare.
 
 ## Test print
 
