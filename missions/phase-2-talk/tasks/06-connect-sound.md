@@ -37,3 +37,8 @@ Both plug into the Pi's USB ports.
 - The microphone gave 3 USB transfer errors in its first 2 minutes, like the EarPods did. No effect noticed so far.
 - The user chose 75 % for the speaker, after trying 65 %. It is in the code, but not installed yet. Until then the volume goes back to 40 % when the voice restarts.
 - Still to do: a conversation of three turns, and a few steps away from the microphone.
+
+**2026-12-31, the microphone behind printed plastic**
+- The user covered the mini microphone with printed PETG as far as possible, not completely, and Rusty still understood. So it goes straight into the Pi, and the shell gets openings near it.
+- The log fits that: all 18 sentences gave words. But of three wake-ups, one was close (0.42, the line is 0.40), and one sound at 0.34 didn't wake Rusty. It isn't known when the microphone was covered, so this may have another cause.
+- Left: say "Hey Rusty" ten times from 2 metres once the microphone sits in the printed shell. A short extension cable is the way out if that fails.
