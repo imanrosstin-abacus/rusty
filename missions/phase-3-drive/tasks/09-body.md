@@ -10,7 +10,7 @@ The two body models have guessed holes, and some parts have no place yet.
 
 1. The user chooses the horned or the hornless body, and whether it gets the charging contacts.
 2. Correct the holes with the measured sizes.
-3. Give the light sensor, the DHT11, the tilt switch, the motion sensor, the regulator and the fuse a place. The [suggestion for the light sensor](../../../design/mechanical/README.md#where-the-light-sensor-goes) is on top, facing up.
+3. Give the light sensor, the DHT11, the tilt switch, the motion sensor, the regulator and the fuse a place. The [places of the small sensors](../../../design/mechanical/README.md#where-the-small-sensors-go) are agreed.
 4. Print one small test piece with the critical holes first, then the rest.
 
 ## Done when

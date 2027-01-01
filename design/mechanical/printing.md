@@ -75,12 +75,12 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 | --- | --- |
 | Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); one real drop sensor (January 11). Since 2026-12-31 it has a notch for the speaker in front. The caster's holes, the places for the regulator, fuse and wires and the gear cover are [drawn since 2026-12-31](servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover). Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
 | Gear covers, two | The deck, because they are screwed to it |
-| Tray | Inserts, a place for the DHT11 and the tilt switch |
+| Tray | Inserts, the sizes of the tilt switch and the light sensor ([places](README.md#where-the-small-sensors-go) are agreed) |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | The [speaker holder test](servo-gears/README.md#speaker-holder-test) |
 | Sensor bar | One real drop sensor (January 11) |
-| Shell | Inserts, kind of servo stop switch, a place for the light sensor, the height of the parts on the motion sensor's back, the decision on metal contacts |
+| Shell | Inserts, kind of servo stop switch, the size of the DHT11, which motion sensor and where (the user wants only its dome to show), the decision on metal contacts |
 | Horns or ear pods | Inserts, the choice of body |
 | Gears with wheel hex | The final gears test. They replace the wheel adapters |
 | Fan bracket | Heat sink height and the fan's holes. Can wait, and isn't needed without a fan |
