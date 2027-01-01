@@ -58,13 +58,22 @@ B('regulator','Servo regulator','#2a5f8f',12,'5 V, 3 A step-down converter (UBEC
   sketch plan on xy(59.9 mm) { p = rect(13.4 mm, 27 mm, center: [28 mm, 70 mm]) }
   body = extrude(plan, 9.8 mm, down: true)
 ''')
-B('fuse_holder','Fuse holder, rough','#d8a520',8,'In-line fuse holder for a blade fuse, owned','''  // rough: a stand-in, because the real one is not measured yet
-  sketch plan on xy(59.9 mm) { p = rect(20 mm, 32 mm, center: [-31 mm, 70 mm], corner: 2 mm) }
-  body = extrude(plan, 12 mm, down: true)
+B('fuse_holder','Fuse holder with cap','#26272a',15,'In-line holder for a blade fuse, with a 2 A fuse, owned','''  // Measured from photos, within about 0.5 mm. rough: the shape of the strap and the wires
+  sketch body_plan on xy(64.9 mm) { p = rect(29.5 mm, 15.4 mm, center: [-45 mm, 59 mm], corner: 2 mm) }
+  body = extrude(body_plan, 15.7 mm, down: true)
+  sketch cap_plan on xy(49.3 mm) { p = rect(26 mm, 15 mm, center: [-45 mm, 59 mm], corner: 4 mm) }
+  cap = extrude(cap_plan, 20.8 mm, down: true)
+  sketch ends_plan on yz(-65.4 mm) { c = circle(d: 8.8 mm, center: [59 mm, 59.1 mm]) }
+  ends = extrude(ends_plan, 40.8 mm)
+  sketch wire_plan on yz(-69 mm) { c = circle(d: 4 mm, center: [59 mm, 59.1 mm]) }
+  wire = extrude(wire_plan, 48 mm)
+  sketch strap_plan on xz(-56 mm) { s = polygon([[-61.5 mm, 56 mm], [-63.5 mm, 56 mm], [-63.5 mm, 47 mm], [-69 mm, 46 mm], [-69 mm, 38 mm], [-57 mm, 40 mm], [-57 mm, 42 mm], [-67 mm, 40.5 mm], [-67 mm, 44.5 mm], [-61.5 mm, 45.5 mm]]) }
+  strap = extrude(strap_plan, 6 mm, down: true)
+  color wire "#c8322b"
 ''')
 m=open('project/main.asm.txt').read(); i=m.rindex('}'); a=''
 if 'gear_cover' not in m:
     for k,x in(('r',''),('l',', mirror: yz')): a+=f'  use cover_{k} = part("gear_cover.part"{x})\n  joint cover_{k}_on = fixed(deck.o, cover_{k}.o, same_way: true)\n'
     for n in('regulator','fuse_holder'): a+=f'  use {n} = part("{n}.part")\n  joint {n}_on = fixed(deck.o, {n}.o, same_way: true)\n'
     open('project/main.asm.txt','w').write(m[:i]+a+m[i:])
-json.dump({"title":"Finish the lower deck's screw holes and wiring","reason":"The caster, the regulator, the fuse, the wires and a gear cover each get their place, so the deck can be printed once the last sizes are measured."},open('project/change.json','w'))
+json.dump({"title":"Fit the fuse holder that you measured","reason":"It now hangs with its cap down, so you can change the fuse from below. Your cable ties hold it."},open('project/change.json','w'))

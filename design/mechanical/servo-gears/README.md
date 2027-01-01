@@ -49,11 +49,12 @@ Printed gears. A toothed belt is quieter and has less play, but it needs bought 
 
 Drawn on 2026-12-31, not printed or tried yet.
 
-![The underside with the caster, the regulator in blue, a stand-in for the fuse holder in yellow and a strip under each pair of gears](model/deck-underside.png)
+![The underside with the caster, the regulator in blue, the fuse holder in black and a strip under each pair of gears](model/deck-underside.png)
 
 - **Caster:** four holes, 25.2 x 31.3 mm apart, in the block. M3 x 12 screws with a washer go in from below and cut their own thread, like the servos' screws. The holes in the caster's plate are wider than the screws, so they forgive about 0.7 mm.
 - **Regulator:** a pocket beside the caster, open at both ends for its wires. A cable tie up to 6 mm wide holds it.
-- **Fuse holder:** the same kind of pocket on the other side of the caster, so the fuse can be changed from below. **Its size is a guess.** `fuse_w`, `fuse_l` and `fuse_h` in `gen.py` set it. It can take a holder up to 24 x 36 x 16 mm.
+- **Fuse holder:** on the other side of the caster, cap down, in a 3 mm deep seat. To change the fuse, turn Rusty over and pull the cap off. One cable tie at each end goes through two windows, under the round end of the holder, and closes around the walls below. **The cap's small strap points outward**, away from the caster. The cap ends about 28 mm above the floor. The deck is 9 mm wider here, because the holder is long.
+- **Cable ties:** ours are 10 cm long and close around about 78 mm at most. The regulator needs about 62 mm, each end of the fuse holder about 42 mm, so one tie is enough each time.
 - **Wires:** an opening behind the battery, one in front of it, and one next to the motor stop switch. The servos' wires go forward through a tunnel above the axles and up through the front opening. That keeps them away from the turning axle ends.
 - **Gear cover:** a strip that follows the teeth 1 mm away, from below. It is meant to keep carpet and hair out, and leaves the sides open: a wall there would use up the tire's room. Its lowest point is 25.4 mm above the floor, 1.6 mm lower than the bearing blocks. One M3 x 8 screw at each end. Print two, one of them mirrored, lying on the outer side.
 - **Checks on the computer:** no parts overlap, the deck and the cover need no supports, and the deck passes the blocked-wheel test as before (2.7 times the load, target 2). Half of Rusty's weight on one cover bends it about 0.6 mm in a rough estimate, less than the 1 mm it has.
