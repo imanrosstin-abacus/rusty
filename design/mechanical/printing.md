@@ -60,7 +60,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
   - By proportion, within about 1 mm: board 31.5 × 14 mm, tube 13.5 mm past the end and 5 mm thick. Hole about 2.9 mm, its middle 7 mm from the plug end, so M3 may be tight
   - Wire ends stick out about 2 mm at the back: 3 mm of air below, resting on the long edges and around the hole. The plug goes about 13 mm past its end
   - The tube stands at about 9° and hangs on its two wires. Its angle decides when it triggers, so nothing may touch it: 3 mm of air around
-- [ ] Tilt switch: which side is up and which way the tube points (photo of how it lies on the desk)
+- [ ] Tilt switch: it lies level with its parts facing up (photo of the desk, 2026-12-31), and the tube may point any way. Still to confirm: that the signal reads "upright" in this position. Its seat is a small separate piece, so that its tilt can change. **Hold its final print until then**
 - [x] Light sensor on its board (caliper photos, 2026-12-31, correction included). It stands upright under the left roof slots, disc up and plug down:
   - 24.5 mm from the tip of the disc to the plug end, and 5.5 mm thick at the pins, both within about 0.5 mm. With the plug on, leave 7 mm
   - By proportion: board 18.3 × 14.8 mm, leave 19 × 15.5 mm. Its holes are about 2.4 mm at most, too small for M3: use a clip that holds only the board
@@ -90,7 +90,7 @@ As of 2026-12-31. Most parts wait for the inserts, so nothing is lost by measuri
 | --- | --- |
 | Deck | **Iman:** gears and wheel running together on [corner 4](servo-gears/README.md), which needs the M4 x 60 axle screw and lock nut (not bought); one real drop sensor (January 11). Since 2026-12-31 it has a notch for the speaker in front. The caster's holes, the places for the regulator, fuse and wires and the gear cover are [drawn since 2026-12-31](servo-gears/README.md#under-the-deck-caster-regulator-fuse-wires-and-gear-cover). Settled on 2026-12-31: the servo's place and holes, the bearings' holes. The inserts go into the other parts, so the deck doesn't wait for them |
 | Gear covers, two | The deck, because they are screwed to it |
-| Tray | Inserts, which way the tilt switch lies ([places](README.md#where-the-small-sensors-go) are agreed) |
+| Tray | Inserts ([places](README.md#where-the-small-sensors-go) are agreed) |
 | Holder for the [soldered board](../wiring/board.md) | Nothing, [ready to print](servo-gears/test/board-holder), about 7 g. Not tried yet |
 | Lidar mast | Inserts. The lidar itself is drawn from its published size |
 | Face frame | The [speaker holder test](servo-gears/README.md#speaker-holder-test) |
