@@ -64,7 +64,7 @@ Then correct the holes in the [scripts](bodies/README.md#files). Lines marked `r
 - [x] Microphone: the head is a half disc, 18.9 mm wide and about 9.8 mm long, and the whole thing is about 22 mm long. The pocket is 20 mm wide. Its holes are on one flat side: that side faces forward in the horned body, and out in the hornless one
 - [x] Microphone: the head is about 7.5 mm thick, measured on 2026-12-29. It fits the 8.4 mm pocket of the horned body, and the pocket of the hornless one is open towards the inside
 - [x] Microphone cable: not needed for now. The microphone plugs straight into the Pi (2026-12-31): mostly covered with printed parts, it still understood every recorded sentence, though one of three wake-ups was borderline. Not tested yet with the fan running, with Rusty's own voice from the front, or inside the printed shell. If it hears too little there, the fallback is a 30 cm USB 2.0 extension (A plug to A socket) up to the horn, whose pocket stays. That socket may be at most about 8 × 16 mm
-- [ ] Microphone in the Pi: do its sound holes face up or down? The openings planned in the roof only help if they face up
+- [x] Microphone in the Pi: its sound holes face up (Iman, 2026-12-31), towards the openings planned in the roof above it
 
 ## What still blocks which part
 
